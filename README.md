@@ -94,6 +94,26 @@ npm --prefix server run test:smoke    # embedded-Postgres smoke test (PGlite)
 
 `.github/workflows/ci.yml` runs all of the above on every push/PR to `main`.
 
+### Data ingest — Senate roster
+
+The Senate roster on the Senate page is **generated, not hand-edited**:
+
+```bash
+npm run data:senate        # fetch OpenSanctions ke_senate → src/data/senate-roster.ts
+# offline / reproducible from the committed snapshot:
+node scripts/fetch-senate.mjs --input kenya-county-data/ingestion/opensanctions/entities.ftm.json --generated-at 2026-11-23T14:38:07
+```
+
+The script verifies byte size and entity structure (133 records → 66 Person ⋈ Occupancy
+joins), fails hard on any referential-integrity problem, records both the computed and
+published SHA-1 in the generated provenance block, and rewrites
+`src/data/senate-roster.ts`. The verified snapshot lives at
+`kenya-county-data/ingestion/opensanctions/entities.ftm.json`.
+
+Senate Hansard content is served by the API's `GET /api/hansard` proxy to the DSpace 7
+REST API on `hansardsn.parliament.go.ke` (the repository sets no CORS headers; the proxy
+adds an 8 s timeout and degrades to a clean HTTP 502 when the upstream is down).
+
 ### Backups
 
 ```bash
@@ -155,6 +175,7 @@ portrait looks wrong for someone, replace the file named after their id and open
 | `GET /devolution` · `GET /reports` | devolution history & FY report portal index |
 | `GET /representatives?q=&type=` | roster search (senators / governors / women-reps) |
 | `GET /search?q=` | counties + people + finance |
+| `GET /hansard?q=&page=&size=` | Senate Hansard search via DSpace proxy (8 s timeout, graceful 502) |
 | `GET /public-stats` | public, non-PII counts (counties, reps, submissions) |
 | `POST /auth/admin-login` | admin sign-in → 12h JWT (rate-limited) |
 | `POST /feedback` | public feedback submission (write-only for the public) |

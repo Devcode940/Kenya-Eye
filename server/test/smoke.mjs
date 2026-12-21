@@ -144,6 +144,21 @@ try {
     "access log emits JSON lines with trace ids",
     log.includes('"event":"http"') && log.includes('"path":"/api/counties/47"') && log.includes('"trace_id":'),
   );
+
+  // --- Hansard proxy: must answer (200 mapped results) or degrade to a clean 502 ---
+  const hansardRes = await fetch(`${BASE}/hansard?q=committee&size=5`);
+  const hansardOk = hansardRes.status === 200 || hansardRes.status === 502;
+  check("GET /api/hansard answers 200 or graceful 502", hansardOk);
+  if (hansardRes.status === 200) {
+    const hansardBody = await hansardRes.json();
+    check(
+      "hansard 200 body has items + source",
+      Array.isArray(hansardBody.items) && hansardBody.source === "https://hansardsn.parliament.go.ke",
+    );
+  } else if (hansardRes.status === 502) {
+    const hansardBody = await hansardRes.json();
+    check("hansard 502 body carries a human message", typeof hansardBody.message === "string" && hansardBody.message.length > 0);
+  }
 } catch (err) {
   console.error("smoke test error:", err.message ?? err);
   results.push(["uncaught exception", false]);

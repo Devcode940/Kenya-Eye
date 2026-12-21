@@ -1,14 +1,51 @@
-import { ExternalLink, BookOpen, Terminal } from "lucide-react";
-import { COUNTIES } from "../data/counties";
-import { SENATE_LEADERSHIP, SENATE_NOMINATED, SENATE_SOURCES } from "../data/senate";
-import { coalitionColor, formatPct } from "../lib/format";
-import { useRouter } from "../lib/router";
-import { Badge, Card, CoalitionBadge, SectionTitle } from "../components/ui";
+import { useState } from "react";
+import { ExternalLink, BookOpen, Terminal, Search, Loader2, FileText } from "lucide-react";
+import { SENATE_LEADERSHIP, SENATE_ROSTER, SENATE_ROSTER_META, SENATE_SOURCES } from "../data/senate";
+import { api, ApiError, type HansardSearchResponse } from "../lib/api";
+import { Badge, Card, SectionTitle } from "../components/ui";
+
+/** Client-side roster filter: name, county or party substring (case-insensitive). */
+function matchesRosterRow(q: string, row: { name: string; party: string; county: string | null }): boolean {
+  if (!q) return true;
+  const needle = q.trim().toLowerCase();
+  return (
+    row.name.toLowerCase().includes(needle) ||
+    row.party.toLowerCase().includes(needle) ||
+    (row.county !== null && row.county.toLowerCase().includes(needle))
+  );
+}
 
 export function SenatePage() {
-  const { navigate } = useRouter();
-  const elected = COUNTIES.map((c) => ({ county: c, sen: c.senator! })).filter((x) => x.sen);
-  const byParty = (party: string) => elected.filter((x) => x.sen.party === party).length;
+  const elected = SENATE_ROSTER.filter((r) => r.seat === "Elected");
+  const nominated = SENATE_ROSTER.filter((r) => r.seat === "Nominated");
+  const partyCounts = new Map<string, number>();
+  for (const r of SENATE_ROSTER) partyCounts.set(r.party, (partyCounts.get(r.party) ?? 0) + 1);
+  const topParty = [...partyCounts.entries()].sort((a, b) => b[1] - a[1])[0];
+
+  const [rosterFilter, setRosterFilter] = useState("");
+  const filteredRoster = SENATE_ROSTER.filter((r) => matchesRosterRow(rosterFilter, r));
+
+  // Hansard search (server-side DSpace proxy — see server/src/hansard.controller.ts).
+  const [hansardQuery, setHansardQuery] = useState("");
+  const [hansardData, setHansardData] = useState<HansardSearchResponse | null>(null);
+  const [hansardError, setHansardError] = useState<string | null>(null);
+  const [hansardLoading, setHansardLoading] = useState(false);
+
+  async function runHansardSearch(e: React.FormEvent) {
+    e.preventDefault();
+    const query = hansardQuery.trim();
+    if (query === "" || hansardLoading) return;
+    setHansardLoading(true);
+    setHansardError(null);
+    try {
+      setHansardData(await api.hansardSearch(query));
+    } catch (err) {
+      setHansardData(null);
+      setHansardError(err instanceof ApiError ? err.message : "Hansard search failed unexpectedly.");
+    } finally {
+      setHansardLoading(false);
+    }
+  }
 
   return (
     <div className="space-y-6">
@@ -19,27 +56,30 @@ export function SenatePage() {
           <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-ke-gold">Parliament of Kenya · Upper House</p>
           <h1 className="font-display text-4xl">The Senate — 13th Parliament</h1>
           <p className="mt-1 max-w-2xl text-sm text-white/80">
-            67 members: 47 elected (one per county) + 20 nominated (16 women, 2 youth, 2 PWD). Allocates national revenue to counties (Art. 217) and oversees county spending.
+            67 seats: 47 county constituencies + 20 nominated (16 women, 2 youth, 2 PWD). Allocates national revenue to
+            counties (Art. 217) and oversees county spending. Roster below is ingested from OpenSanctions{" "}
+            <span className="font-mono">ke_senate</span> at build time.
           </p>
         </div>
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <Card className="p-4 text-center">
-          <p className="text-[11px] uppercase tracking-wider text-muted-foreground">Total senators</p>
-          <p className="font-display text-3xl">67</p>
+          <p className="text-[11px] uppercase tracking-wider text-muted-foreground">Sitting senators</p>
+          <p className="font-display text-3xl">{SENATE_ROSTER.length}</p>
         </Card>
         <Card className="p-4 text-center">
           <p className="text-[11px] uppercase tracking-wider text-muted-foreground">Elected (counties)</p>
-          <p className="font-display text-3xl">47</p>
+          <p className="font-display text-3xl">{elected.length}</p>
         </Card>
         <Card className="p-4 text-center">
           <p className="text-[11px] uppercase tracking-wider text-muted-foreground">Nominated</p>
-          <p className="font-display text-3xl">20</p>
+          <p className="font-display text-3xl">{nominated.length}</p>
         </Card>
         <Card className="p-4 text-center">
-          <p className="text-[11px] uppercase tracking-wider text-muted-foreground">UDA elected</p>
-          <p className="font-display text-3xl">{byParty("UDA")}</p>
+          <p className="text-[11px] uppercase tracking-wider text-muted-foreground">Largest party</p>
+          <p className="font-display text-3xl">{topParty ? topParty[0] : "—"}</p>
+          <p className="text-[11px] text-muted-foreground">{topParty ? `${topParty[1]} senators` : ""}</p>
         </Card>
       </div>
 
@@ -57,15 +97,24 @@ export function SenatePage() {
       </Card>
 
       <Card className="overflow-hidden">
-        <div className="flex items-center justify-between p-5 pb-0">
-          <SectionTitle kicker="IEBC 2022" title="47 elected senators (one per county)" />
-          <span className="text-xs text-muted-foreground">ODM {byParty("ODM")} · UDA {byParty("UDA")} · other {47 - byParty("ODM") - byParty("UDA")}</span>
+        <div className="flex flex-wrap items-center justify-between gap-3 p-5 pb-0">
+          <SectionTitle kicker={`OpenSanctions ke_senate · v${SENATE_ROSTER_META.version}`} title={`Full roster — ${SENATE_ROSTER.length} sitting senators`} />
+          <label className="flex items-center gap-2 rounded-xl border border-border bg-background px-3">
+            <Search className="h-4 w-4 text-muted-foreground" />
+            <input
+              value={rosterFilter}
+              onChange={(e) => setRosterFilter(e.target.value)}
+              placeholder="Filter by name, county or party…"
+              aria-label="Filter the Senate roster"
+              className="h-9 w-56 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
+            />
+          </label>
         </div>
         <div className="overflow-x-auto p-5 pt-2">
           <table className="w-full min-w-[640px] text-left text-sm">
             <thead className="text-[11px] uppercase tracking-wider text-muted-foreground">
               <tr>
-                {["County", "Senator", "Party", "Coalition", ""].map((h) => (
+                {["Seat", "County", "Senator", "Party"].map((h) => (
                   <th key={h} className="px-2 py-2 font-medium">
                     {h}
                   </th>
@@ -73,49 +122,110 @@ export function SenatePage() {
               </tr>
             </thead>
             <tbody>
-              {elected.map(({ county, sen }) => (
-                <tr key={county.code} className="border-t border-border">
-                  <td className="px-2 py-2 font-medium">
-                    <button className="text-ke-green underline" onClick={() => navigate("county", { code: String(county.code) })}>
-                      {county.name}
-                    </button>
-                  </td>
+              {filteredRoster.map((r) => (
+                <tr key={r.id} className="border-t border-border">
                   <td className="px-2 py-2">
-                    <button onClick={() => navigate("rep", { id: sen.id })} className="hover:underline">
-                      {sen.name}
-                    </button>
+                    <Badge className={r.seat === "Elected" ? "border-ke-green text-ke-green" : "border-border"}>{r.seat}</Badge>
                   </td>
-                  <td className="px-2 py-2">{sen.party}</td>
-                  <td className="px-2 py-2">
-                    <CoalitionBadge coalition={sen.coalition} />
-                  </td>
-                  <td className="px-2 py-2 text-right">
-                    <button onClick={() => navigate("rep", { id: sen.id })} className="text-xs text-muted-foreground underline">
-                      profile
-                    </button>
-                  </td>
+                  <td className="px-2 py-2">{r.county ?? "—"}</td>
+                  <td className="px-2 py-2 font-medium">{r.name}</td>
+                  <td className="px-2 py-2">{r.party}</td>
                 </tr>
               ))}
+              {filteredRoster.length === 0 && (
+                <tr className="border-t border-border">
+                  <td colSpan={4} className="px-2 py-6 text-center text-muted-foreground">
+                    No senators match “{rosterFilter}”.
+                  </td>
+                </tr>
+              )}
             </tbody>
           </table>
+        </div>
+        <div className="border-t border-border p-5 pt-3 text-[11px] leading-relaxed text-muted-foreground">
+          <p>
+            Source: OpenSanctions <span className="font-mono">ke_senate</span> (scraped from parliament.go.ke/the-senate/senators)
+            · export {SENATE_ROSTER_META.exportedAt} · {SENATE_ROSTER_META.entityCount} entities · sha1{" "}
+            <span className="font-mono">{SENATE_ROSTER_META.snapshotSha1.slice(0, 12)}…</span>
+          </p>
+          <p className="mt-1">
+            The current export lists {elected.length} county seats (Isiolo is not present in this version) +{" "}
+            {nominated.length} nominated = {SENATE_ROSTER.length} sitting senators. Regenerate with{" "}
+            <span className="font-mono">npm run data:senate</span>.
+          </p>
         </div>
       </Card>
 
       <Card className="p-5">
-        <SectionTitle kicker="IEBC gazette · Sep 2022" title="20 nominated senators" />
-        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-          {SENATE_NOMINATED.map((n) => (
-            <div key={n.name} className="rounded-xl border border-border p-3">
-              <p className="text-sm font-medium">{n.name}</p>
-              <div className="mt-1 flex gap-1">
-                <Badge className="border-border">{n.party}</Badge>
-                <Badge className={coalitionColor(n.party === "UDA" || n.party === "UDM" || n.party === "Jubilee" ? "Kenya Kwanza" : n.party === "Wiper" || n.party === "ODM" ? "Azimio" : "Other")}>
-                  {n.group}
-                </Badge>
-              </div>
-            </div>
-          ))}
-        </div>
+        <SectionTitle kicker="hansardsn.parliament.go.ke · DSpace REST" title="Search Senate Hansard" />
+        <form onSubmit={runHansardSearch} className="flex gap-2">
+          <input
+            value={hansardQuery}
+            onChange={(e) => setHansardQuery(e.target.value)}
+            placeholder="Debate topics, bill names, dates…"
+            aria-label="Search Senate Hansard reports"
+            className="h-11 flex-1 rounded-xl border border-border bg-background px-4 text-sm outline-none placeholder:text-muted-foreground"
+          />
+          <button
+            type="submit"
+            disabled={hansardLoading || hansardQuery.trim() === ""}
+            className="inline-flex h-11 items-center gap-2 rounded-xl bg-ke-green px-5 text-sm font-medium text-white disabled:opacity-50"
+          >
+            {hansardLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <FileText className="h-4 w-4" />}
+            Search
+          </button>
+        </form>
+
+        {hansardError && (
+          <div className="mt-4 rounded-xl border border-destructive/40 bg-destructive/10 p-4 text-sm text-destructive">
+            {hansardError}
+            <p className="mt-1 text-xs opacity-80">
+              The Hansard repository is proxied by this app’s API; if it is down upstream, try again later or open{" "}
+              <a href="https://hansardsn.parliament.go.ke" target="_blank" rel="noreferrer" className="underline">
+                hansardsn.parliament.go.ke
+              </a>
+              .
+            </p>
+          </div>
+        )}
+
+        {hansardData && hansardData.items.length === 0 && (
+          <p className="mt-4 text-sm text-muted-foreground">No Hansard reports matched “{hansardData.query}”.</p>
+        )}
+
+        {hansardData && hansardData.items.length > 0 && (
+          <div className="mt-4 space-y-2">
+            <p className="text-[11px] uppercase tracking-wider text-muted-foreground">
+              {hansardData.totalElements.toLocaleString()} report(s) · newest first
+            </p>
+            <ul className="divide-y divide-border rounded-xl border border-border">
+              {hansardData.items.map((item, i) => (
+                <li key={item.id ?? i} className="flex items-start justify-between gap-3 p-3">
+                  <div>
+                    <p className="text-sm font-medium">{item.title}</p>
+                    {item.issued && <p className="mt-0.5 text-xs text-muted-foreground">Issued {item.issued}</p>}
+                  </div>
+                  {item.url && (
+                    <a
+                      href={item.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex shrink-0 items-center gap-1 text-xs text-ke-green underline"
+                    >
+                      <ExternalLink className="h-3 w-3" /> open
+                    </a>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        {!hansardData && !hansardError && !hansardLoading && (
+          <p className="mt-3 text-xs text-muted-foreground">
+            Full-text search across Senate Hansard reports (DSpace repository, served through this app’s API — no CORS).
+          </p>
+        )}
       </Card>
 
       <Card className="p-5">
@@ -138,11 +248,11 @@ export function SenatePage() {
         </div>
         <p className="mt-4 flex items-start gap-2 text-xs text-muted-foreground">
           <BookOpen className="mt-0.5 h-4 w-4 shrink-0 text-ke-green" />
-          Note: parliament.go.ke has no official JSON API for the roster — it is HTML (scrape or use the OpenSanctions ke_senate mirror, refreshed monthly). The Hansard repository (hansardsn.parliament.go.ke) IS a real DSpace REST API. Browser fetches to these domains will hit CORS unless you proxy/build-time ingest — in this app, Senate data is baked in at build time from the verified lists above.
+          Roster data is generated at build time from OpenSanctions ke_senate (npm run data:senate) — not hand-edited.
+          Hansard content is served through this app’s GET /api/hansard proxy to the DSpace REST API, so the browser
+          never talks to parliament.go.ke directly.
         </p>
       </Card>
     </div>
   );
 }
-
-export { formatPct };
