@@ -1,0 +1,433 @@
+{
+  "_meta": {
+    "generatedAt": "2026-11-06T23:06:35.269Z",
+    "source": "CoB BIRR development absorption (published proxy for project delivery); county CIDP project registers pending",
+    "url": "https://cob.go.ke/reports",
+    "note": "Individual project registers are not in the bundled extract — developmentAbsorption is shown as the published proxy."
+  },
+  "counties": {
+    "Mombasa": {
+      "countyCode": 1,
+      "developmentAbsorptionPct": 71,
+      "overallAbsorptionPct": 88,
+      "pendingBillsKshsM": 4700,
+      "activeProjects": null,
+      "stalledProjects": null,
+      "dataAvailable": true
+    },
+    "Kwale": {
+      "countyCode": 2,
+      "developmentAbsorptionPct": null,
+      "overallAbsorptionPct": null,
+      "pendingBillsKshsM": null,
+      "activeProjects": null,
+      "stalledProjects": null,
+      "dataAvailable": false
+    },
+    "Kilifi": {
+      "countyCode": 3,
+      "developmentAbsorptionPct": 42,
+      "overallAbsorptionPct": 79,
+      "pendingBillsKshsM": 6800,
+      "activeProjects": null,
+      "stalledProjects": null,
+      "dataAvailable": true
+    },
+    "Tana River": {
+      "countyCode": 4,
+      "developmentAbsorptionPct": null,
+      "overallAbsorptionPct": null,
+      "pendingBillsKshsM": null,
+      "activeProjects": null,
+      "stalledProjects": null,
+      "dataAvailable": false
+    },
+    "Lamu": {
+      "countyCode": 5,
+      "developmentAbsorptionPct": null,
+      "overallAbsorptionPct": null,
+      "pendingBillsKshsM": null,
+      "activeProjects": null,
+      "stalledProjects": null,
+      "dataAvailable": false
+    },
+    "Taita Taveta": {
+      "countyCode": 6,
+      "developmentAbsorptionPct": null,
+      "overallAbsorptionPct": null,
+      "pendingBillsKshsM": null,
+      "activeProjects": null,
+      "stalledProjects": null,
+      "dataAvailable": false
+    },
+    "Garissa": {
+      "countyCode": 7,
+      "developmentAbsorptionPct": 51,
+      "overallAbsorptionPct": 83.9,
+      "pendingBillsKshsM": 2400,
+      "activeProjects": null,
+      "stalledProjects": null,
+      "dataAvailable": true
+    },
+    "Wajir": {
+      "countyCode": 8,
+      "developmentAbsorptionPct": null,
+      "overallAbsorptionPct": null,
+      "pendingBillsKshsM": null,
+      "activeProjects": null,
+      "stalledProjects": null,
+      "dataAvailable": false
+    },
+    "Mandera": {
+      "countyCode": 9,
+      "developmentAbsorptionPct": null,
+      "overallAbsorptionPct": null,
+      "pendingBillsKshsM": null,
+      "activeProjects": null,
+      "stalledProjects": null,
+      "dataAvailable": false
+    },
+    "Marsabit": {
+      "countyCode": 10,
+      "developmentAbsorptionPct": null,
+      "overallAbsorptionPct": null,
+      "pendingBillsKshsM": null,
+      "activeProjects": null,
+      "stalledProjects": null,
+      "dataAvailable": false
+    },
+    "Isiolo": {
+      "countyCode": 11,
+      "developmentAbsorptionPct": null,
+      "overallAbsorptionPct": null,
+      "pendingBillsKshsM": null,
+      "activeProjects": null,
+      "stalledProjects": null,
+      "dataAvailable": false
+    },
+    "Meru": {
+      "countyCode": 12,
+      "developmentAbsorptionPct": 77,
+      "overallAbsorptionPct": 91.4,
+      "pendingBillsKshsM": 950,
+      "activeProjects": null,
+      "stalledProjects": null,
+      "dataAvailable": true
+    },
+    "Tharaka Nithi": {
+      "countyCode": 13,
+      "developmentAbsorptionPct": null,
+      "overallAbsorptionPct": null,
+      "pendingBillsKshsM": null,
+      "activeProjects": null,
+      "stalledProjects": null,
+      "dataAvailable": false
+    },
+    "Embu": {
+      "countyCode": 14,
+      "developmentAbsorptionPct": null,
+      "overallAbsorptionPct": null,
+      "pendingBillsKshsM": null,
+      "activeProjects": null,
+      "stalledProjects": null,
+      "dataAvailable": false
+    },
+    "Kitui": {
+      "countyCode": 15,
+      "developmentAbsorptionPct": null,
+      "overallAbsorptionPct": null,
+      "pendingBillsKshsM": null,
+      "activeProjects": null,
+      "stalledProjects": null,
+      "dataAvailable": false
+    },
+    "Machakos": {
+      "countyCode": 16,
+      "developmentAbsorptionPct": 53,
+      "overallAbsorptionPct": 83.2,
+      "pendingBillsKshsM": 3900,
+      "activeProjects": null,
+      "stalledProjects": null,
+      "dataAvailable": true
+    },
+    "Makueni": {
+      "countyCode": 17,
+      "developmentAbsorptionPct": null,
+      "overallAbsorptionPct": null,
+      "pendingBillsKshsM": null,
+      "activeProjects": null,
+      "stalledProjects": null,
+      "dataAvailable": false
+    },
+    "Nyandarua": {
+      "countyCode": 18,
+      "developmentAbsorptionPct": null,
+      "overallAbsorptionPct": null,
+      "pendingBillsKshsM": null,
+      "activeProjects": null,
+      "stalledProjects": null,
+      "dataAvailable": false
+    },
+    "Nyeri": {
+      "countyCode": 19,
+      "developmentAbsorptionPct": 73,
+      "overallAbsorptionPct": 91.1,
+      "pendingBillsKshsM": 700,
+      "activeProjects": null,
+      "stalledProjects": null,
+      "dataAvailable": true
+    },
+    "Kirinyaga": {
+      "countyCode": 20,
+      "developmentAbsorptionPct": null,
+      "overallAbsorptionPct": null,
+      "pendingBillsKshsM": null,
+      "activeProjects": null,
+      "stalledProjects": null,
+      "dataAvailable": false
+    },
+    "Murang'a": {
+      "countyCode": 21,
+      "developmentAbsorptionPct": 74,
+      "overallAbsorptionPct": 90.2,
+      "pendingBillsKshsM": 850,
+      "activeProjects": null,
+      "stalledProjects": null,
+      "dataAvailable": true
+    },
+    "Kiambu": {
+      "countyCode": 22,
+      "developmentAbsorptionPct": 64,
+      "overallAbsorptionPct": 88.4,
+      "pendingBillsKshsM": 3200,
+      "activeProjects": null,
+      "stalledProjects": null,
+      "dataAvailable": true
+    },
+    "Turkana": {
+      "countyCode": 23,
+      "developmentAbsorptionPct": 65,
+      "overallAbsorptionPct": 88.1,
+      "pendingBillsKshsM": 1300,
+      "activeProjects": null,
+      "stalledProjects": null,
+      "dataAvailable": true
+    },
+    "West Pokot": {
+      "countyCode": 24,
+      "developmentAbsorptionPct": 70,
+      "overallAbsorptionPct": 89,
+      "pendingBillsKshsM": 850,
+      "activeProjects": null,
+      "stalledProjects": null,
+      "dataAvailable": true
+    },
+    "Samburu": {
+      "countyCode": 25,
+      "developmentAbsorptionPct": null,
+      "overallAbsorptionPct": null,
+      "pendingBillsKshsM": null,
+      "activeProjects": null,
+      "stalledProjects": null,
+      "dataAvailable": false
+    },
+    "Trans-Nzoia": {
+      "countyCode": 26,
+      "developmentAbsorptionPct": null,
+      "overallAbsorptionPct": null,
+      "pendingBillsKshsM": null,
+      "activeProjects": null,
+      "stalledProjects": null,
+      "dataAvailable": false
+    },
+    "Uasin Gishu": {
+      "countyCode": 27,
+      "developmentAbsorptionPct": 78,
+      "overallAbsorptionPct": 91.2,
+      "pendingBillsKshsM": 1100,
+      "activeProjects": null,
+      "stalledProjects": null,
+      "dataAvailable": true
+    },
+    "Elgeyo-Marakwet": {
+      "countyCode": 28,
+      "developmentAbsorptionPct": null,
+      "overallAbsorptionPct": null,
+      "pendingBillsKshsM": null,
+      "activeProjects": null,
+      "stalledProjects": null,
+      "dataAvailable": false
+    },
+    "Nandi": {
+      "countyCode": 29,
+      "developmentAbsorptionPct": null,
+      "overallAbsorptionPct": null,
+      "pendingBillsKshsM": null,
+      "activeProjects": null,
+      "stalledProjects": null,
+      "dataAvailable": false
+    },
+    "Baringo": {
+      "countyCode": 30,
+      "developmentAbsorptionPct": null,
+      "overallAbsorptionPct": null,
+      "pendingBillsKshsM": null,
+      "activeProjects": null,
+      "stalledProjects": null,
+      "dataAvailable": false
+    },
+    "Laikipia": {
+      "countyCode": 31,
+      "developmentAbsorptionPct": null,
+      "overallAbsorptionPct": null,
+      "pendingBillsKshsM": null,
+      "activeProjects": null,
+      "stalledProjects": null,
+      "dataAvailable": false
+    },
+    "Nakuru": {
+      "countyCode": 32,
+      "developmentAbsorptionPct": 78.5,
+      "overallAbsorptionPct": 90.9,
+      "pendingBillsKshsM": 2100,
+      "activeProjects": null,
+      "stalledProjects": null,
+      "dataAvailable": true
+    },
+    "Narok": {
+      "countyCode": 33,
+      "developmentAbsorptionPct": null,
+      "overallAbsorptionPct": null,
+      "pendingBillsKshsM": null,
+      "activeProjects": null,
+      "stalledProjects": null,
+      "dataAvailable": false
+    },
+    "Kajiado": {
+      "countyCode": 34,
+      "developmentAbsorptionPct": 19.9,
+      "overallAbsorptionPct": 79.5,
+      "pendingBillsKshsM": 1600,
+      "activeProjects": null,
+      "stalledProjects": null,
+      "dataAvailable": true
+    },
+    "Kericho": {
+      "countyCode": 35,
+      "developmentAbsorptionPct": null,
+      "overallAbsorptionPct": null,
+      "pendingBillsKshsM": null,
+      "activeProjects": null,
+      "stalledProjects": null,
+      "dataAvailable": false
+    },
+    "Bomet": {
+      "countyCode": 36,
+      "developmentAbsorptionPct": null,
+      "overallAbsorptionPct": null,
+      "pendingBillsKshsM": null,
+      "activeProjects": null,
+      "stalledProjects": null,
+      "dataAvailable": false
+    },
+    "Kakamega": {
+      "countyCode": 37,
+      "developmentAbsorptionPct": 74,
+      "overallAbsorptionPct": 90.1,
+      "pendingBillsKshsM": 1800,
+      "activeProjects": null,
+      "stalledProjects": null,
+      "dataAvailable": true
+    },
+    "Vihiga": {
+      "countyCode": 38,
+      "developmentAbsorptionPct": null,
+      "overallAbsorptionPct": null,
+      "pendingBillsKshsM": null,
+      "activeProjects": null,
+      "stalledProjects": null,
+      "dataAvailable": false
+    },
+    "Bungoma": {
+      "countyCode": 39,
+      "developmentAbsorptionPct": 72,
+      "overallAbsorptionPct": 90.1,
+      "pendingBillsKshsM": 1400,
+      "activeProjects": null,
+      "stalledProjects": null,
+      "dataAvailable": true
+    },
+    "Busia": {
+      "countyCode": 40,
+      "developmentAbsorptionPct": 62,
+      "overallAbsorptionPct": 87.6,
+      "pendingBillsKshsM": 2200,
+      "activeProjects": null,
+      "stalledProjects": null,
+      "dataAvailable": true
+    },
+    "Siaya": {
+      "countyCode": 41,
+      "developmentAbsorptionPct": 70,
+      "overallAbsorptionPct": 88.9,
+      "pendingBillsKshsM": 900,
+      "activeProjects": null,
+      "stalledProjects": null,
+      "dataAvailable": true
+    },
+    "Kisumu": {
+      "countyCode": 42,
+      "developmentAbsorptionPct": 64,
+      "overallAbsorptionPct": 82,
+      "pendingBillsKshsM": 1400,
+      "activeProjects": null,
+      "stalledProjects": null,
+      "dataAvailable": true
+    },
+    "Homa Bay": {
+      "countyCode": 43,
+      "developmentAbsorptionPct": null,
+      "overallAbsorptionPct": null,
+      "pendingBillsKshsM": null,
+      "activeProjects": null,
+      "stalledProjects": null,
+      "dataAvailable": false
+    },
+    "Migori": {
+      "countyCode": 44,
+      "developmentAbsorptionPct": null,
+      "overallAbsorptionPct": null,
+      "pendingBillsKshsM": null,
+      "activeProjects": null,
+      "stalledProjects": null,
+      "dataAvailable": false
+    },
+    "Kisii": {
+      "countyCode": 45,
+      "developmentAbsorptionPct": 53,
+      "overallAbsorptionPct": 86.7,
+      "pendingBillsKshsM": 1900,
+      "activeProjects": null,
+      "stalledProjects": null,
+      "dataAvailable": true
+    },
+    "Nyamira": {
+      "countyCode": 46,
+      "developmentAbsorptionPct": null,
+      "overallAbsorptionPct": null,
+      "pendingBillsKshsM": null,
+      "activeProjects": null,
+      "stalledProjects": null,
+      "dataAvailable": false
+    },
+    "Nairobi City": {
+      "countyCode": 47,
+      "developmentAbsorptionPct": 3.3,
+      "overallAbsorptionPct": 54.4,
+      "pendingBillsKshsM": 24500,
+      "activeProjects": null,
+      "stalledProjects": null,
+      "dataAvailable": true
+    }
+  }
+}

@@ -1,0 +1,339 @@
+{
+  "_meta": {
+    "generatedAt": "2026-11-06T23:06:35.269Z",
+    "source": "KNBS Economic Survey; county CIDPs; Ministry of Agriculture",
+    "url": "https://www.knbs.or.ke/",
+    "note": "Crop/livestock output pending ingestion from KNBS Economic Survey county tables — null, not estimated."
+  },
+  "counties": {
+    "Mombasa": {
+      "countyCode": 1,
+      "mainCrops": null,
+      "livestockHead": null,
+      "agricultureGvaSharePct": null,
+      "dataAvailable": false
+    },
+    "Kwale": {
+      "countyCode": 2,
+      "mainCrops": null,
+      "livestockHead": null,
+      "agricultureGvaSharePct": null,
+      "dataAvailable": false
+    },
+    "Kilifi": {
+      "countyCode": 3,
+      "mainCrops": null,
+      "livestockHead": null,
+      "agricultureGvaSharePct": null,
+      "dataAvailable": false
+    },
+    "Tana River": {
+      "countyCode": 4,
+      "mainCrops": null,
+      "livestockHead": null,
+      "agricultureGvaSharePct": null,
+      "dataAvailable": false
+    },
+    "Lamu": {
+      "countyCode": 5,
+      "mainCrops": null,
+      "livestockHead": null,
+      "agricultureGvaSharePct": null,
+      "dataAvailable": false
+    },
+    "Taita Taveta": {
+      "countyCode": 6,
+      "mainCrops": null,
+      "livestockHead": null,
+      "agricultureGvaSharePct": null,
+      "dataAvailable": false
+    },
+    "Garissa": {
+      "countyCode": 7,
+      "mainCrops": null,
+      "livestockHead": null,
+      "agricultureGvaSharePct": null,
+      "dataAvailable": false
+    },
+    "Wajir": {
+      "countyCode": 8,
+      "mainCrops": null,
+      "livestockHead": null,
+      "agricultureGvaSharePct": null,
+      "dataAvailable": false
+    },
+    "Mandera": {
+      "countyCode": 9,
+      "mainCrops": null,
+      "livestockHead": null,
+      "agricultureGvaSharePct": null,
+      "dataAvailable": false
+    },
+    "Marsabit": {
+      "countyCode": 10,
+      "mainCrops": null,
+      "livestockHead": null,
+      "agricultureGvaSharePct": null,
+      "dataAvailable": false
+    },
+    "Isiolo": {
+      "countyCode": 11,
+      "mainCrops": null,
+      "livestockHead": null,
+      "agricultureGvaSharePct": null,
+      "dataAvailable": false
+    },
+    "Meru": {
+      "countyCode": 12,
+      "mainCrops": null,
+      "livestockHead": null,
+      "agricultureGvaSharePct": null,
+      "dataAvailable": false
+    },
+    "Tharaka Nithi": {
+      "countyCode": 13,
+      "mainCrops": null,
+      "livestockHead": null,
+      "agricultureGvaSharePct": null,
+      "dataAvailable": false
+    },
+    "Embu": {
+      "countyCode": 14,
+      "mainCrops": null,
+      "livestockHead": null,
+      "agricultureGvaSharePct": null,
+      "dataAvailable": false
+    },
+    "Kitui": {
+      "countyCode": 15,
+      "mainCrops": null,
+      "livestockHead": null,
+      "agricultureGvaSharePct": null,
+      "dataAvailable": false
+    },
+    "Machakos": {
+      "countyCode": 16,
+      "mainCrops": null,
+      "livestockHead": null,
+      "agricultureGvaSharePct": null,
+      "dataAvailable": false
+    },
+    "Makueni": {
+      "countyCode": 17,
+      "mainCrops": null,
+      "livestockHead": null,
+      "agricultureGvaSharePct": null,
+      "dataAvailable": false
+    },
+    "Nyandarua": {
+      "countyCode": 18,
+      "mainCrops": null,
+      "livestockHead": null,
+      "agricultureGvaSharePct": null,
+      "dataAvailable": false
+    },
+    "Nyeri": {
+      "countyCode": 19,
+      "mainCrops": null,
+      "livestockHead": null,
+      "agricultureGvaSharePct": null,
+      "dataAvailable": false
+    },
+    "Kirinyaga": {
+      "countyCode": 20,
+      "mainCrops": null,
+      "livestockHead": null,
+      "agricultureGvaSharePct": null,
+      "dataAvailable": false
+    },
+    "Murang'a": {
+      "countyCode": 21,
+      "mainCrops": null,
+      "livestockHead": null,
+      "agricultureGvaSharePct": null,
+      "dataAvailable": false
+    },
+    "Kiambu": {
+      "countyCode": 22,
+      "mainCrops": null,
+      "livestockHead": null,
+      "agricultureGvaSharePct": null,
+      "dataAvailable": false
+    },
+    "Turkana": {
+      "countyCode": 23,
+      "mainCrops": null,
+      "livestockHead": null,
+      "agricultureGvaSharePct": null,
+      "dataAvailable": false
+    },
+    "West Pokot": {
+      "countyCode": 24,
+      "mainCrops": null,
+      "livestockHead": null,
+      "agricultureGvaSharePct": null,
+      "dataAvailable": false
+    },
+    "Samburu": {
+      "countyCode": 25,
+      "mainCrops": null,
+      "livestockHead": null,
+      "agricultureGvaSharePct": null,
+      "dataAvailable": false
+    },
+    "Trans-Nzoia": {
+      "countyCode": 26,
+      "mainCrops": null,
+      "livestockHead": null,
+      "agricultureGvaSharePct": null,
+      "dataAvailable": false
+    },
+    "Uasin Gishu": {
+      "countyCode": 27,
+      "mainCrops": null,
+      "livestockHead": null,
+      "agricultureGvaSharePct": null,
+      "dataAvailable": false
+    },
+    "Elgeyo-Marakwet": {
+      "countyCode": 28,
+      "mainCrops": null,
+      "livestockHead": null,
+      "agricultureGvaSharePct": null,
+      "dataAvailable": false
+    },
+    "Nandi": {
+      "countyCode": 29,
+      "mainCrops": null,
+      "livestockHead": null,
+      "agricultureGvaSharePct": null,
+      "dataAvailable": false
+    },
+    "Baringo": {
+      "countyCode": 30,
+      "mainCrops": null,
+      "livestockHead": null,
+      "agricultureGvaSharePct": null,
+      "dataAvailable": false
+    },
+    "Laikipia": {
+      "countyCode": 31,
+      "mainCrops": null,
+      "livestockHead": null,
+      "agricultureGvaSharePct": null,
+      "dataAvailable": false
+    },
+    "Nakuru": {
+      "countyCode": 32,
+      "mainCrops": null,
+      "livestockHead": null,
+      "agricultureGvaSharePct": null,
+      "dataAvailable": false
+    },
+    "Narok": {
+      "countyCode": 33,
+      "mainCrops": null,
+      "livestockHead": null,
+      "agricultureGvaSharePct": null,
+      "dataAvailable": false
+    },
+    "Kajiado": {
+      "countyCode": 34,
+      "mainCrops": null,
+      "livestockHead": null,
+      "agricultureGvaSharePct": null,
+      "dataAvailable": false
+    },
+    "Kericho": {
+      "countyCode": 35,
+      "mainCrops": null,
+      "livestockHead": null,
+      "agricultureGvaSharePct": null,
+      "dataAvailable": false
+    },
+    "Bomet": {
+      "countyCode": 36,
+      "mainCrops": null,
+      "livestockHead": null,
+      "agricultureGvaSharePct": null,
+      "dataAvailable": false
+    },
+    "Kakamega": {
+      "countyCode": 37,
+      "mainCrops": null,
+      "livestockHead": null,
+      "agricultureGvaSharePct": null,
+      "dataAvailable": false
+    },
+    "Vihiga": {
+      "countyCode": 38,
+      "mainCrops": null,
+      "livestockHead": null,
+      "agricultureGvaSharePct": null,
+      "dataAvailable": false
+    },
+    "Bungoma": {
+      "countyCode": 39,
+      "mainCrops": null,
+      "livestockHead": null,
+      "agricultureGvaSharePct": null,
+      "dataAvailable": false
+    },
+    "Busia": {
+      "countyCode": 40,
+      "mainCrops": null,
+      "livestockHead": null,
+      "agricultureGvaSharePct": null,
+      "dataAvailable": false
+    },
+    "Siaya": {
+      "countyCode": 41,
+      "mainCrops": null,
+      "livestockHead": null,
+      "agricultureGvaSharePct": null,
+      "dataAvailable": false
+    },
+    "Kisumu": {
+      "countyCode": 42,
+      "mainCrops": null,
+      "livestockHead": null,
+      "agricultureGvaSharePct": null,
+      "dataAvailable": false
+    },
+    "Homa Bay": {
+      "countyCode": 43,
+      "mainCrops": null,
+      "livestockHead": null,
+      "agricultureGvaSharePct": null,
+      "dataAvailable": false
+    },
+    "Migori": {
+      "countyCode": 44,
+      "mainCrops": null,
+      "livestockHead": null,
+      "agricultureGvaSharePct": null,
+      "dataAvailable": false
+    },
+    "Kisii": {
+      "countyCode": 45,
+      "mainCrops": null,
+      "livestockHead": null,
+      "agricultureGvaSharePct": null,
+      "dataAvailable": false
+    },
+    "Nyamira": {
+      "countyCode": 46,
+      "mainCrops": null,
+      "livestockHead": null,
+      "agricultureGvaSharePct": null,
+      "dataAvailable": false
+    },
+    "Nairobi City": {
+      "countyCode": 47,
+      "mainCrops": null,
+      "livestockHead": null,
+      "agricultureGvaSharePct": null,
+      "dataAvailable": false
+    }
+  }
+}

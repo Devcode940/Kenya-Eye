@@ -1,0 +1,386 @@
+{
+  "_meta": {
+    "generatedAt": "2026-11-06T23:06:35.269Z",
+    "source": "KeRRA road registry; Kenya Power; county CIDPs",
+    "url": "https://kerra.or.ke/",
+    "note": "Road km, electrification and water coverage pending ingestion — null, not estimated."
+  },
+  "counties": {
+    "Mombasa": {
+      "countyCode": 1,
+      "countySeat": "Mombasa",
+      "pavedRoadKm": null,
+      "electrificationPct": null,
+      "waterCoveragePct": null,
+      "dataAvailable": true
+    },
+    "Kwale": {
+      "countyCode": 2,
+      "countySeat": "Kwale",
+      "pavedRoadKm": null,
+      "electrificationPct": null,
+      "waterCoveragePct": null,
+      "dataAvailable": true
+    },
+    "Kilifi": {
+      "countyCode": 3,
+      "countySeat": "Kilifi",
+      "pavedRoadKm": null,
+      "electrificationPct": null,
+      "waterCoveragePct": null,
+      "dataAvailable": true
+    },
+    "Tana River": {
+      "countyCode": 4,
+      "countySeat": "Hola",
+      "pavedRoadKm": null,
+      "electrificationPct": null,
+      "waterCoveragePct": null,
+      "dataAvailable": true
+    },
+    "Lamu": {
+      "countyCode": 5,
+      "countySeat": "Lamu",
+      "pavedRoadKm": null,
+      "electrificationPct": null,
+      "waterCoveragePct": null,
+      "dataAvailable": true
+    },
+    "Taita Taveta": {
+      "countyCode": 6,
+      "countySeat": "Voi",
+      "pavedRoadKm": null,
+      "electrificationPct": null,
+      "waterCoveragePct": null,
+      "dataAvailable": true
+    },
+    "Garissa": {
+      "countyCode": 7,
+      "countySeat": "Garissa",
+      "pavedRoadKm": null,
+      "electrificationPct": null,
+      "waterCoveragePct": null,
+      "dataAvailable": true
+    },
+    "Wajir": {
+      "countyCode": 8,
+      "countySeat": "Wajir",
+      "pavedRoadKm": null,
+      "electrificationPct": null,
+      "waterCoveragePct": null,
+      "dataAvailable": true
+    },
+    "Mandera": {
+      "countyCode": 9,
+      "countySeat": "Mandera",
+      "pavedRoadKm": null,
+      "electrificationPct": null,
+      "waterCoveragePct": null,
+      "dataAvailable": true
+    },
+    "Marsabit": {
+      "countyCode": 10,
+      "countySeat": "Marsabit",
+      "pavedRoadKm": null,
+      "electrificationPct": null,
+      "waterCoveragePct": null,
+      "dataAvailable": true
+    },
+    "Isiolo": {
+      "countyCode": 11,
+      "countySeat": "Isiolo",
+      "pavedRoadKm": null,
+      "electrificationPct": null,
+      "waterCoveragePct": null,
+      "dataAvailable": true
+    },
+    "Meru": {
+      "countyCode": 12,
+      "countySeat": "Meru",
+      "pavedRoadKm": null,
+      "electrificationPct": null,
+      "waterCoveragePct": null,
+      "dataAvailable": true
+    },
+    "Tharaka Nithi": {
+      "countyCode": 13,
+      "countySeat": "Chuka",
+      "pavedRoadKm": null,
+      "electrificationPct": null,
+      "waterCoveragePct": null,
+      "dataAvailable": true
+    },
+    "Embu": {
+      "countyCode": 14,
+      "countySeat": "Embu",
+      "pavedRoadKm": null,
+      "electrificationPct": null,
+      "waterCoveragePct": null,
+      "dataAvailable": true
+    },
+    "Kitui": {
+      "countyCode": 15,
+      "countySeat": "Kitui",
+      "pavedRoadKm": null,
+      "electrificationPct": null,
+      "waterCoveragePct": null,
+      "dataAvailable": true
+    },
+    "Machakos": {
+      "countyCode": 16,
+      "countySeat": "Machakos",
+      "pavedRoadKm": null,
+      "electrificationPct": null,
+      "waterCoveragePct": null,
+      "dataAvailable": true
+    },
+    "Makueni": {
+      "countyCode": 17,
+      "countySeat": "Wote",
+      "pavedRoadKm": null,
+      "electrificationPct": null,
+      "waterCoveragePct": null,
+      "dataAvailable": true
+    },
+    "Nyandarua": {
+      "countyCode": 18,
+      "countySeat": "Ol Kalou",
+      "pavedRoadKm": null,
+      "electrificationPct": null,
+      "waterCoveragePct": null,
+      "dataAvailable": true
+    },
+    "Nyeri": {
+      "countyCode": 19,
+      "countySeat": "Nyeri",
+      "pavedRoadKm": null,
+      "electrificationPct": null,
+      "waterCoveragePct": null,
+      "dataAvailable": true
+    },
+    "Kirinyaga": {
+      "countyCode": 20,
+      "countySeat": "Kerugoya",
+      "pavedRoadKm": null,
+      "electrificationPct": null,
+      "waterCoveragePct": null,
+      "dataAvailable": true
+    },
+    "Murang'a": {
+      "countyCode": 21,
+      "countySeat": "Murang'a",
+      "pavedRoadKm": null,
+      "electrificationPct": null,
+      "waterCoveragePct": null,
+      "dataAvailable": true
+    },
+    "Kiambu": {
+      "countyCode": 22,
+      "countySeat": "Kiambu",
+      "pavedRoadKm": null,
+      "electrificationPct": null,
+      "waterCoveragePct": null,
+      "dataAvailable": true
+    },
+    "Turkana": {
+      "countyCode": 23,
+      "countySeat": "Lodwar",
+      "pavedRoadKm": null,
+      "electrificationPct": null,
+      "waterCoveragePct": null,
+      "dataAvailable": true
+    },
+    "West Pokot": {
+      "countyCode": 24,
+      "countySeat": "Kapenguria",
+      "pavedRoadKm": null,
+      "electrificationPct": null,
+      "waterCoveragePct": null,
+      "dataAvailable": true
+    },
+    "Samburu": {
+      "countyCode": 25,
+      "countySeat": "Maralal",
+      "pavedRoadKm": null,
+      "electrificationPct": null,
+      "waterCoveragePct": null,
+      "dataAvailable": true
+    },
+    "Trans-Nzoia": {
+      "countyCode": 26,
+      "countySeat": "Kitale",
+      "pavedRoadKm": null,
+      "electrificationPct": null,
+      "waterCoveragePct": null,
+      "dataAvailable": true
+    },
+    "Uasin Gishu": {
+      "countyCode": 27,
+      "countySeat": "Eldoret",
+      "pavedRoadKm": null,
+      "electrificationPct": null,
+      "waterCoveragePct": null,
+      "dataAvailable": true
+    },
+    "Elgeyo-Marakwet": {
+      "countyCode": 28,
+      "countySeat": "Iten",
+      "pavedRoadKm": null,
+      "electrificationPct": null,
+      "waterCoveragePct": null,
+      "dataAvailable": true
+    },
+    "Nandi": {
+      "countyCode": 29,
+      "countySeat": "Kapsabet",
+      "pavedRoadKm": null,
+      "electrificationPct": null,
+      "waterCoveragePct": null,
+      "dataAvailable": true
+    },
+    "Baringo": {
+      "countyCode": 30,
+      "countySeat": "Kabarnet",
+      "pavedRoadKm": null,
+      "electrificationPct": null,
+      "waterCoveragePct": null,
+      "dataAvailable": true
+    },
+    "Laikipia": {
+      "countyCode": 31,
+      "countySeat": "Nanyuki",
+      "pavedRoadKm": null,
+      "electrificationPct": null,
+      "waterCoveragePct": null,
+      "dataAvailable": true
+    },
+    "Nakuru": {
+      "countyCode": 32,
+      "countySeat": "Nakuru",
+      "pavedRoadKm": null,
+      "electrificationPct": null,
+      "waterCoveragePct": null,
+      "dataAvailable": true
+    },
+    "Narok": {
+      "countyCode": 33,
+      "countySeat": "Narok",
+      "pavedRoadKm": null,
+      "electrificationPct": null,
+      "waterCoveragePct": null,
+      "dataAvailable": true
+    },
+    "Kajiado": {
+      "countyCode": 34,
+      "countySeat": "Kajiado",
+      "pavedRoadKm": null,
+      "electrificationPct": null,
+      "waterCoveragePct": null,
+      "dataAvailable": true
+    },
+    "Kericho": {
+      "countyCode": 35,
+      "countySeat": "Kericho",
+      "pavedRoadKm": null,
+      "electrificationPct": null,
+      "waterCoveragePct": null,
+      "dataAvailable": true
+    },
+    "Bomet": {
+      "countyCode": 36,
+      "countySeat": "Bomet",
+      "pavedRoadKm": null,
+      "electrificationPct": null,
+      "waterCoveragePct": null,
+      "dataAvailable": true
+    },
+    "Kakamega": {
+      "countyCode": 37,
+      "countySeat": "Kakamega",
+      "pavedRoadKm": null,
+      "electrificationPct": null,
+      "waterCoveragePct": null,
+      "dataAvailable": true
+    },
+    "Vihiga": {
+      "countyCode": 38,
+      "countySeat": "Mbale",
+      "pavedRoadKm": null,
+      "electrificationPct": null,
+      "waterCoveragePct": null,
+      "dataAvailable": true
+    },
+    "Bungoma": {
+      "countyCode": 39,
+      "countySeat": "Bungoma",
+      "pavedRoadKm": null,
+      "electrificationPct": null,
+      "waterCoveragePct": null,
+      "dataAvailable": true
+    },
+    "Busia": {
+      "countyCode": 40,
+      "countySeat": "Busia",
+      "pavedRoadKm": null,
+      "electrificationPct": null,
+      "waterCoveragePct": null,
+      "dataAvailable": true
+    },
+    "Siaya": {
+      "countyCode": 41,
+      "countySeat": "Siaya",
+      "pavedRoadKm": null,
+      "electrificationPct": null,
+      "waterCoveragePct": null,
+      "dataAvailable": true
+    },
+    "Kisumu": {
+      "countyCode": 42,
+      "countySeat": "Kisumu",
+      "pavedRoadKm": null,
+      "electrificationPct": null,
+      "waterCoveragePct": null,
+      "dataAvailable": true
+    },
+    "Homa Bay": {
+      "countyCode": 43,
+      "countySeat": "Homa Bay",
+      "pavedRoadKm": null,
+      "electrificationPct": null,
+      "waterCoveragePct": null,
+      "dataAvailable": true
+    },
+    "Migori": {
+      "countyCode": 44,
+      "countySeat": "Migori",
+      "pavedRoadKm": null,
+      "electrificationPct": null,
+      "waterCoveragePct": null,
+      "dataAvailable": true
+    },
+    "Kisii": {
+      "countyCode": 45,
+      "countySeat": "Kisii",
+      "pavedRoadKm": null,
+      "electrificationPct": null,
+      "waterCoveragePct": null,
+      "dataAvailable": true
+    },
+    "Nyamira": {
+      "countyCode": 46,
+      "countySeat": "Nyamira",
+      "pavedRoadKm": null,
+      "electrificationPct": null,
+      "waterCoveragePct": null,
+      "dataAvailable": true
+    },
+    "Nairobi City": {
+      "countyCode": 47,
+      "countySeat": "Nairobi",
+      "pavedRoadKm": null,
+      "electrificationPct": null,
+      "waterCoveragePct": null,
+      "dataAvailable": true
+    }
+  }
+}

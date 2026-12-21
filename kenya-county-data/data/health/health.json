@@ -1,0 +1,433 @@
+{
+  "_meta": {
+    "generatedAt": "2026-11-06T23:06:35.269Z",
+    "source": "Ministry of Health facility master list / KHIS",
+    "url": "https://khis.health.go.ke/",
+    "note": "Facility counts, beds and health workers pending ingestion from KHIS facility registry — null, not estimated. Level 5/6 referral hospital shown only where officially designated."
+  },
+  "counties": {
+    "Mombasa": {
+      "countyCode": 1,
+      "referralHospital": "Coast General University Hospital (Level 6)",
+      "totalFacilities": null,
+      "hospitalBeds": null,
+      "healthWorkers": null,
+      "under5Mortality": null,
+      "dataAvailable": true
+    },
+    "Kwale": {
+      "countyCode": 2,
+      "referralHospital": null,
+      "totalFacilities": null,
+      "hospitalBeds": null,
+      "healthWorkers": null,
+      "under5Mortality": null,
+      "dataAvailable": false
+    },
+    "Kilifi": {
+      "countyCode": 3,
+      "referralHospital": "Kilifi County Referral Hospital (Level 5)",
+      "totalFacilities": null,
+      "hospitalBeds": null,
+      "healthWorkers": null,
+      "under5Mortality": null,
+      "dataAvailable": true
+    },
+    "Tana River": {
+      "countyCode": 4,
+      "referralHospital": null,
+      "totalFacilities": null,
+      "hospitalBeds": null,
+      "healthWorkers": null,
+      "under5Mortality": null,
+      "dataAvailable": false
+    },
+    "Lamu": {
+      "countyCode": 5,
+      "referralHospital": null,
+      "totalFacilities": null,
+      "hospitalBeds": null,
+      "healthWorkers": null,
+      "under5Mortality": null,
+      "dataAvailable": false
+    },
+    "Taita Taveta": {
+      "countyCode": 6,
+      "referralHospital": null,
+      "totalFacilities": null,
+      "hospitalBeds": null,
+      "healthWorkers": null,
+      "under5Mortality": null,
+      "dataAvailable": false
+    },
+    "Garissa": {
+      "countyCode": 7,
+      "referralHospital": "Garissa County Referral Hospital (Level 5)",
+      "totalFacilities": null,
+      "hospitalBeds": null,
+      "healthWorkers": null,
+      "under5Mortality": null,
+      "dataAvailable": true
+    },
+    "Wajir": {
+      "countyCode": 8,
+      "referralHospital": null,
+      "totalFacilities": null,
+      "hospitalBeds": null,
+      "healthWorkers": null,
+      "under5Mortality": null,
+      "dataAvailable": false
+    },
+    "Mandera": {
+      "countyCode": 9,
+      "referralHospital": null,
+      "totalFacilities": null,
+      "hospitalBeds": null,
+      "healthWorkers": null,
+      "under5Mortality": null,
+      "dataAvailable": false
+    },
+    "Marsabit": {
+      "countyCode": 10,
+      "referralHospital": null,
+      "totalFacilities": null,
+      "hospitalBeds": null,
+      "healthWorkers": null,
+      "under5Mortality": null,
+      "dataAvailable": false
+    },
+    "Isiolo": {
+      "countyCode": 11,
+      "referralHospital": null,
+      "totalFacilities": null,
+      "hospitalBeds": null,
+      "healthWorkers": null,
+      "under5Mortality": null,
+      "dataAvailable": false
+    },
+    "Meru": {
+      "countyCode": 12,
+      "referralHospital": "Meru County Referral Hospital (Level 5)",
+      "totalFacilities": null,
+      "hospitalBeds": null,
+      "healthWorkers": null,
+      "under5Mortality": null,
+      "dataAvailable": true
+    },
+    "Tharaka Nithi": {
+      "countyCode": 13,
+      "referralHospital": null,
+      "totalFacilities": null,
+      "hospitalBeds": null,
+      "healthWorkers": null,
+      "under5Mortality": null,
+      "dataAvailable": false
+    },
+    "Embu": {
+      "countyCode": 14,
+      "referralHospital": "Embu County Referral Hospital (Level 5)",
+      "totalFacilities": null,
+      "hospitalBeds": null,
+      "healthWorkers": null,
+      "under5Mortality": null,
+      "dataAvailable": true
+    },
+    "Kitui": {
+      "countyCode": 15,
+      "referralHospital": null,
+      "totalFacilities": null,
+      "hospitalBeds": null,
+      "healthWorkers": null,
+      "under5Mortality": null,
+      "dataAvailable": false
+    },
+    "Machakos": {
+      "countyCode": 16,
+      "referralHospital": "Machakos County Referral Hospital (Level 5)",
+      "totalFacilities": null,
+      "hospitalBeds": null,
+      "healthWorkers": null,
+      "under5Mortality": null,
+      "dataAvailable": true
+    },
+    "Makueni": {
+      "countyCode": 17,
+      "referralHospital": null,
+      "totalFacilities": null,
+      "hospitalBeds": null,
+      "healthWorkers": null,
+      "under5Mortality": null,
+      "dataAvailable": false
+    },
+    "Nyandarua": {
+      "countyCode": 18,
+      "referralHospital": null,
+      "totalFacilities": null,
+      "hospitalBeds": null,
+      "healthWorkers": null,
+      "under5Mortality": null,
+      "dataAvailable": false
+    },
+    "Nyeri": {
+      "countyCode": 19,
+      "referralHospital": "Nyeri County Referral Hospital (Level 5)",
+      "totalFacilities": null,
+      "hospitalBeds": null,
+      "healthWorkers": null,
+      "under5Mortality": null,
+      "dataAvailable": true
+    },
+    "Kirinyaga": {
+      "countyCode": 20,
+      "referralHospital": null,
+      "totalFacilities": null,
+      "hospitalBeds": null,
+      "healthWorkers": null,
+      "under5Mortality": null,
+      "dataAvailable": false
+    },
+    "Murang'a": {
+      "countyCode": 21,
+      "referralHospital": null,
+      "totalFacilities": null,
+      "hospitalBeds": null,
+      "healthWorkers": null,
+      "under5Mortality": null,
+      "dataAvailable": false
+    },
+    "Kiambu": {
+      "countyCode": 22,
+      "referralHospital": "Kenyatta University Teaching, Referral and Research Hospital (Level 6)",
+      "totalFacilities": null,
+      "hospitalBeds": null,
+      "healthWorkers": null,
+      "under5Mortality": null,
+      "dataAvailable": true
+    },
+    "Turkana": {
+      "countyCode": 23,
+      "referralHospital": null,
+      "totalFacilities": null,
+      "hospitalBeds": null,
+      "healthWorkers": null,
+      "under5Mortality": null,
+      "dataAvailable": false
+    },
+    "West Pokot": {
+      "countyCode": 24,
+      "referralHospital": null,
+      "totalFacilities": null,
+      "hospitalBeds": null,
+      "healthWorkers": null,
+      "under5Mortality": null,
+      "dataAvailable": false
+    },
+    "Samburu": {
+      "countyCode": 25,
+      "referralHospital": null,
+      "totalFacilities": null,
+      "hospitalBeds": null,
+      "healthWorkers": null,
+      "under5Mortality": null,
+      "dataAvailable": false
+    },
+    "Trans-Nzoia": {
+      "countyCode": 26,
+      "referralHospital": null,
+      "totalFacilities": null,
+      "hospitalBeds": null,
+      "healthWorkers": null,
+      "under5Mortality": null,
+      "dataAvailable": false
+    },
+    "Uasin Gishu": {
+      "countyCode": 27,
+      "referralHospital": "Moi Teaching and Referral Hospital (Level 6)",
+      "totalFacilities": null,
+      "hospitalBeds": null,
+      "healthWorkers": null,
+      "under5Mortality": null,
+      "dataAvailable": true
+    },
+    "Elgeyo-Marakwet": {
+      "countyCode": 28,
+      "referralHospital": null,
+      "totalFacilities": null,
+      "hospitalBeds": null,
+      "healthWorkers": null,
+      "under5Mortality": null,
+      "dataAvailable": false
+    },
+    "Nandi": {
+      "countyCode": 29,
+      "referralHospital": null,
+      "totalFacilities": null,
+      "hospitalBeds": null,
+      "healthWorkers": null,
+      "under5Mortality": null,
+      "dataAvailable": false
+    },
+    "Baringo": {
+      "countyCode": 30,
+      "referralHospital": null,
+      "totalFacilities": null,
+      "hospitalBeds": null,
+      "healthWorkers": null,
+      "under5Mortality": null,
+      "dataAvailable": false
+    },
+    "Laikipia": {
+      "countyCode": 31,
+      "referralHospital": null,
+      "totalFacilities": null,
+      "hospitalBeds": null,
+      "healthWorkers": null,
+      "under5Mortality": null,
+      "dataAvailable": false
+    },
+    "Nakuru": {
+      "countyCode": 32,
+      "referralHospital": "Nakuru County Referral Hospital (Level 5)",
+      "totalFacilities": null,
+      "hospitalBeds": null,
+      "healthWorkers": null,
+      "under5Mortality": null,
+      "dataAvailable": true
+    },
+    "Narok": {
+      "countyCode": 33,
+      "referralHospital": null,
+      "totalFacilities": null,
+      "hospitalBeds": null,
+      "healthWorkers": null,
+      "under5Mortality": null,
+      "dataAvailable": false
+    },
+    "Kajiado": {
+      "countyCode": 34,
+      "referralHospital": null,
+      "totalFacilities": null,
+      "hospitalBeds": null,
+      "healthWorkers": null,
+      "under5Mortality": null,
+      "dataAvailable": false
+    },
+    "Kericho": {
+      "countyCode": 35,
+      "referralHospital": null,
+      "totalFacilities": null,
+      "hospitalBeds": null,
+      "healthWorkers": null,
+      "under5Mortality": null,
+      "dataAvailable": false
+    },
+    "Bomet": {
+      "countyCode": 36,
+      "referralHospital": null,
+      "totalFacilities": null,
+      "hospitalBeds": null,
+      "healthWorkers": null,
+      "under5Mortality": null,
+      "dataAvailable": false
+    },
+    "Kakamega": {
+      "countyCode": 37,
+      "referralHospital": "Kakamega County Referral Hospital (Level 5)",
+      "totalFacilities": null,
+      "hospitalBeds": null,
+      "healthWorkers": null,
+      "under5Mortality": null,
+      "dataAvailable": true
+    },
+    "Vihiga": {
+      "countyCode": 38,
+      "referralHospital": null,
+      "totalFacilities": null,
+      "hospitalBeds": null,
+      "healthWorkers": null,
+      "under5Mortality": null,
+      "dataAvailable": false
+    },
+    "Bungoma": {
+      "countyCode": 39,
+      "referralHospital": null,
+      "totalFacilities": null,
+      "hospitalBeds": null,
+      "healthWorkers": null,
+      "under5Mortality": null,
+      "dataAvailable": false
+    },
+    "Busia": {
+      "countyCode": 40,
+      "referralHospital": null,
+      "totalFacilities": null,
+      "hospitalBeds": null,
+      "healthWorkers": null,
+      "under5Mortality": null,
+      "dataAvailable": false
+    },
+    "Siaya": {
+      "countyCode": 41,
+      "referralHospital": null,
+      "totalFacilities": null,
+      "hospitalBeds": null,
+      "healthWorkers": null,
+      "under5Mortality": null,
+      "dataAvailable": false
+    },
+    "Kisumu": {
+      "countyCode": 42,
+      "referralHospital": "Jaramogi Oginga Odinga Teaching and Referral Hospital (Level 6)",
+      "totalFacilities": null,
+      "hospitalBeds": null,
+      "healthWorkers": null,
+      "under5Mortality": null,
+      "dataAvailable": true
+    },
+    "Homa Bay": {
+      "countyCode": 43,
+      "referralHospital": null,
+      "totalFacilities": null,
+      "hospitalBeds": null,
+      "healthWorkers": null,
+      "under5Mortality": null,
+      "dataAvailable": false
+    },
+    "Migori": {
+      "countyCode": 44,
+      "referralHospital": null,
+      "totalFacilities": null,
+      "hospitalBeds": null,
+      "healthWorkers": null,
+      "under5Mortality": null,
+      "dataAvailable": false
+    },
+    "Kisii": {
+      "countyCode": 45,
+      "referralHospital": null,
+      "totalFacilities": null,
+      "hospitalBeds": null,
+      "healthWorkers": null,
+      "under5Mortality": null,
+      "dataAvailable": false
+    },
+    "Nyamira": {
+      "countyCode": 46,
+      "referralHospital": null,
+      "totalFacilities": null,
+      "hospitalBeds": null,
+      "healthWorkers": null,
+      "under5Mortality": null,
+      "dataAvailable": false
+    },
+    "Nairobi City": {
+      "countyCode": 47,
+      "referralHospital": "Kenyatta National Hospital (Level 6)",
+      "totalFacilities": null,
+      "hospitalBeds": null,
+      "healthWorkers": null,
+      "under5Mortality": null,
+      "dataAvailable": true
+    }
+  }
+}

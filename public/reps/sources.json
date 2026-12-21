@@ -1,0 +1,1018 @@
+{
+  "note": "Portrait manifest for the 143 elected heads (47 governors, 47 senators, 47 woman representatives, President, Deputy President). Other representatives fall back to the initials avatar.",
+  "method": "Web image search (Brave) per person using \"<Name> <Role> <County> County Kenya\"; first result accepted after checking the source page title for person+role match. A sample was visually verified, including cross-checks against sworn-in/news photos.",
+  "sources_seen": [
+    "en.wikipedia.org / commons.wikimedia.org",
+    "parliament.go.ke",
+    "senate.go.ke",
+    "mzalendo.com",
+    "trackminster.com",
+    "county government sites (e.g. nakuru.go.ke, meru.go.ke, homabay.go.ke)",
+    "kenyans.co.ke, thekenyatimes.com, k24.digital, tuko.co.ke, citizen.digital, standardmedia.co.ke, peopledaily.digital"
+  ],
+  "retrieved": "2026-11-06",
+  "count": 143,
+  "images": [
+    {
+      "id": "gov-1-abdulswamad-shariff-nassir",
+      "name": "Abdulswamad Shariff Nassir",
+      "title": "Governor, Mombasa County",
+      "county": "Mombasa",
+      "file": "reps/gov-1-abdulswamad-shariff-nassir.jpg"
+    },
+    {
+      "id": "sen-1",
+      "name": "Mohamed Faki Mwinyihaji",
+      "title": "Senator, Mombasa County",
+      "county": "Mombasa",
+      "file": "reps/sen-1.jpg"
+    },
+    {
+      "id": "wr-1",
+      "name": "Zamzam Mohammed",
+      "title": "Woman Representative, Mombasa County",
+      "county": "Mombasa",
+      "file": "reps/wr-1.jpg"
+    },
+    {
+      "id": "gov-2-fatuma-mohamed-achani",
+      "name": "Fatuma Mohamed Achani",
+      "title": "Governor, Kwale County",
+      "county": "Kwale",
+      "file": "reps/gov-2-fatuma-mohamed-achani.jpg"
+    },
+    {
+      "id": "sen-2",
+      "name": "Issa Juma Boy",
+      "title": "Senator, Kwale County",
+      "county": "Kwale",
+      "file": "reps/sen-2.jpg"
+    },
+    {
+      "id": "wr-2",
+      "name": "Fatuma Masito",
+      "title": "Woman Representative, Kwale County",
+      "county": "Kwale",
+      "file": "reps/wr-2.jpg"
+    },
+    {
+      "id": "gov-3-gideon-mung-aro",
+      "name": "Gideon Mung'aro",
+      "title": "Governor, Kilifi County",
+      "county": "Kilifi",
+      "file": "reps/gov-3-gideon-mung-aro.jpg"
+    },
+    {
+      "id": "sen-3",
+      "name": "Stewart Madzayo",
+      "title": "Senator, Kilifi County",
+      "county": "Kilifi",
+      "file": "reps/sen-3.png"
+    },
+    {
+      "id": "wr-3",
+      "name": "Gertrude Mbeyu",
+      "title": "Woman Representative, Kilifi County",
+      "county": "Kilifi",
+      "file": "reps/wr-3.jpg"
+    },
+    {
+      "id": "gov-4-dhadho-godhana",
+      "name": "Dhadho Godhana",
+      "title": "Governor, Tana River County",
+      "county": "Tana River",
+      "file": "reps/gov-4-dhadho-godhana.webp"
+    },
+    {
+      "id": "sen-4",
+      "name": "Danson Mungatana",
+      "title": "Senator, Tana River County",
+      "county": "Tana River",
+      "file": "reps/sen-4.webp"
+    },
+    {
+      "id": "wr-4",
+      "name": "Amina Dika",
+      "title": "Woman Representative, Tana River County",
+      "county": "Tana River",
+      "file": "reps/wr-4.jpg"
+    },
+    {
+      "id": "gov-5-issa-abdalla-timamy",
+      "name": "Issa Abdalla Timamy",
+      "title": "Governor, Lamu County",
+      "county": "Lamu",
+      "file": "reps/gov-5-issa-abdalla-timamy.jpg"
+    },
+    {
+      "id": "sen-5",
+      "name": "Joseph Githuku",
+      "title": "Senator, Lamu County",
+      "county": "Lamu",
+      "file": "reps/sen-5.jpg"
+    },
+    {
+      "id": "wr-5",
+      "name": "Monicah Marubu",
+      "title": "Woman Representative, Lamu County",
+      "county": "Lamu",
+      "file": "reps/wr-5.jpg"
+    },
+    {
+      "id": "gov-6-andrew-mwadime",
+      "name": "Andrew Mwadime",
+      "title": "Governor, Taita Taveta County",
+      "county": "Taita Taveta",
+      "file": "reps/gov-6-andrew-mwadime.jpg"
+    },
+    {
+      "id": "sen-6",
+      "name": "Johnes Mwaruma",
+      "title": "Senator, Taita Taveta County",
+      "county": "Taita Taveta",
+      "file": "reps/sen-6.jpg"
+    },
+    {
+      "id": "wr-6",
+      "name": "Lydia Haika",
+      "title": "Woman Representative, Taita Taveta County",
+      "county": "Taita Taveta",
+      "file": "reps/wr-6.jpg"
+    },
+    {
+      "id": "gov-7-nathif-jama-adam",
+      "name": "Nathif Jama Adam",
+      "title": "Governor, Garissa County",
+      "county": "Garissa",
+      "file": "reps/gov-7-nathif-jama-adam.jpg"
+    },
+    {
+      "id": "sen-7",
+      "name": "Abdulkadir Mohamed Haji",
+      "title": "Senator, Garissa County",
+      "county": "Garissa",
+      "file": "reps/sen-7.jpg"
+    },
+    {
+      "id": "wr-7",
+      "name": "Amina Siyad",
+      "title": "Woman Representative, Garissa County",
+      "county": "Garissa",
+      "file": "reps/wr-7.jpg"
+    },
+    {
+      "id": "gov-8-ahmed-abdullahi",
+      "name": "Ahmed Abdullahi",
+      "title": "Governor, Wajir County",
+      "county": "Wajir",
+      "file": "reps/gov-8-ahmed-abdullahi.jpg"
+    },
+    {
+      "id": "sen-8",
+      "name": "Abass Sheikh Mohamed",
+      "title": "Senator, Wajir County",
+      "county": "Wajir",
+      "file": "reps/sen-8.jpg"
+    },
+    {
+      "id": "wr-8",
+      "name": "Fatuma Jehoh",
+      "title": "Woman Representative, Wajir County",
+      "county": "Wajir",
+      "file": "reps/wr-8.webp"
+    },
+    {
+      "id": "gov-9-mohamed-adan-khalif",
+      "name": "Mohamed Adan Khalif",
+      "title": "Governor, Mandera County",
+      "county": "Mandera",
+      "file": "reps/gov-9-mohamed-adan-khalif.jpg"
+    },
+    {
+      "id": "sen-9",
+      "name": "Ali Ibrahim Roba",
+      "title": "Senator, Mandera County",
+      "county": "Mandera",
+      "file": "reps/sen-9.webp"
+    },
+    {
+      "id": "wr-9",
+      "name": "Umul Kassim",
+      "title": "Woman Representative, Mandera County",
+      "county": "Mandera",
+      "file": "reps/wr-9.jpg"
+    },
+    {
+      "id": "gov-10-mohamud-mohamed-ali",
+      "name": "Mohamud Mohamed Ali",
+      "title": "Governor, Marsabit County",
+      "county": "Marsabit",
+      "file": "reps/gov-10-mohamud-mohamed-ali.jpg"
+    },
+    {
+      "id": "sen-10",
+      "name": "Mohamed Said Chute",
+      "title": "Senator, Marsabit County",
+      "county": "Marsabit",
+      "file": "reps/sen-10.jpg"
+    },
+    {
+      "id": "wr-10",
+      "name": "Naomi Jilo Wako",
+      "title": "Woman Representative, Marsabit County",
+      "county": "Marsabit",
+      "file": "reps/wr-10.jpg"
+    },
+    {
+      "id": "gov-11-abdi-ibrahim-hassan-guyo",
+      "name": "Abdi Ibrahim Hassan Guyo",
+      "title": "Governor, Isiolo County",
+      "county": "Isiolo",
+      "file": "reps/gov-11-abdi-ibrahim-hassan-guyo.jpg"
+    },
+    {
+      "id": "sen-11",
+      "name": "Fatuma Adan Dullo",
+      "title": "Senator, Isiolo County",
+      "county": "Isiolo",
+      "file": "reps/sen-11.webp"
+    },
+    {
+      "id": "wr-11",
+      "name": "Mumina Bonaya",
+      "title": "Woman Representative, Isiolo County",
+      "county": "Isiolo",
+      "file": "reps/wr-11.jpg"
+    },
+    {
+      "id": "gov-12-kawira-mwangaza",
+      "name": "Kawira Mwangaza",
+      "title": "Governor, Meru County",
+      "county": "Meru",
+      "file": "reps/gov-12-kawira-mwangaza.jpg"
+    },
+    {
+      "id": "sen-12",
+      "name": "Kathuri Murungi",
+      "title": "Senator, Meru County",
+      "county": "Meru",
+      "file": "reps/sen-12.jpg"
+    },
+    {
+      "id": "wr-12",
+      "name": "Elizabeth Kananu",
+      "title": "Woman Representative, Meru County",
+      "county": "Meru",
+      "file": "reps/wr-12.jpg"
+    },
+    {
+      "id": "gov-13-muthomi-njuki",
+      "name": "Muthomi Njuki",
+      "title": "Governor, Tharaka Nithi County",
+      "county": "Tharaka Nithi",
+      "file": "reps/gov-13-muthomi-njuki.jpg"
+    },
+    {
+      "id": "sen-13",
+      "name": "Mwenda Gataya",
+      "title": "Senator, Tharaka Nithi County",
+      "county": "Tharaka Nithi",
+      "file": "reps/sen-13.jpg"
+    },
+    {
+      "id": "wr-13",
+      "name": "Susan Ngigi Mwindu",
+      "title": "Woman Representative, Tharaka Nithi County",
+      "county": "Tharaka Nithi",
+      "file": "reps/wr-13.jpg"
+    },
+    {
+      "id": "gov-14-cecily-mutitu-mbarire",
+      "name": "Cecily Mutitu Mbarire",
+      "title": "Governor, Embu County",
+      "county": "Embu",
+      "file": "reps/gov-14-cecily-mutitu-mbarire.jpg"
+    },
+    {
+      "id": "sen-14",
+      "name": "Alexander Mundigi",
+      "title": "Senator, Embu County",
+      "county": "Embu",
+      "file": "reps/sen-14.webp"
+    },
+    {
+      "id": "wr-14",
+      "name": "Pamela Njoki",
+      "title": "Woman Representative, Embu County",
+      "county": "Embu",
+      "file": "reps/wr-14.jpg"
+    },
+    {
+      "id": "gov-15-julius-malombe",
+      "name": "Julius Malombe",
+      "title": "Governor, Kitui County",
+      "county": "Kitui",
+      "file": "reps/gov-15-julius-malombe.png"
+    },
+    {
+      "id": "sen-15",
+      "name": "Enoch Wambua",
+      "title": "Senator, Kitui County",
+      "county": "Kitui",
+      "file": "reps/sen-15.jpg"
+    },
+    {
+      "id": "wr-15",
+      "name": "Muthoni Inene",
+      "title": "Woman Representative, Kitui County",
+      "county": "Kitui",
+      "file": "reps/wr-15.jpg"
+    },
+    {
+      "id": "gov-16-wavinya-ndeti",
+      "name": "Wavinya Ndeti",
+      "title": "Governor, Machakos County",
+      "county": "Machakos",
+      "file": "reps/gov-16-wavinya-ndeti.webp"
+    },
+    {
+      "id": "sen-16",
+      "name": "Agnes Kavindu Muthama",
+      "title": "Senator, Machakos County",
+      "county": "Machakos",
+      "file": "reps/sen-16.png"
+    },
+    {
+      "id": "wr-16",
+      "name": "Joyce Kamene",
+      "title": "Woman Representative, Machakos County",
+      "county": "Machakos",
+      "file": "reps/wr-16.webp"
+    },
+    {
+      "id": "gov-17-mutula-kilonzo-junior",
+      "name": "Mutula Kilonzo Junior",
+      "title": "Governor, Makueni County",
+      "county": "Makueni",
+      "file": "reps/gov-17-mutula-kilonzo-junior.png"
+    },
+    {
+      "id": "sen-17",
+      "name": "Dan Maanzo",
+      "title": "Senator, Makueni County",
+      "county": "Makueni",
+      "file": "reps/sen-17.jpg"
+    },
+    {
+      "id": "wr-17",
+      "name": "Rose Museo",
+      "title": "Woman Representative, Makueni County",
+      "county": "Makueni",
+      "file": "reps/wr-17.jpg"
+    },
+    {
+      "id": "gov-18-moses-kiarie-badilisha",
+      "name": "Moses Kiarie Badilisha",
+      "title": "Governor, Nyandarua County",
+      "county": "Nyandarua",
+      "file": "reps/gov-18-moses-kiarie-badilisha.webp"
+    },
+    {
+      "id": "sen-18",
+      "name": "John Methu",
+      "title": "Senator, Nyandarua County",
+      "county": "Nyandarua",
+      "file": "reps/sen-18.png"
+    },
+    {
+      "id": "wr-18",
+      "name": "Faith Wairimu Gitau",
+      "title": "Woman Representative, Nyandarua County",
+      "county": "Nyandarua",
+      "file": "reps/wr-18.jpg"
+    },
+    {
+      "id": "gov-19-mutahi-kahiga",
+      "name": "Mutahi Kahiga",
+      "title": "Governor, Nyeri County",
+      "county": "Nyeri",
+      "file": "reps/gov-19-mutahi-kahiga.png"
+    },
+    {
+      "id": "sen-19",
+      "name": "Wahome Wamatinga",
+      "title": "Senator, Nyeri County",
+      "county": "Nyeri",
+      "file": "reps/sen-19.jpg"
+    },
+    {
+      "id": "wr-19",
+      "name": "Rahab Mukami",
+      "title": "Woman Representative, Nyeri County",
+      "county": "Nyeri",
+      "file": "reps/wr-19.jpg"
+    },
+    {
+      "id": "gov-20-anne-mumbi-waiguru",
+      "name": "Anne Mumbi Waiguru",
+      "title": "Governor, Kirinyaga County",
+      "county": "Kirinyaga",
+      "file": "reps/gov-20-anne-mumbi-waiguru.png"
+    },
+    {
+      "id": "sen-20",
+      "name": "James Kamau Murango",
+      "title": "Senator, Kirinyaga County",
+      "county": "Kirinyaga",
+      "file": "reps/sen-20.jpg"
+    },
+    {
+      "id": "wr-20",
+      "name": "Jane Maina",
+      "title": "Woman Representative, Kirinyaga County",
+      "county": "Kirinyaga",
+      "file": "reps/wr-20.jpg"
+    },
+    {
+      "id": "gov-21-irungu-kang-ata",
+      "name": "Irungu Kang'ata",
+      "title": "Governor, Murang'a County",
+      "county": "Murang'a",
+      "file": "reps/gov-21-irungu-kang-ata.webp"
+    },
+    {
+      "id": "sen-21",
+      "name": "Joe Nyutu",
+      "title": "Senator, Murang'a County",
+      "county": "Murang'a",
+      "file": "reps/sen-21.jpg"
+    },
+    {
+      "id": "wr-21",
+      "name": "Betty Maina",
+      "title": "Woman Representative, Murang'a County",
+      "county": "Murang'a",
+      "file": "reps/wr-21.png"
+    },
+    {
+      "id": "gov-22-james-kimani-wamatangi",
+      "name": "James Kimani Wamatangi",
+      "title": "Governor, Kiambu County",
+      "county": "Kiambu",
+      "file": "reps/gov-22-james-kimani-wamatangi.jpg"
+    },
+    {
+      "id": "sen-22",
+      "name": "Karungo Thang'wa",
+      "title": "Senator, Kiambu County",
+      "county": "Kiambu",
+      "file": "reps/sen-22.jpg"
+    },
+    {
+      "id": "wr-22",
+      "name": "Anne Wamuratha",
+      "title": "Woman Representative, Kiambu County",
+      "county": "Kiambu",
+      "file": "reps/wr-22.jpg"
+    },
+    {
+      "id": "gov-23-jeremiah-lomurkai",
+      "name": "Jeremiah Lomurkai",
+      "title": "Governor, Turkana County",
+      "county": "Turkana",
+      "file": "reps/gov-23-jeremiah-lomurkai.jpg"
+    },
+    {
+      "id": "sen-23",
+      "name": "James Lomenen",
+      "title": "Senator, Turkana County",
+      "county": "Turkana",
+      "file": "reps/sen-23.jpg"
+    },
+    {
+      "id": "wr-23",
+      "name": "Cecilia Asinyen",
+      "title": "Woman Representative, Turkana County",
+      "county": "Turkana",
+      "file": "reps/wr-23.jpg"
+    },
+    {
+      "id": "gov-24-simon-kachapin",
+      "name": "Simon Kachapin",
+      "title": "Governor, West Pokot County",
+      "county": "West Pokot",
+      "file": "reps/gov-24-simon-kachapin.jpg"
+    },
+    {
+      "id": "sen-24",
+      "name": "Julius Murgor",
+      "title": "Senator, West Pokot County",
+      "county": "West Pokot",
+      "file": "reps/sen-24.jpg"
+    },
+    {
+      "id": "wr-24",
+      "name": "Kasiwai Chepkemboi",
+      "title": "Woman Representative, West Pokot County",
+      "county": "West Pokot",
+      "file": "reps/wr-24.jpg"
+    },
+    {
+      "id": "gov-25-jonathan-lati-lelelit",
+      "name": "Jonathan Lati Lelelit",
+      "title": "Governor, Samburu County",
+      "county": "Samburu",
+      "file": "reps/gov-25-jonathan-lati-lelelit.jpg"
+    },
+    {
+      "id": "sen-25",
+      "name": "Steve Lelegwe",
+      "title": "Senator, Samburu County",
+      "county": "Samburu",
+      "file": "reps/sen-25.png"
+    },
+    {
+      "id": "wr-25",
+      "name": "Pauline Lenguris",
+      "title": "Woman Representative, Samburu County",
+      "county": "Samburu",
+      "file": "reps/wr-25.jpg"
+    },
+    {
+      "id": "gov-26-george-natembeya",
+      "name": "George Natembeya",
+      "title": "Governor, Trans-Nzoia County",
+      "county": "Trans-Nzoia",
+      "file": "reps/gov-26-george-natembeya.jpg"
+    },
+    {
+      "id": "sen-26",
+      "name": "Allan Chesang",
+      "title": "Senator, Trans-Nzoia County",
+      "county": "Trans-Nzoia",
+      "file": "reps/sen-26.jpg"
+    },
+    {
+      "id": "wr-26",
+      "name": "Lilian Chebet",
+      "title": "Woman Representative, Trans-Nzoia County",
+      "county": "Trans-Nzoia",
+      "file": "reps/wr-26.jpg"
+    },
+    {
+      "id": "gov-27-jonathan-bii",
+      "name": "Jonathan Bii",
+      "title": "Governor, Uasin Gishu County",
+      "county": "Uasin Gishu",
+      "file": "reps/gov-27-jonathan-bii.jpg"
+    },
+    {
+      "id": "sen-27",
+      "name": "Jackson Mandago",
+      "title": "Senator, Uasin Gishu County",
+      "county": "Uasin Gishu",
+      "file": "reps/sen-27.webp"
+    },
+    {
+      "id": "wr-27",
+      "name": "Gladys Shollei",
+      "title": "Woman Representative, Uasin Gishu County",
+      "county": "Uasin Gishu",
+      "file": "reps/wr-27.jpg"
+    },
+    {
+      "id": "gov-28-wisley-rotich",
+      "name": "Wisley Rotich",
+      "title": "Governor, Elgeyo-Marakwet County",
+      "county": "Elgeyo-Marakwet",
+      "file": "reps/gov-28-wisley-rotich.webp"
+    },
+    {
+      "id": "sen-28",
+      "name": "Kipchumba Murkomen",
+      "title": "Senator, Elgeyo-Marakwet County",
+      "county": "Elgeyo-Marakwet",
+      "file": "reps/sen-28.jpg"
+    },
+    {
+      "id": "wr-28",
+      "name": "Caroline Ngelechei",
+      "title": "Woman Representative, Elgeyo-Marakwet County",
+      "county": "Elgeyo-Marakwet",
+      "file": "reps/wr-28.jpg"
+    },
+    {
+      "id": "gov-29-stephen-sang",
+      "name": "Stephen Sang",
+      "title": "Governor, Nandi County",
+      "county": "Nandi",
+      "file": "reps/gov-29-stephen-sang.jpg"
+    },
+    {
+      "id": "sen-29",
+      "name": "Samson Cherargei",
+      "title": "Senator, Nandi County",
+      "county": "Nandi",
+      "file": "reps/sen-29.png"
+    },
+    {
+      "id": "wr-29",
+      "name": "Cynthia Muge",
+      "title": "Woman Representative, Nandi County",
+      "county": "Nandi",
+      "file": "reps/wr-29.png"
+    },
+    {
+      "id": "gov-30-benjamin-cheboi",
+      "name": "Benjamin Cheboi",
+      "title": "Governor, Baringo County",
+      "county": "Baringo",
+      "file": "reps/gov-30-benjamin-cheboi.jpg"
+    },
+    {
+      "id": "sen-30",
+      "name": "William Cheptumo",
+      "title": "Senator, Baringo County",
+      "county": "Baringo",
+      "file": "reps/sen-30.jpg"
+    },
+    {
+      "id": "wr-30",
+      "name": "Florence Jematiah",
+      "title": "Woman Representative, Baringo County",
+      "county": "Baringo",
+      "file": "reps/wr-30.jpg"
+    },
+    {
+      "id": "gov-31-joshua-irungu",
+      "name": "Joshua Irungu",
+      "title": "Governor, Laikipia County",
+      "county": "Laikipia",
+      "file": "reps/gov-31-joshua-irungu.jpg"
+    },
+    {
+      "id": "sen-31",
+      "name": "John Kinyua",
+      "title": "Senator, Laikipia County",
+      "county": "Laikipia",
+      "file": "reps/sen-31.jpg"
+    },
+    {
+      "id": "wr-31",
+      "name": "Jane Kagiri",
+      "title": "Woman Representative, Laikipia County",
+      "county": "Laikipia",
+      "file": "reps/wr-31.jpg"
+    },
+    {
+      "id": "gov-32-susan-kikwai-kihika",
+      "name": "Susan Kikwai Kihika",
+      "title": "Governor, Nakuru County",
+      "county": "Nakuru",
+      "file": "reps/gov-32-susan-kikwai-kihika.jpg"
+    },
+    {
+      "id": "sen-32",
+      "name": "Tabitha Karanja",
+      "title": "Senator, Nakuru County",
+      "county": "Nakuru",
+      "file": "reps/sen-32.png"
+    },
+    {
+      "id": "wr-32",
+      "name": "Liza Chelule",
+      "title": "Woman Representative, Nakuru County",
+      "county": "Nakuru",
+      "file": "reps/wr-32.png"
+    },
+    {
+      "id": "gov-33-patrick-keturet-ntutu",
+      "name": "Patrick Keturet Ntutu",
+      "title": "Governor, Narok County",
+      "county": "Narok",
+      "file": "reps/gov-33-patrick-keturet-ntutu.jpg"
+    },
+    {
+      "id": "sen-33",
+      "name": "Ledama Ole Kina",
+      "title": "Senator, Narok County",
+      "county": "Narok",
+      "file": "reps/sen-33.jpg"
+    },
+    {
+      "id": "wr-33",
+      "name": "Rebecca Tonkei",
+      "title": "Woman Representative, Narok County",
+      "county": "Narok",
+      "file": "reps/wr-33.jpg"
+    },
+    {
+      "id": "gov-34-joseph-ole-lenku",
+      "name": "Joseph Ole Lenku",
+      "title": "Governor, Kajiado County",
+      "county": "Kajiado",
+      "file": "reps/gov-34-joseph-ole-lenku.webp"
+    },
+    {
+      "id": "sen-34",
+      "name": "Seki Lenku Ole Kanar",
+      "title": "Senator, Kajiado County",
+      "county": "Kajiado",
+      "file": "reps/sen-34.jpg"
+    },
+    {
+      "id": "wr-34",
+      "name": "Leah Sankaire",
+      "title": "Woman Representative, Kajiado County",
+      "county": "Kajiado",
+      "file": "reps/wr-34.png"
+    },
+    {
+      "id": "gov-35-erick-mutai",
+      "name": "Erick Mutai",
+      "title": "Governor, Kericho County",
+      "county": "Kericho",
+      "file": "reps/gov-35-erick-mutai.webp"
+    },
+    {
+      "id": "sen-35",
+      "name": "Aaron Cheruiyot",
+      "title": "Senator, Kericho County",
+      "county": "Kericho",
+      "file": "reps/sen-35.jpg"
+    },
+    {
+      "id": "wr-35",
+      "name": "Beatrice Kemei",
+      "title": "Woman Representative, Kericho County",
+      "county": "Kericho",
+      "file": "reps/wr-35.jpg"
+    },
+    {
+      "id": "gov-36-hillary-barchok",
+      "name": "Hillary Barchok",
+      "title": "Governor, Bomet County",
+      "county": "Bomet",
+      "file": "reps/gov-36-hillary-barchok.jpg"
+    },
+    {
+      "id": "sen-36",
+      "name": "Hillary Sigei",
+      "title": "Senator, Bomet County",
+      "county": "Bomet",
+      "file": "reps/sen-36.jpg"
+    },
+    {
+      "id": "wr-36",
+      "name": "Linet Chepkorir",
+      "title": "Woman Representative, Bomet County",
+      "county": "Bomet",
+      "file": "reps/wr-36.jpg"
+    },
+    {
+      "id": "gov-37-fernandes-barasa",
+      "name": "Fernandes Barasa",
+      "title": "Governor, Kakamega County",
+      "county": "Kakamega",
+      "file": "reps/gov-37-fernandes-barasa.jpg"
+    },
+    {
+      "id": "sen-37",
+      "name": "Boni Khalwale",
+      "title": "Senator, Kakamega County",
+      "county": "Kakamega",
+      "file": "reps/sen-37.jpg"
+    },
+    {
+      "id": "wr-37",
+      "name": "Elsie Muhanda",
+      "title": "Woman Representative, Kakamega County",
+      "county": "Kakamega",
+      "file": "reps/wr-37.jpg"
+    },
+    {
+      "id": "gov-38-wilber-ottichilo",
+      "name": "Wilber Ottichilo",
+      "title": "Governor, Vihiga County",
+      "county": "Vihiga",
+      "file": "reps/gov-38-wilber-ottichilo.jpg"
+    },
+    {
+      "id": "sen-38",
+      "name": "Godfrey Osotsi",
+      "title": "Senator, Vihiga County",
+      "county": "Vihiga",
+      "file": "reps/sen-38.png"
+    },
+    {
+      "id": "wr-38",
+      "name": "Beatrice Adagala",
+      "title": "Woman Representative, Vihiga County",
+      "county": "Vihiga",
+      "file": "reps/wr-38.jpg"
+    },
+    {
+      "id": "gov-39-kenneth-lusaka",
+      "name": "Kenneth Lusaka",
+      "title": "Governor, Bungoma County",
+      "county": "Bungoma",
+      "file": "reps/gov-39-kenneth-lusaka.jpg"
+    },
+    {
+      "id": "sen-39",
+      "name": "Moses Wetangula",
+      "title": "Senator, Bungoma County",
+      "county": "Bungoma",
+      "file": "reps/sen-39.jpg"
+    },
+    {
+      "id": "wr-39",
+      "name": "Catherine Wambilianga",
+      "title": "Woman Representative, Bungoma County",
+      "county": "Bungoma",
+      "file": "reps/wr-39.jpg"
+    },
+    {
+      "id": "gov-40-paul-otuoma",
+      "name": "Paul Otuoma",
+      "title": "Governor, Busia County",
+      "county": "Busia",
+      "file": "reps/gov-40-paul-otuoma.jpg"
+    },
+    {
+      "id": "sen-40",
+      "name": "Okiya Omtatah",
+      "title": "Senator, Busia County",
+      "county": "Busia",
+      "file": "reps/sen-40.jpg"
+    },
+    {
+      "id": "wr-40",
+      "name": "Catherine Omanyo",
+      "title": "Woman Representative, Busia County",
+      "county": "Busia",
+      "file": "reps/wr-40.webp"
+    },
+    {
+      "id": "gov-41-james-orengo",
+      "name": "James Orengo",
+      "title": "Governor, Siaya County",
+      "county": "Siaya",
+      "file": "reps/gov-41-james-orengo.jpg"
+    },
+    {
+      "id": "sen-41",
+      "name": "Oburu Odinga",
+      "title": "Senator, Siaya County",
+      "county": "Siaya",
+      "file": "reps/sen-41.webp"
+    },
+    {
+      "id": "wr-41",
+      "name": "Christine Ombaka",
+      "title": "Woman Representative, Siaya County",
+      "county": "Siaya",
+      "file": "reps/wr-41.jpg"
+    },
+    {
+      "id": "gov-42-prof-peter-anyang-nyong-o",
+      "name": "Prof. Peter Anyang' Nyong'o",
+      "title": "Governor, Kisumu County",
+      "county": "Kisumu",
+      "file": "reps/gov-42-prof-peter-anyang-nyong-o.jpg"
+    },
+    {
+      "id": "sen-42",
+      "name": "Tom Ojienda",
+      "title": "Senator, Kisumu County",
+      "county": "Kisumu",
+      "file": "reps/sen-42.jpg"
+    },
+    {
+      "id": "wr-42",
+      "name": "Ruth Odinga",
+      "title": "Woman Representative, Kisumu County",
+      "county": "Kisumu",
+      "file": "reps/wr-42.jpg"
+    },
+    {
+      "id": "gov-43-gladys-atieno-nyasuna-wanga",
+      "name": "Gladys Atieno Nyasuna Wanga",
+      "title": "Governor, Homa Bay County",
+      "county": "Homa Bay",
+      "file": "reps/gov-43-gladys-atieno-nyasuna-wanga.jpg"
+    },
+    {
+      "id": "sen-43",
+      "name": "Moses Kajwang'",
+      "title": "Senator, Homa Bay County",
+      "county": "Homa Bay",
+      "file": "reps/sen-43.jpg"
+    },
+    {
+      "id": "wr-43",
+      "name": "Joyce Atieno",
+      "title": "Woman Representative, Homa Bay County",
+      "county": "Homa Bay",
+      "file": "reps/wr-43.webp"
+    },
+    {
+      "id": "gov-44-ochilo-ayacko",
+      "name": "Ochilo Ayacko",
+      "title": "Governor, Migori County",
+      "county": "Migori",
+      "file": "reps/gov-44-ochilo-ayacko.jpg"
+    },
+    {
+      "id": "sen-44",
+      "name": "Eddy Oketch",
+      "title": "Senator, Migori County",
+      "county": "Migori",
+      "file": "reps/sen-44.png"
+    },
+    {
+      "id": "wr-44",
+      "name": "Fatuma Mohammed",
+      "title": "Woman Representative, Migori County",
+      "county": "Migori",
+      "file": "reps/wr-44.jpg"
+    },
+    {
+      "id": "gov-45-simba-arati",
+      "name": "Simba Arati",
+      "title": "Governor, Kisii County",
+      "county": "Kisii",
+      "file": "reps/gov-45-simba-arati.jpg"
+    },
+    {
+      "id": "sen-45",
+      "name": "Richard Onyonka",
+      "title": "Senator, Kisii County",
+      "county": "Kisii",
+      "file": "reps/sen-45.jpg"
+    },
+    {
+      "id": "wr-45",
+      "name": "Doris Ndonya",
+      "title": "Woman Representative, Kisii County",
+      "county": "Kisii",
+      "file": "reps/wr-45.jpg"
+    },
+    {
+      "id": "gov-46-amos-nyaribo",
+      "name": "Amos Nyaribo",
+      "title": "Governor, Nyamira County",
+      "county": "Nyamira",
+      "file": "reps/gov-46-amos-nyaribo.jpg"
+    },
+    {
+      "id": "sen-46",
+      "name": "Erick Okongo Mogeni",
+      "title": "Senator, Nyamira County",
+      "county": "Nyamira",
+      "file": "reps/sen-46.jpg"
+    },
+    {
+      "id": "wr-46",
+      "name": "Jerusha Momanyi",
+      "title": "Woman Representative, Nyamira County",
+      "county": "Nyamira",
+      "file": "reps/wr-46.png"
+    },
+    {
+      "id": "gov-47-johnson-arthur-sakaja",
+      "name": "Johnson Arthur Sakaja",
+      "title": "Governor, Nairobi City County",
+      "county": "Nairobi City",
+      "file": "reps/gov-47-johnson-arthur-sakaja.jpg"
+    },
+    {
+      "id": "sen-47",
+      "name": "Edwin Sifuna",
+      "title": "Senator, Nairobi City County",
+      "county": "Nairobi City",
+      "file": "reps/sen-47.webp"
+    },
+    {
+      "id": "wr-47",
+      "name": "Esther Passaris",
+      "title": "Woman Representative, Nairobi City County",
+      "county": "Nairobi City",
+      "file": "reps/wr-47.jpg"
+    },
+    {
+      "id": "pres-ruto",
+      "name": "William Samoei Ruto",
+      "title": "President of the Republic of Kenya",
+      "county": "National",
+      "file": "reps/pres-ruto.jpg"
+    },
+    {
+      "id": "dp-kindiki",
+      "name": "Prof. Kithure Kindiki",
+      "title": "Deputy President of the Republic of Kenya",
+      "county": "National",
+      "file": "reps/dp-kindiki.jpg"
+    }
+  ]
+}

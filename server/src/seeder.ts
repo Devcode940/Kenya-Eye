@@ -1,0 +1,165 @@
+// Seeds the database from the structured JSON dataset (kenya-county-data/data/**)
+// when the counties table is missing or empty. Used identically by the sqlite,
+// pglite and pg drivers — kenya-county-data/data/** remains the source of truth.
+import { readFileSync, existsSync } from "node:fs";
+import { join } from "node:path";
+import type { DbDriver, SqlParam } from "./database.service";
+
+export interface SeedOptions {
+  /** Absolute path to kenya-county-data/ */
+  dataDir: string;
+  dialect: "sqlite" | "postgres";
+}
+
+export async function seedIfEmpty(driver: DbDriver, opts: SeedOptions): Promise<void> {
+  let hasCounties: boolean;
+  try {
+    const rows = await driver.query<{ n: number }>("SELECT COUNT(*) AS n FROM counties");
+    hasCounties = (rows[0]?.n ?? 0) > 0;
+  } catch {
+    hasCounties = false; // table missing → seed below
+  }
+  if (hasCounties) return;
+
+  // Schema is owned by ensureMigrations() (baseline + forward migrations), which
+  // DatabaseService runs before seeding — this function only inserts row data.
+  const { dataDir, dialect } = opts;
+
+  const load = (rel: string) => JSON.parse(readFileSync(join(dataDir, "data", rel), "utf8"));
+  const master = load("counties/county_master.json");
+  const reps = load("counties/representatives.json");
+  const fin = load("finance/finance.json");
+  const domainFiles: Record<string, string> = {
+    domain_health: "health/health.json",
+    domain_education: "education/education.json",
+    domain_agriculture: "agriculture/agriculture.json",
+    domain_infrastructure: "infrastructure/infrastructure.json",
+    domain_projects: "projects/projects.json",
+    domain_procurement: "procurement/procurement.json",
+    domain_environment: "environment/environment.json",
+  };
+
+  const codeByName = new Map<string, number>(master.counties.map((c: { name: string; code: number }) => [c.name, c.code]));
+  const now = new Date().toISOString();
+
+  for (const c of master.counties) {
+    const sql =
+      dialect === "postgres"
+        ? `INSERT INTO counties (code,name,region,county_seat,centroid_lat,centroid_lon,population_2019,land_area_sq_km,density_per_sq_km)
+           VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)
+           ON CONFLICT (code) DO UPDATE SET name = EXCLUDED.name`
+        : "INSERT OR REPLACE INTO counties (code,name,region,county_seat,centroid_lat,centroid_lon,population_2019,land_area_sq_km,density_per_sq_km) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)";
+    await driver.execute(sql, [
+      c.code,
+      c.name,
+      c.region,
+      c.countySeat,
+      c.centroid?.[0] ?? null,
+      c.centroid?.[1] ?? null,
+      c.population2019,
+      c.landAreaSqKm,
+      c.densityPerSqKm,
+    ]);
+  }
+
+  for (const r of reps.representatives) {
+    const sql =
+      dialect === "postgres"
+        ? `INSERT INTO representatives (id,full_name,title,party,coalition,level,jurisdiction,county_code,term_start,term_end,verified,bio,bio_source,email,phone,twitter,website)
+           VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17)
+           ON CONFLICT (id) DO NOTHING`
+        : "INSERT OR REPLACE INTO representatives (id,full_name,title,party,coalition,level,jurisdiction,county_code,term_start,term_end,verified,bio,bio_source,email,phone,twitter,website) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17)";
+    await driver.execute(sql, [
+      r.id, r.name, r.title, r.party ?? "", r.coalition, r.level, r.jurisdiction, r.countyCode ?? null,
+      r.termStart, r.termEnd, r.verified ? 1 : 0, r.bio ?? null, r.bioSource ?? null,
+      r.email ?? null, r.phone ?? null, r.twitter ?? null, r.website ?? null,
+    ]);
+  }
+
+  for (const r of fin.counties) {
+    const sql =
+      dialect === "postgres"
+        ? `INSERT INTO finance_snapshots (county_code,fiscal_year,level,approved_budget_m,equitable_share_m,osr_target_m,osr_collected_m,actual_expenditure_m,recurrent_expenditure_m,development_expenditure_m,overall_absorption_pct,recurrent_absorption_pct,development_absorption_pct,audit_opinion,pending_bills_m,compliance_score,notes,source)
+           VALUES ($1,$2,'county',$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17)
+           ON CONFLICT (county_code, fiscal_year) DO NOTHING`
+        : "INSERT OR REPLACE INTO finance_snapshots (county_code,fiscal_year,level,approved_budget_m,equitable_share_m,osr_target_m,osr_collected_m,actual_expenditure_m,recurrent_expenditure_m,development_expenditure_m,overall_absorption_pct,recurrent_absorption_pct,development_absorption_pct,audit_opinion,pending_bills_m,compliance_score,notes,source) VALUES ($1,$2,'county',$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17)";
+    await driver.execute(sql, [
+      codeByName.get(r.countyName) ?? null, r.fiscalYear, r.approvedBudget, r.equitableShare, r.osrTarget,
+      r.ownSourceRevenue ?? null, r.actualExpenditure ?? null, r.recurrentExpenditure ?? null, r.developmentExpenditure ?? null,
+      r.overallAbsorption ?? null, r.recurrentAbsorption ?? null, r.developmentAbsorption ?? null,
+      r.auditOpinion, r.pendingBills ?? null, r.complianceScore ?? null, r.notes ?? null, r.source,
+    ]);
+  }
+
+  for (const n of fin.national) {
+    const sql =
+      dialect === "postgres"
+        ? `INSERT INTO national_finance (fiscal_year,approved_budget_m,actual_expenditure_m,recurrent_expenditure_m,development_expenditure_m,overall_absorption_pct,recurrent_absorption_pct,development_absorption_pct,pending_bills_m,total_debt_m,audit_opinion,notes,source)
+           VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13) ON CONFLICT (fiscal_year) DO NOTHING`
+        : "INSERT OR REPLACE INTO national_finance (fiscal_year,approved_budget_m,actual_expenditure_m,recurrent_expenditure_m,development_expenditure_m,overall_absorption_pct,recurrent_absorption_pct,development_absorption_pct,pending_bills_m,total_debt_m,audit_opinion,notes,source) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13)";
+    await driver.execute(sql, [
+      n.fiscalYear, n.approvedBudget, n.actualExpenditure, n.recurrentExpenditure, n.developmentExpenditure,
+      n.overallAbsorption, n.recurrentAbsorption, n.developmentAbsorption, n.pendingBills, n.totalDebt,
+      n.auditOpinion, n.notes ?? null, n.source,
+    ]);
+  }
+
+  for (const d of fin.devolution ?? []) {
+    const sql =
+      dialect === "postgres"
+        ? `INSERT INTO devolution_history (fiscal_year,equitable_share_b,county_budget_b,expenditure_b,overall_absorption_pct,development_absorption_pct,osr_collected_b,osr_target_b,audit_unmodified,audit_qualified,audit_adverse,audit_disclaimer,source)
+           VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13) ON CONFLICT (fiscal_year) DO NOTHING`
+        : "INSERT OR REPLACE INTO devolution_history VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13)";
+    await driver.execute(sql, [
+      d.fiscalYear, d.equitableShareB, d.countyBudgetB, d.expenditureB, d.overallAbsorptionPct,
+      d.developmentAbsorptionPct, d.osrCollectedB, d.osrTargetB, d.auditUnmodified, d.auditQualified,
+      d.auditAdverse, d.auditDisclaimer, d.source,
+    ]);
+  }
+
+  const domainBuilders: Record<string, (d: Record<string, unknown>, c: number | null) => { cols: string[]; vals: SqlParam[] }> = {
+    domain_health: (d, c) => ({
+      cols: ["county_code", "referral_hospital", "total_facilities", "hospital_beds", "health_workers", "under5_mortality", "source", "updated_at"],
+      vals: [c, d.referralHospital as string ?? null, d.totalFacilities as number ?? null, d.hospitalBeds as number ?? null, d.healthWorkers as number ?? null, d.under5Mortality as number ?? null, "KHIS/MoH", now],
+    }),
+    domain_education: (d, c) => ({
+      cols: ["county_code", "primary_schools", "secondary_schools", "enrolment_primary", "enrolment_secondary", "literacy_rate_pct", "kcse_mean_grade", "source", "updated_at"],
+      vals: [c, d.primarySchools as number ?? null, d.secondarySchools as number ?? null, d.enrolmentPrimary as number ?? null, d.enrolmentSecondary as number ?? null, d.literacyRatePct as number ?? null, d.kcseMeanGrade as string ?? null, "KNBS/KNEC", now],
+    }),
+    domain_agriculture: (d, c) => ({
+      cols: ["county_code", "main_crops", "livestock_head", "agriculture_gva_share_pct", "source", "updated_at"],
+      vals: [c, d.mainCrops as string ?? null, d.livestockHead as number ?? null, d.agricultureGvaSharePct as number ?? null, "KNBS Economic Survey", now],
+    }),
+    domain_infrastructure: (d, c) => ({
+      cols: ["county_code", "paved_road_km", "electrification_pct", "water_coverage_pct", "source", "updated_at"],
+      vals: [c, d.pavedRoadKm as number ?? null, d.electrificationPct as number ?? null, d.waterCoveragePct as number ?? null, "KeRRA/KPLC/CIDP", now],
+    }),
+    domain_projects: (d, c) => ({
+      cols: ["county_code", "active_projects", "stalled_projects", "development_absorption_pct", "source", "updated_at"],
+      vals: [c, d.activeProjects as number ?? null, d.stalledProjects as number ?? null, d.developmentAbsorptionPct as number ?? null, "CoB CG-BIRR", now],
+    }),
+    domain_procurement: (d, c) => ({
+      cols: ["county_code", "tenders_awarded", "tender_value_kshs_m", "single_sourced_pct", "source", "updated_at"],
+      vals: [c, d.tendersAwarded as number ?? null, d.tenderValueKshsM as number ?? null, d.singleSourcedPct as number ?? null, "PPRA", now],
+    }),
+    domain_environment: (d, c) => ({
+      cols: ["county_code", "forest_cover_pct", "protected_area_sq_km", "source", "updated_at"],
+      vals: [c, d.forestCoverPct as number ?? null, d.protectedAreaSqKm as number ?? null, "KNBS/NEMA", now],
+    }),
+  };
+
+  for (const [table, rel] of Object.entries(domainFiles)) {
+    if (!existsSync(join(dataDir, "data", rel))) continue;
+    const file = load(rel);
+    for (const [countyName, d] of Object.entries(file.counties as Record<string, Record<string, unknown>>)) {
+      const builder = domainBuilders[table];
+      const { cols, vals } = builder(d, codeByName.get(countyName) ?? null);
+      const placeholders = cols.map((_, i) => `$${i + 1}`).join(",");
+      const sql =
+        dialect === "postgres"
+          ? `INSERT INTO ${table} (${cols.join(",")}) VALUES (${placeholders}) ON CONFLICT (county_code) DO NOTHING`
+          : `INSERT OR REPLACE INTO ${table} (${cols.join(",")}) VALUES (${placeholders})`;
+      await driver.execute(sql, vals);
+    }
+  }
+}

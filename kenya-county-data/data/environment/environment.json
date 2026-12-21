@@ -1,0 +1,574 @@
+{
+  "_meta": {
+    "generatedAt": "2026-11-06T23:06:35.269Z",
+    "source": "KNBS 2019 Census; NEMA; county environment reports",
+    "url": "https://www.nema.go.ke/",
+    "note": "Land area and density are published; forest cover, waste and pollution metrics pending — null, not estimated."
+  },
+  "counties": {
+    "Mombasa": {
+      "countyCode": 1,
+      "landAreaSqKm": 212.5,
+      "densityPerSqKm": 5686,
+      "forestCoverPct": null,
+      "protectedAreaSqKm": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "forestCoverPct",
+        "protectedAreaSqKm"
+      ]
+    },
+    "Kwale": {
+      "countyCode": 2,
+      "landAreaSqKm": 8247,
+      "densityPerSqKm": 105,
+      "forestCoverPct": null,
+      "protectedAreaSqKm": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "forestCoverPct",
+        "protectedAreaSqKm"
+      ]
+    },
+    "Kilifi": {
+      "countyCode": 3,
+      "landAreaSqKm": 12245,
+      "densityPerSqKm": 119,
+      "forestCoverPct": null,
+      "protectedAreaSqKm": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "forestCoverPct",
+        "protectedAreaSqKm"
+      ]
+    },
+    "Tana River": {
+      "countyCode": 4,
+      "landAreaSqKm": 38437,
+      "densityPerSqKm": 8,
+      "forestCoverPct": null,
+      "protectedAreaSqKm": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "forestCoverPct",
+        "protectedAreaSqKm"
+      ]
+    },
+    "Lamu": {
+      "countyCode": 5,
+      "landAreaSqKm": 6167,
+      "densityPerSqKm": 23,
+      "forestCoverPct": null,
+      "protectedAreaSqKm": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "forestCoverPct",
+        "protectedAreaSqKm"
+      ]
+    },
+    "Taita Taveta": {
+      "countyCode": 6,
+      "landAreaSqKm": 17084,
+      "densityPerSqKm": 20,
+      "forestCoverPct": null,
+      "protectedAreaSqKm": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "forestCoverPct",
+        "protectedAreaSqKm"
+      ]
+    },
+    "Garissa": {
+      "countyCode": 7,
+      "landAreaSqKm": 44164,
+      "densityPerSqKm": 19,
+      "forestCoverPct": null,
+      "protectedAreaSqKm": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "forestCoverPct",
+        "protectedAreaSqKm"
+      ]
+    },
+    "Wajir": {
+      "countyCode": 8,
+      "landAreaSqKm": 56503,
+      "densityPerSqKm": 14,
+      "forestCoverPct": null,
+      "protectedAreaSqKm": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "forestCoverPct",
+        "protectedAreaSqKm"
+      ]
+    },
+    "Mandera": {
+      "countyCode": 9,
+      "landAreaSqKm": 25797,
+      "densityPerSqKm": 34,
+      "forestCoverPct": null,
+      "protectedAreaSqKm": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "forestCoverPct",
+        "protectedAreaSqKm"
+      ]
+    },
+    "Marsabit": {
+      "countyCode": 10,
+      "landAreaSqKm": 65925,
+      "densityPerSqKm": 7,
+      "forestCoverPct": null,
+      "protectedAreaSqKm": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "forestCoverPct",
+        "protectedAreaSqKm"
+      ]
+    },
+    "Isiolo": {
+      "countyCode": 11,
+      "landAreaSqKm": 25336,
+      "densityPerSqKm": 11,
+      "forestCoverPct": null,
+      "protectedAreaSqKm": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "forestCoverPct",
+        "protectedAreaSqKm"
+      ]
+    },
+    "Meru": {
+      "countyCode": 12,
+      "landAreaSqKm": 6936,
+      "densityPerSqKm": 223,
+      "forestCoverPct": null,
+      "protectedAreaSqKm": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "forestCoverPct",
+        "protectedAreaSqKm"
+      ]
+    },
+    "Tharaka Nithi": {
+      "countyCode": 13,
+      "landAreaSqKm": 2570,
+      "densityPerSqKm": 153,
+      "forestCoverPct": null,
+      "protectedAreaSqKm": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "forestCoverPct",
+        "protectedAreaSqKm"
+      ]
+    },
+    "Embu": {
+      "countyCode": 14,
+      "landAreaSqKm": 2555,
+      "densityPerSqKm": 238,
+      "forestCoverPct": null,
+      "protectedAreaSqKm": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "forestCoverPct",
+        "protectedAreaSqKm"
+      ]
+    },
+    "Kitui": {
+      "countyCode": 15,
+      "landAreaSqKm": 30562,
+      "densityPerSqKm": 37,
+      "forestCoverPct": null,
+      "protectedAreaSqKm": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "forestCoverPct",
+        "protectedAreaSqKm"
+      ]
+    },
+    "Machakos": {
+      "countyCode": 16,
+      "landAreaSqKm": 5953,
+      "densityPerSqKm": 239,
+      "forestCoverPct": null,
+      "protectedAreaSqKm": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "forestCoverPct",
+        "protectedAreaSqKm"
+      ]
+    },
+    "Makueni": {
+      "countyCode": 17,
+      "landAreaSqKm": 7788,
+      "densityPerSqKm": 114,
+      "forestCoverPct": null,
+      "protectedAreaSqKm": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "forestCoverPct",
+        "protectedAreaSqKm"
+      ]
+    },
+    "Nyandarua": {
+      "countyCode": 18,
+      "landAreaSqKm": 3286,
+      "densityPerSqKm": 182,
+      "forestCoverPct": null,
+      "protectedAreaSqKm": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "forestCoverPct",
+        "protectedAreaSqKm"
+      ]
+    },
+    "Nyeri": {
+      "countyCode": 19,
+      "landAreaSqKm": 3337,
+      "densityPerSqKm": 227,
+      "forestCoverPct": null,
+      "protectedAreaSqKm": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "forestCoverPct",
+        "protectedAreaSqKm"
+      ]
+    },
+    "Kirinyaga": {
+      "countyCode": 20,
+      "landAreaSqKm": 1205,
+      "densityPerSqKm": 507,
+      "forestCoverPct": null,
+      "protectedAreaSqKm": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "forestCoverPct",
+        "protectedAreaSqKm"
+      ]
+    },
+    "Murang'a": {
+      "countyCode": 21,
+      "landAreaSqKm": 2558,
+      "densityPerSqKm": 375,
+      "forestCoverPct": null,
+      "protectedAreaSqKm": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "forestCoverPct",
+        "protectedAreaSqKm"
+      ]
+    },
+    "Kiambu": {
+      "countyCode": 22,
+      "landAreaSqKm": 2448,
+      "densityPerSqKm": 988,
+      "forestCoverPct": null,
+      "protectedAreaSqKm": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "forestCoverPct",
+        "protectedAreaSqKm"
+      ]
+    },
+    "Turkana": {
+      "countyCode": 23,
+      "landAreaSqKm": 71597,
+      "densityPerSqKm": 13,
+      "forestCoverPct": null,
+      "protectedAreaSqKm": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "forestCoverPct",
+        "protectedAreaSqKm"
+      ]
+    },
+    "West Pokot": {
+      "countyCode": 24,
+      "landAreaSqKm": 9163,
+      "densityPerSqKm": 68,
+      "forestCoverPct": null,
+      "protectedAreaSqKm": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "forestCoverPct",
+        "protectedAreaSqKm"
+      ]
+    },
+    "Samburu": {
+      "countyCode": 25,
+      "landAreaSqKm": 21000,
+      "densityPerSqKm": 15,
+      "forestCoverPct": null,
+      "protectedAreaSqKm": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "forestCoverPct",
+        "protectedAreaSqKm"
+      ]
+    },
+    "Trans-Nzoia": {
+      "countyCode": 26,
+      "landAreaSqKm": 2475,
+      "densityPerSqKm": 400,
+      "forestCoverPct": null,
+      "protectedAreaSqKm": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "forestCoverPct",
+        "protectedAreaSqKm"
+      ]
+    },
+    "Uasin Gishu": {
+      "countyCode": 27,
+      "landAreaSqKm": 3328,
+      "densityPerSqKm": 350,
+      "forestCoverPct": null,
+      "protectedAreaSqKm": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "forestCoverPct",
+        "protectedAreaSqKm"
+      ]
+    },
+    "Elgeyo-Marakwet": {
+      "countyCode": 28,
+      "landAreaSqKm": 3020,
+      "densityPerSqKm": 150,
+      "forestCoverPct": null,
+      "protectedAreaSqKm": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "forestCoverPct",
+        "protectedAreaSqKm"
+      ]
+    },
+    "Nandi": {
+      "countyCode": 29,
+      "landAreaSqKm": 2884,
+      "densityPerSqKm": 299,
+      "forestCoverPct": null,
+      "protectedAreaSqKm": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "forestCoverPct",
+        "protectedAreaSqKm"
+      ]
+    },
+    "Baringo": {
+      "countyCode": 30,
+      "landAreaSqKm": 11075,
+      "densityPerSqKm": 60,
+      "forestCoverPct": null,
+      "protectedAreaSqKm": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "forestCoverPct",
+        "protectedAreaSqKm"
+      ]
+    },
+    "Laikipia": {
+      "countyCode": 31,
+      "landAreaSqKm": 9462,
+      "densityPerSqKm": 55,
+      "forestCoverPct": null,
+      "protectedAreaSqKm": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "forestCoverPct",
+        "protectedAreaSqKm"
+      ]
+    },
+    "Nakuru": {
+      "countyCode": 32,
+      "landAreaSqKm": 7232,
+      "densityPerSqKm": 299,
+      "forestCoverPct": null,
+      "protectedAreaSqKm": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "forestCoverPct",
+        "protectedAreaSqKm"
+      ]
+    },
+    "Narok": {
+      "countyCode": 33,
+      "landAreaSqKm": 17944,
+      "densityPerSqKm": 59,
+      "forestCoverPct": null,
+      "protectedAreaSqKm": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "forestCoverPct",
+        "protectedAreaSqKm"
+      ]
+    },
+    "Kajiado": {
+      "countyCode": 34,
+      "landAreaSqKm": 21901,
+      "densityPerSqKm": 51,
+      "forestCoverPct": null,
+      "protectedAreaSqKm": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "forestCoverPct",
+        "protectedAreaSqKm"
+      ]
+    },
+    "Kericho": {
+      "countyCode": 35,
+      "landAreaSqKm": 2534,
+      "densityPerSqKm": 356,
+      "forestCoverPct": null,
+      "protectedAreaSqKm": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "forestCoverPct",
+        "protectedAreaSqKm"
+      ]
+    },
+    "Bomet": {
+      "countyCode": 36,
+      "landAreaSqKm": 1597,
+      "densityPerSqKm": 548,
+      "forestCoverPct": null,
+      "protectedAreaSqKm": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "forestCoverPct",
+        "protectedAreaSqKm"
+      ]
+    },
+    "Kakamega": {
+      "countyCode": 37,
+      "landAreaSqKm": 3051,
+      "densityPerSqKm": 612,
+      "forestCoverPct": null,
+      "protectedAreaSqKm": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "forestCoverPct",
+        "protectedAreaSqKm"
+      ]
+    },
+    "Vihiga": {
+      "countyCode": 38,
+      "landAreaSqKm": 531,
+      "densityPerSqKm": 1112,
+      "forestCoverPct": null,
+      "protectedAreaSqKm": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "forestCoverPct",
+        "protectedAreaSqKm"
+      ]
+    },
+    "Bungoma": {
+      "countyCode": 39,
+      "landAreaSqKm": 3059,
+      "densityPerSqKm": 546,
+      "forestCoverPct": null,
+      "protectedAreaSqKm": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "forestCoverPct",
+        "protectedAreaSqKm"
+      ]
+    },
+    "Busia": {
+      "countyCode": 40,
+      "landAreaSqKm": 1628,
+      "densityPerSqKm": 549,
+      "forestCoverPct": null,
+      "protectedAreaSqKm": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "forestCoverPct",
+        "protectedAreaSqKm"
+      ]
+    },
+    "Siaya": {
+      "countyCode": 41,
+      "landAreaSqKm": 2530,
+      "densityPerSqKm": 393,
+      "forestCoverPct": null,
+      "protectedAreaSqKm": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "forestCoverPct",
+        "protectedAreaSqKm"
+      ]
+    },
+    "Kisumu": {
+      "countyCode": 42,
+      "landAreaSqKm": 2086,
+      "densityPerSqKm": 554,
+      "forestCoverPct": null,
+      "protectedAreaSqKm": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "forestCoverPct",
+        "protectedAreaSqKm"
+      ]
+    },
+    "Homa Bay": {
+      "countyCode": 43,
+      "landAreaSqKm": 3154,
+      "densityPerSqKm": 359,
+      "forestCoverPct": null,
+      "protectedAreaSqKm": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "forestCoverPct",
+        "protectedAreaSqKm"
+      ]
+    },
+    "Migori": {
+      "countyCode": 44,
+      "landAreaSqKm": 2597,
+      "densityPerSqKm": 403,
+      "forestCoverPct": null,
+      "protectedAreaSqKm": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "forestCoverPct",
+        "protectedAreaSqKm"
+      ]
+    },
+    "Kisii": {
+      "countyCode": 45,
+      "landAreaSqKm": 1318,
+      "densityPerSqKm": 961,
+      "forestCoverPct": null,
+      "protectedAreaSqKm": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "forestCoverPct",
+        "protectedAreaSqKm"
+      ]
+    },
+    "Nyamira": {
+      "countyCode": 46,
+      "landAreaSqKm": 912,
+      "densityPerSqKm": 664,
+      "forestCoverPct": null,
+      "protectedAreaSqKm": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "forestCoverPct",
+        "protectedAreaSqKm"
+      ]
+    },
+    "Nairobi City": {
+      "countyCode": 47,
+      "landAreaSqKm": 703,
+      "densityPerSqKm": 6255,
+      "forestCoverPct": null,
+      "protectedAreaSqKm": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "forestCoverPct",
+        "protectedAreaSqKm"
+      ]
+    }
+  }
+}

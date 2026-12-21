@@ -1,0 +1,480 @@
+{
+  "_meta": {
+    "generatedAt": "2026-11-06T23:06:35.269Z",
+    "source": "KNBS 2019 Census (school attendance); KNEC; Ministry of Education",
+    "url": "https://www.knbs.or.ke/",
+    "note": "School counts, enrolment and KCPE/KCSE performance pending ingestion — null, not estimated."
+  },
+  "counties": {
+    "Mombasa": {
+      "countyCode": 1,
+      "primarySchools": null,
+      "secondarySchools": null,
+      "enrolmentPrimary": null,
+      "enrolmentSecondary": null,
+      "literacyRatePct": null,
+      "kcseMeanGrade": null,
+      "dataAvailable": false
+    },
+    "Kwale": {
+      "countyCode": 2,
+      "primarySchools": null,
+      "secondarySchools": null,
+      "enrolmentPrimary": null,
+      "enrolmentSecondary": null,
+      "literacyRatePct": null,
+      "kcseMeanGrade": null,
+      "dataAvailable": false
+    },
+    "Kilifi": {
+      "countyCode": 3,
+      "primarySchools": null,
+      "secondarySchools": null,
+      "enrolmentPrimary": null,
+      "enrolmentSecondary": null,
+      "literacyRatePct": null,
+      "kcseMeanGrade": null,
+      "dataAvailable": false
+    },
+    "Tana River": {
+      "countyCode": 4,
+      "primarySchools": null,
+      "secondarySchools": null,
+      "enrolmentPrimary": null,
+      "enrolmentSecondary": null,
+      "literacyRatePct": null,
+      "kcseMeanGrade": null,
+      "dataAvailable": false
+    },
+    "Lamu": {
+      "countyCode": 5,
+      "primarySchools": null,
+      "secondarySchools": null,
+      "enrolmentPrimary": null,
+      "enrolmentSecondary": null,
+      "literacyRatePct": null,
+      "kcseMeanGrade": null,
+      "dataAvailable": false
+    },
+    "Taita Taveta": {
+      "countyCode": 6,
+      "primarySchools": null,
+      "secondarySchools": null,
+      "enrolmentPrimary": null,
+      "enrolmentSecondary": null,
+      "literacyRatePct": null,
+      "kcseMeanGrade": null,
+      "dataAvailable": false
+    },
+    "Garissa": {
+      "countyCode": 7,
+      "primarySchools": null,
+      "secondarySchools": null,
+      "enrolmentPrimary": null,
+      "enrolmentSecondary": null,
+      "literacyRatePct": null,
+      "kcseMeanGrade": null,
+      "dataAvailable": false
+    },
+    "Wajir": {
+      "countyCode": 8,
+      "primarySchools": null,
+      "secondarySchools": null,
+      "enrolmentPrimary": null,
+      "enrolmentSecondary": null,
+      "literacyRatePct": null,
+      "kcseMeanGrade": null,
+      "dataAvailable": false
+    },
+    "Mandera": {
+      "countyCode": 9,
+      "primarySchools": null,
+      "secondarySchools": null,
+      "enrolmentPrimary": null,
+      "enrolmentSecondary": null,
+      "literacyRatePct": null,
+      "kcseMeanGrade": null,
+      "dataAvailable": false
+    },
+    "Marsabit": {
+      "countyCode": 10,
+      "primarySchools": null,
+      "secondarySchools": null,
+      "enrolmentPrimary": null,
+      "enrolmentSecondary": null,
+      "literacyRatePct": null,
+      "kcseMeanGrade": null,
+      "dataAvailable": false
+    },
+    "Isiolo": {
+      "countyCode": 11,
+      "primarySchools": null,
+      "secondarySchools": null,
+      "enrolmentPrimary": null,
+      "enrolmentSecondary": null,
+      "literacyRatePct": null,
+      "kcseMeanGrade": null,
+      "dataAvailable": false
+    },
+    "Meru": {
+      "countyCode": 12,
+      "primarySchools": null,
+      "secondarySchools": null,
+      "enrolmentPrimary": null,
+      "enrolmentSecondary": null,
+      "literacyRatePct": null,
+      "kcseMeanGrade": null,
+      "dataAvailable": false
+    },
+    "Tharaka Nithi": {
+      "countyCode": 13,
+      "primarySchools": null,
+      "secondarySchools": null,
+      "enrolmentPrimary": null,
+      "enrolmentSecondary": null,
+      "literacyRatePct": null,
+      "kcseMeanGrade": null,
+      "dataAvailable": false
+    },
+    "Embu": {
+      "countyCode": 14,
+      "primarySchools": null,
+      "secondarySchools": null,
+      "enrolmentPrimary": null,
+      "enrolmentSecondary": null,
+      "literacyRatePct": null,
+      "kcseMeanGrade": null,
+      "dataAvailable": false
+    },
+    "Kitui": {
+      "countyCode": 15,
+      "primarySchools": null,
+      "secondarySchools": null,
+      "enrolmentPrimary": null,
+      "enrolmentSecondary": null,
+      "literacyRatePct": null,
+      "kcseMeanGrade": null,
+      "dataAvailable": false
+    },
+    "Machakos": {
+      "countyCode": 16,
+      "primarySchools": null,
+      "secondarySchools": null,
+      "enrolmentPrimary": null,
+      "enrolmentSecondary": null,
+      "literacyRatePct": null,
+      "kcseMeanGrade": null,
+      "dataAvailable": false
+    },
+    "Makueni": {
+      "countyCode": 17,
+      "primarySchools": null,
+      "secondarySchools": null,
+      "enrolmentPrimary": null,
+      "enrolmentSecondary": null,
+      "literacyRatePct": null,
+      "kcseMeanGrade": null,
+      "dataAvailable": false
+    },
+    "Nyandarua": {
+      "countyCode": 18,
+      "primarySchools": null,
+      "secondarySchools": null,
+      "enrolmentPrimary": null,
+      "enrolmentSecondary": null,
+      "literacyRatePct": null,
+      "kcseMeanGrade": null,
+      "dataAvailable": false
+    },
+    "Nyeri": {
+      "countyCode": 19,
+      "primarySchools": null,
+      "secondarySchools": null,
+      "enrolmentPrimary": null,
+      "enrolmentSecondary": null,
+      "literacyRatePct": null,
+      "kcseMeanGrade": null,
+      "dataAvailable": false
+    },
+    "Kirinyaga": {
+      "countyCode": 20,
+      "primarySchools": null,
+      "secondarySchools": null,
+      "enrolmentPrimary": null,
+      "enrolmentSecondary": null,
+      "literacyRatePct": null,
+      "kcseMeanGrade": null,
+      "dataAvailable": false
+    },
+    "Murang'a": {
+      "countyCode": 21,
+      "primarySchools": null,
+      "secondarySchools": null,
+      "enrolmentPrimary": null,
+      "enrolmentSecondary": null,
+      "literacyRatePct": null,
+      "kcseMeanGrade": null,
+      "dataAvailable": false
+    },
+    "Kiambu": {
+      "countyCode": 22,
+      "primarySchools": null,
+      "secondarySchools": null,
+      "enrolmentPrimary": null,
+      "enrolmentSecondary": null,
+      "literacyRatePct": null,
+      "kcseMeanGrade": null,
+      "dataAvailable": false
+    },
+    "Turkana": {
+      "countyCode": 23,
+      "primarySchools": null,
+      "secondarySchools": null,
+      "enrolmentPrimary": null,
+      "enrolmentSecondary": null,
+      "literacyRatePct": null,
+      "kcseMeanGrade": null,
+      "dataAvailable": false
+    },
+    "West Pokot": {
+      "countyCode": 24,
+      "primarySchools": null,
+      "secondarySchools": null,
+      "enrolmentPrimary": null,
+      "enrolmentSecondary": null,
+      "literacyRatePct": null,
+      "kcseMeanGrade": null,
+      "dataAvailable": false
+    },
+    "Samburu": {
+      "countyCode": 25,
+      "primarySchools": null,
+      "secondarySchools": null,
+      "enrolmentPrimary": null,
+      "enrolmentSecondary": null,
+      "literacyRatePct": null,
+      "kcseMeanGrade": null,
+      "dataAvailable": false
+    },
+    "Trans-Nzoia": {
+      "countyCode": 26,
+      "primarySchools": null,
+      "secondarySchools": null,
+      "enrolmentPrimary": null,
+      "enrolmentSecondary": null,
+      "literacyRatePct": null,
+      "kcseMeanGrade": null,
+      "dataAvailable": false
+    },
+    "Uasin Gishu": {
+      "countyCode": 27,
+      "primarySchools": null,
+      "secondarySchools": null,
+      "enrolmentPrimary": null,
+      "enrolmentSecondary": null,
+      "literacyRatePct": null,
+      "kcseMeanGrade": null,
+      "dataAvailable": false
+    },
+    "Elgeyo-Marakwet": {
+      "countyCode": 28,
+      "primarySchools": null,
+      "secondarySchools": null,
+      "enrolmentPrimary": null,
+      "enrolmentSecondary": null,
+      "literacyRatePct": null,
+      "kcseMeanGrade": null,
+      "dataAvailable": false
+    },
+    "Nandi": {
+      "countyCode": 29,
+      "primarySchools": null,
+      "secondarySchools": null,
+      "enrolmentPrimary": null,
+      "enrolmentSecondary": null,
+      "literacyRatePct": null,
+      "kcseMeanGrade": null,
+      "dataAvailable": false
+    },
+    "Baringo": {
+      "countyCode": 30,
+      "primarySchools": null,
+      "secondarySchools": null,
+      "enrolmentPrimary": null,
+      "enrolmentSecondary": null,
+      "literacyRatePct": null,
+      "kcseMeanGrade": null,
+      "dataAvailable": false
+    },
+    "Laikipia": {
+      "countyCode": 31,
+      "primarySchools": null,
+      "secondarySchools": null,
+      "enrolmentPrimary": null,
+      "enrolmentSecondary": null,
+      "literacyRatePct": null,
+      "kcseMeanGrade": null,
+      "dataAvailable": false
+    },
+    "Nakuru": {
+      "countyCode": 32,
+      "primarySchools": null,
+      "secondarySchools": null,
+      "enrolmentPrimary": null,
+      "enrolmentSecondary": null,
+      "literacyRatePct": null,
+      "kcseMeanGrade": null,
+      "dataAvailable": false
+    },
+    "Narok": {
+      "countyCode": 33,
+      "primarySchools": null,
+      "secondarySchools": null,
+      "enrolmentPrimary": null,
+      "enrolmentSecondary": null,
+      "literacyRatePct": null,
+      "kcseMeanGrade": null,
+      "dataAvailable": false
+    },
+    "Kajiado": {
+      "countyCode": 34,
+      "primarySchools": null,
+      "secondarySchools": null,
+      "enrolmentPrimary": null,
+      "enrolmentSecondary": null,
+      "literacyRatePct": null,
+      "kcseMeanGrade": null,
+      "dataAvailable": false
+    },
+    "Kericho": {
+      "countyCode": 35,
+      "primarySchools": null,
+      "secondarySchools": null,
+      "enrolmentPrimary": null,
+      "enrolmentSecondary": null,
+      "literacyRatePct": null,
+      "kcseMeanGrade": null,
+      "dataAvailable": false
+    },
+    "Bomet": {
+      "countyCode": 36,
+      "primarySchools": null,
+      "secondarySchools": null,
+      "enrolmentPrimary": null,
+      "enrolmentSecondary": null,
+      "literacyRatePct": null,
+      "kcseMeanGrade": null,
+      "dataAvailable": false
+    },
+    "Kakamega": {
+      "countyCode": 37,
+      "primarySchools": null,
+      "secondarySchools": null,
+      "enrolmentPrimary": null,
+      "enrolmentSecondary": null,
+      "literacyRatePct": null,
+      "kcseMeanGrade": null,
+      "dataAvailable": false
+    },
+    "Vihiga": {
+      "countyCode": 38,
+      "primarySchools": null,
+      "secondarySchools": null,
+      "enrolmentPrimary": null,
+      "enrolmentSecondary": null,
+      "literacyRatePct": null,
+      "kcseMeanGrade": null,
+      "dataAvailable": false
+    },
+    "Bungoma": {
+      "countyCode": 39,
+      "primarySchools": null,
+      "secondarySchools": null,
+      "enrolmentPrimary": null,
+      "enrolmentSecondary": null,
+      "literacyRatePct": null,
+      "kcseMeanGrade": null,
+      "dataAvailable": false
+    },
+    "Busia": {
+      "countyCode": 40,
+      "primarySchools": null,
+      "secondarySchools": null,
+      "enrolmentPrimary": null,
+      "enrolmentSecondary": null,
+      "literacyRatePct": null,
+      "kcseMeanGrade": null,
+      "dataAvailable": false
+    },
+    "Siaya": {
+      "countyCode": 41,
+      "primarySchools": null,
+      "secondarySchools": null,
+      "enrolmentPrimary": null,
+      "enrolmentSecondary": null,
+      "literacyRatePct": null,
+      "kcseMeanGrade": null,
+      "dataAvailable": false
+    },
+    "Kisumu": {
+      "countyCode": 42,
+      "primarySchools": null,
+      "secondarySchools": null,
+      "enrolmentPrimary": null,
+      "enrolmentSecondary": null,
+      "literacyRatePct": null,
+      "kcseMeanGrade": null,
+      "dataAvailable": false
+    },
+    "Homa Bay": {
+      "countyCode": 43,
+      "primarySchools": null,
+      "secondarySchools": null,
+      "enrolmentPrimary": null,
+      "enrolmentSecondary": null,
+      "literacyRatePct": null,
+      "kcseMeanGrade": null,
+      "dataAvailable": false
+    },
+    "Migori": {
+      "countyCode": 44,
+      "primarySchools": null,
+      "secondarySchools": null,
+      "enrolmentPrimary": null,
+      "enrolmentSecondary": null,
+      "literacyRatePct": null,
+      "kcseMeanGrade": null,
+      "dataAvailable": false
+    },
+    "Kisii": {
+      "countyCode": 45,
+      "primarySchools": null,
+      "secondarySchools": null,
+      "enrolmentPrimary": null,
+      "enrolmentSecondary": null,
+      "literacyRatePct": null,
+      "kcseMeanGrade": null,
+      "dataAvailable": false
+    },
+    "Nyamira": {
+      "countyCode": 46,
+      "primarySchools": null,
+      "secondarySchools": null,
+      "enrolmentPrimary": null,
+      "enrolmentSecondary": null,
+      "literacyRatePct": null,
+      "kcseMeanGrade": null,
+      "dataAvailable": false
+    },
+    "Nairobi City": {
+      "countyCode": 47,
+      "primarySchools": null,
+      "secondarySchools": null,
+      "enrolmentPrimary": null,
+      "enrolmentSecondary": null,
+      "literacyRatePct": null,
+      "kcseMeanGrade": null,
+      "dataAvailable": false
+    }
+  }
+}
