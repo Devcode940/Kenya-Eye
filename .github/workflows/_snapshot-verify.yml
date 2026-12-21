@@ -1,0 +1,16 @@
+name: snapshot-verify
+on:
+  workflow_dispatch:
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch upstream artifact and diff
+        run: |
+          curl -fsSL "https://data.opensanctions.org/datasets/latest/ke_senate/entities.ftm.json" -o /tmp/upstream.json
+          echo "upstream sha1: $(sha1sum /tmp/upstream.json | cut -d' ' -f1) size: $(wc -c < /tmp/upstream.json)"
+          echo "local    sha1: $(sha1sum kenya-county-data/ingestion/opensanctions/entities.ftm.json | cut -d' ' -f1) size: $(wc -c < kenya-county-data/ingestion/opensanctions/entities.ftm.json)"
+          diff /tmp/upstream.json kenya-county-data/ingestion/opensanctions/entities.ftm.json > /tmp/snapshot.diff || true
+          echo "diff lines: $(wc -l < /tmp/snapshot.diff)"
+          head -c 15000 /tmp/snapshot.diff
