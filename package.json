@@ -9,7 +9,8 @@
     "build": "vite build",
     "build:api": "npm --prefix server run build",
     "preview": "vite preview",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "data:senate": "node scripts/fetch-senate.mjs"
   },
   "dependencies": {
     "clsx": "2.1.1",

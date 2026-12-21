@@ -1,5 +1,14 @@
-// Senate of Kenya — 13th Parliament (2022–2027), Thirteenth Parliament, Fifth Session.
-// Sources: parliament.go.ke/the-senate (+ /senators), IEBC Kenya Gazette nomination lists (Sep 2022).
+// Senate of Kenya — 13th Parliament (2022–2027).
+//
+// The roster is NOT hand-maintained: it is generated at build time from the
+// OpenSanctions `ke_senate` dataset (scraped from parliament.go.ke/the-senate/senators)
+// by scripts/fetch-senate.mjs → src/data/senate-roster.ts. Run `npm run data:senate`
+// to refresh. Leadership roles and curated source pointers live here.
+
+import type { SenateRosterMeta, SenateRosterRow } from "./senate-roster";
+
+export { SENATE_ROSTER, SENATE_ROSTER_META } from "./senate-roster";
+export type { SenateRosterMeta, SenateRosterRow };
 
 export interface SenateLeader {
   role: string;
@@ -17,43 +26,19 @@ export const SENATE_LEADERSHIP: SenateLeader[] = [
   { role: "Clerk of the Senate", name: "Mr. Jeremiah M. Nyegenye, CBS", party: "—" },
 ];
 
-// 20 nominated senators (IEBC gazette, Sep 2022): 16 women + 2 youth + 2 PWD = 67 total with 47 elected.
-export const SENATE_NOMINATED: { name: string; party: string; group: string }[] = [
-  { name: "Veronica Waheti Nduati", party: "UDA", group: "Women" },
-  { name: "Roselinda Soipan Tuya", party: "UDA", group: "Women" },
-  { name: "Miraj Abdillahi Abdulrahman", party: "UDA", group: "Women" },
-  { name: "Gloria Magoma Orwoba", party: "UDA", group: "Women" },
-  { name: "Joyce Chepkoech Korir", party: "UDA", group: "Women" },
-  { name: "Karen Nyamu", party: "UDA", group: "Women" },
-  { name: "Peris Pesi Tobiko", party: "UDA", group: "Women" },
-  { name: "Maureen Tabitha Mutinda", party: "UDA", group: "Women" },
-  { name: "Catherine Muyeka Mumma", party: "ODM", group: "Women" },
-  { name: "Beatrice Akinyi Ogolla", party: "ODM", group: "Women" },
-  { name: "Hamida Ali Kibwana", party: "ODM", group: "Women" },
-  { name: "Betty Batuli Montet", party: "ODM", group: "Women" },
-  { name: "Beth Kalunda Syengo", party: "ODM", group: "Women" },
-  { name: "Margaret Jepkoech Kamar", party: "Jubilee", group: "Women" },
-  { name: "Mariam Sheikh Omar", party: "UDM", group: "Women" },
-  { name: "Shakila Abdalla Mohamed", party: "Wiper", group: "Women" },
-  { name: "Hezena M. Lemaletian", party: "ODM", group: "Youth" },
-  { name: "Raphael Chimera Mwinzagu", party: "UDA", group: "Youth" },
-  { name: "Crystal Kagehi Asige", party: "ODM", group: "PWD" },
-  { name: "George Mungai Mbugua", party: "UDA", group: "PWD" },
-];
-
 // Where to get LIVE Senate information (verified 2026):
 export const SENATE_SOURCES = [
   {
     name: "Official Senate roster (parliament.go.ke)",
     url: "https://www.parliament.go.ke/the-senate/senators",
-    how: "HTML table of all 67 senators (name, county, party, elected/nominated) + per-member 'More Info' pages. Also a 'Download list of Senate delegations and political parties' file on the page.",
+    how: "HTML table of all 67 senators (name, county, party, elected/nominated) + per-member 'More Info' pages. This app ingests the same roster at build time from the OpenSanctions mirror below.",
     curl: "curl -sL 'https://www.parliament.go.ke/the-senate/senators' | grep -oP '(?<=<td>)[^<]+'",
   },
   {
     name: "Senate Hansard (official debates) — DSpace REST API",
     url: "https://hansardsn.parliament.go.ke/server/api/",
-    how: "DSpace 7 repository. List items: GET /server/api/core/items?size=50 — each debate PDF is a bitstream: GET /server/api/core/bitstreams/{uuid}/content. Also mirrored at parliament.go.ke/sites/default/files/YYYY-MM/.",
-    curl: "curl -s 'https://hansardsn.parliament.go.ke/server/api/core/items?size=20' | jq '. _embedded.items[].name'",
+    how: "DSpace 7 repository (~1,300 reports, 2013–2026). Searchable in-app via this API's GET /api/hansard proxy (server-side, no CORS): discover/search/objects with dsoType=ITEM, sorted by dc.date.issued.",
+    curl: "curl -s 'https://hansardsn.parliament.go.ke/server/api/discover/search/objects?dsoType=ITEM&size=10' | jq '._embedded.searchResult._embedded.objects[0]._embedded.indexableObject.name'",
   },
   {
     name: "Senate business: Bills, Order Papers, Motions",
@@ -68,10 +53,10 @@ export const SENATE_SOURCES = [
     curl: "See 'Historical data' → XLS/CSV on the page",
   },
   {
-    name: "OpenSanctions — ke_senate dataset (67 senators, monthly refresh)",
+    name: "OpenSanctions — ke_senate dataset (monthly refresh)",
     url: "https://www.opensanctions.org/datasets/ke_senate/",
-    how: "Scraped from parliament.go.ke HTML. Bulk downloads: targets.simple.csv, entities.ftm.json; free /search and /match API for non-commercial use.",
-    curl: "curl -s 'https://www.opensanctions.org/datasets/ke_senate/' → Bulk download → targets.simple.csv",
+    how: "The build-time source of the roster in this app: each sitting senator with name, county and political party. Refresh with `npm run data:senate` (verifies byte size and entity structure, then regenerates src/data/senate-roster.ts).",
+    curl: "npm run data:senate",
   },
   {
     name: "EveryPolitician (MySociety) — Popolo JSON per parliament",
@@ -98,3 +83,6 @@ export const SENATE_SOURCES = [
     curl: "Open https://kenyalaw.org/kenyalaw/legislation/",
   },
 ];
+
+/** Provenance of the generated roster (source version, hashes, counts). */
+export type { SenateRosterMeta as SenateRosterProvenance };

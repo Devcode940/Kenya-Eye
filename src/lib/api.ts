@@ -131,9 +131,32 @@ export interface AlertRow {
   created_at: string;
 }
 
+/** One Hansard report from the DSpace repository (via GET /api/hansard). */
+export interface HansardItem {
+  id: string | null;
+  title: string;
+  /** dc.date.issued (ISO date) when published by the repository. */
+  issued: string | null;
+  /** Human-facing URL on the Hansard repository. */
+  url: string | null;
+}
+
+export interface HansardSearchResponse {
+  query: string;
+  page: number;
+  size: number;
+  totalElements: number;
+  items: HansardItem[];
+  source: string;
+}
+
 export const api = {
   /** Public, non-PII aggregate counts for the UI. */
   publicStats: () => req<ApiPublicStats>("/public-stats"),
+
+  /** Senate Hansard search via the server-side DSpace proxy (GET /api/hansard). */
+  hansardSearch: (q: string, page = 0) =>
+    req<HansardSearchResponse>(`/hansard?q=${encodeURIComponent(q)}&page=${page}`),
 
   /** Admin sign-in → 12h JWT (stored via setAdminToken). Rate-limited 10/min. */
   loginAdmin: async (password: string) => {

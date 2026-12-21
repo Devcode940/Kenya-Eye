@@ -16,6 +16,7 @@ import { AlertsController } from "./alerts.controller";
 import { PublicStatsController } from "./public-stats.controller";
 import { AuthController } from "./auth/auth.controller";
 import { MetricsController } from "./metrics.controller";
+import { HansardController } from "./hansard.controller";
 
 @Module({
   imports: [
@@ -38,6 +39,7 @@ import { MetricsController } from "./metrics.controller";
     PublicStatsController,
     AuthController,
     MetricsController,
+    HansardController,
   ],
   providers: [DatabaseService, { provide: APP_GUARD, useClass: ThrottlerGuard }],
 })
