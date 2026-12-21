@@ -1,6 +1,8 @@
 name: snapshot-verify
 on:
-  workflow_dispatch:
+  push:
+    branches: [arena/7590b6be-kenya-eye]
+    paths: [kenya-county-data/ingestion/opensanctions/entities.ftm.json]
 jobs:
   verify:
     runs-on: ubuntu-latest
