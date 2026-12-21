@@ -11,4 +11,13 @@
 *.sig
 
 pkg/
-src/
+
+node_modules/
+dist/
+server/dist/
+server/backups/
+kenya-county-data/backend/dev.db
+kenya-county-data/backend/dev.pglite/
+
+.env
+.env.local

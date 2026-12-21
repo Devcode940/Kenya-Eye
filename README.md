@@ -1,1 +1,174 @@
-# Kenya-Eye
+# Kenya-Eye — Kenya GovDash
+
+Citizen-oversight dashboard for Kenya's 47 counties: budgets, absorption, audit opinions,
+representatives and pending bills — non-partisan, source-cited, and transparent about data gaps
+(fields not in a published source are null, never estimated).
+
+**Stack:** React 19 + Vite + Tailwind v4 frontend (`src/`) · NestJS API (`server/`) · structured
+JSON dataset (`kenya-county-data/data/`) mirrored into the database on first run.
+
+The API has a driver-abstracted database layer (`KYG_DB_DRIVER`, see below): SQLite (sql.js WASM,
+zero-config) for local dev, **embedded PostgreSQL (PGlite)** for Postgres-compatible dev/test,
+and **real PostgreSQL** (`pg` driver) for production. All queries use portable `$1..$n` placeholders.
+
+## Development
+
+```bash
+npm install                     # frontend deps
+npm --prefix server install     # API deps
+
+npm run dev                     # frontend → http://localhost:5173
+npm run dev:api                 # NestJS API → http://localhost:4000 (watch mode)
+```
+
+The Vite dev server proxies `/api` → `http://localhost:4000`, so the browser only ever uses
+relative URLs. The API auto-seeds the database from the JSON dataset on first run
+(`npm --prefix server run seed` to rebuild explicitly).
+
+The React app prefers live API data and **degrades gracefully** to the bundled dataset +
+browser storage when the API is unreachable — it never crashes offline.
+
+## Production
+
+### Build & run
+
+```bash
+npm ci && npm --prefix server ci
+npm run build                 # frontend → dist/ (single-file SPA)
+npm run build:api             # NestJS → server/dist/
+npm --prefix server run start:prod   # serves /api on PORT (default 4000)
+```
+
+Serve `dist/` from any static host/CDN; route `/api/*` to the NestJS process. The single-file
+SPA build means no extra asset pipeline.
+
+### Database
+
+| `KYG_DB_DRIVER` | When | Notes |
+| --- | --- | --- |
+| `sqlite` (default) | local dev | sql.js WASM, persisted to `kenya-county-data/backend/dev.db` (override with `KYG_DB_FILE`) |
+| `pglite` | dev/test with real Postgres semantics | embedded PG (WASM); `KYG_DB_FILE` = data dir (omit for in-memory) |
+| `pg` | production | set `KYG_DATABASE_URL=postgres://user:pass@host:5432/db` |
+
+`schema.postgres.sql` is used for `pglite`/`pg`; SQLite uses `schema.sql`. The seeder is
+dialect-aware and never overwrites existing reference data (it seeds only when `counties` is empty).
+
+### Admin authentication
+
+Admin routes (`GET/PATCH /feedback`, `GET/PATCH /whistleblower`, `GET /alerts`) are protected by
+a JWT guard and the API **fails closed (503)** when auth is not configured. To enable:
+
+```bash
+npm --prefix server run set-admin-password   # prompts; writes ADMIN_PASSWORD_HASH + JWT_SECRET into .env (0600)
+```
+
+Sign in from the Admin console in the UI (or `POST /api/auth/admin-login`). Tokens expire after 12h.
+Rate limits: 300 req/min global, 10/min on the login route, 20/min on public form submissions.
+Public, non-PII aggregates for the UI live at `GET /api/public-stats` (counts only).
+
+### Environment
+
+See `.env.example` — Firebase keys for the frontend, and `PORT`, `KYG_DB_DRIVER`, `KYG_DB_FILE`,
+`KYG_DATABASE_URL`, `ADMIN_PASSWORD_HASH`, `JWT_SECRET` for the API. Root `.env` is loaded
+automatically on boot (gitignored).
+
+### Hardening already in place
+
+- One-line access log per request (`METHOD /path -> status ms`) — query strings are never logged (they can carry PII) and control characters are escaped (log-injection mitigation)
+- `helmet` response headers · CORS configurable via `KYG_CORS_ORIGIN` (default reflects any origin for dev; set an allowlist or `none` in production)
+- scrypt password hashing (timing-safe compare) — no plaintext secrets anywhere
+- Admin bearer tokens in `sessionStorage` (tab-scoped), never in `localStorage`
+- Public feedback is write-only for the public: submissions are triaged privately by admins;
+  individual submissions are never listed publicly (aggregate counts only via `/api/public-stats`)
+- Whistleblower reports are ciphertext-only end to end (AES-256-GCM, RSA-OAEP wrapped key) —
+  the server never sees plaintext or the private key
+
+### Tests & CI
+
+```bash
+npx tsc --noEmit && npm run build     # frontend type-check + build
+npm --prefix server run build         # API compile
+npm --prefix server test              # e2e API suite (jest, throwaway SQLite)
+npm --prefix server run test:smoke    # embedded-Postgres smoke test (PGlite)
+```
+
+`.github/workflows/ci.yml` runs all of the above on every push/PR to `main`.
+
+### Backups
+
+```bash
+npm --prefix server run db:backup   # timestamped copy of dev.db → server/backups/ (integrity-checked, keeps last 10)
+```
+
+For production Postgres use `pg_dump "$KYG_DATABASE_URL" | gzip > backups/govdash-$(date -u +%Y%m%dT%H%M%SZ).sql.gz`.
+
+### Dependency advisories
+
+`npm audit` is clean on the frontend. On the server only the `@nestjs/core` log-injection
+advisory (GHSA-36xv-jgw5-4q75, moderate) remains — it has no fix on the Nest 10 line (fixed in
+Nest 12) and is mitigated by the sanitized access log above. Remaining transitive advisories are
+pinned via `overrides` in `server/package.json` (body-parser, multer, qs, file-type, glob, minimatch).
+
+### Observability
+
+- **Structured logs** — every request and Nest lifecycle event is one JSON line on stdout:
+  `{"ts":"…","level":"info","msg":"http","event":"http","trace_id":"…","span_id":"…","request_id":"…","method":"GET","path":"/api/counties/11","route":"/api/counties/:code","status":200,"ms":7.8}`.
+  Query strings are never logged (PII) and paths stay control-char-escaped
+  (log-injection mitigation). `KYG_LOG_FORMAT=text` switches back to plain lines.
+- **Trace context** — incoming W3C `traceparent` is honored (trace/span ids land in every
+  log line), otherwise ids are generated; responses echo `x-request-id` for correlation.
+  Logs are directly scrapable into an OTel collector without code changes.
+- **Prometheus metrics** — `GET /api/metrics` exposes `http_requests_total{method,route,status}`,
+  `http_request_duration_seconds` histogram (route *patterns*, never raw URLs) and the
+  prom-client process/event-loop/GC defaults. Health/metrics probes are excluded from both
+  logs and counters. Set `KYG_METRICS_TOKEN` to require a Bearer token on the endpoint.
+
+```bash
+curl -s http://localhost:4000/api/metrics | head        # Prometheus text exposition
+```
+
+```yaml
+# prometheus.yml scrape target (production)
+scrape_configs:
+  - job_name: kenya-eye-api
+    metrics_path: /api/metrics
+    static_configs: [{ targets: ["api:4000"] }]
+```
+
+### Portraits
+
+`public/reps/` holds portrait photos for the 143 elected heads (47 governors, 47 senators, 47
+woman representatives, the President and the Deputy President). Each was found via web image
+search and accepted only after the source page title matched the person and role;
+`public/reps/sources.json` records the manifest, method and source pool. All other
+representatives fall back to the initials avatar. Photos are served from this origin — if a
+portrait looks wrong for someone, replace the file named after their id and open a PR.
+
+## API (selected routes — all under `/api`)
+
+| Route | Description |
+| --- | --- |
+| `GET /health` | service + DB status, engine dialect, county count |
+| `GET /counties` · `GET /counties/:code` | list / one county (+ representatives) |
+| `GET /counties/:code/:domain` | per-county domain rows (health, finance, projects, …) |
+| `GET /finance?county=&fy=&format=csv` | national + county finance snapshots, CSV export |
+| `GET /devolution` · `GET /reports` | devolution history & FY report portal index |
+| `GET /representatives?q=&type=` | roster search (senators / governors / women-reps) |
+| `GET /search?q=` | counties + people + finance |
+| `GET /public-stats` | public, non-PII counts (counties, reps, submissions) |
+| `POST /auth/admin-login` | admin sign-in → 12h JWT (rate-limited) |
+| `POST /feedback` | public feedback submission (write-only for the public) |
+| `GET /feedback` · `PATCH /feedback/:id` | admin triage (JWT required) |
+| `POST /whistleblower` · `GET /whistleblower/status?ticket=` | encrypted report submit + public status lookup |
+| `GET /whistleblower` · `PATCH /whistleblower/:id` | admin review/triage (JWT required) |
+| `POST /alerts` · `GET /alerts` | public alert subscribe · admin list (JWT required, emails are PII) |
+
+## Verify
+
+```bash
+curl http://localhost:4000/api/health
+curl http://localhost:5173/api/health     # through the Vite proxy
+```
+
+See `kenya-county-data/README.md` for the dataset layout, ingestion pipelines and validation,
+and `LICENSE` for licensing.

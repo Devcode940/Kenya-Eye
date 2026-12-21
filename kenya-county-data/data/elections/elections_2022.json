@@ -1,0 +1,1279 @@
+{
+  "_meta": {
+    "generatedAt": "2026-11-06T23:06:35.269Z",
+    "source": "IEBC 9 August 2022 general election results (gazetted)",
+    "url": "https://www.iebc.or.ke/",
+    "note": "Vote counts per candidate pending ingestion from IEBC results portal — null, not estimated."
+  },
+  "counties": {
+    "Mombasa": {
+      "countyCode": 1,
+      "governor": {
+        "id": "gov-1-abdulswamad-shariff-nassir",
+        "name": "Abdulswamad Shariff Nassir",
+        "title": "Governor, Mombasa County",
+        "party": "ODM",
+        "coalition": "Azimio"
+      },
+      "senator": {
+        "id": "sen-1",
+        "name": "Mohamed Faki Mwinyihaji",
+        "title": "Senator, Mombasa County",
+        "party": "ODM",
+        "coalition": "Azimio"
+      },
+      "womanRepresentative": {
+        "id": "wr-1",
+        "name": "Zamzam Mohammed",
+        "title": "Woman Representative, Mombasa County",
+        "party": "ODM",
+        "coalition": "Azimio"
+      },
+      "governorVotes": null,
+      "registeredVoters": null,
+      "turnoutPct": null
+    },
+    "Kwale": {
+      "countyCode": 2,
+      "governor": {
+        "id": "gov-2-fatuma-mohamed-achani",
+        "name": "Fatuma Mohamed Achani",
+        "title": "Governor, Kwale County",
+        "party": "UDA",
+        "coalition": "Kenya Kwanza"
+      },
+      "senator": {
+        "id": "sen-2",
+        "name": "Issa Juma Boy",
+        "title": "Senator, Kwale County",
+        "party": "ODM",
+        "coalition": "Azimio"
+      },
+      "womanRepresentative": {
+        "id": "wr-2",
+        "name": "Fatuma Masito",
+        "title": "Woman Representative, Kwale County",
+        "party": "ODM",
+        "coalition": "Azimio"
+      },
+      "governorVotes": null,
+      "registeredVoters": null,
+      "turnoutPct": null
+    },
+    "Kilifi": {
+      "countyCode": 3,
+      "governor": {
+        "id": "gov-3-gideon-mung-aro",
+        "name": "Gideon Mung'aro",
+        "title": "Governor, Kilifi County",
+        "party": "ODM",
+        "coalition": "Azimio"
+      },
+      "senator": {
+        "id": "sen-3",
+        "name": "Stewart Madzayo",
+        "title": "Senator, Kilifi County",
+        "party": "ODM",
+        "coalition": "Azimio"
+      },
+      "womanRepresentative": {
+        "id": "wr-3",
+        "name": "Gertrude Mbeyu",
+        "title": "Woman Representative, Kilifi County",
+        "party": "ODM",
+        "coalition": "Azimio"
+      },
+      "governorVotes": null,
+      "registeredVoters": null,
+      "turnoutPct": null
+    },
+    "Tana River": {
+      "countyCode": 4,
+      "governor": {
+        "id": "gov-4-dhadho-godhana",
+        "name": "Dhadho Godhana",
+        "title": "Governor, Tana River County",
+        "party": "ODM",
+        "coalition": "Azimio"
+      },
+      "senator": {
+        "id": "sen-4",
+        "name": "Danson Mungatana",
+        "title": "Senator, Tana River County",
+        "party": "UDA",
+        "coalition": "Kenya Kwanza"
+      },
+      "womanRepresentative": {
+        "id": "wr-4",
+        "name": "Amina Dika",
+        "title": "Woman Representative, Tana River County",
+        "party": "KANU",
+        "coalition": "Kenya Kwanza"
+      },
+      "governorVotes": null,
+      "registeredVoters": null,
+      "turnoutPct": null
+    },
+    "Lamu": {
+      "countyCode": 5,
+      "governor": {
+        "id": "gov-5-issa-abdalla-timamy",
+        "name": "Issa Abdalla Timamy",
+        "title": "Governor, Lamu County",
+        "party": "ANC",
+        "coalition": "Kenya Kwanza"
+      },
+      "senator": {
+        "id": "sen-5",
+        "name": "Joseph Githuku",
+        "title": "Senator, Lamu County",
+        "party": "Jubilee",
+        "coalition": "Azimio"
+      },
+      "womanRepresentative": {
+        "id": "wr-5",
+        "name": "Monicah Marubu",
+        "title": "Woman Representative, Lamu County",
+        "party": "Independent",
+        "coalition": "Independent"
+      },
+      "governorVotes": null,
+      "registeredVoters": null,
+      "turnoutPct": null
+    },
+    "Taita Taveta": {
+      "countyCode": 6,
+      "governor": {
+        "id": "gov-6-andrew-mwadime",
+        "name": "Andrew Mwadime",
+        "title": "Governor, Taita Taveta County",
+        "party": "Independent",
+        "coalition": "Independent"
+      },
+      "senator": {
+        "id": "sen-6",
+        "name": "Johnes Mwaruma",
+        "title": "Senator, Taita Taveta County",
+        "party": "ODM",
+        "coalition": "Azimio"
+      },
+      "womanRepresentative": {
+        "id": "wr-6",
+        "name": "Lydia Haika",
+        "title": "Woman Representative, Taita Taveta County",
+        "party": "UDA",
+        "coalition": "Kenya Kwanza"
+      },
+      "governorVotes": null,
+      "registeredVoters": null,
+      "turnoutPct": null
+    },
+    "Garissa": {
+      "countyCode": 7,
+      "governor": {
+        "id": "gov-7-nathif-jama-adam",
+        "name": "Nathif Jama Adam",
+        "title": "Governor, Garissa County",
+        "party": "ODM",
+        "coalition": "Azimio"
+      },
+      "senator": {
+        "id": "sen-7",
+        "name": "Abdulkadir Mohamed Haji",
+        "title": "Senator, Garissa County",
+        "party": "UDA",
+        "coalition": "Kenya Kwanza"
+      },
+      "womanRepresentative": {
+        "id": "wr-7",
+        "name": "Amina Siyad",
+        "title": "Woman Representative, Garissa County",
+        "party": "Jubilee",
+        "coalition": "Azimio"
+      },
+      "governorVotes": null,
+      "registeredVoters": null,
+      "turnoutPct": null
+    },
+    "Wajir": {
+      "countyCode": 8,
+      "governor": {
+        "id": "gov-8-ahmed-abdullahi",
+        "name": "Ahmed Abdullahi",
+        "title": "Governor, Wajir County",
+        "party": "ODM",
+        "coalition": "Azimio"
+      },
+      "senator": {
+        "id": "sen-8",
+        "name": "Abass Sheikh Mohamed",
+        "title": "Senator, Wajir County",
+        "party": "UDM",
+        "coalition": "Kenya Kwanza"
+      },
+      "womanRepresentative": {
+        "id": "wr-8",
+        "name": "Fatuma Jehoh",
+        "title": "Woman Representative, Wajir County",
+        "party": "ODM",
+        "coalition": "Azimio"
+      },
+      "governorVotes": null,
+      "registeredVoters": null,
+      "turnoutPct": null
+    },
+    "Mandera": {
+      "countyCode": 9,
+      "governor": {
+        "id": "gov-9-mohamed-adan-khalif",
+        "name": "Mohamed Adan Khalif",
+        "title": "Governor, Mandera County",
+        "party": "UDM",
+        "coalition": "Kenya Kwanza"
+      },
+      "senator": {
+        "id": "sen-9",
+        "name": "Ali Ibrahim Roba",
+        "title": "Senator, Mandera County",
+        "party": "UDM",
+        "coalition": "Kenya Kwanza"
+      },
+      "womanRepresentative": {
+        "id": "wr-9",
+        "name": "Umul Kassim",
+        "title": "Woman Representative, Mandera County",
+        "party": "UDM",
+        "coalition": "Kenya Kwanza"
+      },
+      "governorVotes": null,
+      "registeredVoters": null,
+      "turnoutPct": null
+    },
+    "Marsabit": {
+      "countyCode": 10,
+      "governor": {
+        "id": "gov-10-mohamud-mohamed-ali",
+        "name": "Mohamud Mohamed Ali",
+        "title": "Governor, Marsabit County",
+        "party": "ODM",
+        "coalition": "Azimio"
+      },
+      "senator": {
+        "id": "sen-10",
+        "name": "Mohamed Said Chute",
+        "title": "Senator, Marsabit County",
+        "party": "UDA",
+        "coalition": "Kenya Kwanza"
+      },
+      "womanRepresentative": {
+        "id": "wr-10",
+        "name": "Naomi Jilo Wako",
+        "title": "Woman Representative, Marsabit County",
+        "party": "UDA",
+        "coalition": "Kenya Kwanza"
+      },
+      "governorVotes": null,
+      "registeredVoters": null,
+      "turnoutPct": null
+    },
+    "Isiolo": {
+      "countyCode": 11,
+      "governor": {
+        "id": "gov-11-abdi-ibrahim-hassan-guyo",
+        "name": "Abdi Ibrahim Hassan Guyo",
+        "title": "Governor, Isiolo County",
+        "party": "Jubilee",
+        "coalition": "Azimio"
+      },
+      "senator": {
+        "id": "sen-11",
+        "name": "Fatuma Adan Dullo",
+        "title": "Senator, Isiolo County",
+        "party": "Jubilee",
+        "coalition": "Azimio"
+      },
+      "womanRepresentative": {
+        "id": "wr-11",
+        "name": "Mumina Bonaya",
+        "title": "Woman Representative, Isiolo County",
+        "party": "Jubilee",
+        "coalition": "Azimio"
+      },
+      "governorVotes": null,
+      "registeredVoters": null,
+      "turnoutPct": null
+    },
+    "Meru": {
+      "countyCode": 12,
+      "governor": {
+        "id": "gov-12-kawira-mwangaza",
+        "name": "Kawira Mwangaza",
+        "title": "Governor, Meru County",
+        "party": "Independent",
+        "coalition": "Independent"
+      },
+      "senator": {
+        "id": "sen-12",
+        "name": "Kathuri Murungi",
+        "title": "Senator, Meru County",
+        "party": "UDA",
+        "coalition": "Kenya Kwanza"
+      },
+      "womanRepresentative": {
+        "id": "wr-12",
+        "name": "Elizabeth Kananu",
+        "title": "Woman Representative, Meru County",
+        "party": "UDA",
+        "coalition": "Kenya Kwanza"
+      },
+      "governorVotes": null,
+      "registeredVoters": null,
+      "turnoutPct": null
+    },
+    "Tharaka Nithi": {
+      "countyCode": 13,
+      "governor": {
+        "id": "gov-13-muthomi-njuki",
+        "name": "Muthomi Njuki",
+        "title": "Governor, Tharaka Nithi County",
+        "party": "UDA",
+        "coalition": "Kenya Kwanza"
+      },
+      "senator": {
+        "id": "sen-13",
+        "name": "Mwenda Gataya",
+        "title": "Senator, Tharaka Nithi County",
+        "party": "UDA",
+        "coalition": "Kenya Kwanza"
+      },
+      "womanRepresentative": {
+        "id": "wr-13",
+        "name": "Susan Ngigi Mwindu",
+        "title": "Woman Representative, Tharaka Nithi County",
+        "party": "TSP",
+        "coalition": "Other"
+      },
+      "governorVotes": null,
+      "registeredVoters": null,
+      "turnoutPct": null
+    },
+    "Embu": {
+      "countyCode": 14,
+      "governor": {
+        "id": "gov-14-cecily-mutitu-mbarire",
+        "name": "Cecily Mutitu Mbarire",
+        "title": "Governor, Embu County",
+        "party": "UDA",
+        "coalition": "Kenya Kwanza"
+      },
+      "senator": {
+        "id": "sen-14",
+        "name": "Alexander Mundigi",
+        "title": "Senator, Embu County",
+        "party": "DP",
+        "coalition": "Kenya Kwanza"
+      },
+      "womanRepresentative": {
+        "id": "wr-14",
+        "name": "Pamela Njoki",
+        "title": "Woman Representative, Embu County",
+        "party": "UDA",
+        "coalition": "Kenya Kwanza"
+      },
+      "governorVotes": null,
+      "registeredVoters": null,
+      "turnoutPct": null
+    },
+    "Kitui": {
+      "countyCode": 15,
+      "governor": {
+        "id": "gov-15-julius-malombe",
+        "name": "Julius Malombe",
+        "title": "Governor, Kitui County",
+        "party": "Wiper",
+        "coalition": "Azimio"
+      },
+      "senator": {
+        "id": "sen-15",
+        "name": "Enoch Wambua",
+        "title": "Senator, Kitui County",
+        "party": "Wiper",
+        "coalition": "Azimio"
+      },
+      "womanRepresentative": {
+        "id": "wr-15",
+        "name": "Muthoni Inene",
+        "title": "Woman Representative, Kitui County",
+        "party": "Wiper",
+        "coalition": "Azimio"
+      },
+      "governorVotes": null,
+      "registeredVoters": null,
+      "turnoutPct": null
+    },
+    "Machakos": {
+      "countyCode": 16,
+      "governor": {
+        "id": "gov-16-wavinya-ndeti",
+        "name": "Wavinya Ndeti",
+        "title": "Governor, Machakos County",
+        "party": "Wiper",
+        "coalition": "Azimio"
+      },
+      "senator": {
+        "id": "sen-16",
+        "name": "Agnes Kavindu Muthama",
+        "title": "Senator, Machakos County",
+        "party": "Wiper",
+        "coalition": "Azimio"
+      },
+      "womanRepresentative": {
+        "id": "wr-16",
+        "name": "Joyce Kamene",
+        "title": "Woman Representative, Machakos County",
+        "party": "Wiper",
+        "coalition": "Azimio"
+      },
+      "governorVotes": null,
+      "registeredVoters": null,
+      "turnoutPct": null
+    },
+    "Makueni": {
+      "countyCode": 17,
+      "governor": {
+        "id": "gov-17-mutula-kilonzo-junior",
+        "name": "Mutula Kilonzo Junior",
+        "title": "Governor, Makueni County",
+        "party": "Wiper",
+        "coalition": "Azimio"
+      },
+      "senator": {
+        "id": "sen-17",
+        "name": "Dan Maanzo",
+        "title": "Senator, Makueni County",
+        "party": "Wiper",
+        "coalition": "Azimio"
+      },
+      "womanRepresentative": {
+        "id": "wr-17",
+        "name": "Rose Museo",
+        "title": "Woman Representative, Makueni County",
+        "party": "Wiper",
+        "coalition": "Azimio"
+      },
+      "governorVotes": null,
+      "registeredVoters": null,
+      "turnoutPct": null
+    },
+    "Nyandarua": {
+      "countyCode": 18,
+      "governor": {
+        "id": "gov-18-moses-kiarie-badilisha",
+        "name": "Moses Kiarie Badilisha",
+        "title": "Governor, Nyandarua County",
+        "party": "UDA",
+        "coalition": "Kenya Kwanza"
+      },
+      "senator": {
+        "id": "sen-18",
+        "name": "John Methu",
+        "title": "Senator, Nyandarua County",
+        "party": "UDA",
+        "coalition": "Kenya Kwanza"
+      },
+      "womanRepresentative": {
+        "id": "wr-18",
+        "name": "Faith Wairimu Gitau",
+        "title": "Woman Representative, Nyandarua County",
+        "party": "UDA",
+        "coalition": "Kenya Kwanza"
+      },
+      "governorVotes": null,
+      "registeredVoters": null,
+      "turnoutPct": null
+    },
+    "Nyeri": {
+      "countyCode": 19,
+      "governor": {
+        "id": "gov-19-mutahi-kahiga",
+        "name": "Mutahi Kahiga",
+        "title": "Governor, Nyeri County",
+        "party": "UDA",
+        "coalition": "Kenya Kwanza"
+      },
+      "senator": {
+        "id": "sen-19",
+        "name": "Wahome Wamatinga",
+        "title": "Senator, Nyeri County",
+        "party": "UDA",
+        "coalition": "Kenya Kwanza"
+      },
+      "womanRepresentative": {
+        "id": "wr-19",
+        "name": "Rahab Mukami",
+        "title": "Woman Representative, Nyeri County",
+        "party": "UDA",
+        "coalition": "Kenya Kwanza"
+      },
+      "governorVotes": null,
+      "registeredVoters": null,
+      "turnoutPct": null
+    },
+    "Kirinyaga": {
+      "countyCode": 20,
+      "governor": {
+        "id": "gov-20-anne-mumbi-waiguru",
+        "name": "Anne Mumbi Waiguru",
+        "title": "Governor, Kirinyaga County",
+        "party": "UDA",
+        "coalition": "Kenya Kwanza"
+      },
+      "senator": {
+        "id": "sen-20",
+        "name": "James Kamau Murango",
+        "title": "Senator, Kirinyaga County",
+        "party": "UDA",
+        "coalition": "Kenya Kwanza"
+      },
+      "womanRepresentative": {
+        "id": "wr-20",
+        "name": "Jane Maina",
+        "title": "Woman Representative, Kirinyaga County",
+        "party": "UDA",
+        "coalition": "Kenya Kwanza"
+      },
+      "governorVotes": null,
+      "registeredVoters": null,
+      "turnoutPct": null
+    },
+    "Murang'a": {
+      "countyCode": 21,
+      "governor": {
+        "id": "gov-21-irungu-kang-ata",
+        "name": "Irungu Kang'ata",
+        "title": "Governor, Murang'a County",
+        "party": "UDA",
+        "coalition": "Kenya Kwanza"
+      },
+      "senator": {
+        "id": "sen-21",
+        "name": "Joe Nyutu",
+        "title": "Senator, Murang'a County",
+        "party": "UDA",
+        "coalition": "Kenya Kwanza"
+      },
+      "womanRepresentative": {
+        "id": "wr-21",
+        "name": "Betty Maina",
+        "title": "Woman Representative, Murang'a County",
+        "party": "UDA",
+        "coalition": "Kenya Kwanza"
+      },
+      "governorVotes": null,
+      "registeredVoters": null,
+      "turnoutPct": null
+    },
+    "Kiambu": {
+      "countyCode": 22,
+      "governor": {
+        "id": "gov-22-james-kimani-wamatangi",
+        "name": "James Kimani Wamatangi",
+        "title": "Governor, Kiambu County",
+        "party": "UDA",
+        "coalition": "Kenya Kwanza"
+      },
+      "senator": {
+        "id": "sen-22",
+        "name": "Karungo Thang'wa",
+        "title": "Senator, Kiambu County",
+        "party": "UDA",
+        "coalition": "Kenya Kwanza"
+      },
+      "womanRepresentative": {
+        "id": "wr-22",
+        "name": "Anne Wamuratha",
+        "title": "Woman Representative, Kiambu County",
+        "party": "UDA",
+        "coalition": "Kenya Kwanza"
+      },
+      "governorVotes": null,
+      "registeredVoters": null,
+      "turnoutPct": null
+    },
+    "Turkana": {
+      "countyCode": 23,
+      "governor": {
+        "id": "gov-23-jeremiah-lomurkai",
+        "name": "Jeremiah Lomurkai",
+        "title": "Governor, Turkana County",
+        "party": "ODM",
+        "coalition": "Azimio"
+      },
+      "senator": {
+        "id": "sen-23",
+        "name": "James Lomenen",
+        "title": "Senator, Turkana County",
+        "party": "UDA",
+        "coalition": "Kenya Kwanza"
+      },
+      "womanRepresentative": {
+        "id": "wr-23",
+        "name": "Cecilia Asinyen",
+        "title": "Woman Representative, Turkana County",
+        "party": "UDA",
+        "coalition": "Kenya Kwanza"
+      },
+      "governorVotes": null,
+      "registeredVoters": null,
+      "turnoutPct": null
+    },
+    "West Pokot": {
+      "countyCode": 24,
+      "governor": {
+        "id": "gov-24-simon-kachapin",
+        "name": "Simon Kachapin",
+        "title": "Governor, West Pokot County",
+        "party": "UDA",
+        "coalition": "Kenya Kwanza"
+      },
+      "senator": {
+        "id": "sen-24",
+        "name": "Julius Murgor",
+        "title": "Senator, West Pokot County",
+        "party": "UDA",
+        "coalition": "Kenya Kwanza"
+      },
+      "womanRepresentative": {
+        "id": "wr-24",
+        "name": "Kasiwai Chepkemboi",
+        "title": "Woman Representative, West Pokot County",
+        "party": "KUP",
+        "coalition": "Other"
+      },
+      "governorVotes": null,
+      "registeredVoters": null,
+      "turnoutPct": null
+    },
+    "Samburu": {
+      "countyCode": 25,
+      "governor": {
+        "id": "gov-25-jonathan-lati-lelelit",
+        "name": "Jonathan Lati Lelelit",
+        "title": "Governor, Samburu County",
+        "party": "UDA",
+        "coalition": "Kenya Kwanza"
+      },
+      "senator": {
+        "id": "sen-25",
+        "name": "Steve Lelegwe",
+        "title": "Senator, Samburu County",
+        "party": "UDA",
+        "coalition": "Kenya Kwanza"
+      },
+      "womanRepresentative": {
+        "id": "wr-25",
+        "name": "Pauline Lenguris",
+        "title": "Woman Representative, Samburu County",
+        "party": "UDA",
+        "coalition": "Kenya Kwanza"
+      },
+      "governorVotes": null,
+      "registeredVoters": null,
+      "turnoutPct": null
+    },
+    "Trans-Nzoia": {
+      "countyCode": 26,
+      "governor": {
+        "id": "gov-26-george-natembeya",
+        "name": "George Natembeya",
+        "title": "Governor, Trans-Nzoia County",
+        "party": "DAP-K",
+        "coalition": "Kenya Kwanza"
+      },
+      "senator": {
+        "id": "sen-26",
+        "name": "Allan Chesang",
+        "title": "Senator, Trans-Nzoia County",
+        "party": "UDA",
+        "coalition": "Kenya Kwanza"
+      },
+      "womanRepresentative": {
+        "id": "wr-26",
+        "name": "Lilian Chebet",
+        "title": "Woman Representative, Trans-Nzoia County",
+        "party": "UDA",
+        "coalition": "Kenya Kwanza"
+      },
+      "governorVotes": null,
+      "registeredVoters": null,
+      "turnoutPct": null
+    },
+    "Uasin Gishu": {
+      "countyCode": 27,
+      "governor": {
+        "id": "gov-27-jonathan-bii",
+        "name": "Jonathan Bii",
+        "title": "Governor, Uasin Gishu County",
+        "party": "UDA",
+        "coalition": "Kenya Kwanza"
+      },
+      "senator": {
+        "id": "sen-27",
+        "name": "Jackson Mandago",
+        "title": "Senator, Uasin Gishu County",
+        "party": "UDA",
+        "coalition": "Kenya Kwanza"
+      },
+      "womanRepresentative": {
+        "id": "wr-27",
+        "name": "Gladys Shollei",
+        "title": "Woman Representative, Uasin Gishu County",
+        "party": "UDA",
+        "coalition": "Kenya Kwanza"
+      },
+      "governorVotes": null,
+      "registeredVoters": null,
+      "turnoutPct": null
+    },
+    "Elgeyo-Marakwet": {
+      "countyCode": 28,
+      "governor": {
+        "id": "gov-28-wisley-rotich",
+        "name": "Wisley Rotich",
+        "title": "Governor, Elgeyo-Marakwet County",
+        "party": "UDA",
+        "coalition": "Kenya Kwanza"
+      },
+      "senator": {
+        "id": "sen-28",
+        "name": "Kipchumba Murkomen",
+        "title": "Senator, Elgeyo-Marakwet County",
+        "party": "UDA",
+        "coalition": "Kenya Kwanza"
+      },
+      "womanRepresentative": {
+        "id": "wr-28",
+        "name": "Caroline Ngelechei",
+        "title": "Woman Representative, Elgeyo-Marakwet County",
+        "party": "Independent",
+        "coalition": "Independent"
+      },
+      "governorVotes": null,
+      "registeredVoters": null,
+      "turnoutPct": null
+    },
+    "Nandi": {
+      "countyCode": 29,
+      "governor": {
+        "id": "gov-29-stephen-sang",
+        "name": "Stephen Sang",
+        "title": "Governor, Nandi County",
+        "party": "UDA",
+        "coalition": "Kenya Kwanza"
+      },
+      "senator": {
+        "id": "sen-29",
+        "name": "Samson Cherargei",
+        "title": "Senator, Nandi County",
+        "party": "UDA",
+        "coalition": "Kenya Kwanza"
+      },
+      "womanRepresentative": {
+        "id": "wr-29",
+        "name": "Cynthia Muge",
+        "title": "Woman Representative, Nandi County",
+        "party": "UDA",
+        "coalition": "Kenya Kwanza"
+      },
+      "governorVotes": null,
+      "registeredVoters": null,
+      "turnoutPct": null
+    },
+    "Baringo": {
+      "countyCode": 30,
+      "governor": {
+        "id": "gov-30-benjamin-cheboi",
+        "name": "Benjamin Cheboi",
+        "title": "Governor, Baringo County",
+        "party": "UDA",
+        "coalition": "Kenya Kwanza"
+      },
+      "senator": {
+        "id": "sen-30",
+        "name": "William Cheptumo",
+        "title": "Senator, Baringo County",
+        "party": "UDA",
+        "coalition": "Kenya Kwanza"
+      },
+      "womanRepresentative": {
+        "id": "wr-30",
+        "name": "Florence Jematiah",
+        "title": "Woman Representative, Baringo County",
+        "party": "UDA",
+        "coalition": "Kenya Kwanza"
+      },
+      "governorVotes": null,
+      "registeredVoters": null,
+      "turnoutPct": null
+    },
+    "Laikipia": {
+      "countyCode": 31,
+      "governor": {
+        "id": "gov-31-joshua-irungu",
+        "name": "Joshua Irungu",
+        "title": "Governor, Laikipia County",
+        "party": "UDA",
+        "coalition": "Kenya Kwanza"
+      },
+      "senator": {
+        "id": "sen-31",
+        "name": "John Kinyua",
+        "title": "Senator, Laikipia County",
+        "party": "UDA",
+        "coalition": "Kenya Kwanza"
+      },
+      "womanRepresentative": {
+        "id": "wr-31",
+        "name": "Jane Kagiri",
+        "title": "Woman Representative, Laikipia County",
+        "party": "UDA",
+        "coalition": "Kenya Kwanza"
+      },
+      "governorVotes": null,
+      "registeredVoters": null,
+      "turnoutPct": null
+    },
+    "Nakuru": {
+      "countyCode": 32,
+      "governor": {
+        "id": "gov-32-susan-kikwai-kihika",
+        "name": "Susan Kikwai Kihika",
+        "title": "Governor, Nakuru County",
+        "party": "UDA",
+        "coalition": "Kenya Kwanza"
+      },
+      "senator": {
+        "id": "sen-32",
+        "name": "Tabitha Karanja",
+        "title": "Senator, Nakuru County",
+        "party": "UDA",
+        "coalition": "Kenya Kwanza"
+      },
+      "womanRepresentative": {
+        "id": "wr-32",
+        "name": "Liza Chelule",
+        "title": "Woman Representative, Nakuru County",
+        "party": "UDA",
+        "coalition": "Kenya Kwanza"
+      },
+      "governorVotes": null,
+      "registeredVoters": null,
+      "turnoutPct": null
+    },
+    "Narok": {
+      "countyCode": 33,
+      "governor": {
+        "id": "gov-33-patrick-keturet-ntutu",
+        "name": "Patrick Keturet Ntutu",
+        "title": "Governor, Narok County",
+        "party": "UDA",
+        "coalition": "Kenya Kwanza"
+      },
+      "senator": {
+        "id": "sen-33",
+        "name": "Ledama Ole Kina",
+        "title": "Senator, Narok County",
+        "party": "ODM",
+        "coalition": "Azimio"
+      },
+      "womanRepresentative": {
+        "id": "wr-33",
+        "name": "Rebecca Tonkei",
+        "title": "Woman Representative, Narok County",
+        "party": "UDA",
+        "coalition": "Kenya Kwanza"
+      },
+      "governorVotes": null,
+      "registeredVoters": null,
+      "turnoutPct": null
+    },
+    "Kajiado": {
+      "countyCode": 34,
+      "governor": {
+        "id": "gov-34-joseph-ole-lenku",
+        "name": "Joseph Ole Lenku",
+        "title": "Governor, Kajiado County",
+        "party": "ODM",
+        "coalition": "Azimio"
+      },
+      "senator": {
+        "id": "sen-34",
+        "name": "Seki Lenku Ole Kanar",
+        "title": "Senator, Kajiado County",
+        "party": "UDA",
+        "coalition": "Kenya Kwanza"
+      },
+      "womanRepresentative": {
+        "id": "wr-34",
+        "name": "Leah Sankaire",
+        "title": "Woman Representative, Kajiado County",
+        "party": "UDA",
+        "coalition": "Kenya Kwanza"
+      },
+      "governorVotes": null,
+      "registeredVoters": null,
+      "turnoutPct": null
+    },
+    "Kericho": {
+      "countyCode": 35,
+      "governor": {
+        "id": "gov-35-erick-mutai",
+        "name": "Erick Mutai",
+        "title": "Governor, Kericho County",
+        "party": "UDA",
+        "coalition": "Kenya Kwanza"
+      },
+      "senator": {
+        "id": "sen-35",
+        "name": "Aaron Cheruiyot",
+        "title": "Senator, Kericho County",
+        "party": "UDA",
+        "coalition": "Kenya Kwanza"
+      },
+      "womanRepresentative": {
+        "id": "wr-35",
+        "name": "Beatrice Kemei",
+        "title": "Woman Representative, Kericho County",
+        "party": "UDA",
+        "coalition": "Kenya Kwanza"
+      },
+      "governorVotes": null,
+      "registeredVoters": null,
+      "turnoutPct": null
+    },
+    "Bomet": {
+      "countyCode": 36,
+      "governor": {
+        "id": "gov-36-hillary-barchok",
+        "name": "Hillary Barchok",
+        "title": "Governor, Bomet County",
+        "party": "UDA",
+        "coalition": "Kenya Kwanza"
+      },
+      "senator": {
+        "id": "sen-36",
+        "name": "Hillary Sigei",
+        "title": "Senator, Bomet County",
+        "party": "UDA",
+        "coalition": "Kenya Kwanza"
+      },
+      "womanRepresentative": {
+        "id": "wr-36",
+        "name": "Linet Chepkorir",
+        "title": "Woman Representative, Bomet County",
+        "party": "UDA",
+        "coalition": "Kenya Kwanza"
+      },
+      "governorVotes": null,
+      "registeredVoters": null,
+      "turnoutPct": null
+    },
+    "Kakamega": {
+      "countyCode": 37,
+      "governor": {
+        "id": "gov-37-fernandes-barasa",
+        "name": "Fernandes Barasa",
+        "title": "Governor, Kakamega County",
+        "party": "ODM",
+        "coalition": "Azimio"
+      },
+      "senator": {
+        "id": "sen-37",
+        "name": "Boni Khalwale",
+        "title": "Senator, Kakamega County",
+        "party": "UDA",
+        "coalition": "Kenya Kwanza"
+      },
+      "womanRepresentative": {
+        "id": "wr-37",
+        "name": "Elsie Muhanda",
+        "title": "Woman Representative, Kakamega County",
+        "party": "ODM",
+        "coalition": "Azimio"
+      },
+      "governorVotes": null,
+      "registeredVoters": null,
+      "turnoutPct": null
+    },
+    "Vihiga": {
+      "countyCode": 38,
+      "governor": {
+        "id": "gov-38-wilber-ottichilo",
+        "name": "Wilber Ottichilo",
+        "title": "Governor, Vihiga County",
+        "party": "ODM",
+        "coalition": "Azimio"
+      },
+      "senator": {
+        "id": "sen-38",
+        "name": "Godfrey Osotsi",
+        "title": "Senator, Vihiga County",
+        "party": "ODM",
+        "coalition": "Azimio"
+      },
+      "womanRepresentative": {
+        "id": "wr-38",
+        "name": "Beatrice Adagala",
+        "title": "Woman Representative, Vihiga County",
+        "party": "ANC",
+        "coalition": "Azimio"
+      },
+      "governorVotes": null,
+      "registeredVoters": null,
+      "turnoutPct": null
+    },
+    "Bungoma": {
+      "countyCode": 39,
+      "governor": {
+        "id": "gov-39-kenneth-lusaka",
+        "name": "Kenneth Lusaka",
+        "title": "Governor, Bungoma County",
+        "party": "FORD-Kenya",
+        "coalition": "Kenya Kwanza"
+      },
+      "senator": {
+        "id": "sen-39",
+        "name": "Moses Wetangula",
+        "title": "Senator, Bungoma County",
+        "party": "FORD-Kenya",
+        "coalition": "Kenya Kwanza"
+      },
+      "womanRepresentative": {
+        "id": "wr-39",
+        "name": "Catherine Wambilianga",
+        "title": "Woman Representative, Bungoma County",
+        "party": "FORD-Kenya",
+        "coalition": "Kenya Kwanza"
+      },
+      "governorVotes": null,
+      "registeredVoters": null,
+      "turnoutPct": null
+    },
+    "Busia": {
+      "countyCode": 40,
+      "governor": {
+        "id": "gov-40-paul-otuoma",
+        "name": "Paul Otuoma",
+        "title": "Governor, Busia County",
+        "party": "ODM",
+        "coalition": "Azimio"
+      },
+      "senator": {
+        "id": "sen-40",
+        "name": "Okiya Omtatah",
+        "title": "Senator, Busia County",
+        "party": "NRA",
+        "coalition": "Azimio"
+      },
+      "womanRepresentative": {
+        "id": "wr-40",
+        "name": "Catherine Omanyo",
+        "title": "Woman Representative, Busia County",
+        "party": "ODM",
+        "coalition": "Azimio"
+      },
+      "governorVotes": null,
+      "registeredVoters": null,
+      "turnoutPct": null
+    },
+    "Siaya": {
+      "countyCode": 41,
+      "governor": {
+        "id": "gov-41-james-orengo",
+        "name": "James Orengo",
+        "title": "Governor, Siaya County",
+        "party": "ODM",
+        "coalition": "Azimio"
+      },
+      "senator": {
+        "id": "sen-41",
+        "name": "Oburu Odinga",
+        "title": "Senator, Siaya County",
+        "party": "ODM",
+        "coalition": "Azimio"
+      },
+      "womanRepresentative": {
+        "id": "wr-41",
+        "name": "Christine Ombaka",
+        "title": "Woman Representative, Siaya County",
+        "party": "ODM",
+        "coalition": "Azimio"
+      },
+      "governorVotes": null,
+      "registeredVoters": null,
+      "turnoutPct": null
+    },
+    "Kisumu": {
+      "countyCode": 42,
+      "governor": {
+        "id": "gov-42-prof-peter-anyang-nyong-o",
+        "name": "Prof. Peter Anyang' Nyong'o",
+        "title": "Governor, Kisumu County",
+        "party": "ODM",
+        "coalition": "Azimio"
+      },
+      "senator": {
+        "id": "sen-42",
+        "name": "Tom Ojienda",
+        "title": "Senator, Kisumu County",
+        "party": "ODM",
+        "coalition": "Azimio"
+      },
+      "womanRepresentative": {
+        "id": "wr-42",
+        "name": "Ruth Odinga",
+        "title": "Woman Representative, Kisumu County",
+        "party": "ODM",
+        "coalition": "Azimio"
+      },
+      "governorVotes": null,
+      "registeredVoters": null,
+      "turnoutPct": null
+    },
+    "Homa Bay": {
+      "countyCode": 43,
+      "governor": {
+        "id": "gov-43-gladys-atieno-nyasuna-wanga",
+        "name": "Gladys Atieno Nyasuna Wanga",
+        "title": "Governor, Homa Bay County",
+        "party": "ODM",
+        "coalition": "Azimio"
+      },
+      "senator": {
+        "id": "sen-43",
+        "name": "Moses Kajwang'",
+        "title": "Senator, Homa Bay County",
+        "party": "ODM",
+        "coalition": "Azimio"
+      },
+      "womanRepresentative": {
+        "id": "wr-43",
+        "name": "Joyce Atieno",
+        "title": "Woman Representative, Homa Bay County",
+        "party": "ODM",
+        "coalition": "Azimio"
+      },
+      "governorVotes": null,
+      "registeredVoters": null,
+      "turnoutPct": null
+    },
+    "Migori": {
+      "countyCode": 44,
+      "governor": {
+        "id": "gov-44-ochilo-ayacko",
+        "name": "Ochilo Ayacko",
+        "title": "Governor, Migori County",
+        "party": "ODM",
+        "coalition": "Azimio"
+      },
+      "senator": {
+        "id": "sen-44",
+        "name": "Eddy Oketch",
+        "title": "Senator, Migori County",
+        "party": "ODM",
+        "coalition": "Azimio"
+      },
+      "womanRepresentative": {
+        "id": "wr-44",
+        "name": "Fatuma Mohammed",
+        "title": "Woman Representative, Migori County",
+        "party": "Independent",
+        "coalition": "Independent"
+      },
+      "governorVotes": null,
+      "registeredVoters": null,
+      "turnoutPct": null
+    },
+    "Kisii": {
+      "countyCode": 45,
+      "governor": {
+        "id": "gov-45-simba-arati",
+        "name": "Simba Arati",
+        "title": "Governor, Kisii County",
+        "party": "ODM",
+        "coalition": "Azimio"
+      },
+      "senator": {
+        "id": "sen-45",
+        "name": "Richard Onyonka",
+        "title": "Senator, Kisii County",
+        "party": "ODM",
+        "coalition": "Azimio"
+      },
+      "womanRepresentative": {
+        "id": "wr-45",
+        "name": "Doris Ndonya",
+        "title": "Woman Representative, Kisii County",
+        "party": "WDP",
+        "coalition": "Other"
+      },
+      "governorVotes": null,
+      "registeredVoters": null,
+      "turnoutPct": null
+    },
+    "Nyamira": {
+      "countyCode": 46,
+      "governor": {
+        "id": "gov-46-amos-nyaribo",
+        "name": "Amos Nyaribo",
+        "title": "Governor, Nyamira County",
+        "party": "UDA",
+        "coalition": "Kenya Kwanza"
+      },
+      "senator": {
+        "id": "sen-46",
+        "name": "Erick Okongo Mogeni",
+        "title": "Senator, Nyamira County",
+        "party": "ODM",
+        "coalition": "Azimio"
+      },
+      "womanRepresentative": {
+        "id": "wr-46",
+        "name": "Jerusha Momanyi",
+        "title": "Woman Representative, Nyamira County",
+        "party": "Jubilee",
+        "coalition": "Azimio"
+      },
+      "governorVotes": null,
+      "registeredVoters": null,
+      "turnoutPct": null
+    },
+    "Nairobi City": {
+      "countyCode": 47,
+      "governor": {
+        "id": "gov-47-johnson-arthur-sakaja",
+        "name": "Johnson Arthur Sakaja",
+        "title": "Governor, Nairobi City County",
+        "party": "UDA",
+        "coalition": "Kenya Kwanza"
+      },
+      "senator": {
+        "id": "sen-47",
+        "name": "Edwin Sifuna",
+        "title": "Senator, Nairobi City County",
+        "party": "ODM",
+        "coalition": "Azimio"
+      },
+      "womanRepresentative": {
+        "id": "wr-47",
+        "name": "Esther Passaris",
+        "title": "Woman Representative, Nairobi City County",
+        "party": "ODM",
+        "coalition": "Azimio"
+      },
+      "governorVotes": null,
+      "registeredVoters": null,
+      "turnoutPct": null
+    }
+  }
+}

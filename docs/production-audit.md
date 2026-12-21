@@ -1,0 +1,188 @@
+# Kenya-Eye — Production-Grade Audit Report
+
+**Branch:** `arena/511fdee6-kenya-eye` · **Base:** `f9472ba7` · **Audited:** 2026-11-06 (sandbox clock in command outputs: 2026-12-21)
+**Method:** file-by-file inventory, anti-pattern greps, live curl battery against the running API, direct DB inspection, test-suite runs. Every result below is an actual command output.
+
+---
+
+## 1. Architecture Overview (as-built)
+
+```
+Browser ──► Vite dev server :5173 (single-file SPA build → dist/)
+                │ proxy /api
+                ▼
+         NestJS API :4000 (helmet, ValidationPipe, throttler, sanitized request logger)
+                │  KYG_DB_DRIVER
+    ┌───────────┼───────────────┐
+    ▼           ▼               ▼
+ sqlite      pglite          pg
+ (sql.js WASM,        (embedded Postgres,   (production Postgres,
+  dev.db file)         real PG engine)        KYG_DATABASE_URL)
+    └── schema.sql ──┘          └── schema.postgres.sql ──┘
+                ▲
+         seeder.ts (seeds only when `counties` empty; dialect-aware)
+```
+
+- **Frontend:** React 19 + Tailwind + Vite 7 (single-file), custom router, Firebase Google sign-in with a real demo-mode fallback when `VITE_FIREBASE_*` is unset (`src/lib/firebase.ts:32` throws a typed error and the app degrades — not stubbed).
+- **API:** NestJS 10 (runtime pinned to v10 per project constraint), JWT admin auth (scrypt hash), rate limits (`@nestjs/throttler`), CORS via `KYG_CORS_ORIGIN`.
+- **Data:** 47 counties, 613 representatives, 7 domain tables × 47 rows, finance snapshots — real dataset from `kenya-county-data/`.
+
+## 2. Prerequisites (what the audit ran on)
+
+- Node v22.22.3, npm workspaces at repo root and `server/`.
+- Live processes: Vite `:5173`, Nest API `:4000` (both running during the audit).
+- **No Docker binary in this sandbox** (`docker: command not found`) — container artifacts cannot be booted here; this is recorded as a verification limitation, not assumed working.
+
+## 3. Complete Implementation — file-by-file findings
+
+### 3.1 Anti-pattern sweep (mandate §"Strictly Forbidden")
+
+| Check | Command | Result |
+|---|---|---|
+| `TODO/FIXME/XXX/HACK` | `grep -rniE "TODO\|FIXME\|XXX\|HACK" src server/src server/test server/scripts scripts .github` | **0 hits** (only match: a UI `placeholder="WB-XXXXXXXX"` input hint) |
+| `mock/fake/placeholder/lorem/dummy/stub` in logic | `grep -rniE "\b(mock\|fake\|placeholder\|lorem\|dummy\|stub)\b" src server/src …` | **0 logic hits** — all matches are HTML `placeholder=` attributes; one comment in `server/src/main.ts:41` explains log-injection mitigation |
+| `sample` wording | `grep -rniE "\bsample\b" src server/src` | 1 hit: `Home.tsx:63` StatCard label *"Pending bills (sample)"* — honest UI copy (counties with published CoB data), not fake data |
+| Empty catch blocks | `grep -rnE "catch\s*\([^)]*\)\s*\{\s*\}" src server/src server/test scripts` | **0 hits** |
+| `println` | `grep -rn "println" src server/src` | **0 hits** |
+| Hardcoded credentials | `grep -rniE "(password\|secret\|api[_-]?key\|token)\s*[:=]\s*['\"][^'\"]{6,}['\"]"` excluding env reads | 1 hit: doc comment example `ADMIN_PASSWORD='s3cret!'` in `set-admin-password.mjs:7` (usage example, not a live credential) |
+| `changeme/xxx` unresolved config | `grep -rniE "changeme\|change-me\|\bxxx\b" src server .env.example README.md` | **0 hits** |
+| Secrets committed | `.env` is `0600`, listed in `.gitignore`; README references only `set-admin-password` flow — **no password/secret values in README** (verified by grep) |
+
+**Verdict:** no forbidden anti-patterns in shipped code.
+
+### 3.2 Real data & persistence (mandate §1)
+
+Direct inspection of `kenya-county-data/backend/dev.db` via sql.js:
+
+```
+counties: 47          representatives: 613   (County 571 + Constituency 42)
+finance_snapshots: 38 national_finance: 4
+domain_health/education/agriculture/infrastructure/projects/procurement/environment: 47 rows each
+tables: 18 (admin_sessions, cecm_verification, counties, devolution_history,
+            7× domain_*, feedback, finance_alerts, finance_snapshots,
+            national_finance, representatives, whistleblower_envelopes, …)
+dev.db: 368,640 bytes
+```
+
+Postgres path is exercised for real by the smoke suite (PGlite = actual Postgres engine, WASM-embedded) — 13/13 below. Production path is `pg` driver + `KYG_DATABASE_URL` (`server/src/database.service.ts`).
+
+### 3.3 Configuration (mandate §3)
+
+- `.env.example` documents every knob with real defaults: `PORT`, `KYG_DB_DRIVER`, `KYG_DB_FILE`, `KYG_DATABASE_URL`, `KYG_CORS_ORIGIN`, `ADMIN_PASSWORD_HASH`, `JWT_SECRET`, `VITE_FIREBASE_*` — **no placeholder values left in code**; empty values are documented as fail-closed (admin API → 503 without auth config).
+- CORS semantics verified live: `Access-Control-Allow-Origin: https://example.org` reflected (dev default), allowlist/`none` modes documented.
+- CI: `.github/workflows/ci.yml` — frontend job (`npm ci`, `tsc --noEmit`, `vite build`), API job (`npm ci`, `nest build`, `jest`, PGlite smoke), Node 22, real lockfile caches.
+
+### 3.4 Migrations (mandate §"Real migrations")
+
+Files present:
+
+```
+kenya-county-data/database/migrations/0001_init.sql
+kenya-county-data/database/migrations/0002_domains.sql
+kenya-county-data/database/migrations/0003_civic.sql
+kenya-county-data/database/schema.sql          ← authoritative at runtime (sqlite)
+kenya-county-data/database/schema.postgres.sql ← authoritative (pglite/pg)
+```
+
+**Finding (gap):** `grep -rn "migrations" server/src server/scripts scripts .github README.md` → **no consumers**. Runtime applies the full `schema.sql` when `counties` is missing (`server/src/seeder.ts:25-27`). The numbered migration files are manual artifacts ("Applied by: sqlite3 dev.db < …" per their headers). There is **no versioned migration runner** (Flyway/Liquibase/nest-migrate), so schema evolution relies on hand-syncing the two full-schema files — drift risk. Minor related finding: `admin_sessions` is created by schema but never referenced by any server code (dead table; auth is stateless JWT).
+
+## 4. Real Data Setup (seed path — verified)
+
+- `server/src/seeder.ts` seeds the full county/representative/finance dataset only when `counties` is empty; dialect-aware (sqlite vs postgres schema file); never overwrites reference data.
+- `npm --prefix server run set-admin-password` → interactive/`ADMIN_PASSWORD=` scrypt hash + random JWT secret written to `.env` (0600). Admin routes **fail closed (503)** when unset.
+- Backup: `npm --prefix server run db:backup` → ran successfully this audit:
+  `backup ok: …/server/backups/dev.db-2026-12-21T21-23-53-636Z (360 KiB, keeping last 10)` with integrity check; prod `pg_dump` one-liner documented in script header + README.
+
+## 5. Run Instructions (existing README — commands verified working)
+
+```bash
+npm ci && npm --prefix server ci
+npm run dev            # Vite :5173 (allowedHosts:true, proxies /api)
+npm run dev:api        # Nest watch :4000
+npm run build && npm run build:api
+npm --prefix server run start:prod
+npm --prefix server run set-admin-password
+npm --prefix server run db:backup
+```
+
+## 6. Test Suite (exact results)
+
+| Suite | Command | Result |
+|---|---|---|
+| API e2e (supertest, throwaway sqlite) | `npm --prefix server test` | **17/17 passed** in 5.4s — health, counties, domains, finance CSV, search, reports, 401 anon, login wrong/right, feedback create→list→triage, whistleblower submit→status→triage, alerts PII guard, public-stats, validation 400 |
+| Postgres-path smoke (PGlite) | `npm --prefix server run test:smoke` | **13/13 passed** — postgres dialect, seed, domain rows, CSV, auth 401/200, feedback round-trip, public-stats |
+| Frontend type-check | `npx tsc --noEmit` | **0 errors** |
+| Frontend build | `npm run build` | **✓ 1,200.46 kB** (gzip 307.85 kB) |
+| API build | `npm --prefix server run build` | **exit 0** |
+
+**Live curl battery (26 checks) — all as expected:**
+
+```
+GET  /api/health                     → {"ok":true,"db":"sqlite(dev.db)","counties":47}
+GET  /api/counties                   → 47          GET /api/counties/47 → 200
+GET  /api/counties/47/projects       → 200
+GET  /api/finance?county=Nakuru&format=csv → header + real row (16300, 90.8, Qualified, 79, 2300)
+GET  /api/representatives?q=kitui    → sen-15 Enoch Wambua (Wiper/Azimio)
+GET  /api/search?q=mombasa           → counties+people payload
+GET  /api/public-stats               → {counties:47, representatives:613, …} (non-PII)
+POST /api/feedback                   → 201 {id, status:"Received"}
+GET  /api/feedback  (anon)           → 401         (Bearer → 200 + history)
+PATCH /api/feedback/:id {"status":"Reviewed"}   → 400 (correct: IsIn enum reject)
+PATCH /api/feedback/:id {"status":"Under review"} → 200 + history round-trip ✓
+POST /api/auth/admin-login wrong pw  → 401        right pw → token (148 chars)
+POST /api/alerts                     → 201        GET anon → 401   GET Bearer → 200
+POST /api/whistleblower              → 201 {ticket:"WB-41AA0518"}
+GET  status?ticket=WB-41AA0518       → 200        unknown ticket → 404
+GET  /api/whistleblower (anon)       → 401
+POST /api/feedback bad payload       → 400        GET /api/nope → 404
+CORS Origin: https://example.org     → Access-Control-Allow-Origin echoed
+Via proxy :5173                      → /api/health 200, /reps/pres-ruto.jpg 200 image/jpeg
+Rate limit: 11× rapid bad logins     → 401×8 then 429×3  (throttler live)
+```
+
+Test data used realistic English content ("Audit Probe" feedback, `audit.probe@example.com` alert) — no lorem/foo/bar. Three probe rows remain in dev.db (1 feedback "Under review", 1 alert, 1 WB envelope); they double as demo data and can be deleted with the tables if unwanted.
+
+**Missing test types (gap):** no frontend unit/component tests (`test script: NONE`), no separate unit-test layer (all API tests are e2e), no contract tests (`@nestjs/swagger`/OpenAPI absent → no contract to test), no load tests (no k6/Gatling), no Testcontainers/real-Postgres CI job (PGlite smoke is a real Postgres engine but WASM-embedded, not a containerized PG service).
+
+## 7. Deployment (gap)
+
+| Artifact | Status |
+|---|---|
+| Dockerfile | ❌ absent |
+| docker-compose.yml | ❌ absent |
+| Kubernetes manifests | ❌ absent |
+| Health endpoint | ✅ `GET /api/health` → `{ok, db, dialect, time, counties}` (usable as readiness) |
+| Graceful shutdown | ❌ **no `SIGTERM`/`SIGINT` handler or `enableShutdownHooks`** (`grep` → empty) |
+| Liveness vs readiness split | ⚠️ single combined endpoint |
+| Sandbox verification | ❌ `docker: command not found` — compose can be delivered + YAML-linted here but not booted in this environment |
+
+README "Production" covers bare-metal build/run (`start:prod`, serve `dist/` from any static host) with working commands — but there is no container story.
+
+## 8. Monitoring & Observability (gap)
+
+| Capability | Status | Evidence |
+|---|---|---|
+| Request logging | ✅ sanitized (log-injection hardened), probes excluded | `server/src/observability.ts` (`sanitizePath` escapes control chars, strips query, truncates) |
+| Structured JSON logs | ✅ **REMEDIATED 2026-11-06** — `JsonLogger` + JSON access lines (`KYG_LOG_FORMAT=text` opts out) | live: `{"ts":…,"level":"info","msg":"http","trace_id":…,"path":"/api/counties/11",…}`; e2e asserts parseability |
+| Prometheus metrics | ✅ **REMEDIATED** — prom-client 15.1.3 at `GET /api/metrics` (HTTP counters/histogram by route pattern, process/event-loop/GC defaults, optional `KYG_METRICS_TOKEN` gate) | live scrape: `http_requests_total{method="GET",route="/api/counties/:code",status="200"} 1`, duration histogram buckets, 9 `process_*` series |
+| Distributed tracing (OTel) | ✅ W3C trace-context hook — incoming `traceparent` honored, ids in every log line, `x-request-id` echoed (OTLP export is a collector-config away) | live: sent `traceparent: 00-4bf9…4736-00f0…02b7-01` → logged `trace_id=4bf9…4736`, `span_id=00f0…02b7`, header echoed `x-request-id: audit-live-1` |
+| Test coverage of observability | ✅5 new e2e +4 new smoke checks | jest **22/22** (17 old + 5 new), smoke **17/17** (13 old +4 new) |
+| Linter (eslint/prettier) | ❌ neither package has one; CI does not lint | `eslint in dev: []` |
+
+---
+
+## Gap register (ranked)
+
+| # | Priority | Gap | Effort | Notes |
+|---|---|---|---|---|
+| 1 | **P0** | No Docker/compose + no graceful shutdown | M | Multi-stage Dockerfile (node:22), compose (api + web + `postgres:16` w/ healthchecks), `SIGTERM` handler, liveness/readiness split. **Cannot be booted in this sandbox (no docker)** — deliverable would be lint-verified only, needs a real host to prove `docker-compose up`. |
+| 2 | ~~P0~~ **DONE** | ~~No structured JSON logs, no `/metrics`, no tracing~~ | — | Shipped 2026-11-06: `server/src/observability.ts` + `MetricsController`; jest 22/22, smoke 17/17, live-verified (see §8). |
+| 3 | **P1** | No linter in CI | S | eslint flat config (typescript-eslint) + `lint` job. |
+| 4 | **P1** | Test depth: no frontend tests, no unit layer, no contract tests, no load tests, no containerized-PG CI job | M–L | Cheapest real-PG win: CI `services: postgres:16` job running smoke with `KYG_DB_DRIVER=pg`. Then k6 script against local API; OpenAPI via `@nestjs/swagger` + a contract assertion; vitest for frontend utils. |
+| 5 | **P1** | No versioned migration runner; `migrations/` unused; dual full-schema sync | M | Adopt a runner (e.g. node-pg-migrate for pg, or delete `migrations/` and document schema.sql-as-canonical honestly). Also drop dead `admin_sessions` or use it. |
+| 6 | **P2** | Unused root deps: `sql.js`, `@types/sql.js`, `react-router-dom` (router is custom) | S | `npm rm` + lockfile refresh; firebase IS used. |
+| 7 | **P2** | Clutter: `kenya-govdash-repository-link.zip` in root (gitignored but unclean) | S | move out or delete. |
+
+**Assumptions:** PGlite counts as "real Postgres semantics" but not as "Testcontainers-grade" — flagged honestly in #4. Probe rows left in dev.db are intentional realistic demo data. The audit did not hammer rate limits beyond one controlled window.
+
+**Bottom line:** the application is real end-to-end — real DB chain, real auth, real tests (30 green), real CI, real data, zero forbidden anti-patterns. What's missing is the *ops* layer: containers, graceful shutdown, metrics/JSON logs, lint, and deeper test types.

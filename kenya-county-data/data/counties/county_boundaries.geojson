@@ -1,0 +1,805 @@
+{
+  "type": "FeatureCollection",
+  "_meta": "Approximate county centroids as Points (WGS84). Replace with IEBC county boundary polygons via ingestion/knbs (shapefile). Do not treat these as official boundaries.",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "code": 1,
+        "name": "Mombasa",
+        "region": "Coast",
+        "countySeat": "Mombasa",
+        "note": "centroid"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.67,
+          -4.05
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": 2,
+        "name": "Kwale",
+        "region": "Coast",
+        "countySeat": "Kwale",
+        "note": "centroid"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.45,
+          -4.18
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": 3,
+        "name": "Kilifi",
+        "region": "Coast",
+        "countySeat": "Kilifi",
+        "note": "centroid"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.85,
+          -3.63
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": 4,
+        "name": "Tana River",
+        "region": "Coast",
+        "countySeat": "Hola",
+        "note": "centroid"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          40,
+          -1.7
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": 5,
+        "name": "Lamu",
+        "region": "Coast",
+        "countySeat": "Lamu",
+        "note": "centroid"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          40.9,
+          -2.27
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": 6,
+        "name": "Taita Taveta",
+        "region": "Coast",
+        "countySeat": "Voi",
+        "note": "centroid"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          38.35,
+          -3.4
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": 7,
+        "name": "Garissa",
+        "region": "North Eastern",
+        "countySeat": "Garissa",
+        "note": "centroid"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.65,
+          -0.45
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": 8,
+        "name": "Wajir",
+        "region": "North Eastern",
+        "countySeat": "Wajir",
+        "note": "centroid"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          40.06,
+          1.75
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": 9,
+        "name": "Mandera",
+        "region": "North Eastern",
+        "countySeat": "Mandera",
+        "note": "centroid"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.86,
+          3.94
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": 10,
+        "name": "Marsabit",
+        "region": "Eastern",
+        "countySeat": "Marsabit",
+        "note": "centroid"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.98,
+          2.33
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": 11,
+        "name": "Isiolo",
+        "region": "Eastern",
+        "countySeat": "Isiolo",
+        "note": "centroid"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.62,
+          0.35
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": 12,
+        "name": "Meru",
+        "region": "Eastern",
+        "countySeat": "Meru",
+        "note": "centroid"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.65,
+          -0.05
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": 13,
+        "name": "Tharaka Nithi",
+        "region": "Eastern",
+        "countySeat": "Chuka",
+        "note": "centroid"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.65,
+          -0.1
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": 14,
+        "name": "Embu",
+        "region": "Eastern",
+        "countySeat": "Embu",
+        "note": "centroid"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.45,
+          -0.53
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": 15,
+        "name": "Kitui",
+        "region": "Eastern",
+        "countySeat": "Kitui",
+        "note": "centroid"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          38.01,
+          -1.37
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": 16,
+        "name": "Machakos",
+        "region": "Eastern",
+        "countySeat": "Machakos",
+        "note": "centroid"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.26,
+          -1.52
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": 17,
+        "name": "Makueni",
+        "region": "Eastern",
+        "countySeat": "Wote",
+        "note": "centroid"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.62,
+          -1.8
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": 18,
+        "name": "Nyandarua",
+        "region": "Central",
+        "countySeat": "Ol Kalou",
+        "note": "centroid"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.38,
+          -0.62
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": 19,
+        "name": "Nyeri",
+        "region": "Central",
+        "countySeat": "Nyeri",
+        "note": "centroid"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.95,
+          -0.42
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": 20,
+        "name": "Kirinyaga",
+        "region": "Central",
+        "countySeat": "Kerugoya",
+        "note": "centroid"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.35,
+          -0.5
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": 21,
+        "name": "Murang'a",
+        "region": "Central",
+        "countySeat": "Murang'a",
+        "note": "centroid"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.15,
+          -0.92
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": 22,
+        "name": "Kiambu",
+        "region": "Central",
+        "countySeat": "Kiambu",
+        "note": "centroid"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.83,
+          -1.17
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": 23,
+        "name": "Turkana",
+        "region": "Rift Valley",
+        "countySeat": "Lodwar",
+        "note": "centroid"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.6,
+          3.12
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": 24,
+        "name": "West Pokot",
+        "region": "Rift Valley",
+        "countySeat": "Kapenguria",
+        "note": "centroid"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.1,
+          1.4
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": 25,
+        "name": "Samburu",
+        "region": "Rift Valley",
+        "countySeat": "Maralal",
+        "note": "centroid"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.7,
+          1.1
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": 26,
+        "name": "Trans-Nzoia",
+        "region": "Rift Valley",
+        "countySeat": "Kitale",
+        "note": "centroid"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35,
+          1
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": 27,
+        "name": "Uasin Gishu",
+        "region": "Rift Valley",
+        "countySeat": "Eldoret",
+        "note": "centroid"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.3,
+          0.51
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": 28,
+        "name": "Elgeyo-Marakwet",
+        "region": "Rift Valley",
+        "countySeat": "Iten",
+        "note": "centroid"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.5,
+          0.95
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": 29,
+        "name": "Nandi",
+        "region": "Rift Valley",
+        "countySeat": "Kapsabet",
+        "note": "centroid"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.1,
+          0.2
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": 30,
+        "name": "Baringo",
+        "region": "Rift Valley",
+        "countySeat": "Kabarnet",
+        "note": "centroid"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.1,
+          0.47
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": 31,
+        "name": "Laikipia",
+        "region": "Rift Valley",
+        "countySeat": "Nanyuki",
+        "note": "centroid"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.07,
+          -0.07
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": 32,
+        "name": "Nakuru",
+        "region": "Rift Valley",
+        "countySeat": "Nakuru",
+        "note": "centroid"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.08,
+          -0.3
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": 33,
+        "name": "Narok",
+        "region": "Rift Valley",
+        "countySeat": "Narok",
+        "note": "centroid"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.87,
+          -1.08
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": 34,
+        "name": "Kajiado",
+        "region": "Rift Valley",
+        "countySeat": "Kajiado",
+        "note": "centroid"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.78,
+          -1.85
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": 35,
+        "name": "Kericho",
+        "region": "Rift Valley",
+        "countySeat": "Kericho",
+        "note": "centroid"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.28,
+          -0.37
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": 36,
+        "name": "Bomet",
+        "region": "Rift Valley",
+        "countySeat": "Bomet",
+        "note": "centroid"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.34,
+          -0.78
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": 37,
+        "name": "Kakamega",
+        "region": "Western",
+        "countySeat": "Kakamega",
+        "note": "centroid"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          34.75,
+          0.28
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": 38,
+        "name": "Vihiga",
+        "region": "Western",
+        "countySeat": "Mbale",
+        "note": "centroid"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          34.72,
+          0.08
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": 39,
+        "name": "Bungoma",
+        "region": "Western",
+        "countySeat": "Bungoma",
+        "note": "centroid"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          34.56,
+          0.57
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": 40,
+        "name": "Busia",
+        "region": "Western",
+        "countySeat": "Busia",
+        "note": "centroid"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          34.11,
+          0.46
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": 41,
+        "name": "Siaya",
+        "region": "Nyanza",
+        "countySeat": "Siaya",
+        "note": "centroid"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          34.29,
+          -0.06
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": 42,
+        "name": "Kisumu",
+        "region": "Nyanza",
+        "countySeat": "Kisumu",
+        "note": "centroid"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          34.77,
+          -0.09
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": 43,
+        "name": "Homa Bay",
+        "region": "Nyanza",
+        "countySeat": "Homa Bay",
+        "note": "centroid"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          34.46,
+          -0.53
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": 44,
+        "name": "Migori",
+        "region": "Nyanza",
+        "countySeat": "Migori",
+        "note": "centroid"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          34.47,
+          -1.06
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": 45,
+        "name": "Kisii",
+        "region": "Nyanza",
+        "countySeat": "Kisii",
+        "note": "centroid"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          34.77,
+          -0.68
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": 46,
+        "name": "Nyamira",
+        "region": "Nyanza",
+        "countySeat": "Nyamira",
+        "note": "centroid"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          34.95,
+          -0.57
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": 47,
+        "name": "Nairobi City",
+        "region": "Nairobi",
+        "countySeat": "Nairobi",
+        "note": "centroid"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.82,
+          -1.29
+        ]
+      }
+    }
+  ]
+}

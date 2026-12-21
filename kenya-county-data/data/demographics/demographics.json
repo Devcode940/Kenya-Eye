@@ -1,0 +1,715 @@
+{
+  "_meta": {
+    "generatedAt": "2026-11-06T23:06:35.269Z",
+    "source": "KNBS 2019 Kenya Population and Housing Census (Vol II/III)",
+    "url": "https://www.knbs.or.ke/?p=2972",
+    "note": "Household, urban/rural and age-structure splits pending ingestion/knbs fetch of census volumes — fields null, not estimated."
+  },
+  "counties": {
+    "Mombasa": {
+      "countyCode": 1,
+      "population2019": 1208333,
+      "landAreaSqKm": 212.5,
+      "densityPerSqKm": 5686,
+      "households": null,
+      "urbanPopulation": null,
+      "ruralPopulation": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "households",
+        "urbanPopulation",
+        "ruralPopulation"
+      ]
+    },
+    "Kwale": {
+      "countyCode": 2,
+      "population2019": 866321,
+      "landAreaSqKm": 8247,
+      "densityPerSqKm": 105,
+      "households": null,
+      "urbanPopulation": null,
+      "ruralPopulation": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "households",
+        "urbanPopulation",
+        "ruralPopulation"
+      ]
+    },
+    "Kilifi": {
+      "countyCode": 3,
+      "population2019": 1453787,
+      "landAreaSqKm": 12245,
+      "densityPerSqKm": 119,
+      "households": null,
+      "urbanPopulation": null,
+      "ruralPopulation": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "households",
+        "urbanPopulation",
+        "ruralPopulation"
+      ]
+    },
+    "Tana River": {
+      "countyCode": 4,
+      "population2019": 315943,
+      "landAreaSqKm": 38437,
+      "densityPerSqKm": 8,
+      "households": null,
+      "urbanPopulation": null,
+      "ruralPopulation": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "households",
+        "urbanPopulation",
+        "ruralPopulation"
+      ]
+    },
+    "Lamu": {
+      "countyCode": 5,
+      "population2019": 143920,
+      "landAreaSqKm": 6167,
+      "densityPerSqKm": 23,
+      "households": null,
+      "urbanPopulation": null,
+      "ruralPopulation": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "households",
+        "urbanPopulation",
+        "ruralPopulation"
+      ]
+    },
+    "Taita Taveta": {
+      "countyCode": 6,
+      "population2019": 340671,
+      "landAreaSqKm": 17084,
+      "densityPerSqKm": 20,
+      "households": null,
+      "urbanPopulation": null,
+      "ruralPopulation": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "households",
+        "urbanPopulation",
+        "ruralPopulation"
+      ]
+    },
+    "Garissa": {
+      "countyCode": 7,
+      "population2019": 841353,
+      "landAreaSqKm": 44164,
+      "densityPerSqKm": 19,
+      "households": null,
+      "urbanPopulation": null,
+      "ruralPopulation": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "households",
+        "urbanPopulation",
+        "ruralPopulation"
+      ]
+    },
+    "Wajir": {
+      "countyCode": 8,
+      "population2019": 781263,
+      "landAreaSqKm": 56503,
+      "densityPerSqKm": 14,
+      "households": null,
+      "urbanPopulation": null,
+      "ruralPopulation": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "households",
+        "urbanPopulation",
+        "ruralPopulation"
+      ]
+    },
+    "Mandera": {
+      "countyCode": 9,
+      "population2019": 867457,
+      "landAreaSqKm": 25797,
+      "densityPerSqKm": 34,
+      "households": null,
+      "urbanPopulation": null,
+      "ruralPopulation": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "households",
+        "urbanPopulation",
+        "ruralPopulation"
+      ]
+    },
+    "Marsabit": {
+      "countyCode": 10,
+      "population2019": 459785,
+      "landAreaSqKm": 65925,
+      "densityPerSqKm": 7,
+      "households": null,
+      "urbanPopulation": null,
+      "ruralPopulation": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "households",
+        "urbanPopulation",
+        "ruralPopulation"
+      ]
+    },
+    "Isiolo": {
+      "countyCode": 11,
+      "population2019": 268002,
+      "landAreaSqKm": 25336,
+      "densityPerSqKm": 11,
+      "households": null,
+      "urbanPopulation": null,
+      "ruralPopulation": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "households",
+        "urbanPopulation",
+        "ruralPopulation"
+      ]
+    },
+    "Meru": {
+      "countyCode": 12,
+      "population2019": 1545186,
+      "landAreaSqKm": 6936,
+      "densityPerSqKm": 223,
+      "households": null,
+      "urbanPopulation": null,
+      "ruralPopulation": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "households",
+        "urbanPopulation",
+        "ruralPopulation"
+      ]
+    },
+    "Tharaka Nithi": {
+      "countyCode": 13,
+      "population2019": 393177,
+      "landAreaSqKm": 2570,
+      "densityPerSqKm": 153,
+      "households": null,
+      "urbanPopulation": null,
+      "ruralPopulation": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "households",
+        "urbanPopulation",
+        "ruralPopulation"
+      ]
+    },
+    "Embu": {
+      "countyCode": 14,
+      "population2019": 608599,
+      "landAreaSqKm": 2555,
+      "densityPerSqKm": 238,
+      "households": null,
+      "urbanPopulation": null,
+      "ruralPopulation": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "households",
+        "urbanPopulation",
+        "ruralPopulation"
+      ]
+    },
+    "Kitui": {
+      "countyCode": 15,
+      "population2019": 1136187,
+      "landAreaSqKm": 30562,
+      "densityPerSqKm": 37,
+      "households": null,
+      "urbanPopulation": null,
+      "ruralPopulation": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "households",
+        "urbanPopulation",
+        "ruralPopulation"
+      ]
+    },
+    "Machakos": {
+      "countyCode": 16,
+      "population2019": 1421932,
+      "landAreaSqKm": 5953,
+      "densityPerSqKm": 239,
+      "households": null,
+      "urbanPopulation": null,
+      "ruralPopulation": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "households",
+        "urbanPopulation",
+        "ruralPopulation"
+      ]
+    },
+    "Makueni": {
+      "countyCode": 17,
+      "population2019": 884527,
+      "landAreaSqKm": 7788,
+      "densityPerSqKm": 114,
+      "households": null,
+      "urbanPopulation": null,
+      "ruralPopulation": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "households",
+        "urbanPopulation",
+        "ruralPopulation"
+      ]
+    },
+    "Nyandarua": {
+      "countyCode": 18,
+      "population2019": 596608,
+      "landAreaSqKm": 3286,
+      "densityPerSqKm": 182,
+      "households": null,
+      "urbanPopulation": null,
+      "ruralPopulation": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "households",
+        "urbanPopulation",
+        "ruralPopulation"
+      ]
+    },
+    "Nyeri": {
+      "countyCode": 19,
+      "population2019": 759164,
+      "landAreaSqKm": 3337,
+      "densityPerSqKm": 227,
+      "households": null,
+      "urbanPopulation": null,
+      "ruralPopulation": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "households",
+        "urbanPopulation",
+        "ruralPopulation"
+      ]
+    },
+    "Kirinyaga": {
+      "countyCode": 20,
+      "population2019": 610411,
+      "landAreaSqKm": 1205,
+      "densityPerSqKm": 507,
+      "households": null,
+      "urbanPopulation": null,
+      "ruralPopulation": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "households",
+        "urbanPopulation",
+        "ruralPopulation"
+      ]
+    },
+    "Murang'a": {
+      "countyCode": 21,
+      "population2019": 958620,
+      "landAreaSqKm": 2558,
+      "densityPerSqKm": 375,
+      "households": null,
+      "urbanPopulation": null,
+      "ruralPopulation": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "households",
+        "urbanPopulation",
+        "ruralPopulation"
+      ]
+    },
+    "Kiambu": {
+      "countyCode": 22,
+      "population2019": 2417735,
+      "landAreaSqKm": 2448,
+      "densityPerSqKm": 988,
+      "households": null,
+      "urbanPopulation": null,
+      "ruralPopulation": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "households",
+        "urbanPopulation",
+        "ruralPopulation"
+      ]
+    },
+    "Turkana": {
+      "countyCode": 23,
+      "population2019": 926976,
+      "landAreaSqKm": 71597,
+      "densityPerSqKm": 13,
+      "households": null,
+      "urbanPopulation": null,
+      "ruralPopulation": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "households",
+        "urbanPopulation",
+        "ruralPopulation"
+      ]
+    },
+    "West Pokot": {
+      "countyCode": 24,
+      "population2019": 621241,
+      "landAreaSqKm": 9163,
+      "densityPerSqKm": 68,
+      "households": null,
+      "urbanPopulation": null,
+      "ruralPopulation": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "households",
+        "urbanPopulation",
+        "ruralPopulation"
+      ]
+    },
+    "Samburu": {
+      "countyCode": 25,
+      "population2019": 310327,
+      "landAreaSqKm": 21000,
+      "densityPerSqKm": 15,
+      "households": null,
+      "urbanPopulation": null,
+      "ruralPopulation": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "households",
+        "urbanPopulation",
+        "ruralPopulation"
+      ]
+    },
+    "Trans-Nzoia": {
+      "countyCode": 26,
+      "population2019": 990341,
+      "landAreaSqKm": 2475,
+      "densityPerSqKm": 400,
+      "households": null,
+      "urbanPopulation": null,
+      "ruralPopulation": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "households",
+        "urbanPopulation",
+        "ruralPopulation"
+      ]
+    },
+    "Uasin Gishu": {
+      "countyCode": 27,
+      "population2019": 1163186,
+      "landAreaSqKm": 3328,
+      "densityPerSqKm": 350,
+      "households": null,
+      "urbanPopulation": null,
+      "ruralPopulation": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "households",
+        "urbanPopulation",
+        "ruralPopulation"
+      ]
+    },
+    "Elgeyo-Marakwet": {
+      "countyCode": 28,
+      "population2019": 454173,
+      "landAreaSqKm": 3020,
+      "densityPerSqKm": 150,
+      "households": null,
+      "urbanPopulation": null,
+      "ruralPopulation": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "households",
+        "urbanPopulation",
+        "ruralPopulation"
+      ]
+    },
+    "Nandi": {
+      "countyCode": 29,
+      "population2019": 862844,
+      "landAreaSqKm": 2884,
+      "densityPerSqKm": 299,
+      "households": null,
+      "urbanPopulation": null,
+      "ruralPopulation": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "households",
+        "urbanPopulation",
+        "ruralPopulation"
+      ]
+    },
+    "Baringo": {
+      "countyCode": 30,
+      "population2019": 666762,
+      "landAreaSqKm": 11075,
+      "densityPerSqKm": 60,
+      "households": null,
+      "urbanPopulation": null,
+      "ruralPopulation": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "households",
+        "urbanPopulation",
+        "ruralPopulation"
+      ]
+    },
+    "Laikipia": {
+      "countyCode": 31,
+      "population2019": 518560,
+      "landAreaSqKm": 9462,
+      "densityPerSqKm": 55,
+      "households": null,
+      "urbanPopulation": null,
+      "ruralPopulation": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "households",
+        "urbanPopulation",
+        "ruralPopulation"
+      ]
+    },
+    "Nakuru": {
+      "countyCode": 32,
+      "population2019": 2162202,
+      "landAreaSqKm": 7232,
+      "densityPerSqKm": 299,
+      "households": null,
+      "urbanPopulation": null,
+      "ruralPopulation": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "households",
+        "urbanPopulation",
+        "ruralPopulation"
+      ]
+    },
+    "Narok": {
+      "countyCode": 33,
+      "population2019": 1065836,
+      "landAreaSqKm": 17944,
+      "densityPerSqKm": 59,
+      "households": null,
+      "urbanPopulation": null,
+      "ruralPopulation": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "households",
+        "urbanPopulation",
+        "ruralPopulation"
+      ]
+    },
+    "Kajiado": {
+      "countyCode": 34,
+      "population2019": 1117397,
+      "landAreaSqKm": 21901,
+      "densityPerSqKm": 51,
+      "households": null,
+      "urbanPopulation": null,
+      "ruralPopulation": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "households",
+        "urbanPopulation",
+        "ruralPopulation"
+      ]
+    },
+    "Kericho": {
+      "countyCode": 35,
+      "population2019": 901806,
+      "landAreaSqKm": 2534,
+      "densityPerSqKm": 356,
+      "households": null,
+      "urbanPopulation": null,
+      "ruralPopulation": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "households",
+        "urbanPopulation",
+        "ruralPopulation"
+      ]
+    },
+    "Bomet": {
+      "countyCode": 36,
+      "population2019": 875689,
+      "landAreaSqKm": 1597,
+      "densityPerSqKm": 548,
+      "households": null,
+      "urbanPopulation": null,
+      "ruralPopulation": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "households",
+        "urbanPopulation",
+        "ruralPopulation"
+      ]
+    },
+    "Kakamega": {
+      "countyCode": 37,
+      "population2019": 1867579,
+      "landAreaSqKm": 3051,
+      "densityPerSqKm": 612,
+      "households": null,
+      "urbanPopulation": null,
+      "ruralPopulation": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "households",
+        "urbanPopulation",
+        "ruralPopulation"
+      ]
+    },
+    "Vihiga": {
+      "countyCode": 38,
+      "population2019": 590671,
+      "landAreaSqKm": 531,
+      "densityPerSqKm": 1112,
+      "households": null,
+      "urbanPopulation": null,
+      "ruralPopulation": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "households",
+        "urbanPopulation",
+        "ruralPopulation"
+      ]
+    },
+    "Bungoma": {
+      "countyCode": 39,
+      "population2019": 1670575,
+      "landAreaSqKm": 3059,
+      "densityPerSqKm": 546,
+      "households": null,
+      "urbanPopulation": null,
+      "ruralPopulation": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "households",
+        "urbanPopulation",
+        "ruralPopulation"
+      ]
+    },
+    "Busia": {
+      "countyCode": 40,
+      "population2019": 893681,
+      "landAreaSqKm": 1628,
+      "densityPerSqKm": 549,
+      "households": null,
+      "urbanPopulation": null,
+      "ruralPopulation": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "households",
+        "urbanPopulation",
+        "ruralPopulation"
+      ]
+    },
+    "Siaya": {
+      "countyCode": 41,
+      "population2019": 993183,
+      "landAreaSqKm": 2530,
+      "densityPerSqKm": 393,
+      "households": null,
+      "urbanPopulation": null,
+      "ruralPopulation": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "households",
+        "urbanPopulation",
+        "ruralPopulation"
+      ]
+    },
+    "Kisumu": {
+      "countyCode": 42,
+      "population2019": 1155574,
+      "landAreaSqKm": 2086,
+      "densityPerSqKm": 554,
+      "households": null,
+      "urbanPopulation": null,
+      "ruralPopulation": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "households",
+        "urbanPopulation",
+        "ruralPopulation"
+      ]
+    },
+    "Homa Bay": {
+      "countyCode": 43,
+      "population2019": 1131950,
+      "landAreaSqKm": 3154,
+      "densityPerSqKm": 359,
+      "households": null,
+      "urbanPopulation": null,
+      "ruralPopulation": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "households",
+        "urbanPopulation",
+        "ruralPopulation"
+      ]
+    },
+    "Migori": {
+      "countyCode": 44,
+      "population2019": 1046232,
+      "landAreaSqKm": 2597,
+      "densityPerSqKm": 403,
+      "households": null,
+      "urbanPopulation": null,
+      "ruralPopulation": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "households",
+        "urbanPopulation",
+        "ruralPopulation"
+      ]
+    },
+    "Kisii": {
+      "countyCode": 45,
+      "population2019": 1266860,
+      "landAreaSqKm": 1318,
+      "densityPerSqKm": 961,
+      "households": null,
+      "urbanPopulation": null,
+      "ruralPopulation": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "households",
+        "urbanPopulation",
+        "ruralPopulation"
+      ]
+    },
+    "Nyamira": {
+      "countyCode": 46,
+      "population2019": 605184,
+      "landAreaSqKm": 912,
+      "densityPerSqKm": 664,
+      "households": null,
+      "urbanPopulation": null,
+      "ruralPopulation": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "households",
+        "urbanPopulation",
+        "ruralPopulation"
+      ]
+    },
+    "Nairobi City": {
+      "countyCode": 47,
+      "population2019": 4397073,
+      "landAreaSqKm": 703,
+      "densityPerSqKm": 6255,
+      "households": null,
+      "urbanPopulation": null,
+      "ruralPopulation": null,
+      "dataAvailable": true,
+      "partialFields": [
+        "households",
+        "urbanPopulation",
+        "ruralPopulation"
+      ]
+    }
+  }
+}

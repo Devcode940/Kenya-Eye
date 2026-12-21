@@ -1,0 +1,157 @@
+#!/usr/bin/env node
+// Postgres-path smoke test: boots the COMPILED app (dist/main.js) against an embedded
+// PostgreSQL (PGlite, real Postgres wasm build) in a throwaway data dir, and asserts the
+// same critical behaviour as the jest suite. Run: npm --prefix server run build && npm --prefix server run test:smoke
+import { spawn } from "node:child_process";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+import { randomBytes, scryptSync } from "node:crypto";
+
+const here = dirname(fileURLToPath(import.meta.url));
+const serverDir = join(here, "..");
+const PORT = Number(process.env.SMOKE_PORT ?? 4010);
+const BASE = `http://127.0.0.1:${PORT}/api`;
+const ADMIN_PASSWORD = "smoke-admin-password";
+
+const salt = randomBytes(16);
+const hash = scryptSync(ADMIN_PASSWORD, salt, 32);
+const adminHash = `scrypt:${salt.toString("hex")}:${hash.toString("hex")}`;
+
+const tmp = mkdtempSync(join(tmpdir(), "kyg-pglite-smoke-"));
+const child = spawn("node", [join(serverDir, "dist", "main.js")], {
+  env: {
+    ...process.env,
+    PORT: String(PORT),
+    KYG_DB_DRIVER: "pglite",
+    KYG_DB_FILE: join(tmp, "pg"),
+    ADMIN_PASSWORD_HASH: adminHash,
+    JWT_SECRET: "smoke-test-secret",
+    NODE_ENV: "test",
+  },
+  stdio: ["ignore", "pipe", "pipe"],
+});
+
+let log = "";
+child.stdout.on("data", (d) => (log += d));
+child.stderr.on("data", (d) => (log += d));
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const results = [];
+const check = (name, ok) => {
+  results.push([name, ok]);
+  console.log(`${ok ? "PASS" : "FAIL"}  ${name}`);
+};
+
+async function waitForHealth(timeoutMs = 60_000) {
+  const start = Date.now();
+  while (Date.now() - start < timeoutMs) {
+    try {
+      const res = await fetch(`${BASE}/health`);
+      if (res.ok) return true;
+    } catch {
+      /* not up yet */
+    }
+    await sleep(500);
+  }
+  return false;
+}
+
+try {
+  if (!(await waitForHealth())) {
+    throw new Error(`API did not become healthy in time.\n${log}`);
+  }
+
+  const health = await (await fetch(`${BASE}/health`)).json();
+  check("health ok + postgres dialect", health.ok === true && health.dialect === "postgres");
+  check("47 counties seeded", health.counties === 47);
+
+  const county = await (await fetch(`${BASE}/counties/47`)).json();
+  check("county 47 = Nairobi City with representatives", county.name === "Nairobi City" && county.representatives.length > 0);
+
+  const domain = await (await fetch(`${BASE}/counties/32/projects`)).json();
+  check("domain projects 32 has a row", domain.row !== null);
+
+  const bogus = await fetch(`${BASE}/counties/1/definitely-not-a-domain`);
+  check("unknown domain → 404", bogus.status === 404);
+
+  const csv = await (await fetch(`${BASE}/finance?format=csv`)).text();
+  check("finance CSV export", csv.includes("county,fy,approvedBudget"));
+
+  const anon = await fetch(`${BASE}/feedback`);
+  check("anonymous admin route → 401", anon.status === 401);
+
+  const badLogin = await fetch(`${BASE}/auth/admin-login`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ password: "nope-nope-nope" }),
+  });
+  check("wrong admin password → 401", badLogin.status === 401);
+
+  const goodLogin = await fetch(`${BASE}/auth/admin-login`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ password: ADMIN_PASSWORD }),
+  });
+  const { token } = await goodLogin.json();
+  check("admin login → token", goodLogin.status === 200 && typeof token === "string" && token.length > 20);
+
+  const created = await fetch(`${BASE}/feedback`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ name: "Smoke", county: "Nakuru", topic: "Water", message: "smoke test submission" }),
+  });
+  const createdBody = await created.json();
+  check("public feedback submit → 201", created.status === 201 && Boolean(createdBody.id));
+
+  const list = await fetch(`${BASE}/feedback`, { headers: { authorization: `Bearer ${token}` } });
+  const listBody = await list.json();
+  check("admin can list feedback and see ours", list.status === 200 && listBody.some((f) => f.id === createdBody.id));
+
+  const patched = await fetch(`${BASE}/feedback/${createdBody.id}`, {
+    method: "PATCH",
+    headers: { "content-type": "application/json", authorization: `Bearer ${token}` },
+    body: JSON.stringify({ status: "Under review" }),
+  });
+  const patchedBody = await patched.json();
+  check("admin triage PATCH round-trip", patched.status === 200 && patchedBody.history?.length === 2);
+
+  const stats = await (await fetch(`${BASE}/public-stats`)).json();
+  check("public-stats is public with counts", stats.counties === 47 && stats.feedback >= 1 && stats.representatives > 500);
+
+  // --- observability: trace correlation, Prometheus metrics, JSON access log ---
+  const corr = await fetch(`${BASE}/counties/1`);
+  check("x-request-id correlation header echoed", Boolean(corr.headers.get("x-request-id")));
+
+  const metricsRes = await fetch(`${BASE}/metrics`);
+  const metricsText = await metricsRes.text();
+  check(
+    "metrics endpoint serves Prometheus text with process + HTTP metrics",
+    metricsRes.status === 200 &&
+      (metricsRes.headers.get("content-type") ?? "").includes("text/plain") &&
+      metricsText.includes("http_requests_total") &&
+      metricsText.includes("process_cpu_user_seconds_total"),
+  );
+
+  const counterLine = metricsText
+    .split("\n")
+    .find((l) => l.startsWith("http_requests_total{") && l.includes('route="/api/counties/:code"'));
+  const counterValue = counterLine ? Number(counterLine.slice(counterLine.lastIndexOf(" ") + 1)) : 0;
+  check("http_requests_total counts real traffic", counterValue >= 1);
+
+  check(
+    "access log emits JSON lines with trace ids",
+    log.includes('"event":"http"') && log.includes('"path":"/api/counties/47"') && log.includes('"trace_id":'),
+  );
+} catch (err) {
+  console.error("smoke test error:", err.message ?? err);
+  results.push(["uncaught exception", false]);
+} finally {
+  child.kill("SIGTERM");
+  rmSync(tmp, { recursive: true, force: true });
+}
+
+const failed = results.filter(([, ok]) => !ok);
+console.log(`\n${results.length - failed.length}/${results.length} smoke checks passed`);
+process.exit(failed.length === 0 ? 0 : 1);

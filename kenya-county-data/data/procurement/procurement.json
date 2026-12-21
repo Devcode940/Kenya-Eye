@@ -1,0 +1,339 @@
+{
+  "_meta": {
+    "generatedAt": "2026-11-06T23:06:35.269Z",
+    "source": "PPRA public procurement portal",
+    "url": "https://www.ppra.go.ke/",
+    "note": "Award-level tender data is NOT bundled — fetch from PPRA portal via ingestion. Nulls, never fabricated."
+  },
+  "counties": {
+    "Mombasa": {
+      "countyCode": 1,
+      "tendersAwarded": null,
+      "tenderValueKshsM": null,
+      "singleSourcedPct": null,
+      "dataAvailable": false
+    },
+    "Kwale": {
+      "countyCode": 2,
+      "tendersAwarded": null,
+      "tenderValueKshsM": null,
+      "singleSourcedPct": null,
+      "dataAvailable": false
+    },
+    "Kilifi": {
+      "countyCode": 3,
+      "tendersAwarded": null,
+      "tenderValueKshsM": null,
+      "singleSourcedPct": null,
+      "dataAvailable": false
+    },
+    "Tana River": {
+      "countyCode": 4,
+      "tendersAwarded": null,
+      "tenderValueKshsM": null,
+      "singleSourcedPct": null,
+      "dataAvailable": false
+    },
+    "Lamu": {
+      "countyCode": 5,
+      "tendersAwarded": null,
+      "tenderValueKshsM": null,
+      "singleSourcedPct": null,
+      "dataAvailable": false
+    },
+    "Taita Taveta": {
+      "countyCode": 6,
+      "tendersAwarded": null,
+      "tenderValueKshsM": null,
+      "singleSourcedPct": null,
+      "dataAvailable": false
+    },
+    "Garissa": {
+      "countyCode": 7,
+      "tendersAwarded": null,
+      "tenderValueKshsM": null,
+      "singleSourcedPct": null,
+      "dataAvailable": false
+    },
+    "Wajir": {
+      "countyCode": 8,
+      "tendersAwarded": null,
+      "tenderValueKshsM": null,
+      "singleSourcedPct": null,
+      "dataAvailable": false
+    },
+    "Mandera": {
+      "countyCode": 9,
+      "tendersAwarded": null,
+      "tenderValueKshsM": null,
+      "singleSourcedPct": null,
+      "dataAvailable": false
+    },
+    "Marsabit": {
+      "countyCode": 10,
+      "tendersAwarded": null,
+      "tenderValueKshsM": null,
+      "singleSourcedPct": null,
+      "dataAvailable": false
+    },
+    "Isiolo": {
+      "countyCode": 11,
+      "tendersAwarded": null,
+      "tenderValueKshsM": null,
+      "singleSourcedPct": null,
+      "dataAvailable": false
+    },
+    "Meru": {
+      "countyCode": 12,
+      "tendersAwarded": null,
+      "tenderValueKshsM": null,
+      "singleSourcedPct": null,
+      "dataAvailable": false
+    },
+    "Tharaka Nithi": {
+      "countyCode": 13,
+      "tendersAwarded": null,
+      "tenderValueKshsM": null,
+      "singleSourcedPct": null,
+      "dataAvailable": false
+    },
+    "Embu": {
+      "countyCode": 14,
+      "tendersAwarded": null,
+      "tenderValueKshsM": null,
+      "singleSourcedPct": null,
+      "dataAvailable": false
+    },
+    "Kitui": {
+      "countyCode": 15,
+      "tendersAwarded": null,
+      "tenderValueKshsM": null,
+      "singleSourcedPct": null,
+      "dataAvailable": false
+    },
+    "Machakos": {
+      "countyCode": 16,
+      "tendersAwarded": null,
+      "tenderValueKshsM": null,
+      "singleSourcedPct": null,
+      "dataAvailable": false
+    },
+    "Makueni": {
+      "countyCode": 17,
+      "tendersAwarded": null,
+      "tenderValueKshsM": null,
+      "singleSourcedPct": null,
+      "dataAvailable": false
+    },
+    "Nyandarua": {
+      "countyCode": 18,
+      "tendersAwarded": null,
+      "tenderValueKshsM": null,
+      "singleSourcedPct": null,
+      "dataAvailable": false
+    },
+    "Nyeri": {
+      "countyCode": 19,
+      "tendersAwarded": null,
+      "tenderValueKshsM": null,
+      "singleSourcedPct": null,
+      "dataAvailable": false
+    },
+    "Kirinyaga": {
+      "countyCode": 20,
+      "tendersAwarded": null,
+      "tenderValueKshsM": null,
+      "singleSourcedPct": null,
+      "dataAvailable": false
+    },
+    "Murang'a": {
+      "countyCode": 21,
+      "tendersAwarded": null,
+      "tenderValueKshsM": null,
+      "singleSourcedPct": null,
+      "dataAvailable": false
+    },
+    "Kiambu": {
+      "countyCode": 22,
+      "tendersAwarded": null,
+      "tenderValueKshsM": null,
+      "singleSourcedPct": null,
+      "dataAvailable": false
+    },
+    "Turkana": {
+      "countyCode": 23,
+      "tendersAwarded": null,
+      "tenderValueKshsM": null,
+      "singleSourcedPct": null,
+      "dataAvailable": false
+    },
+    "West Pokot": {
+      "countyCode": 24,
+      "tendersAwarded": null,
+      "tenderValueKshsM": null,
+      "singleSourcedPct": null,
+      "dataAvailable": false
+    },
+    "Samburu": {
+      "countyCode": 25,
+      "tendersAwarded": null,
+      "tenderValueKshsM": null,
+      "singleSourcedPct": null,
+      "dataAvailable": false
+    },
+    "Trans-Nzoia": {
+      "countyCode": 26,
+      "tendersAwarded": null,
+      "tenderValueKshsM": null,
+      "singleSourcedPct": null,
+      "dataAvailable": false
+    },
+    "Uasin Gishu": {
+      "countyCode": 27,
+      "tendersAwarded": null,
+      "tenderValueKshsM": null,
+      "singleSourcedPct": null,
+      "dataAvailable": false
+    },
+    "Elgeyo-Marakwet": {
+      "countyCode": 28,
+      "tendersAwarded": null,
+      "tenderValueKshsM": null,
+      "singleSourcedPct": null,
+      "dataAvailable": false
+    },
+    "Nandi": {
+      "countyCode": 29,
+      "tendersAwarded": null,
+      "tenderValueKshsM": null,
+      "singleSourcedPct": null,
+      "dataAvailable": false
+    },
+    "Baringo": {
+      "countyCode": 30,
+      "tendersAwarded": null,
+      "tenderValueKshsM": null,
+      "singleSourcedPct": null,
+      "dataAvailable": false
+    },
+    "Laikipia": {
+      "countyCode": 31,
+      "tendersAwarded": null,
+      "tenderValueKshsM": null,
+      "singleSourcedPct": null,
+      "dataAvailable": false
+    },
+    "Nakuru": {
+      "countyCode": 32,
+      "tendersAwarded": null,
+      "tenderValueKshsM": null,
+      "singleSourcedPct": null,
+      "dataAvailable": false
+    },
+    "Narok": {
+      "countyCode": 33,
+      "tendersAwarded": null,
+      "tenderValueKshsM": null,
+      "singleSourcedPct": null,
+      "dataAvailable": false
+    },
+    "Kajiado": {
+      "countyCode": 34,
+      "tendersAwarded": null,
+      "tenderValueKshsM": null,
+      "singleSourcedPct": null,
+      "dataAvailable": false
+    },
+    "Kericho": {
+      "countyCode": 35,
+      "tendersAwarded": null,
+      "tenderValueKshsM": null,
+      "singleSourcedPct": null,
+      "dataAvailable": false
+    },
+    "Bomet": {
+      "countyCode": 36,
+      "tendersAwarded": null,
+      "tenderValueKshsM": null,
+      "singleSourcedPct": null,
+      "dataAvailable": false
+    },
+    "Kakamega": {
+      "countyCode": 37,
+      "tendersAwarded": null,
+      "tenderValueKshsM": null,
+      "singleSourcedPct": null,
+      "dataAvailable": false
+    },
+    "Vihiga": {
+      "countyCode": 38,
+      "tendersAwarded": null,
+      "tenderValueKshsM": null,
+      "singleSourcedPct": null,
+      "dataAvailable": false
+    },
+    "Bungoma": {
+      "countyCode": 39,
+      "tendersAwarded": null,
+      "tenderValueKshsM": null,
+      "singleSourcedPct": null,
+      "dataAvailable": false
+    },
+    "Busia": {
+      "countyCode": 40,
+      "tendersAwarded": null,
+      "tenderValueKshsM": null,
+      "singleSourcedPct": null,
+      "dataAvailable": false
+    },
+    "Siaya": {
+      "countyCode": 41,
+      "tendersAwarded": null,
+      "tenderValueKshsM": null,
+      "singleSourcedPct": null,
+      "dataAvailable": false
+    },
+    "Kisumu": {
+      "countyCode": 42,
+      "tendersAwarded": null,
+      "tenderValueKshsM": null,
+      "singleSourcedPct": null,
+      "dataAvailable": false
+    },
+    "Homa Bay": {
+      "countyCode": 43,
+      "tendersAwarded": null,
+      "tenderValueKshsM": null,
+      "singleSourcedPct": null,
+      "dataAvailable": false
+    },
+    "Migori": {
+      "countyCode": 44,
+      "tendersAwarded": null,
+      "tenderValueKshsM": null,
+      "singleSourcedPct": null,
+      "dataAvailable": false
+    },
+    "Kisii": {
+      "countyCode": 45,
+      "tendersAwarded": null,
+      "tenderValueKshsM": null,
+      "singleSourcedPct": null,
+      "dataAvailable": false
+    },
+    "Nyamira": {
+      "countyCode": 46,
+      "tendersAwarded": null,
+      "tenderValueKshsM": null,
+      "singleSourcedPct": null,
+      "dataAvailable": false
+    },
+    "Nairobi City": {
+      "countyCode": 47,
+      "tendersAwarded": null,
+      "tenderValueKshsM": null,
+      "singleSourcedPct": null,
+      "dataAvailable": false
+    }
+  }
+}
