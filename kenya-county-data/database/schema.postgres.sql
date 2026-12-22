@@ -73,6 +73,27 @@ CREATE TABLE IF NOT EXISTS national_finance (
   audit_opinion TEXT, notes TEXT, source TEXT NOT NULL
 );
 
+-- Budget absorption: one row per published Controller of Budget BIRR record
+-- (national, all-counties aggregate, or per-county annual). Entity NULL = the
+-- record covers a whole level (aggregate), not one named county.
+CREATE TABLE IF NOT EXISTS budget_absorption (
+  id TEXT PRIMARY KEY,
+  level TEXT NOT NULL CHECK (level IN ('national','county')),
+  entity TEXT,
+  fiscal_year TEXT NOT NULL,
+  reporting_period TEXT NOT NULL CHECK (reporting_period IN ('quarter','half-year','annual')),
+  approved_budget_m DOUBLE PRECISION NOT NULL,
+  actual_expenditure_m DOUBLE PRECISION NOT NULL,
+  overall_absorption_pct DOUBLE PRECISION NOT NULL,
+  recurrent_absorption_pct DOUBLE PRECISION,
+  development_absorption_pct DOUBLE PRECISION,
+  source TEXT NOT NULL,
+  source_url TEXT NOT NULL,
+  source_report_date TEXT NOT NULL,
+  last_updated TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_budget_absorption_level_fy ON budget_absorption(level, fiscal_year);
+
 CREATE TABLE IF NOT EXISTS devolution_history (
   fiscal_year TEXT PRIMARY KEY,
   equitable_share_b DOUBLE PRECISION, county_budget_b DOUBLE PRECISION, expenditure_b DOUBLE PRECISION,

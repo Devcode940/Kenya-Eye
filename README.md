@@ -114,6 +114,33 @@ Senate Hansard content is served by the API's `GET /api/hansard` proxy to the DS
 REST API on `hansardsn.parliament.go.ke` (the repository sets no CORS headers; the proxy
 adds an 8 s timeout and degrades to a clean HTTP 502 when the upstream is down).
 
+### Data ingest — Budget absorption
+
+National and county **budget absorption** (approved budget, actual expenditure, overall /
+recurrent / development absorption rates) comes only from official Controller of Budget
+National Government and County Governments Budget Implementation Review Reports (BIRR).
+The dataset is normalised **at build time** — the browser never fetches government domains:
+
+```bash
+npm run data:absorption   # verbatim CoB extracts + finance.json → absorption dataset
+```
+
+`kenya-county-data/ingestion/treasury/fetch_cob_absorption.mjs` machine-extracts every
+figure from the committed verbatim source text in
+`kenya-county-data/ingestion/treasury/cob-birr-sources/` (a pattern that does not match
+throws — nothing is invented or defaulted), cross-checks each published absorption rate
+against actual/approved (≤ 0.6 pp of the published rounding) plus the published
+development+recurrent budget splits, and writes **both** storage layers in one run:
+
+- `kenya-county-data/data/absorption/absorption.json` — canonical storage, seeded into
+  the `budget_absorption` table (schema.sql + forward migration `0002_budget_absorption`)
+- `src/data/absorption.ts` — typed module imported directly by the Finance page
+
+Every record carries `source`, `sourceUrl`, `sourceReportDate` (report cover month,
+official upload date, or parliamentary repository deposit date) and `lastUpdated`.
+Periods or rates the CoB has not published stay absent or `null` — never estimated.
+Structural checks live in `node kenya-county-data/ingestion/validation/validate.mjs`.
+
 ### Backups
 
 ```bash
@@ -176,6 +203,7 @@ portrait looks wrong for someone, replace the file named after their id and open
 | `GET /representatives?q=&type=` | roster search (senators / governors / women-reps) |
 | `GET /search?q=` | counties + people + finance |
 | `GET /hansard?q=&page=&size=` | Senate Hansard search via DSpace proxy (8 s timeout, graceful 502) |
+| `GET /budget-absorption?level=&fy=&period=&county=` | CoB BIRR budget absorption (national + county, all published periods) |
 | `GET /public-stats` | public, non-PII counts (counties, reps, submissions) |
 | `POST /auth/admin-login` | admin sign-in → 12h JWT (rate-limited) |
 | `POST /feedback` | public feedback submission (write-only for the public) |
