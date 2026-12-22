@@ -88,6 +88,7 @@ export interface NationalFinance {
 
 export type PageId =
   | "home"
+  | "counties"
   | "county"
   | "finance"
   | "finance-county"

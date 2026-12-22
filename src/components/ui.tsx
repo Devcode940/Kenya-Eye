@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from "react";
+import { LayoutGrid, List } from "lucide-react";
 import { cn } from "../utils/cn";
 import { initials } from "../lib/format";
 import type { AuditOpinion, Coalition, Person } from "../lib/types";
@@ -170,5 +171,48 @@ export function DataGap({ note }: { note?: string }) {
     <p className="text-xs italic text-muted-foreground">
       {note ?? "Data not publicly available in the latest OAG / CoB / TI-Kenya reports. Marked N/A rather than estimated."}
     </p>
+  );
+}
+
+/** List ⇄ grid layout switch. The grid is the alternative layout; the caller
+ * owns persistence (localStorage) so the choice survives navigation. */
+export function LayoutToggle({
+  mode,
+  onChange,
+  listLabel = "List",
+  gridLabel = "Grid",
+}: {
+  mode: "list" | "grid";
+  onChange: (mode: "list" | "grid") => void;
+  listLabel?: string;
+  gridLabel?: string;
+}) {
+  return (
+    <div className="flex overflow-hidden rounded-full border border-border text-xs font-semibold" role="group" aria-label="Layout">
+      <button
+        type="button"
+        onClick={() => onChange("list")}
+        aria-pressed={mode === "list"}
+        className={cn(
+          "flex items-center gap-1.5 px-3 py-1.5",
+          mode === "list" ? "bg-ke-green text-white dark:bg-primary dark:text-primary-foreground" : "text-muted-foreground hover:bg-muted",
+        )}
+      >
+        <List className="h-3.5 w-3.5" />
+        {listLabel}
+      </button>
+      <button
+        type="button"
+        onClick={() => onChange("grid")}
+        aria-pressed={mode === "grid"}
+        className={cn(
+          "flex items-center gap-1.5 px-3 py-1.5",
+          mode === "grid" ? "bg-ke-green text-white dark:bg-primary dark:text-primary-foreground" : "text-muted-foreground hover:bg-muted",
+        )}
+      >
+        <LayoutGrid className="h-3.5 w-3.5" />
+        {gridLabel}
+      </button>
+    </div>
   );
 }

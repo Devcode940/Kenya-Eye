@@ -4,6 +4,7 @@ import { RouterProvider, useRouter } from "./lib/router";
 import { ThemeProvider } from "./lib/theme";
 import { Layout } from "./components/Layout";
 import { HomePage } from "./pages/Home";
+import { CountiesPage } from "./pages/Counties";
 import { CountyPage, RepPage } from "./pages/County";
 import { ComparePage, FinanceCountyPage, FinancePage } from "./pages/Finance";
 import { RepsPage } from "./pages/Reps";
@@ -13,6 +14,8 @@ import { AdminPage, AIPage, FeedbackPage, OversightPage, SearchPage, StatsPage, 
 function Screen() {
   const { route } = useRouter();
   switch (route.page) {
+    case "counties":
+      return <CountiesPage />;
     case "county":
       return <CountyPage code={route.params.code} />;
     case "finance":
