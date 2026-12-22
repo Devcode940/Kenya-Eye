@@ -360,7 +360,10 @@ export class CitizenVoiceController {
     }),
   )
   async createPost(@Body() dto: CreatePostDto, @UploadedFiles() files?: Express.Multer.File[]) {
-    const uploaded = files ?? [];
+    // Express models req.files loosely (object keyed by field, array, or
+    // absent) — narrow to a real array before any use so no code path can treat
+    // a string or map as the file list.
+    const uploaded: Express.Multer.File[] = Array.isArray(files) ? files : [];
 
     let countyCode: number | null = null;
     if (dto.scope === "county") {
