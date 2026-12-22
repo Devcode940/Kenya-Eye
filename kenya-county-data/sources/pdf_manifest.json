@@ -1,0 +1,36 @@
+{
+  "_comment": "PDF sources cited in application code (arrays in src/ and ingestion scripts) that are NOT already discovered via '# url:' headers in ingestion/**/sources/*.txt. Downloaded by `npm run sources:pdfs` into sources/pdfs/ (gitignored). Fields: id (slug), url (https, must serve %PDF-), title, publisher, fiscalYear?, citedIn.",
+  "pdfs": [
+    {
+      "id": "oag-green-book-executives-fy2023-24",
+      "url": "https://www.oagkenya.go.ke/wp-content/uploads/2025/02/GREEN-BOOK-EXECUTIVES-2024-FINAL-5.3.2025-SIGNED.pdf",
+      "title": "OAG Green Book Vol 1 — County Executives FY 2023/24",
+      "publisher": "Office of the Auditor-General (Kenya)",
+      "fiscalYear": "2023/24",
+      "citedIn": "src/pages/Civic.tsx (REPORTS)"
+    },
+    {
+      "id": "oag-green-book-assemblies-fy2023-24",
+      "url": "https://www.oagkenya.go.ke/wp-content/uploads/2025/02/GREEN-BOOK-ASSEMBLIES-2024-FINAL-01-April-2025-KLB.pdf",
+      "title": "OAG Green Book Vol 2 — County Assemblies FY 2023/24",
+      "publisher": "Office of the Auditor-General (Kenya)",
+      "fiscalYear": "2023/24",
+      "citedIn": "src/pages/Civic.tsx (REPORTS)"
+    },
+    {
+      "id": "oag-summary-county-revenue-funds-fy2022-23",
+      "url": "https://www.oagkenya.go.ke/wp-content/uploads/2024/07/Combined-Summary-Report-County-Governments-Revenue-Funds-2023.pdf",
+      "title": "OAG Summary Report — County Governments Revenue Funds FY 2022/23",
+      "publisher": "Office of the Auditor-General (Kenya)",
+      "fiscalYear": "2022/23",
+      "citedIn": "src/pages/Civic.tsx (REPORTS)"
+    },
+    {
+      "id": "cob-counties-sep-2022",
+      "url": "https://cob.go.ke/wp-content/uploads/2022/09/Counties-Sep-2022-web.pdf",
+      "title": "Controller of Budget — Counties (September 2022)",
+      "publisher": "Controller of Budget (Kenya)",
+      "citedIn": "kenya-county-data/ingestion/treasury/fetch_cob_absorption.mjs"
+    }
+  ]
+}

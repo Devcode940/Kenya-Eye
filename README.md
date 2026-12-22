@@ -226,6 +226,29 @@ The UI lives at `/voice` (Citizen Voice): Feed, Complaints and Chat tabs reusing
 the established pills/list/filter patterns. Structural checks are covered by the
 jest e2e suite and the Postgres smoke test.
 
+### Source PDF archive
+
+The verbatim extracts and the app both cite official PDF reports (OAG Green
+Books, CoB BIRRs, county audit papers). They are archived locally at build
+time — the browser never downloads them:
+
+```bash
+npm run sources:pdfs          # download every cited PDF that is not yet archived
+node scripts/download-pdfs.mjs --dry-run    # print the plan, fetch nothing
+node scripts/download-pdfs.mjs --self-test  # offline e2e proof (local fixture server)
+```
+
+Discovery is automatic: every `# url: …pdf` header under
+`kenya-county-data/ingestion/**/sources/*.txt` plus the explicit entries in
+`kenya-county-data/sources/pdf_manifest.json` (PDFs cited in code arrays such
+as the Reports & Portals list), deduplicated by URL. Each download must pass an
+HTTP check, a 200 MB byte cap and the `%PDF-` magic — an HTML error page
+served as `.pdf` is rejected and reported, never archived. Files land in
+`kenya-county-data/sources/pdfs/<id>.pdf` (gitignored) with a
+`<id>.pdf.meta.json` sidecar recording url, sha256, bytes and provenance;
+already-verified files are skipped unless `--force`. Exit code is non-zero if
+any source fails.
+
 ### Backups
 
 ```bash
