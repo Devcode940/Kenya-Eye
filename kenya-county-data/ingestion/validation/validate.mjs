@@ -126,6 +126,39 @@ if (!Array.isArray(ta.records) || ta.records.length < 1) {
   if (!Array.isArray(ta._meta?.sources) || ta._meta.sources.length < 1) errors.push("tender-anomalies: _meta.sources missing");
 }
 
+// Sourced CECM dataset: structure, county resolution, per-record source
+// attribution, and date formats. appointment_date may be null (the cited
+// extract does not state one) but must be a full date when present.
+const cecm = load("cecm/cecm.json");
+if (!Array.isArray(cecm.records) || cecm.records.length < 1) {
+  errors.push("cecm: records array missing or empty");
+} else {
+  const cecmIds = new Set();
+  const cecmPairs = new Set();
+  for (const r of cecm.records) {
+    const tag = `cecm:${r.id ?? "<no id>"}`;
+    if (!r.id || typeof r.id !== "string") errors.push("cecm: record without string id");
+    else if (cecmIds.has(r.id)) errors.push(`${tag}: duplicate id`);
+    else cecmIds.add(r.id);
+    if (!r.county || !names.has(r.county)) errors.push(`${tag}: unknown county ${r.county}`);
+    if (!r.name || typeof r.name !== "string") errors.push(`${tag}: missing name`);
+    if (!r.portfolio || typeof r.portfolio !== "string") errors.push(`${tag}: missing portfolio`);
+    const pair = `${r.county}|${r.name}|${r.portfolio}`;
+    if (cecmPairs.has(pair)) errors.push(`${tag}: duplicate county/name/portfolio`);
+    else cecmPairs.add(pair);
+    if (r.appointmentDate != null && !/^\d{4}-\d{2}-\d{2}$/.test(r.appointmentDate)) {
+      errors.push(`${tag}: bad appointmentDate ${r.appointmentDate}`);
+    }
+    if (!r.source) errors.push(`${tag}: missing source`);
+    if (typeof r.sourceUrl !== "string" || !r.sourceUrl.startsWith("https://")) errors.push(`${tag}: missing https sourceUrl`);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(r.lastUpdated ?? "")) errors.push(`${tag}: bad lastUpdated ${r.lastUpdated}`);
+  }
+  if (!cecm._meta?.lastUpdated) errors.push("cecm: _meta.lastUpdated missing");
+  if (!Array.isArray(cecm._meta?.sources) || cecm._meta.sources.length < 1) errors.push("cecm: _meta.sources missing");
+  if (cecm._meta?.recordCount !== cecm.records.length) errors.push("cecm: _meta.recordCount mismatch");
+  if (!(cecm._meta?.countiesCovered >= 1 && cecm._meta.countiesCovered <= 47)) errors.push("cecm: bad _meta.countiesCovered");
+}
+
 // every JSON file under data/ must parse
 (function walk(dir) {
   for (const e of readdirSync(dir)) {

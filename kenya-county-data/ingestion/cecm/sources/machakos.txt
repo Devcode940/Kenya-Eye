@@ -1,0 +1,26 @@
+# source: County Executive Committee (official county website)
+# publisher: County Government of Machakos
+# url: https://machakos.go.ke/county-executive-committee/
+# reportDate: 2026-12-22
+# note: Verbatim name/portfolio lines retrieved2026-12-22 (page undated). County Secretary entry excluded — not a CECM appointment.
+
+[Catherine Mutanu]
+CECM- Finance, Economic Planning, Revenue Management & ICT
+[Consolata Mutisya (PhD.)]
+CECM - Education, ECDE & Vocational Training
+[Dr. Joel Nzomo]
+CECM- Agriculture, Food Security, Livestock & Cooperative Development
+[Rita Ndunge]
+CECM - Youth, Sports, Gender & Social Welfare
+[Nathanael Nganga Reuben]
+CECM- Lands, Urban Development, Housing & Roads
+[Onesmus Muia]
+CECM- Water, Irrigation, Sanitation, Environment & Climate Change
+[Sharon Mutua]
+CECM- Trade, Industrialization, Tourism and SME Development
+[John Mwangangi Kilonzo]
+CECM- Public Works and Energy
+[Kasivu Justus Musau]
+CECM-Health
+[Anastacia Munyaka]
+CECM - Devolution

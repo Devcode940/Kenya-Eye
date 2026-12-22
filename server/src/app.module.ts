@@ -19,6 +19,7 @@ import { MetricsController } from "./metrics.controller";
 import { HansardController } from "./hansard.controller";
 import { BudgetAbsorptionController } from "./budget-absorption.controller";
 import { TenderAnomaliesController } from "./tender-anomalies.controller";
+import { CecmController } from "./cecm.controller";
 
 @Module({
   imports: [
@@ -44,6 +45,7 @@ import { TenderAnomaliesController } from "./tender-anomalies.controller";
     HansardController,
     BudgetAbsorptionController,
     TenderAnomaliesController,
+    CecmController,
   ],
   providers: [DatabaseService, { provide: APP_GUARD, useClass: ThrottlerGuard }],
 })

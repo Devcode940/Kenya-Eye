@@ -187,3 +187,17 @@ CREATE TABLE IF NOT EXISTS cecm_verification (
   rep_id TEXT PRIMARY KEY REFERENCES representatives(id),
   verified INTEGER NOT NULL DEFAULT 0, verified_by TEXT, verified_at TEXT, note TEXT
 );
+-- Sourced CECM roster records (official county CECM listings; build-time
+-- ingestion — see ingestion/cecm). appointment_date is NULL unless the cited
+-- extract states an appointment or last-reassignment date.
+CREATE TABLE IF NOT EXISTS cecm_records (
+  id TEXT PRIMARY KEY,
+  county TEXT NOT NULL,
+  name TEXT NOT NULL,
+  portfolio TEXT NOT NULL,
+  appointment_date TEXT,
+  source TEXT NOT NULL,
+  source_url TEXT NOT NULL,
+  last_updated TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_cecm_records_county ON cecm_records(county);

@@ -12,7 +12,8 @@
     "lint": "eslint .",
     "data:senate": "node scripts/fetch-senate.mjs",
     "data:absorption": "node kenya-county-data/ingestion/treasury/fetch_cob_absorption.mjs",
-    "data:tender-anomalies": "node kenya-county-data/ingestion/tender-anomalies/fetch_tender_anomalies.mjs"
+    "data:tender-anomalies": "node kenya-county-data/ingestion/tender-anomalies/fetch_tender_anomalies.mjs",
+    "data:cecm": "node kenya-county-data/ingestion/cecm/fetch_cecm.mjs"
   },
   "dependencies": {
     "clsx": "2.1.1",
