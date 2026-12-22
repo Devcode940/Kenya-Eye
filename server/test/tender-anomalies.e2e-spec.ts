@@ -126,6 +126,30 @@ describe("GET /api/tender-anomalies (OAG/EACC/PPARB/PPRA dataset)", () => {
     expect(badStatus.body).toEqual([]);
   });
 
+  it("searches tender references and sources (distinct params) and matches entity case-insensitively", async () => {
+    // Reference-only match: KPI/9A.2/OT/069/SS/25-26 appears in no entity —
+    // this regressed when one $n placeholder was reused across the OR clause.
+    const ref = await request(app.getHttpServer()).get("/api/tender-anomalies?q=KPI%2F9A.2");
+    expect(ref.status).toBe(200);
+    expect(ref.body).toHaveLength(1);
+    expect(ref.body[0].id).toBe("pparb-kplc-guarding-2026");
+
+    // Source-only match: "nullifying" appears in no entity or reference.
+    const src = await request(app.getHttpServer()).get("/api/tender-anomalies?q=nullifying");
+    expect(src.status).toBe(200);
+    expect(src.body).toHaveLength(1);
+    expect(src.body[0].id).toBe("pparb-kplc-guarding-2026");
+
+    // entity= must be case-insensitive on every dialect (SQLite LIKE already is,
+    // PostgreSQL LIKE is not — the filter now folds both sides).
+    const lower = await request(app.getHttpServer()).get("/api/tender-anomalies?entity=kitui");
+    const upper = await request(app.getHttpServer()).get("/api/tender-anomalies?entity=KITUI");
+    expect(lower.status).toBe(200);
+    expect(upper.status).toBe(200);
+    expect(lower.body).toHaveLength(2);
+    expect(upper.body.map((r: { id: string }) => r.id)).toEqual(lower.body.map((r: { id: string }) => r.id));
+  });
+
   it("orders newest reporting date first", async () => {
     const res = await request(app.getHttpServer()).get("/api/tender-anomalies");
     expect(res.status).toBe(200);

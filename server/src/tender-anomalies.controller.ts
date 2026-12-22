@@ -99,13 +99,23 @@ export class TenderAnomaliesController {
       where.push(`status = $${params.length}`);
     }
     if (entity !== undefined && entity !== "") {
-      params.push(`%${entity}%`);
-      where.push(`entity LIKE $${params.length}`);
+      // Case-folded both sides so SQLite (case-insensitive LIKE) and PostgreSQL
+      // (case-sensitive LIKE) return the same rows.
+      params.push(`%${entity.toLowerCase()}%`);
+      where.push(`LOWER(entity) LIKE $${params.length}`);
     }
     if (q !== undefined && q !== "") {
-      params.push(`%${q.toLowerCase()}%`);
-      const n = `$${params.length}`;
-      where.push(`(LOWER(entity) LIKE ${n} OR LOWER(COALESCE(tender_reference, '')) LIKE ${n} OR LOWER(source) LIKE ${n})`);
+      // One distinct parameter per predicate: the sqlite driver rewrites each
+      // $n into its own placeholder, so a repeated $n would leave the second
+      // and third predicates unbound (ref/source-only matches silently dropped).
+      const needle = `%${q.toLowerCase()}%`;
+      params.push(needle);
+      const byEntity = `$${params.length}`;
+      params.push(needle);
+      const byReference = `$${params.length}`;
+      params.push(needle);
+      const bySource = `$${params.length}`;
+      where.push(`(LOWER(entity) LIKE ${byEntity} OR LOWER(COALESCE(tender_reference, '')) LIKE ${byReference} OR LOWER(source) LIKE ${bySource})`);
     }
 
     const rows = await this.db.query<TenderAnomalyDbRow>(
