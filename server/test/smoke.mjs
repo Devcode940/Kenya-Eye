@@ -196,6 +196,49 @@ try {
       natRes.status === 200 && Array.isArray(natBody) && natBody.length > 0 && natBody.every((r) => r.level === "national"),
     );
   }
+
+  // --- Tender anomalies dataset (OAG/EACC/PPARB/PPRA): file integrity + migrated/seeded endpoint ---
+  const taPath = join(here, "..", "..", "kenya-county-data", "data", "tender-anomalies", "tender-anomalies.json");
+  const ta = JSON.parse(readFileSync(taPath, "utf8"));
+  const TA_TYPES = new Set([
+    "conflict_of_interest", "restricted_procurement_abuse", "contract_variation", "missing_documentation",
+    "shell_related_companies", "advance_payment_incomplete_work", "tender_splitting", "failure_to_declare_interest", "other",
+  ]);
+  const TA_STATUS = new Set(["under_investigation", "charged", "resolved", "flagged_in_audit"]);
+  check("tender-anomalies.json has >= 25 records", Array.isArray(ta.records) && ta.records.length >= 25);
+  check(
+    "every tender-anomaly record cites source + status + reportingDate + lastUpdated",
+    Array.isArray(ta.records) &&
+      ta.records.every(
+        (r) =>
+          r.entity &&
+          TA_TYPES.has(r.anomalyType) &&
+          TA_STATUS.has(r.status) &&
+          (r.amountKes === null || r.amountKes > 0) &&
+          r.source &&
+          typeof r.sourceUrl === "string" &&
+          r.sourceUrl.startsWith("https://") &&
+          /^\d{4}(-\d{2}){0,2}$/.test(r.reportingDate) &&
+          /^\d{4}-\d{2}-\d{2}$/.test(r.lastUpdated),
+      ),
+  );
+  const taRes = await fetch(`${BASE}/tender-anomalies`);
+  check("GET /api/tender-anomalies answers 200", taRes.status === 200);
+  if (taRes.status === 200) {
+    const taBody = await taRes.json();
+    check(
+      "tender-anomalies API serves every seeded record with attribution",
+      Array.isArray(taBody) &&
+        taBody.length === ta.records.length &&
+        taBody.every((r) => r.entity && r.anomalyType && r.status && r.source && r.sourceUrl && r.lastUpdated),
+    );
+    const chargedRes = await fetch(`${BASE}/tender-anomalies?status=charged`);
+    const chargedBody = await chargedRes.json();
+    check(
+      "tender-anomalies status filter returns only charged rows",
+      chargedRes.status === 200 && Array.isArray(chargedBody) && chargedBody.length > 0 && chargedBody.every((r) => r.status === "charged"),
+    );
+  }
 } catch (err) {
   console.error("smoke test error:", err.message ?? err);
   results.push(["uncaught exception", false]);

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { Bot, Download, KeyRound, Lock, Search, Send, ShieldCheck, Upload } from "lucide-react";
 import { COUNTIES, allRepresentatives, getCounty, searchAll } from "../data/counties";
 import { AUDIT_SUMMARY, COUNTY_PENDING_TOTALS, DEVOLUTION_HISTORY, HIGHLIGHTS_2425_9M, NATIONAL_FINANCE, SOURCES, getAggregateFrom } from "../data/finance";
+import { TENDER_ANOMALIES, TENDER_ANOMALIES_META, TENDER_ANOMALY_STATUS_LABELS, TENDER_ANOMALY_TYPE_LABELS, type TenderAnomalyType, type TenderAnomalyStatus } from "../data/tender-anomalies";
 import { effectiveCountyFinance, getWb, saveWb, getCecmVerified, toggleCecm, upsertFinance, deleteFinance, type WbEnvelope } from "../data/store";
 import { adminToken, setAdminToken, ApiError, api, type AlertRow, type ApiPublicStats, type FeedbackRow, type WbRow } from "../lib/api";
 import { decryptEnvelope, encryptReport, ensureAdminKeypair, exportPrivateKeyPem, hasPrivateKeyInMemory, importPrivateKeyFromText } from "../lib/crypto";
@@ -845,9 +846,9 @@ const OVERSIGHT: Record<string, { title: string; body: string; rows: { label: st
       })),
   },
   tenders: {
-    title: "Tender anomaly detector",
-    body: "PPRA award-level data is not bundled here. This panel stays empty rather than fabricating tenders — see PPRA's public portal for live awards.",
-    rows: [{ label: "PPRA tenders portal", value: "ppra.go.ke", note: "Official public procurement awards", href: "https://www.ppra.go.ke/" }],
+    title: "Tender anomalies & procurement red flags",
+    body: `${TENDER_ANOMALIES.length} cited findings from the Auditor-General, EACC/ODPP, the Public Procurement Administrative Review Board and the PPRA — each record carries its entity, anomaly type, KES amount where the source states one, case status, reporting date and source link. last updated ${TENDER_ANOMALIES_META.lastUpdated}.`,
+    rows: [],
   },
   constitution: {
     title: "Constitution of Kenya 2010",
@@ -950,20 +951,69 @@ export function ArchivePage() {
 
 export function OversightPage({ section }: { section: string }) {
   const data = OVERSIGHT[section] ?? OVERSIGHT["pending-bills"];
+  const [taType, setTaType] = useState("");
+  const [taStatus, setTaStatus] = useState("");
+  const [taQ, setTaQ] = useState("");
   const max = useMemo(() => {
     if (section !== "pending-bills") return 1;
     return Math.max(...effectiveCountyFinance().map((c) => c.pendingBills || 0), 1);
   }, [section]);
   // Hooks must run unconditionally — the archive early-return comes after them.
   if (section === "archive") return <ArchivePage />;
+  const taRecords = TENDER_ANOMALIES.filter(
+    (r) =>
+      (taType === "" || r.anomalyType === taType) &&
+      (taStatus === "" || r.status === taStatus) &&
+      (taQ === "" ||
+        `${r.entity} ${r.tenderReference ?? ""} ${r.source}`.toLowerCase().includes(taQ.toLowerCase())),
+  );
+  const rows =
+    section === "tenders"
+      ? taRecords.map((r) => ({
+          label: r.tenderReference ? `${r.entity} · ${r.tenderReference}` : r.entity,
+          value: r.amountKes != null ? `KSh ${r.amountKes.toLocaleString("en-US", { maximumFractionDigits: 2 })}` : "N/A",
+          note: `${TENDER_ANOMALY_TYPE_LABELS[r.anomalyType]} · ${TENDER_ANOMALY_STATUS_LABELS[r.status]} · ${r.reportingDate} · ${r.source}`,
+          href: r.sourceUrl,
+        }))
+      : data.rows;
   return (
     <div className="space-y-6">
       <h1 className="font-display text-3xl">{data.title}</h1>
       <p className="max-w-3xl text-sm text-muted-foreground">{data.body}</p>
-      {data.rows.length === 0 && <DataGap />}
+      {section === "tenders" && (
+        <div className="flex flex-wrap gap-2">
+          <select value={taType} onChange={(e) => setTaType(e.target.value)} className="h-9 rounded-lg border border-border bg-card px-2 text-sm">
+            <option value="">All anomaly types</option>
+            {(Object.keys(TENDER_ANOMALY_TYPE_LABELS) as TenderAnomalyType[]).map((t) => (
+              <option key={t} value={t}>{TENDER_ANOMALY_TYPE_LABELS[t]}</option>
+            ))}
+          </select>
+          <select value={taStatus} onChange={(e) => setTaStatus(e.target.value)} className="h-9 rounded-lg border border-border bg-card px-2 text-sm">
+            <option value="">All statuses</option>
+            {(Object.keys(TENDER_ANOMALY_STATUS_LABELS) as TenderAnomalyStatus[]).map((s) => (
+              <option key={s} value={s}>{TENDER_ANOMALY_STATUS_LABELS[s]}</option>
+            ))}
+          </select>
+          <input
+            value={taQ}
+            onChange={(e) => setTaQ(e.target.value)}
+            placeholder="Search entity, tender reference, source…"
+            className="h-9 min-w-48 flex-1 rounded-lg border border-border bg-card px-3 text-sm"
+          />
+          <span className="self-center text-xs text-muted-foreground">
+            {taRecords.length} / {TENDER_ANOMALIES.length} records
+          </span>
+        </div>
+      )}
+      {rows.length === 0 &&
+        (section === "tenders" ? (
+          <p className="text-sm text-muted-foreground">No records match the current filters.</p>
+        ) : (
+          <DataGap />
+        ))}
       <div className="space-y-2">
-        {data.rows.map((r) => (
-          <div key={r.label} className="rounded-xl border border-border bg-card p-3">
+        {rows.map((r, i) => (
+          <div key={`${section}-${i}`} className="rounded-xl border border-border bg-card p-3">
             <div className="flex items-center justify-between gap-3 text-sm">
               {r.href ? (
                 <a href={r.href} target="_blank" rel="noreferrer" className="font-medium text-ke-green underline">

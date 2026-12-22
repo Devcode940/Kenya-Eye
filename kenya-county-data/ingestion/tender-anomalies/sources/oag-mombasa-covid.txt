@@ -1,0 +1,7 @@
+# source: Auditor-General report on Covid-19 funds in six coastal counties — Mombasa (via Tuko.co.ke, 9 April 2021)
+# publisher: Office of the Auditor-General (Kenya), as reported
+# url: https://www.tuko.co.ke/408273-auditor-general-raises-red-flag-over-mismanagement-covid-19-funds-6-coastal-counties.html
+# reportDate: 2021-04-09
+# note: Verbatim from the cited report of the OAG audit. Anomaly type recorded as missing documentation: awards to ineligible bidders with an expired tax compliance certificate (Seliyani Ventures Ltd contract), plus failure to notify bidders and inspect purchased items.
+
+Mombasa leads the six counties, with the audit identifying irregularities in the award of about30 tenders valued at more than KSh177 million. Irregularities in Mombasa include awarding tenders to ineligible bidders, giving medical allowances to non-medical staff, failure to notify bidders of the tender outcome and not inspecting purchased items. Seliyani Ventures Ltd was awarded a KSh590,300 tender to supply and deliver safety gear. The money has been paid. The audit further established that the company was awarded the contract in March2020 yet its tax compliance certificate had expired on January31.

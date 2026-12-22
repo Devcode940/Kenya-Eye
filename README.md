@@ -141,6 +141,36 @@ official upload date, or parliamentary repository deposit date) and `lastUpdated
 Periods or rates the CoB has not published stay absent or `null` — never estimated.
 Structural checks live in `node kenya-county-data/ingestion/validation/validate.mjs`.
 
+### Data ingest — Tender anomalies
+
+**Tender anomalies / procurement red flags** — entity-level records citing findings from
+the Auditor-General (OAG), EACC/ODPP investigations, Public Procurement Administrative
+Review Board (PPARB) decisions and PPRA non-compliance reports. The dataset is normalised
+**at build time** — the browser never fetches government domains:
+
+```bash
+npm run data:tender-anomalies   # verbatim official-source extracts → tender-anomalies dataset
+```
+
+`kenya-county-data/ingestion/tender-anomalies/fetch_tender_anomalies.mjs` reads the
+committed verbatim source extracts in `kenya-county-data/ingestion/tender-anomalies/sources/`
+and asserts every amount and tender reference against them with an exact-figure regex
+(a pattern that does not match throws — nothing is invented or defaulted), validates
+anomaly-type/status enums, county-entity resolution against the county master list and
+reporting-date formats, and writes **both** storage layers in one run:
+
+- `kenya-county-data/data/tender-anomalies/tender-anomalies.json` — canonical storage,
+  seeded into the `tender_anomalies` table (schema.sql + forward migration
+  `0003_tender_anomalies`)
+- `src/data/tender-anomalies.ts` — typed module imported directly by the Civic page
+
+Every record carries `entity` (MDA or county), `tenderReference` (null when the source
+states none), `anomalyType`, `amountKes` (null when no KES figure is stated), `status`
+(`under_investigation` / `charged` / `resolved` / `flagged_in_audit`), `reportingDate`,
+`source`, `sourceUrl` and `lastUpdated`. Filter at runtime via
+`GET /api/tender-anomalies?type=&status=&q=&entity=` or the Tender Anomalies panel on
+the Civic page. Structural checks live in `node kenya-county-data/ingestion/validation/validate.mjs`.
+
 ### Backups
 
 ```bash
@@ -204,6 +234,7 @@ portrait looks wrong for someone, replace the file named after their id and open
 | `GET /search?q=` | counties + people + finance |
 | `GET /hansard?q=&page=&size=` | Senate Hansard search via DSpace proxy (8 s timeout, graceful 502) |
 | `GET /budget-absorption?level=&fy=&period=&county=` | CoB BIRR budget absorption (national + county, all published periods) |
+| `GET /tender-anomalies?type=&status=&q=&entity=` | Tender anomalies / procurement red flags (OAG, EACC/ODPP, PPARB, PPRA citations) |
 | `GET /public-stats` | public, non-PII counts (counties, reps, submissions) |
 | `POST /auth/admin-login` | admin sign-in → 12h JWT (rate-limited) |
 | `POST /feedback` | public feedback submission (write-only for the public) |

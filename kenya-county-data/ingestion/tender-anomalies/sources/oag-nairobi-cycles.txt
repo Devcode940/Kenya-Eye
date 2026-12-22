@@ -1,0 +1,7 @@
+# source: Report of the Auditor-General on County Executive of Nairobi for the year ended 30 June 2020 (Nairobi City County Assembly paperlaid)
+# publisher: Office of the Auditor-General (Kenya)
+# url: https://nairobiassembly.go.ke/ncca/wp-content/uploads/paperlaid/2022/THE-REPORT-OF-THE-AUDITOR-GENERAL-ON-FINANCIAL-STATEMENTS-OF-NAIROBI-CITY-COUNTY-EXECUTIVE-FOR-THE-YEAR-ENDED-30TH-JUNE-2020.pdf
+# reportDate: 2022
+# note: Verbatim from the official audit report PDF as rendered (report for the year ended30 June2020, laid before the Nairobi City County Assembly in2022 per the official paperlaid path). Anomaly type recorded as "other": the OAG finding is irregular procurement through committee capture (the same officers comprised the Tender Opening, Evaluation and Inspection and Acceptance Committees), which no listed type describes exactly.
+
+2.01 Irregular Procurement and Delivery of Ten (10) Motor Cycles. Procurement records indicated that Management awarded a tender for supply of ten (10) motor cycles on3 August,2018 at a contract sum of Kshs.3,600,000. However, the same set of officers comprised the Tender Opening Committee, Tender Evaluation Committee and the Inspection and Acceptance Committee, contrary to Section78(1)b of the Public Procurement and Asset Disposal Act,2015. As a result of the irregularity, the procurement process lacked adequate internal check and control. Further, the lowest bidder at Kshs.1,950,000 was disqualified for, reportedly, not submitting tender security valid for120 days.

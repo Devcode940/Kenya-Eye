@@ -93,6 +93,39 @@ if (!Array.isArray(abs.records) || abs.records.length < 1) {
   if (!Array.isArray(abs._meta?.sources) || abs._meta.sources.length < 1) errors.push("absorption: _meta.sources missing");
 }
 
+// Tender anomalies dataset: structure, enums, per-record source attribution,
+// county-entity resolution, and reporting-date/last-updated formats.
+const ta = load("tender-anomalies/tender-anomalies.json");
+const TA_TYPES = new Set(["conflict_of_interest", "restricted_procurement_abuse", "contract_variation", "missing_documentation", "shell_related_companies", "advance_payment_incomplete_work", "tender_splitting", "failure_to_declare_interest", "other"]);
+const TA_STATUS = new Set(["under_investigation", "charged", "resolved", "flagged_in_audit"]);
+if (!Array.isArray(ta.records) || ta.records.length < 1) {
+  errors.push("tender-anomalies: records array missing or empty");
+} else {
+  const taIds = new Set();
+  for (const r of ta.records) {
+    const tag = `tender-anomalies:${r.id ?? "<no id>"}`;
+    if (!r.id || typeof r.id !== "string") errors.push("tender-anomalies: record without string id");
+    else if (taIds.has(r.id)) errors.push(`${tag}: duplicate id`);
+    else taIds.add(r.id);
+    if (!r.entity || typeof r.entity !== "string") errors.push(`${tag}: missing entity`);
+    else {
+      const m = r.entity.match(/^(?:County Government of (.+)|(.+) County)$/);
+      const name = m && (m[1] ?? m[2]);
+      if (name && !names.has(name)) errors.push(`${tag}: unknown county entity ${r.entity}`);
+    }
+    if (!TA_TYPES.has(r.anomalyType)) errors.push(`${tag}: bad anomalyType ${r.anomalyType}`);
+    if (!TA_STATUS.has(r.status)) errors.push(`${tag}: bad status ${r.status}`);
+    if (r.amountKes != null && !(typeof r.amountKes === "number" && r.amountKes > 0)) errors.push(`${tag}: amountKes must be null or > 0`);
+    if (r.tenderReference != null && typeof r.tenderReference !== "string") errors.push(`${tag}: bad tenderReference`);
+    if (!/^\d{4}(-\d{2}){0,2}$/.test(r.reportingDate ?? "")) errors.push(`${tag}: bad reportingDate ${r.reportingDate}`);
+    if (!r.source) errors.push(`${tag}: missing source`);
+    if (typeof r.sourceUrl !== "string" || !r.sourceUrl.startsWith("https://")) errors.push(`${tag}: missing https sourceUrl`);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(r.lastUpdated ?? "")) errors.push(`${tag}: bad lastUpdated ${r.lastUpdated}`);
+  }
+  if (!ta._meta?.lastUpdated) errors.push("tender-anomalies: _meta.lastUpdated missing");
+  if (!Array.isArray(ta._meta?.sources) || ta._meta.sources.length < 1) errors.push("tender-anomalies: _meta.sources missing");
+}
+
 // every JSON file under data/ must parse
 (function walk(dir) {
   for (const e of readdirSync(dir)) {
