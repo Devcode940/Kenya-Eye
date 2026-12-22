@@ -150,6 +150,93 @@ export interface HansardSearchResponse {
   source: string;
 }
 
+/* ---------------- Citizen Voice (public UGC) ---------------- */
+
+export interface VoiceMedia {
+  id: string;
+  kind: "image" | "video";
+  url: string;
+  mime: string;
+  bytes: number;
+}
+
+export interface VoicePost {
+  id: string;
+  kind: "service_proof" | "complaint";
+  scope: "national" | "county";
+  countyCode: number | null;
+  countyName: string | null;
+  title: string;
+  body: string;
+  author: string;
+  createdAt: string;
+  commentCount: number;
+  media: VoiceMedia[];
+}
+
+export interface VoiceComment {
+  id: string;
+  parentId: string | null;
+  author: string;
+  body: string;
+  createdAt: string;
+  replies?: VoiceComment[];
+}
+
+export interface VoicePostDetail extends VoicePost {
+  comments: VoiceComment[];
+}
+
+export interface VoiceFeed {
+  items: VoicePost[];
+  total: number;
+  limit: number;
+  offset: number;
+}
+
+export interface VoiceChatMessage {
+  id: string;
+  channel: string;
+  author: string;
+  body: string;
+  createdAt: string;
+}
+
+export interface VoiceFeedParams {
+  kind?: "service_proof" | "complaint";
+  scope?: "national" | "county";
+  county?: string;
+  q?: string;
+  limit?: number;
+  offset?: number;
+}
+
+/** Multipart upload: FormData body — no Content-Type header (the browser sets
+ * the boundary); admin bearer attached when present, same as req(). */
+async function upload<T>(path: string, fd: FormData): Promise<T> {
+  const headers: Record<string, string> = {};
+  const token = adminToken();
+  if (token) headers.Authorization = `Bearer ${token}`;
+  let res: Response;
+  try {
+    res = await fetch(`/api${path}`, { method: "POST", headers, body: fd });
+  } catch {
+    throw new ApiError("Cannot reach the API server — is it running on port 4000?");
+  }
+  if (!res.ok) {
+    let message = `Request failed (${res.status})`;
+    try {
+      const data = (await res.json()) as { message?: unknown };
+      const raw = data?.message;
+      message = Array.isArray(raw) ? raw.join(", ") : String(raw ?? message);
+    } catch {
+      /* non-JSON error body */
+    }
+    throw new ApiError(message, res.status);
+  }
+  return (await res.json()) as T;
+}
+
 export const api = {
   /** Public, non-PII aggregate counts for the UI. */
   publicStats: () => req<ApiPublicStats>("/public-stats"),
@@ -178,6 +265,27 @@ export const api = {
       `/whistleblower/status?ticket=${encodeURIComponent(ticket)}`,
     ),
   subscribeAlert: (input: AlertInput) => req<{ ok: boolean }>("/alerts", { method: "POST", json: input }),
+
+  /* Citizen Voice — public posts, comments, chat */
+  listVoicePosts: (params: VoiceFeedParams = {}) => {
+    const qs = new URLSearchParams();
+    if (params.kind) qs.set("kind", params.kind);
+    if (params.scope) qs.set("scope", params.scope);
+    if (params.county) qs.set("county", params.county);
+    if (params.q) qs.set("q", params.q);
+    if (params.limit != null) qs.set("limit", String(params.limit));
+    if (params.offset != null) qs.set("offset", String(params.offset));
+    const suffix = qs.toString();
+    return req<VoiceFeed>(`/voice/posts${suffix ? `?${suffix}` : ""}`);
+  },
+  getVoicePost: (id: string) => req<VoicePostDetail>(`/voice/posts/${encodeURIComponent(id)}`),
+  createVoicePost: (fd: FormData) => upload<VoicePost>("/voice/posts", fd),
+  createVoiceComment: (postId: string, input: { author?: string; body: string; parentId?: string }) =>
+    req<VoiceComment>(`/voice/posts/${encodeURIComponent(postId)}/comments`, { method: "POST", json: input }),
+  listVoiceChat: (channel: string, limit = 50) =>
+    req<VoiceChatMessage[]>(`/voice/chat?channel=${encodeURIComponent(channel)}&limit=${limit}`),
+  sendVoiceChat: (input: { channel: string; author?: string; body: string }) =>
+    req<VoiceChatMessage>("/voice/chat", { method: "POST", json: input }),
 
   /* admin (bearer token) */
   listFeedback: () => req<FeedbackRow[]>("/feedback"),

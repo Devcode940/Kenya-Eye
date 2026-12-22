@@ -17,6 +17,7 @@ import {
   X,
   GitCompare,
   MessageSquare,
+  Megaphone,
   Activity,
   FileWarning,
   Briefcase,
@@ -48,6 +49,7 @@ const NAV: { id: string; labelKey: string; page: PageId; params?: Record<string,
   { id: "reports", labelKey: "Reports & Portals", page: "oversight", params: { section: "reports" }, icon: ScrollText, section: "Law" },
   { id: "datasets", labelKey: "County Datasets", page: "oversight", params: { section: "datasets" }, icon: ScrollText, section: "Law" },
   { id: "archive", labelKey: "Past FY Reports", page: "oversight", params: { section: "archive" }, icon: ScrollText, section: "Law" },
+  { id: "voice", labelKey: "nav.voice", page: "voice", icon: Megaphone, section: "Citizen Tools" },
   { id: "feedback", labelKey: "nav.feedback", page: "feedback", icon: MessageSquare, section: "Citizen Tools" },
   { id: "whistleblower", labelKey: "nav.whistleblower", page: "whistleblower", icon: ShieldAlert, section: "Citizen Tools" },
   { id: "ai", labelKey: "nav.ai", page: "ai", icon: Bot, section: "Citizen Tools" },
@@ -233,10 +235,11 @@ export function Layout({ children }: { children: ReactNode }) {
       </footer>
 
       <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card/95 backdrop-blur lg:hidden" style={{ paddingBottom: "env(safe-area-inset-bottom)" }}>
-        <div className="grid grid-cols-5 text-[10px]">
+        <div className="grid grid-cols-6 text-[10px]">
           {[
             { page: "home" as PageId, icon: Home, label: t("bottomnav.home") },
             { page: "finance" as PageId, icon: BarChart3, label: t("nav.finance_audit") },
+            { page: "voice" as PageId, icon: Megaphone, label: t("bottomnav.voice") },
             { page: "ai" as PageId, icon: Bot, label: t("bottomnav.ai") },
             { page: "reps" as PageId, icon: Users, label: t("nav.representatives") },
             { page: "counties" as PageId, icon: MapIcon, label: t("bottomnav.counties") },

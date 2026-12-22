@@ -25,6 +25,7 @@ function parseHash(): RouteState {
   if (head === "search") return { page: "search", params: {}, query };
   if (head === "stats") return { page: "stats", params: {}, query };
   if (head === "feedback") return { page: "feedback", params: {}, query };
+  if (head === "voice") return { page: "voice", params: {}, query };
   if (head === "whistleblower") return { page: "whistleblower", params: {}, query };
   if (head === "ai") return { page: "ai", params: {}, query };
   if (head === "admin") return { page: "admin", params: {}, query };
@@ -70,6 +71,9 @@ function toHash(page: PageId, params: Record<string, string> = {}, query: Record
       break;
     case "feedback":
       path = "/feedback";
+      break;
+    case "voice":
+      path = "/voice";
       break;
     case "whistleblower":
       path = "/whistleblower";

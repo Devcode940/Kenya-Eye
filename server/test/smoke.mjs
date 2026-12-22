@@ -287,6 +287,59 @@ try {
       cqRes.status === 200 && Array.isArray(cqBody) && cqBody.length > 0 && cqBody.every((r) => r.portfolio.toLowerCase().includes("green nairobi")),
     );
   }
+
+  // --- Citizen Voice (public UGC): multipart post + feed + comments + chat + media ---
+  {
+    const png = Buffer.from(
+      "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+      "base64",
+    );
+    const fd = new FormData();
+    fd.set("kind", "service_proof");
+    fd.set("scope", "county");
+    fd.set("countyCode", "32");
+    fd.set("title", "Smoke borehole proof");
+    fd.set("body", "Automated smoke fixture — proves the UGC pipeline end to end.");
+    fd.set("author", "SmokeBot");
+    fd.append("media", new Blob([png], { type: "image/png" }), "proof.png");
+    const created = await fetch(`${BASE}/voice/posts`, { method: "POST", body: fd });
+    const createdBody = await created.json();
+    check(
+      "voice proof post with media → 201",
+      created.status === 201 && Array.isArray(createdBody.media) && createdBody.media.length === 1,
+    );
+
+    const feed = await fetch(`${BASE}/voice/posts?kind=service_proof&county=Nakuru`);
+    const feedBody = await feed.json();
+    check(
+      "voice feed serves the post with attribution",
+      feed.status === 200 && Array.isArray(feedBody.items) && feedBody.items.some((p) => p.id === createdBody.id),
+    );
+
+    const comment = await fetch(`${BASE}/voice/posts/${createdBody.id}/comments`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ author: "SmokeBot", body: "Comment fixture." }),
+    });
+    check("voice comment → 201", comment.status === 201);
+
+    const media = await fetch(`http://127.0.0.1:${PORT}${createdBody.media[0].url}`);
+    check(
+      "voice media serves uploaded bytes",
+      media.status === 200 && (media.headers.get("content-type") ?? "").includes("image/png"),
+    );
+
+    const chatPost = await fetch(`${BASE}/voice/chat`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ channel: "national", author: "SmokeBot", body: "Chat fixture." }),
+    });
+    const chatList = await (await fetch(`${BASE}/voice/chat?channel=national`)).json();
+    check(
+      "voice chat round-trip",
+      chatPost.status === 201 && Array.isArray(chatList) && chatList.some((m) => m.body === "Chat fixture."),
+    );
+  }
 } catch (err) {
   console.error("smoke test error:", err.message ?? err);
   results.push(["uncaught exception", false]);

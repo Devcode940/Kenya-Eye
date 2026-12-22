@@ -199,6 +199,33 @@ placeholders. Filter at runtime via `GET /api/cecm?county=&q=` or the CECMs cate
 the Representatives page. Structural checks live in
 `node kenya-county-data/ingestion/validation/validate.mjs`.
 
+### Citizen Voice (public UGC)
+
+`/voice` — citizens publish **service-delivery proofs** (photos/videos) and
+**complaints** scoped to a county or national, comment on posts, and chat in
+`national` / `county:<code>` channels. This is runtime user content, not a
+dataset: **nothing is seeded and nothing is invented** — tables start empty and
+every row comes from a real submission.
+
+- `POST /api/voice/posts` (multipart: `kind`, `scope`, `county`/`countyCode`,
+  `title`, `body`, `author?`, up to 6 `media` files) — service proofs require at
+  least one file; files are validated by **magic bytes** (JPEG/PNG/WebP, MP4/WebM),
+  stored under `server/uploads/voice/` (gitignored) with a generated UUID name,
+  and served back via `GET /api/voice/media/:file` with Range support for video.
+- `GET /api/voice/posts?kind=&scope=&county=&q=` · `GET /api/voice/posts/:id` ·
+  `POST /api/voice/posts/:id/comments` (one reply level).
+- `GET/POST /api/voice/chat?channel=` — REST polling (no WebSocket dependency;
+  deploys behind any HTTP proxy).
+- Moderation: public reads only return `published` rows; admins list and hide
+  posts/comments/messages through `GET /api/voice/admin/*` + `PATCH
+  /api/voice/{posts,comments,chat}/:id` (admin bearer, same as `/api/feedback`).
+- Schema: `citizen_posts`, `citizen_post_media`, `citizen_comments`,
+  `citizen_chat_messages` (squashed schema + migration `0005_citizen_voice`).
+
+The UI lives at `/voice` (Citizen Voice): Feed, Complaints and Chat tabs reusing
+the established pills/list/filter patterns. Structural checks are covered by the
+jest e2e suite and the Postgres smoke test.
+
 ### Backups
 
 ```bash
@@ -264,6 +291,8 @@ portrait looks wrong for someone, replace the file named after their id and open
 | `GET /budget-absorption?level=&fy=&period=&county=` | CoB BIRR budget absorption (national + county, all published periods) |
 | `GET /tender-anomalies?type=&status=&q=&entity=` | Tender anomalies / procurement red flags (OAG, EACC/ODPP, PPARB, PPRA citations) |
 | `GET /cecm?county=&q=` | Sourced CECM roster — County Executive Committee Members from official county listings |
+| `GET /voice/posts?kind=&scope=&county=&q=` | Citizen Voice feed — service-delivery proofs & complaints (county or national, with media) |
+| `GET /voice/chat?channel=` | Citizen Voice chat channels (`national` or `county:<code>`), polled by the UI |
 | `GET /public-stats` | public, non-PII counts (counties, reps, submissions) |
 | `POST /auth/admin-login` | admin sign-in → 12h JWT (rate-limited) |
 | `POST /feedback` | public feedback submission (write-only for the public) |
