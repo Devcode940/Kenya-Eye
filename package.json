@@ -10,7 +10,8 @@
     "build:api": "npm --prefix server run build",
     "preview": "vite preview",
     "lint": "eslint .",
-    "data:senate": "node scripts/fetch-senate.mjs"
+    "data:senate": "node scripts/fetch-senate.mjs",
+    "data:absorption": "node kenya-county-data/ingestion/treasury/fetch_cob_absorption.mjs"
   },
   "dependencies": {
     "clsx": "2.1.1",
@@ -19,6 +20,7 @@
     "react": "19.2.6",
     "react-dom": "19.2.6",
     "recharts": "^3.10.1",
+    "sql.js": "1.15.2",
     "tailwind-merge": "3.4.0"
   },
   "devDependencies": {

@@ -3,7 +3,7 @@
 // PostgreSQL (PGlite, real Postgres wasm build) in a throwaway data dir, and asserts the
 // same critical behaviour as the jest suite. Run: npm --prefix server run build && npm --prefix server run test:smoke
 import { spawn } from "node:child_process";
-import { mkdtempSync, rmSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -158,6 +158,43 @@ try {
   } else if (hansardRes.status === 502) {
     const hansardBody = await hansardRes.json();
     check("hansard 502 body carries a human message", typeof hansardBody.message === "string" && hansardBody.message.length > 0);
+  }
+
+  // --- Budget absorption dataset (CoB BIRR): file integrity + migrated/seeded endpoint ---
+  const absPath = join(here, "..", "..", "kenya-county-data", "data", "absorption", "absorption.json");
+  const abs = JSON.parse(readFileSync(absPath, "utf8"));
+  check("absorption.json has >= 40 records", Array.isArray(abs.records) && abs.records.length >= 40);
+  check(
+    "every absorption record cites source + report date + lastUpdated",
+    Array.isArray(abs.records) &&
+      abs.records.every(
+        (r) =>
+          r.source &&
+          typeof r.sourceUrl === "string" &&
+          r.sourceUrl.startsWith("https://") &&
+          /^\d{4}(-\d{2}){0,2}$/.test(r.sourceReportDate) &&
+          /^\d{4}-\d{2}-\d{2}$/.test(r.lastUpdated) &&
+          r.approvedBudget > 0 &&
+          r.overallAbsorption >= 0 &&
+          r.overallAbsorption <= 100,
+      ),
+  );
+  const absRes = await fetch(`${BASE}/budget-absorption`);
+  check("GET /api/budget-absorption answers 200", absRes.status === 200);
+  if (absRes.status === 200) {
+    const absBody = await absRes.json();
+    check(
+      "absorption API serves every seeded record with attribution",
+      Array.isArray(absBody) &&
+        absBody.length === abs.records.length &&
+        absBody.every((r) => r.source && r.sourceUrl && r.sourceReportDate && r.lastUpdated),
+    );
+    const natRes = await fetch(`${BASE}/budget-absorption?level=national`);
+    const natBody = await natRes.json();
+    check(
+      "absorption level filter returns only national rows",
+      natRes.status === 200 && Array.isArray(natBody) && natBody.length > 0 && natBody.every((r) => r.level === "national"),
+    );
   }
 } catch (err) {
   console.error("smoke test error:", err.message ?? err);

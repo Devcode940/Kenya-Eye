@@ -1,0 +1,12 @@
+# source: NATIONAL GOVERNMENT BUDGET IMPLEMENTATION REVIEW REPORT FY 2024/25
+# publisher: Office of the Controller of Budget (Kenya)
+# url: https://cob.go.ke/reports/national-government-budget-implementation-review-reports/
+# reportDate: 2025-09
+# note: cob.go.ke was unreachable from the ingest sandbox, so the figure sentences below are transcribed verbatim from Tuko.co.ke's 7 September 2025 report of the official NGBIRR FY 2024/25 ("read the report by OCOB"), which cites the publication itself. The final revised gross budget of Ksh 4.37 trillion for FY 2024/25 is independently corroborated by mzalendo.com's reproduction of the CoB NGBIRR FY 2025/26 executive summary ("compared to Kshs.4.37 trillion in FY 2024/25") and by The Standard (9 September 2026: "compared to Sh4.37 trillion in FY 2024/25").
+# corroborating: https://www.tuko.co.ke/business-economy/602223-list-top-10-govt-offices-ministries-highest-expenditures-kenya/
+# corroborating: https://mzalendo.com/public-finance/documents/10/
+
+Kenya's original gross budget for FY 2024/25 was KSh 4.49 trillion and KSh 1.77 trillion was allocated to ministerial recurrent expenditure.
+It was later revised to KSh 4.37 trillion in Supplementary Budget I, raised to KSh 4.64 trillion in Supplementary Budget II, before settling at KSh 4.37 trillion in Supplementary Budget III.
+The national government's total expenditure for FY 2024/25 amounted to KSh 4.03 trillion.
+Gross ministerial recurrent expenditure by Ministries, Departments, and Agencies (MDAs) amounted to KSh 1.67 trillion during the reporting period, equivalent to 94% of the revised estimates.

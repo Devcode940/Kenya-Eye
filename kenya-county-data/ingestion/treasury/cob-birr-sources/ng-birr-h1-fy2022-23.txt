@@ -1,0 +1,8 @@
+# source: NATIONAL GOVERNMENT BUDGET IMPLEMENTATION REVIEW REPORT FIRST HALF FY 2022/23
+# publisher: Office of the Controller of Budget (Kenya)
+# url: https://www.cabri-sbo.org/uploads/bia/Kenya_2022_Execution_External_InYearReport_OfficeOfTheControllerOfBudget_EACCOMESAIGAD_English_2ff60a.pdf
+# reportDate: 2023-02
+# note: PDF cover reads "FEBRUARY, 2023". Verbatim from the report text as rendered from the official PDF (CABRI mirror of the CoB publication).
+
+The gross budget for FY 2022/23 is Kshs.4.19 trillion, comprising Kshs.3.69 trillion for the National Government and Kshs.497.48 billion for the forty-seven counties.
+The total expenditure by the National Government amounted to Kshs.1,436 billion, representing 38.9 per cent of the gross estimates, a decrease compared to 39.5 per cent recorded in the first six months of FY 2021/22. The expenditure comprised development and recurrent expenditures of Kshs.171.61 billion (absorption rate of 24 per cent) and Kshs.1.27 trillion (42.7 per cent), respectively.

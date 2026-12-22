@@ -51,6 +51,48 @@ for (const d of domains) {
   }
 }
 
+// Budget absorption dataset (CoB BIRR): structure, ranges, source attribution,
+// and published-vs-computed absorption consistency.
+const abs = load("absorption/absorption.json");
+if (!Array.isArray(abs.records) || abs.records.length < 1) {
+  errors.push("absorption: records array missing or empty");
+} else {
+  const absIds = new Set();
+  const LEVELS = new Set(["national", "county"]);
+  const PERIODS = new Set(["quarter", "half-year", "annual"]);
+  for (const r of abs.records) {
+    const tag = `absorption:${r.id ?? "<no id>"}`;
+    if (!r.id || typeof r.id !== "string") errors.push("absorption: record without string id");
+    else if (absIds.has(r.id)) errors.push(`${tag}: duplicate id`);
+    else absIds.add(r.id);
+    if (!LEVELS.has(r.level)) errors.push(`${tag}: bad level ${r.level}`);
+    if (r.level === "national" && r.entity != null) errors.push(`${tag}: national record must not name an entity`);
+    if (r.level === "county" && r.entity != null && !names.has(r.entity)) errors.push(`${tag}: unknown county ${r.entity}`);
+    if (!/^\d{4}\/\d{2}$/.test(r.fiscalYear ?? "")) errors.push(`${tag}: bad fiscalYear ${r.fiscalYear}`);
+    if (!PERIODS.has(r.reportingPeriod)) errors.push(`${tag}: bad reportingPeriod ${r.reportingPeriod}`);
+    if (!(typeof r.approvedBudget === "number" && r.approvedBudget > 0)) errors.push(`${tag}: approvedBudget must be > 0`);
+    if (!(typeof r.actualExpenditure === "number" && r.actualExpenditure >= 0)) errors.push(`${tag}: actualExpenditure must be >= 0`);
+    if (!(typeof r.overallAbsorption === "number" && r.overallAbsorption >= 0 && r.overallAbsorption <= 100)) {
+      errors.push(`${tag}: overallAbsorption out of range`);
+    } else if (r.approvedBudget > 0) {
+      const computed = (r.actualExpenditure / r.approvedBudget) * 100;
+      if (Math.abs(computed - r.overallAbsorption) > 0.6) {
+        errors.push(`${tag}: overall ${r.overallAbsorption}% != computed ${computed.toFixed(2)}%`);
+      }
+    }
+    for (const k of ["recurrentAbsorption", "developmentAbsorption"]) {
+      const v = r[k];
+      if (v != null && !(typeof v === "number" && v >= 0 && v <= 100)) errors.push(`${tag}: ${k} out of range`);
+    }
+    if (!r.source) errors.push(`${tag}: missing source`);
+    if (typeof r.sourceUrl !== "string" || !r.sourceUrl.startsWith("https://")) errors.push(`${tag}: missing https sourceUrl`);
+    if (!/^\d{4}(-\d{2}){0,2}$/.test(r.sourceReportDate ?? "")) errors.push(`${tag}: bad sourceReportDate ${r.sourceReportDate}`);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(r.lastUpdated ?? "")) errors.push(`${tag}: bad lastUpdated ${r.lastUpdated}`);
+  }
+  if (!abs._meta?.lastUpdated) warnings.push("absorption: _meta.lastUpdated missing");
+  if (!Array.isArray(abs._meta?.sources) || abs._meta.sources.length < 1) errors.push("absorption: _meta.sources missing");
+}
+
 // every JSON file under data/ must parse
 (function walk(dir) {
   for (const e of readdirSync(dir)) {

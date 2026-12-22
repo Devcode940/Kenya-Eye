@@ -19,6 +19,7 @@ import {
 } from "recharts";
 import { Bell, Download } from "lucide-react";
 import { NATIONAL_FINANCE, getCountyFinance, getCountyTimeSeries, linearForecast, SOURCES, AUDIT_SUMMARY, COUNTY_PENDING_TOTALS, HIGHLIGHTS_2425_9M, getAggregateFrom, DEVOLUTION_HISTORY } from "../data/finance";
+import { BUDGET_ABSORPTION, ABSORPTION_FISCAL_YEARS } from "../data/absorption";
 import { COUNTIES } from "../data/counties";
 import { effectiveCountyFinance, addAlert, getAlerts } from "../data/store";
 import { api, type ApiPublicStats } from "../lib/api";
@@ -38,6 +39,11 @@ export function FinancePage() {
   const [threshold, setThreshold] = useState("70");
   const [subscribed, setSubscribed] = useState("");
   const [stats, setStats] = useState<ApiPublicStats | null>(null);
+  const [absLevel, setAbsLevel] = useState<"All" | "national" | "county">("All");
+  const [absFy, setAbsFy] = useState<string>("All");
+  const absRows = BUDGET_ABSORPTION.filter(
+    (r) => (absLevel === "All" || r.level === absLevel) && (absFy === "All" || r.fiscalYear === absFy),
+  );
   useEffect(() => {
     api
       .publicStats()
@@ -83,6 +89,38 @@ export function FinancePage() {
     const a = document.createElement("a");
     a.href = url;
     a.download = "kenya-govdash-finance-2023-24.csv";
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function exportAbsorptionCsv() {
+    const header =
+      "id,level,entity,fiscalYear,reportingPeriod,approvedBudget,actualExpenditure,overallAbsorption,recurrentAbsorption,developmentAbsorption,source,sourceUrl,sourceReportDate,lastUpdated\n";
+    const rows = absRows
+      .map((r) =>
+        [
+          r.id,
+          r.level,
+          r.entity ?? "",
+          r.fiscalYear,
+          r.reportingPeriod,
+          r.approvedBudget,
+          r.actualExpenditure,
+          r.overallAbsorption,
+          r.recurrentAbsorption ?? "",
+          r.developmentAbsorption ?? "",
+          JSON.stringify(r.source),
+          r.sourceUrl,
+          r.sourceReportDate,
+          r.lastUpdated,
+        ].join(","),
+      )
+      .join("\n");
+    const blob = new Blob([header + rows], { type: "text/csv" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "kenya-govdash-budget-absorption.csv";
     a.click();
     URL.revokeObjectURL(url);
   }
@@ -375,6 +413,75 @@ export function FinancePage() {
           </button>
         </form>
         {subscribed && <p className="mt-2 text-sm text-emerald-700">{subscribed}</p>}
+      </Card>
+
+      <Card className="overflow-hidden">
+        <div className="flex flex-wrap items-end justify-between gap-3 p-5">
+          <SectionTitle kicker="CoB BIRR · official" title="Budget absorption — national & county" />
+          <div className="flex flex-wrap items-center gap-2">
+            <select
+              value={absLevel}
+              onChange={(e) => setAbsLevel(e.target.value as "All" | "national" | "county")}
+              className="h-9 rounded-xl border border-border bg-background px-3 text-sm"
+            >
+              <option value="All">All levels</option>
+              <option value="national">National</option>
+              <option value="county">County</option>
+            </select>
+            <select value={absFy} onChange={(e) => setAbsFy(e.target.value)} className="h-9 rounded-xl border border-border bg-background px-3 text-sm">
+              <option value="All">All financial years</option>
+              {ABSORPTION_FISCAL_YEARS.map((fy) => (
+                <option key={fy} value={fy}>
+                  FY {fy}
+                </option>
+              ))}
+            </select>
+            <button onClick={exportAbsorptionCsv} className="inline-flex items-center gap-1 rounded-full border border-border px-3 py-1.5 text-xs">
+              <Download className="h-3.5 w-3.5" /> CSV
+            </button>
+          </div>
+        </div>
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[960px] text-left text-sm">
+            <thead className="bg-muted/60 text-[11px] uppercase tracking-wider text-muted-foreground">
+              <tr>
+                {["Entity", "Level", "FY", "Period", "Approved", "Spent", "Overall", "Recurrent", "Dev.", "Source"].map((h) => (
+                  <th key={h} className="px-4 py-2 font-medium">
+                    {h}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {absRows.map((r) => (
+                <tr key={r.id} className="border-t border-border">
+                  <td className="px-4 py-2 font-medium">{r.entity ?? (r.level === "national" ? "National aggregate" : "County aggregate")}</td>
+                  <td className="px-4 py-2 capitalize">{r.level}</td>
+                  <td className="px-4 py-2">{r.fiscalYear}</td>
+                  <td className="px-4 py-2 capitalize">{r.reportingPeriod}</td>
+                  <td className="px-4 py-2">{formatKesMillions(r.approvedBudget)}</td>
+                  <td className="px-4 py-2">{formatKesMillions(r.actualExpenditure)}</td>
+                  <td className="px-4 py-2 font-medium">{formatPct(r.overallAbsorption)}</td>
+                  <td className="px-4 py-2">{formatPct(r.recurrentAbsorption)}</td>
+                  <td className="px-4 py-2">{formatPct(r.developmentAbsorption)}</td>
+                  <td className="px-4 py-2">
+                    <a href={r.sourceUrl} target="_blank" rel="noreferrer" className="block text-xs text-ke-green underline-offset-2 hover:underline">
+                      CoB BIRR · {r.sourceReportDate}
+                    </a>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div className="space-y-1 p-4">
+          <DataGap
+            note={`${absRows.length} of ${BUDGET_ABSORPTION.length} published CoB records shown. Periods, counties or rates the Controller of Budget has not published are absent or N/A — never estimated. Amounts in Kshs millions; last updated ${BUDGET_ABSORPTION[0]?.lastUpdated ?? "n/a"}.`}
+          />
+          <p className="text-xs italic text-muted-foreground">
+            Sources: CoB National Government BIRR + County Governments CG-BIRR (annual, half-year and quarterly), each row linked with its official report date. Ingested at build time — no client-side calls to government domains.
+          </p>
+        </div>
       </Card>
 
       <Card className="p-5">

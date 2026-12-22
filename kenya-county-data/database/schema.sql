@@ -73,6 +73,27 @@ CREATE TABLE IF NOT EXISTS national_finance (
   audit_opinion TEXT, notes TEXT, source TEXT NOT NULL
 );
 
+-- Budget absorption: one row per published Controller of Budget BIRR record
+-- (national, all-counties aggregate, or per-county annual). Entity NULL = the
+-- record covers a whole level (aggregate), not one named county.
+CREATE TABLE IF NOT EXISTS budget_absorption (
+  id TEXT PRIMARY KEY,
+  level TEXT NOT NULL CHECK (level IN ('national','county')),
+  entity TEXT,
+  fiscal_year TEXT NOT NULL,
+  reporting_period TEXT NOT NULL CHECK (reporting_period IN ('quarter','half-year','annual')),
+  approved_budget_m REAL NOT NULL,
+  actual_expenditure_m REAL NOT NULL,
+  overall_absorption_pct REAL NOT NULL,
+  recurrent_absorption_pct REAL,
+  development_absorption_pct REAL,
+  source TEXT NOT NULL,
+  source_url TEXT NOT NULL,
+  source_report_date TEXT NOT NULL,
+  last_updated TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_budget_absorption_level_fy ON budget_absorption(level, fiscal_year);
+
 -- Domain tables (health, education, agriculture, infrastructure, projects,
 -- procurement, environment). One row per county per domain; NULL = not published.
 CREATE TABLE IF NOT EXISTS domain_health (

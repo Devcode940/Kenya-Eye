@@ -1,0 +1,15 @@
+# source: COUNTY GOVERNMENTS BUDGET IMPLEMENTATION REVIEW REPORT FY 2024/25
+# publisher: Office of the Controller of Budget (Kenya)
+# url: https://cob.go.ke/reports/consolidated-county-budget-implementation-review-reports/
+# reportDate: 2025-08
+# note: Report cover reads "AUGUST, 2025" (published 25 August 2025 per the primary-document record at streamlinefeed.co.ke). cob.go.ke was unreachable from the ingest sandbox, so the figure sentences below are transcribed verbatim from three independent reports of the official annual CG-BIRR, each quoting the publication itself: K24 Digital (20 September 2025), streamlinefeed.co.ke (10 November 2026, citing the primary document), and The Thinkers Review (20 August 2026, citing "Office of the Controller of Budget, 2025b"). The FY 2024/25 overall absorption of 78.24 per cent is quoted verbatim from The Eastleigh Voice (30 September 2026) reproducing the CoB annual CG-BIRR FY 2025/26 executive summary ("down from 78.24 per cent in FY 2024/25").
+# corroborating: https://k24.digital/411/controller-of-budget-counties-spend-more-on-salaries-than-projects
+# corroborating: https://streamlinefeed.co.ke/news/governors-sink-ksh4-21-billion-into-stalled-county-development-projects
+# corroborating: https://www.thethinkersreview.org/budget-execution-gaps-in-primary-healthcare-financing-dominic-okoro/
+# corroborating: https://eastleighvoice.co.ke/news/406358/from-dubai-to-singapore-how-county-officials-mcas-globetrotted-at-taxpayers-expense
+
+In the 2024/25 financial year, county assemblies approved a combined national budget of Ksh601.69 billion. Of this total, Ksh218.99 billion, representing 36 per cent, was designated for development expenditure, while Ksh382.70 billion (64 per cent) was allocated to recurrent costs, primarily personnel emoluments and operational maintenance.
+Of the total recurrent expenditure, Ksh 346 billion, or 74 per cent, went to recurrent activities. Only Kshs 123.76 billion, representing 26 per cent, was directed to development.
+Development expenditures reached Kshs123.76 billion, demonstrating a 57 per cent absorption rate of the annual development budget of Kshs.218.99 billion.
+Kenya's 47 counties spent KSh 124.0 billion of an approved KSh 218.99 billion development budget in FY 2024/25. For FY 2024/25 the 47 counties spent KSh 346.98 billion on recurrent expenditure at an absorption rate of 90.6 percent.
+This translated into an overall absorption rate of 76.60 per cent of the County Governments' budget, down from 78.24 per cent in FY 2024/25.

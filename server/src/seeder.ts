@@ -117,6 +117,26 @@ export async function seedIfEmpty(driver: DbDriver, opts: SeedOptions): Promise<
     ]);
   }
 
+  // Budget absorption records (CoB National + County BIRR) — generated dataset.
+  if (existsSync(join(dataDir, "data", "absorption", "absorption.json"))) {
+    const abs = load("absorption/absorption.json");
+    for (const r of abs.records as Array<Record<string, unknown>>) {
+      const sql =
+        dialect === "postgres"
+          ? `INSERT INTO budget_absorption (id,level,entity,fiscal_year,reporting_period,approved_budget_m,actual_expenditure_m,overall_absorption_pct,recurrent_absorption_pct,development_absorption_pct,source,source_url,source_report_date,last_updated)
+             VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14) ON CONFLICT (id) DO NOTHING`
+          : `INSERT OR REPLACE INTO budget_absorption (id,level,entity,fiscal_year,reporting_period,approved_budget_m,actual_expenditure_m,overall_absorption_pct,recurrent_absorption_pct,development_absorption_pct,source,source_url,source_report_date,last_updated)
+             VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14)`;
+      await driver.execute(sql, [
+        r.id as string, r.level as string, (r.entity as string | null) ?? null, r.fiscalYear as string,
+        r.reportingPeriod as string, r.approvedBudget as number, r.actualExpenditure as number,
+        r.overallAbsorption as number, (r.recurrentAbsorption as number | null) ?? null,
+        (r.developmentAbsorption as number | null) ?? null, r.source as string, r.sourceUrl as string,
+        r.sourceReportDate as string, r.lastUpdated as string,
+      ]);
+    }
+  }
+
   const domainBuilders: Record<string, (d: Record<string, unknown>, c: number | null) => { cols: string[]; vals: SqlParam[] }> = {
     domain_health: (d, c) => ({
       cols: ["county_code", "referral_hospital", "total_facilities", "hospital_beds", "health_workers", "under5_mortality", "source", "updated_at"],
