@@ -238,6 +238,21 @@ try {
       "tender-anomalies status filter returns only charged rows",
       chargedRes.status === 200 && Array.isArray(chargedBody) && chargedBody.length > 0 && chargedBody.every((r) => r.status === "charged"),
     );
+    // Reference-only q match: each OR predicate needs its own bound parameter
+    // (a reused $n leaves ref/source unbound on the sqlite driver; PG path here).
+    const qRes = await fetch(`${BASE}/tender-anomalies?q=KPI%2F9A.2`);
+    const qBody = await qRes.json();
+    check(
+      "tender-anomalies q matches tender reference without an entity match",
+      qRes.status === 200 && Array.isArray(qBody) && qBody.length === 1 && qBody[0].id === "pparb-kplc-guarding-2026",
+    );
+    // entity= must fold case on PostgreSQL too (LIKE is case-sensitive there).
+    const entRes = await fetch(`${BASE}/tender-anomalies?entity=KITUI`);
+    const entBody = await entRes.json();
+    check(
+      "tender-anomalies entity filter is case-insensitive",
+      entRes.status === 200 && Array.isArray(entBody) && entBody.length === 2 && entBody.every((r) => r.entity.includes("Kitui")),
+    );
   }
 } catch (err) {
   console.error("smoke test error:", err.message ?? err);
