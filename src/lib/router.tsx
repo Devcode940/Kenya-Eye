@@ -13,6 +13,7 @@ function parseHash(): RouteState {
   }
   const head = parts[0];
   if (!head) return { page: "home", params: {}, query };
+  if (head === "counties") return { page: "counties", params: {}, query };
   if (head === "county" && parts[1]) return { page: "county", params: { code: parts[1] }, query };
   if (head === "finance" && parts[1] === "county" && parts[2])
     return { page: "finance-county", params: { name: decodeURIComponent(parts[2]) }, query };
@@ -36,6 +37,9 @@ function toHash(page: PageId, params: Record<string, string> = {}, query: Record
   switch (page) {
     case "home":
       path = "/";
+      break;
+    case "counties":
+      path = "/counties";
       break;
     case "county":
       path = `/county/${params.code}`;

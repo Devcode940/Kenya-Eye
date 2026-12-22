@@ -6,6 +6,7 @@ import {
   Gavel,
   Home,
   Landmark,
+  Map as MapIcon,
   Menu,
   Moon,
   Scale,
@@ -238,14 +239,16 @@ export function Layout({ children }: { children: ReactNode }) {
             { page: "finance" as PageId, icon: BarChart3, label: t("nav.finance_audit") },
             { page: "ai" as PageId, icon: Bot, label: t("bottomnav.ai") },
             { page: "reps" as PageId, icon: Users, label: t("nav.representatives") },
-            { page: "search" as PageId, icon: Search, label: t("nav.search") },
+            { page: "counties" as PageId, icon: MapIcon, label: t("bottomnav.counties") },
           ].map((item) => {
             const Icon = item.icon;
-            const active = route.page === item.page || (item.page === "search" && cmdOpen);
+            const active =
+              route.page === item.page ||
+              (item.page === "counties" && route.page === "county");
             return (
               <button
                 key={item.page}
-                onClick={() => (item.page === "search" ? setCmdOpen(true) : navigate(item.page))}
+                onClick={() => navigate(item.page)}
                 className={cn("flex flex-col items-center gap-1 py-2", active ? "text-ke-green dark:text-primary" : "text-muted-foreground")}
               >
                 <Icon className="h-5 w-5" />
