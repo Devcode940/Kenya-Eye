@@ -137,6 +137,24 @@ export async function seedIfEmpty(driver: DbDriver, opts: SeedOptions): Promise<
     }
   }
 
+  // Tender anomaly records (OAG / EACC-ODPP / PPARB / PPRA cited findings) — generated dataset.
+  if (existsSync(join(dataDir, "data", "tender-anomalies", "tender-anomalies.json"))) {
+    const ta = load("tender-anomalies/tender-anomalies.json");
+    for (const r of ta.records as Array<Record<string, unknown>>) {
+      const sql =
+        dialect === "postgres"
+          ? `INSERT INTO tender_anomalies (id,entity,tender_reference,anomaly_type,amount_kes,status,reporting_date,source,source_url,last_updated)
+             VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) ON CONFLICT (id) DO NOTHING`
+          : `INSERT OR REPLACE INTO tender_anomalies (id,entity,tender_reference,anomaly_type,amount_kes,status,reporting_date,source,source_url,last_updated)
+             VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)`;
+      await driver.execute(sql, [
+        r.id as string, r.entity as string, (r.tenderReference as string | null) ?? null,
+        r.anomalyType as string, (r.amountKes as number | null) ?? null, r.status as string,
+        r.reportingDate as string, r.source as string, r.sourceUrl as string, r.lastUpdated as string,
+      ]);
+    }
+  }
+
   const domainBuilders: Record<string, (d: Record<string, unknown>, c: number | null) => { cols: string[]; vals: SqlParam[] }> = {
     domain_health: (d, c) => ({
       cols: ["county_code", "referral_hospital", "total_facilities", "hospital_beds", "health_workers", "under5_mortality", "source", "updated_at"],

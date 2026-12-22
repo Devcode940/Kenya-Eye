@@ -49,6 +49,11 @@ const abs = load("absorption/absorption.json");
 const insAbs = db.prepare(`INSERT OR REPLACE INTO budget_absorption (id,level,entity,fiscal_year,reporting_period,approved_budget_m,actual_expenditure_m,overall_absorption_pct,recurrent_absorption_pct,development_absorption_pct,source,source_url,source_report_date,last_updated) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)`);
 for (const r of abs.records) insAbs.run([r.id, r.level, r.entity, r.fiscalYear, r.reportingPeriod, r.approvedBudget, r.actualExpenditure, r.overallAbsorption, r.recurrentAbsorption ?? null, r.developmentAbsorption ?? null, r.source, r.sourceUrl, r.sourceReportDate, r.lastUpdated]);
 
+// Tender anomaly records (OAG / EACC-ODPP / PPARB / PPRA cited findings) — generated dataset.
+const ta = load("tender-anomalies/tender-anomalies.json");
+const insTa = db.prepare(`INSERT OR REPLACE INTO tender_anomalies (id,entity,tender_reference,anomaly_type,amount_kes,status,reporting_date,source,source_url,last_updated) VALUES (?,?,?,?,?,?,?,?,?,?)`);
+for (const r of ta.records) insTa.run([r.id, r.entity, r.tenderReference ?? null, r.anomalyType, r.amountKes ?? null, r.status, r.reportingDate, r.source, r.sourceUrl, r.lastUpdated]);
+
 // devolution history into national_finance-like table via a generic key/value approach:
 db.run(`CREATE TABLE IF NOT EXISTS devolution_history (fiscal_year TEXT PRIMARY KEY, equitable_share_b REAL, county_budget_b REAL, expenditure_b REAL, overall_absorption_pct REAL, development_absorption_pct REAL, osr_collected_b REAL, osr_target_b REAL, audit_unmodified INTEGER, audit_qualified INTEGER, audit_adverse INTEGER, audit_disclaimer INTEGER, source TEXT)`);
 const insDev = db.prepare(`INSERT OR REPLACE INTO devolution_history VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)`);
@@ -75,6 +80,6 @@ for (const [name, file] of Object.entries(domains)) {
 
 mkdirSync(DB_DIR, { recursive: true });
 writeFileSync(DB_FILE, Buffer.from(db.export()));
-const counts = db.exec("SELECT (SELECT COUNT(*) FROM counties) c, (SELECT COUNT(*) FROM representatives) r, (SELECT COUNT(*) FROM finance_snapshots) f, (SELECT COUNT(*) FROM devolution_history) d, (SELECT COUNT(*) FROM budget_absorption) a")[0].values[0];
+const counts = db.exec("SELECT (SELECT COUNT(*) FROM counties) c, (SELECT COUNT(*) FROM representatives) r, (SELECT COUNT(*) FROM finance_snapshots) f, (SELECT COUNT(*) FROM devolution_history) d, (SELECT COUNT(*) FROM budget_absorption) a, (SELECT COUNT(*) FROM tender_anomalies) t")[0].values[0];
 console.log("seeded dev.db:", JSON.stringify(counts));
 db.close();

@@ -1,0 +1,9 @@
+# source: PPARB decision cancelling Kenya Power Last Mile / EIB-funded transmission tender (February 2020) — via Infrastructure Brief, 18 December 2023
+# publisher: Public Procurement Administrative Review Board (PPARB), as reported
+# url: https://infrastructurebrief.com/infrastructure-brief-pprb-cancels-eib-funded-tender-after-bidders-protest
+# reportDate: 2020-02
+# note: Verbatim from the cited report of the PPARB ruling. The Board cancelled the tender in early February2020 (tender issued20 August2019) after the Energy Sector Contractors Association challenged the process, finding abuse of the local preference clauses and failure to unbundle/divide the tender into lots so that local contractors could participate. The tender value was denominated in euros/dollars (about euro60 million), not Kenyan shillings, so no KES amount is recorded. Month-precision reporting date: the decision month is stated as February2020 in the source.
+
+Early February2020, the PPRB cancelled a tender issued on20 August2019 for the design, supply, installation and commissioning of transmission lines and substations, in a case that followed the Energy Sector Contractors Association's challenge to the EIB-funded transmission tender. Following the Board's findings on the abuse of the local preference clauses in the tender documents and the failure to unbundle or divide the tenders into smaller lots to enable local contractors to participate, it nullified the evaluation report and recommended that the tender be re-advertised with revised tender documents (Infrastructure Brief,18 December2023).
+
+The PPRB's ruling on the tender, which was to be financed by the European Investment Bank, put on hold a euro60 million/US dollar65 million procurement.

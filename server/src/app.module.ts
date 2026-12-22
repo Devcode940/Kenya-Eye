@@ -18,6 +18,7 @@ import { AuthController } from "./auth/auth.controller";
 import { MetricsController } from "./metrics.controller";
 import { HansardController } from "./hansard.controller";
 import { BudgetAbsorptionController } from "./budget-absorption.controller";
+import { TenderAnomaliesController } from "./tender-anomalies.controller";
 
 @Module({
   imports: [
@@ -42,6 +43,7 @@ import { BudgetAbsorptionController } from "./budget-absorption.controller";
     MetricsController,
     HansardController,
     BudgetAbsorptionController,
+    TenderAnomaliesController,
   ],
   providers: [DatabaseService, { provide: APP_GUARD, useClass: ThrottlerGuard }],
 })
