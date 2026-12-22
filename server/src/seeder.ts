@@ -155,6 +155,24 @@ export async function seedIfEmpty(driver: DbDriver, opts: SeedOptions): Promise<
     }
   }
 
+  // Sourced CECM roster records (official county CECM listings) — generated dataset.
+  if (existsSync(join(dataDir, "data", "cecm", "cecm.json"))) {
+    const cm = load("cecm/cecm.json");
+    for (const r of cm.records as Array<Record<string, unknown>>) {
+      const sql =
+        dialect === "postgres"
+          ? `INSERT INTO cecm_records (id,county,name,portfolio,appointment_date,source,source_url,last_updated)
+             VALUES ($1,$2,$3,$4,$5,$6,$7,$8) ON CONFLICT (id) DO NOTHING`
+          : `INSERT OR REPLACE INTO cecm_records (id,county,name,portfolio,appointment_date,source,source_url,last_updated)
+             VALUES ($1,$2,$3,$4,$5,$6,$7,$8)`;
+      await driver.execute(sql, [
+        r.id as string, r.county as string, r.name as string, r.portfolio as string,
+        (r.appointmentDate as string | null) ?? null, r.source as string,
+        r.sourceUrl as string, r.lastUpdated as string,
+      ]);
+    }
+  }
+
   const domainBuilders: Record<string, (d: Record<string, unknown>, c: number | null) => { cols: string[]; vals: SqlParam[] }> = {
     domain_health: (d, c) => ({
       cols: ["county_code", "referral_hospital", "total_facilities", "hospital_beds", "health_workers", "under5_mortality", "source", "updated_at"],

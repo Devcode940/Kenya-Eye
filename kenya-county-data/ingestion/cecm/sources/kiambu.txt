@@ -1,0 +1,26 @@
+# source: County Executive Committee Members (official county website)
+# publisher: Kiambu County Government
+# url: https://kiambu.go.ke/cecm/
+# reportDate: 2026-12-22
+# note: Verbatim name/portfolio lines retrieved2026-12-22 (page undated). Governor, Deputy Governor and County Secretary excluded. Portfolio prefix preserved exactly as published ("CEC" for Water on this page).
+
+###### Ms Susan Gatwiri Kirimi
+CECM, Trade, Industrialization, Tourism and Investment
+###### Ms. Nancy Kirumba
+CECM, Finance, ICT & Economic Planning
+###### Dr Elias Maina
+CECM, Health Services
+###### Ms. Salome Muthoni
+CECM, Administration & Public Service
+###### Mr. Wilfred Mwenda Kiara
+CECM, Agriculture, Livestock & Irrigation
+###### Dr. Mercy Njagi
+CECM, Education, Gender, Culture & Social Services
+###### Mr. David Kuria
+CEC, Water, Environment & Natural Resources
+###### Mr. Osman Korar
+CECM Youth, Sports and Communication
+###### ENG. NEWTON B. ITOBI
+CECM, Roads, Transport & Public Works
+###### Ms. Salome M. Wainaina
+CECM, Lands, Housing, Physical Planning, Municipal Administration, and Urban Development

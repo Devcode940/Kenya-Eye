@@ -171,6 +171,34 @@ states none), `anomalyType`, `amountKes` (null when no KES figure is stated), `s
 `GET /api/tender-anomalies?type=&status=&q=&entity=` or the Tender Anomalies panel on
 the Civic page. Structural checks live in `node kenya-county-data/ingestion/validation/validate.mjs`.
 
+### Data ingest — CECM roster
+
+**County Executive Committee Members (CECMs)** — name, portfolio/department and county as
+published by official county government listings. Ingested **at build time** — the browser
+never fetches county or government domains:
+
+```bash
+npm run data:cecm   # verbatim county-site extracts → cecm dataset
+```
+
+`kenya-county-data/ingestion/cecm/fetch_cecm.mjs` reads the committed verbatim extracts in
+`kenya-county-data/ingestion/cecm/sources/` and asserts every name and portfolio against
+them with an exact-substring check (a missing name or portfolio throws — nothing is
+invented or defaulted), validates each county against the county master list, and writes
+**both** storage layers in one run:
+
+- `kenya-county-data/data/cecm/cecm.json` — canonical storage, seeded into the
+  `cecm_records` table (schema.sql + forward migration `0004_cecm_records`)
+- `src/data/cecm.ts` — typed module imported directly by the Reps page (CECMs category)
+
+Every record carries `county`, `name` (exactly as published, honorifics included),
+`portfolio` (verbatim, including acting designations), `appointmentDate` (null unless the
+cited extract states an appointment or last-reassignment date), `source`, `sourceUrl` and
+`lastUpdated`. Counties with no retrieved official listing are absent — never filled with
+placeholders. Filter at runtime via `GET /api/cecm?county=&q=` or the CECMs category on
+the Representatives page. Structural checks live in
+`node kenya-county-data/ingestion/validation/validate.mjs`.
+
 ### Backups
 
 ```bash
@@ -235,6 +263,7 @@ portrait looks wrong for someone, replace the file named after their id and open
 | `GET /hansard?q=&page=&size=` | Senate Hansard search via DSpace proxy (8 s timeout, graceful 502) |
 | `GET /budget-absorption?level=&fy=&period=&county=` | CoB BIRR budget absorption (national + county, all published periods) |
 | `GET /tender-anomalies?type=&status=&q=&entity=` | Tender anomalies / procurement red flags (OAG, EACC/ODPP, PPARB, PPRA citations) |
+| `GET /cecm?county=&q=` | Sourced CECM roster — County Executive Committee Members from official county listings |
 | `GET /public-stats` | public, non-PII counts (counties, reps, submissions) |
 | `POST /auth/admin-login` | admin sign-in → 12h JWT (rate-limited) |
 | `POST /feedback` | public feedback submission (write-only for the public) |

@@ -254,6 +254,39 @@ try {
       entRes.status === 200 && Array.isArray(entBody) && entBody.length === 2 && entBody.every((r) => r.entity.includes("Kitui")),
     );
   }
+
+  // --- Sourced CECM roster (official county listings): file integrity + migrated/seeded endpoint ---
+  {
+    const cmPath = join(here, "..", "..", "kenya-county-data", "data", "cecm", "cecm.json");
+    const cm = JSON.parse(readFileSync(cmPath, "utf8"));
+    check(
+      "cecm.json has records across multiple counties",
+      Array.isArray(cm.records) && cm.records.length >= 50 && cm._meta.countiesCovered >= 5,
+    );
+    check(
+      "every CECM record cites source + sourceUrl + lastUpdated",
+      cm.records.every((r) => r.county && r.name && r.portfolio && r.source && r.sourceUrl?.startsWith("https://") && /^\d{4}-\d{2}-\d{2}$/.test(r.lastUpdated) && (r.appointmentDate === null || /^\d{4}-\d{2}-\d{2}$/.test(r.appointmentDate))),
+    );
+    const cmRes = await fetch(`${BASE}/cecm`);
+    check("GET /api/cecm answers 200", cmRes.status === 200);
+    const cmBody = await cmRes.json();
+    check(
+      "cecm API serves every seeded record with attribution",
+      Array.isArray(cmBody) && cmBody.length === cm.records.length && cmBody.every((r) => r.source && r.sourceUrl?.startsWith("https://")),
+    );
+    const cRes = await fetch(`${BASE}/cecm?county=Kisumu`);
+    const cBody = await cRes.json();
+    check(
+      "cecm county filter returns only that county's rows",
+      cRes.status === 200 && Array.isArray(cBody) && cBody.length > 0 && cBody.every((r) => r.county === "Kisumu"),
+    );
+    const cqRes = await fetch(`${BASE}/cecm?q=Green%20Nairobi`);
+    const cqBody = await cqRes.json();
+    check(
+      "cecm q matches portfolio text",
+      cqRes.status === 200 && Array.isArray(cqBody) && cqBody.length > 0 && cqBody.every((r) => r.portfolio.toLowerCase().includes("green nairobi")),
+    );
+  }
 } catch (err) {
   console.error("smoke test error:", err.message ?? err);
   results.push(["uncaught exception", false]);

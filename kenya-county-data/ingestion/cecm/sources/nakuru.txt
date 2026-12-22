@@ -1,0 +1,26 @@
+# source: County Executives (official county website)
+# publisher: Nakuru County
+# url: https://www.nakuru.go.ke/county-executives/
+# reportDate: 2026-12-22
+# note: Verbatim name/portfolio lines retrieved via search index of the official page2026-12-22 (page undated; roster current as of retrieval — portfolio assignments differ from the December2022 swearing-in list where the county has reassigned since). Deputy Governor and County Secretary entries excluded.
+
+Stephen Iribe Njogu
+CECM Finance and Economic Planning
+John Karanja Kihagi
+CECM Lands Housing Physical Planning
+Ambrose Ngare Ogeto
+CECM Youth Sports Gender Social Services and Inclusivity
+Stephen Kuria Muiruri
+CECM Health Services
+Zipporah Wambui Ngugi
+CECM Education ICT e-Government Public Communication
+Leonard Kipkoech Bor
+CECM Agriculture Livestock Fisheries and Cooperatives
+Nelson Tanui Maara
+CECM Trade Cooperatives Tourism and Culture
+Elga Adoyo Riaga
+CECM Public Service Training and Devolution
+Roselyne Wanjiru Mungai
+CECM Water Environment Energy and Natural Resources
+Michael Kamau Karanja
+CECM Infrastructure

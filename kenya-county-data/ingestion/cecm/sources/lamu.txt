@@ -1,0 +1,27 @@
+# source: County leadership — County Executive Committee Members (official county website)
+# publisher: County Government of Lamu
+# url: https://lamu.go.ke/county-executive-committee-members/
+# reportDate: 2026-12-22
+# note: Verbatim name/portfolio lines retrieved2026-12-22 (page undated; images uploaded2026-01). The Deputy Governor entry ("Deputy Governor & CEC Member", Health Services) is excluded — ex officio, not a CECM appointment.
+
+### Hon. Mohamed Mbwana Ali
+CEC Member
+Finance, Budget, Strategy and Economic Planning
+### Hon. Aisha Abdalla Miraj
+CEC Member
+Tourism, Culture, Trade and Investment
+### Hon. Aisha Shariff Omar
+CEC Member
+Climate Change, ICT, E-Government and Citizen Participation
+### Hon. James Gichu
+CEC Member
+Agriculture, Irrigation and Food Security
+### Hon. Sabrina Mkare Jefwa
+CEC Member
+Fisheries, Blue Economy, Livestock and Cooperatives Development
+### Hon. Owanga Sebastian Aduong'a
+CEC Member
+Education, ICT, Gender, Youth Affairs, Sports, Community Development and Social Services
+### Hon. Tashrifa Bakari Mohamed
+CEC Member
+Lands, Physical Planning, Urban Development, Energy, Water and Natural Resources, Infrastructure and Public Works

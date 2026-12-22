@@ -1,0 +1,26 @@
+# source: County Executives (official county website)
+# publisher: Nairobi City County
+# url: https://nairobi.go.ke/county-executives
+# reportDate: 2026-12-22
+# note: Verbatim name/portfolio lines retrieved via search index of the official page2026-12-22 (page undated; roster reflects post-2022 reassignments — e.g. Charles Kerich listed for Mobility and Works). Governor, Deputy Governor and County Secretary entries excluded. "Ibrahim Auma Nyangoya" first name taken from the same domain's governor's unveiling remarks (nairobi.go.ke,26 October2022).
+
+Ms. Suzanne Silantoi
+CECM – Health, wellness and Nutrition
+Maureen Njeri
+CECM – Green Nairobi
+Dr. Anastasia Mutethya Nyalita
+CECM – Business and Hustler Opportunities
+Rosemary Kariuki
+CECM – Inclusivity, Public Participation and Customer Service
+Ibrahim Auma Nyangoya
+CECM – Finance and Economic Affairs
+Stephen Gathuita Mwangi
+CECM – Boroughs, Administration and Personnel
+Patrick Mbogo
+CECM – Built Environment and Urban Planning
+Mr Brian Mulama
+CECM – Talents, Skills Development and Care
+Mike Mayo Gumo
+CECM – Innovation and Digital Economy
+Mr. Charles Kerich
+CECM – Mobility and Works

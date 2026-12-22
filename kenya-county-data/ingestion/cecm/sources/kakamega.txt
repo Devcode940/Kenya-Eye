@@ -1,0 +1,26 @@
+# source: Cabinet (official county website) + county news of subsequent reassignments
+# publisher: County Government of Kakamega
+# url: https://kakamega.go.ke/cabinet/
+# reportDate: 2026-12-22
+# note: Verbatim name/portfolio lines from the official Cabinet page retrieved2026-12-22 (page dated21 May2025). County Attorney and County Secretary excluded. Subsequent reassignments reported by the county's own news (kakamega.go.ke,29 September2026) are quoted below for transparency but not substituted for the published roster: "Mr. Godfrey Owori is the new CECM for Lands, Housing, Urban Areas and Physical Planning taking over from Ms. Angela Silima who has assumed a similar position at the Ministry of Trade, Industrialization and Tourism." / "Mr. Lawrence Omukoyani moves to the Department of Tourism while his counterpart Mr. Saxon Kweyu takes over the Department of Youth, Sports and Library Services."
+
+Ms. Peninah Mukabane
+CEC Member - Water, Environment, Natural Resources & Climate Change
+Mr. Morphat Mandela
+CEC Member - Agriculture, Livestock, Fisheries & Cooperatives
+Dr. Boniface Okoth
+CEC Member - Public Service & County Administration
+Architect Patrick Wesonga Kundu
+CEC Member - Roads, Energy & Public Works
+Ms. Angela Silima Muchai
+CEC Member Lands, Housing, Urban areas and physical planning
+Mr. Godfrey Owuor
+CEC Member Trade, Industrialization & Tourism
+Mr. Benjamin Andama
+CEC Member - Finance, Economic Planning, ICT, e-Government & Communication
+Dr. Benard Lumosi Amwayi (PhD)
+CEC Member - Education, Science & Technology
+CPA Livingstone Imbayi
+CEC Member - Health Services
+Ms. Jackline Kakayi Masachi
+CEC Member - Social Services, Youth, Sports, Gender, Culture & Library Services

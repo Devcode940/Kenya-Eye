@@ -1,0 +1,16 @@
+# source: County Executive Committee (official county website)
+# publisher: County Government of Makueni
+# url: https://makueni.go.ke/county-executive-committee/
+# reportDate: 2026-12-22
+# note: Verbatim name/portfolio values retrieved2026-12-22 (page undated; the page's team shortcodes render as raw attributes, quoted exactly). County Attorney entry excluded — not a CECM appointment.
+
+name="Mr. Peter Mumo Nyamai" pos_in_org="CECM – Department of Trade, Marketing, Industry, Culture & Tourism"
+name="Eng. Sebastian Kyoni" pos_in_org="CECM – Department of Infrastructure, Transport, Public Works and Energy"
+name="Eng. John Kasyoki Kieti" pos_in_org="CECM – Department of Water and Sanitation"
+name="Mr. Japheth Musyoka Mang'oka" pos_in_org="CECM – Department of Devolution, Public Service, Public Participation & Special Programmes"
+name="Dr. Sonia Nzilani Musyoka" pos_in_org="CECM – Department of Lands Urban Planning & Development, Environment & Climate Change"
+name="Ms. Damaris Mumo Kavoi" pos_in_org="CECM – Department of Finance, Planning, Budget & Revenue"
+name="Ms. Elizabeth Ndunge Muli" pos_in_org="CECM – Department of ICT, Education & Internship"
+name="Mr. Nicholas Masila Nzioka" pos_in_org="CECM – Department of Gender, Children, Youth, Sports & Social Service"
+name="Dr. Paul Musila" pos_in_org="CECM – Department of Health Services"
+name="Ms. Joyce Mutua" pos_in_org="CECM – Department of Agriculture, Irrigation, Livestock, Fisheries & Cooperative Development"

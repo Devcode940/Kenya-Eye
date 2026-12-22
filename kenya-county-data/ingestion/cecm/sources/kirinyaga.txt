@@ -1,0 +1,24 @@
+# source: County Executive Committee Members (official county website)
+# publisher: County Government of Kirinyaga
+# url: https://kirinyaga.go.ke/county-executive-committee-members/
+# reportDate: 2026-12-22
+# note: Verbatim name/portfolio cells retrieved2026-12-22 (page undated; table cell text). County Secretary entry excluded — not a CECM appointment.
+
+Jackline Njogu
+CEC Member – Finance, Economic Planning & Devolution
+George Karoki
+CEC Member – Medical Services, Public Health & Sanitation
+Dr. John Gachara
+CEC Member – Agriculture, Livestock, Vertinary & Fisheries
+Jared Migwi
+CEC Member – Transport & Public Works
+Hon. James Mutugi
+CEC Member – Environment, Energy, Climate Change, Natural Resource, Water & Irrigation
+Rev. Samuel Kanjombe
+CEC Member – Lands, Physical Planning & Urban Development
+Millicent Ngari
+CEC Member – Gender & Youth
+Calbert Njeru
+CEC Member – Cooperatives, Trade, Tourism, Marketing, Industrialization & Enterprises Development
+Dennis Musyiimi
+CEC Member – Sports, Culture & Social Services

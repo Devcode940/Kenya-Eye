@@ -1,0 +1,26 @@
+# source: County Executive Members 2022-2027 (official county website)
+# publisher: County Government of Kisumu
+# url: https://www.kisumu.go.ke/county-executive-members-2022-2027/
+# reportDate: 2026-12-22
+# note: Verbatim name/portfolio lines retrieved2026-12-22 (page undated). Governor, Deputy Governor and County Secretary entries excluded — they are not CECM appointments.
+
+#### **Mr. Salmon Orimba**
+###### CEC Member for the Department of Public Service, County Administration and Participatory Development, Office of the Governor
+#### **Dr. Charles Konyango**
+###### CEC Member for the Department of Lands, Physical Planning, Housing and Urban Development
+#### **Dr. Gregory Ganda**
+###### CEC Member for the Department of Medical Services, Public Health and Sanitation
+#### **Ms. Judith Oluoch**
+###### CEC Member for the Department of Water, Environment,Natural Resources and Climate Change.
+#### **Mr. George Omondi**
+###### CEC Member for the Department of Finance,Economic Planning and ICT(E-Government) Services
+#### **Mr. Kenneth Onyango**
+###### CEC Member for the Department of Agriculture, Fisheries, Livestock Development and Irrigation
+#### **Jerome Ochieng**
+###### CEC Member for the Department of Infrastructure, Energy and Public Works
+#### **Ms. Farida Salim**
+###### CEC Member for Trade, Tourism, Industry and Marketing
+#### **Mr John Awiti**
+###### CEC Member for the Department of Education, Technical Training, Innovation and Social Services
+#### **Hon. Beatrice Odongo**
+###### CEC Member for the Department of Sports, Culture, Gender and Youth Affairs.
