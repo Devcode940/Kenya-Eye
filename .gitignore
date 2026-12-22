@@ -16,6 +16,7 @@ node_modules/
 dist/
 server/dist/
 server/backups/
+server/uploads/
 kenya-county-data/backend/dev.db
 kenya-county-data/backend/dev.pglite/
 

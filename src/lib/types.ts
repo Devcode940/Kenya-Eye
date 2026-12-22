@@ -99,6 +99,7 @@ export type PageId =
   | "search"
   | "stats"
   | "feedback"
+  | "voice"
   | "whistleblower"
   | "ai"
   | "admin"
