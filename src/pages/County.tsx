@@ -1,5 +1,5 @@
-import { Mail, Phone, Globe, ArrowLeft, MapPin, AtSign } from "lucide-react";
-import { getCounty, flattenCounty, getPerson } from "../data/counties";
+import { Mail, Phone, Globe, ArrowLeft, MapPin, AtSign, MessageSquare } from "lucide-react";
+import { COUNTIES, getCounty, flattenCounty, getPerson } from "../data/counties";
 import { getCountyFinance, getCountyTimeSeries } from "../data/finance";
 import { formatKesMillions, formatPct, formatPopulation } from "../lib/format";
 import { useLanguage } from "../lib/i18n";
@@ -7,8 +7,14 @@ import { useRouter } from "../lib/router";
 import { AuditBadge, Avatar, Badge, Card, CoalitionBadge, DataGap, PersonRow, ScoreRing, SectionTitle, StatCard } from "../components/ui";
 import { repImage } from "../data/rep-images";
 import { Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import type { ReactNode } from "react";
+import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { DOMAIN_LABELS, getDomain, domainMeta, type DomainKey } from "../data/domains";
+import { BUDGET_ABSORPTION, BUDGET_ABSORPTION_META } from "../data/absorption";
+import { AUDIT_OPINIONS_RECORDS, AUDIT_OPINIONS_META } from "../data/audit-opinions";
+import { PENDING_BILLS_RECORDS, PENDING_BILLS_META } from "../data/pending-bills";
+import { TENDER_ANOMALIES, TENDER_ANOMALIES_META, TENDER_ANOMALY_STATUS_LABELS, TENDER_ANOMALY_TYPE_LABELS } from "../data/tender-anomalies";
+import { api, ApiError, type VoicePost } from "../lib/api";
+import { cn } from "../utils/cn";
 
 function DomainPanel({ countyName, domainKey }: { countyName: string; domainKey: DomainKey }) {
   const data = getDomain<Record<string, unknown>>(domainKey, countyName);
@@ -43,6 +49,232 @@ function DomainPanel({ countyName, domainKey }: { countyName: string; domainKey:
   );
 }
 
+/** One row of a dataset-backed county list: label, value, full provenance note. */
+function RecordRow({ label, value, note, href }: { label: string; value: ReactNode; note: string; href?: string }) {
+  return (
+    <div className="rounded-xl border border-border bg-card p-3">
+      <div className="flex items-center justify-between gap-3 text-sm">
+        {href ? (
+          <a href={href} target="_blank" rel="noreferrer" className="font-medium text-ke-green underline">
+            {label}
+          </a>
+        ) : (
+          <span className="font-medium">{label}</span>
+        )}
+        <span className="shrink-0">{value}</span>
+      </div>
+      <p className="mt-1 text-[11px] text-muted-foreground">{note}</p>
+    </div>
+  );
+}
+
+/** Entity forms used by the tender-anomaly dataset for county-level entities. */
+function tenderLinkedToCounty(entity: string, countyName: string): boolean {
+  return entity === countyName || entity === `${countyName} County` || entity === `County Government of ${countyName}`;
+}
+
+/**
+ * County oversight: every dataset record that belongs to this county, grouped
+ * by dataset (budget absorption, audit opinions, pending bills, tender
+ * anomalies). Each row keeps source, source URL, reporting date and the
+ * dataset's last-updated stamp; missing datasets render an explicit gap —
+ * never an estimated value.
+ */
+function CountyOversight({ countyName }: { countyName: string }) {
+  const absorption = BUDGET_ABSORPTION.filter((r) => r.level === "county" && r.entity === countyName)
+    .slice()
+    .sort((a, b) => b.fiscalYear.localeCompare(a.fiscalYear) || b.sourceReportDate.localeCompare(a.sourceReportDate));
+  const audits = AUDIT_OPINIONS_RECORDS.filter((r) => r.level === "county" && r.entity === countyName)
+    .slice()
+    .sort((a, b) => b.fiscalYear.localeCompare(a.fiscalYear));
+  const pending = PENDING_BILLS_RECORDS.filter((r) => r.level === "county" && r.entity === countyName)
+    .slice()
+    .sort((a, b) => b.asOf.localeCompare(a.asOf));
+  const tenders = TENDER_ANOMALIES.filter((r) => tenderLinkedToCounty(r.entity, countyName))
+    .slice()
+    .sort((a, b) => b.reportingDate.localeCompare(a.reportingDate));
+
+  return (
+    <section>
+      <SectionTitle
+        kicker="County datasets"
+        title={`${countyName} oversight records`}
+        action={<span className="text-xs text-muted-foreground">sourced records only — gaps shown, never estimated</span>}
+      />
+      <div className="grid gap-4 lg:grid-cols-2">
+        <Card className="p-5">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <SectionTitle kicker="Controller of Budget" title="Budget absorption" />
+            <span className="text-[10px] text-muted-foreground">dataset updated {BUDGET_ABSORPTION_META.lastUpdated}</span>
+          </div>
+          {absorption.length === 0 ? (
+            <DataGap note={`No published CoB BIRR absorption records for ${countyName} in the current extract — N/A, not estimated.`} />
+          ) : (
+            <div className="space-y-2">
+              {absorption.map((r) => (
+                <RecordRow
+                  key={r.id}
+                  label={`FY ${r.fiscalYear} · ${r.reportingPeriod}`}
+                  value={`${formatPct(r.overallAbsorption)}${r.developmentAbsorption != null ? ` · dev ${formatPct(r.developmentAbsorption)}` : ""}`}
+                  note={`${r.source} · ${formatKesMillions(r.approvedBudget)} approved → ${formatKesMillions(r.actualExpenditure)} actual · reported ${r.sourceReportDate} · updated ${r.lastUpdated}`}
+                  href={r.sourceUrl}
+                />
+              ))}
+            </div>
+          )}
+        </Card>
+
+        <Card className="p-5">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <SectionTitle kicker="Auditor-General" title="Audit opinions" />
+            <span className="text-[10px] text-muted-foreground">dataset updated {AUDIT_OPINIONS_META.lastUpdated}</span>
+          </div>
+          {audits.length === 0 ? (
+            <DataGap note={`No published Auditor-General opinion records for ${countyName} yet — N/A, not estimated.`} />
+          ) : (
+            <div className="space-y-2">
+              {audits.map((r) => (
+                <RecordRow
+                  key={r.id}
+                  label={`FY ${r.fiscalYear} · county entities`}
+                  value={r.opinion ? <AuditBadge opinion={r.opinion} /> : <span className="text-xs text-muted-foreground">N/A</span>}
+                  note={`${r.source} · reported ${r.sourceReportDate} · updated ${r.lastUpdated}`}
+                  href={r.sourceUrl}
+                />
+              ))}
+            </div>
+          )}
+        </Card>
+
+        <Card className="p-5">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <SectionTitle kicker="Controller of Budget" title="Pending bills" />
+            <span className="text-[10px] text-muted-foreground">dataset updated {PENDING_BILLS_META.lastUpdated}</span>
+          </div>
+          {pending.length === 0 ? (
+            <DataGap note={`No published pending-bills records for ${countyName} in the current extract — N/A, not estimated.`} />
+          ) : (
+            <div className="space-y-2">
+              {pending.map((r) => (
+                <RecordRow
+                  key={r.id}
+                  label={`FY ${r.fiscalYear} · as of ${r.asOf}`}
+                  value={formatKesMillions(r.amountM)}
+                  note={`${r.source} · reported ${r.sourceReportDate} · updated ${r.lastUpdated}`}
+                  href={r.sourceUrl}
+                />
+              ))}
+            </div>
+          )}
+        </Card>
+
+        <Card className="p-5">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <SectionTitle kicker="EACC / ODPP / audit findings" title="Tender anomalies" />
+            <span className="text-[10px] text-muted-foreground">dataset updated {TENDER_ANOMALIES_META.lastUpdated}</span>
+          </div>
+          {tenders.length === 0 ? (
+            <DataGap note={`No tender-anomaly records linked to ${countyName} in the current extract — N/A, not estimated.`} />
+          ) : (
+            <div className="space-y-2">
+              {tenders.map((r) => (
+                <RecordRow
+                  key={r.id}
+                  label={r.tenderReference ? `${r.entity} · ${r.tenderReference}` : r.entity}
+                  value={r.amountKes != null ? `KSh ${r.amountKes.toLocaleString("en-US", { maximumFractionDigits: 2 })}` : "N/A"}
+                  note={`${TENDER_ANOMALY_TYPE_LABELS[r.anomalyType]} · ${TENDER_ANOMALY_STATUS_LABELS[r.status]} · reported ${r.reportingDate} · ${r.source} · updated ${r.lastUpdated}`}
+                  href={r.sourceUrl}
+                />
+              ))}
+            </div>
+          )}
+        </Card>
+      </div>
+    </section>
+  );
+}
+
+function voiceWhen(iso: string): string {
+  try {
+    return new Date(iso).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
+  } catch {
+    return iso;
+  }
+}
+
+/**
+ * Citizen Voice scoped to this county: fetched from the public API with the
+ * county filter (same loading idiom as the Voice page). Empty and error states
+ * are explicit gaps — no sample or illustrative posts are ever rendered.
+ */
+function CountyVoice({ countyName }: { countyName: string }) {
+  const { navigate } = useRouter();
+  const [posts, setPosts] = useState<VoicePost[] | null>(null);
+  const [err, setErr] = useState("");
+  // Promise-chain style (setState only inside .then/.catch) — same idiom as VoicePage.
+  const load = useCallback(() => {
+    return api
+      .listVoicePosts({ county: countyName, limit: 10 })
+      .then((res) => {
+        setPosts(res.items);
+        setErr("");
+      })
+      .catch((e: unknown) => {
+        setPosts([]);
+        setErr(e instanceof ApiError ? e.message : "Could not load citizen posts.");
+      });
+  }, [countyName]);
+  useEffect(() => {
+    void load();
+  }, [load]);
+
+  return (
+    <Card className="p-5">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <SectionTitle kicker="Citizen Voice" title={`Posts about ${countyName}`} />
+        <button onClick={() => navigate("voice")} className="text-xs text-ke-green underline">
+          Open Citizen Voice
+        </button>
+      </div>
+      {posts === null && <p className="text-xs text-muted-foreground">Loading…</p>}
+      {posts !== null && err && <p className="text-sm text-rose-600">{err}</p>}
+      {posts !== null && !err && posts.length === 0 && (
+        <DataGap note={`No citizen posts yet for ${countyName}. Posts appear only when citizens publish them — nothing here is ever invented.`} />
+      )}
+      {posts !== null && !err && posts.length > 0 && (
+        <div className="space-y-2">
+          {posts.map((p) => (
+            <div key={p.id} className="rounded-xl border border-border bg-card p-3">
+              <div className="flex flex-wrap items-center gap-2 text-xs">
+                <span
+                  className={cn(
+                    "rounded-full px-2 py-0.5 font-medium",
+                    p.kind === "service_proof"
+                      ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-200"
+                      : "bg-rose-100 text-rose-800 dark:bg-rose-950/50 dark:text-rose-200",
+                  )}
+                >
+                  {p.kind === "service_proof" ? "Service proof" : "Complaint"}
+                </span>
+                <span className="rounded-full bg-muted px-2 py-0.5 text-muted-foreground">{p.countyName ?? "National"}</span>
+                <span className="text-muted-foreground">· {p.author}</span>
+                <span className="text-muted-foreground">· {voiceWhen(p.createdAt)}</span>
+              </div>
+              <p className="mt-1.5 text-sm font-medium">{p.title}</p>
+              <p className="mt-1 whitespace-pre-wrap text-xs text-muted-foreground">{p.body}</p>
+              <p className="mt-1.5 flex items-center gap-1 text-[10px] text-muted-foreground">
+                <MessageSquare className="h-3 w-3" />
+                {p.commentCount} comment{p.commentCount === 1 ? "" : "s"}
+                {p.media.length > 0 ? ` · ${p.media.length} media attachment${p.media.length === 1 ? "" : "s"}` : ""} · citizen-published
+              </p>
+            </div>
+          ))}
+        </div>
+      )}
+    </Card>
+  );
+}
+
 export function CountyPage({ code }: { code: string }) {
   const { countyName } = useLanguage();
   const { navigate } = useRouter();
@@ -64,9 +296,26 @@ export function CountyPage({ code }: { code: string }) {
 
   return (
     <div className="space-y-6">
-      <button onClick={() => navigate("home")} className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
-        <ArrowLeft className="h-4 w-4" /> All counties
-      </button>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <button onClick={() => navigate("counties")} className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
+          <ArrowLeft className="h-4 w-4" /> All counties
+        </button>
+        <label className="flex items-center gap-2 text-sm text-muted-foreground">
+          County
+          <select
+            value={code}
+            onChange={(e) => navigate("county", { code: e.target.value })}
+            className="h-9 rounded-lg border border-border bg-card px-3 text-sm text-foreground"
+            aria-label="Select county"
+          >
+            {COUNTIES.map((c) => (
+              <option key={c.code} value={String(c.code)}>
+                {c.name}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
       <div className="relative overflow-hidden rounded-3xl border border-border">
         <img src="/images/county-assembly.jpg" alt="" className="h-48 w-full object-cover sm:h-56" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-black/10" />
@@ -84,6 +333,8 @@ export function CountyPage({ code }: { code: string }) {
         <StatCard label="Absorption FY23/24" value={formatPct(fin?.overallAbsorption)} hint={fin ? "CoB CG-BIRR" : "Not in published extract"} />
         <StatCard label="CoG compliance" value={fin?.complianceScore != null ? String(fin.complianceScore) : "N/A"} hint={fin?.auditOpinion ?? "Audit N/A"} />
       </div>
+
+      <CountyOversight countyName={county.name} />
 
       <div className="grid gap-4 lg:grid-cols-3">
         <Card className="p-5 lg:col-span-2">
@@ -173,17 +424,23 @@ export function CountyPage({ code }: { code: string }) {
         <Card className="p-5">
           <SectionTitle kicker="County executive" title={`CECMs (${county.cecms.filter((c) => c.verified).length} verified / ${county.cecms.length})`} />
           <div className="max-h-[420px] overflow-y-auto">
-            {county.cecms.map((c) => (
-              <PersonRow
-                key={c.id}
-                person={c}
-                onClick={() => navigate("rep", { id: c.id })}
-                extra={c.verified ? <span className="text-[10px] text-emerald-600">Verified</span> : <span className="text-[10px] text-muted-foreground">Unverified</span>}
-              />
-            ))}
+            {county.cecms.length === 0 ? (
+              <DataGap note={`No CECM records attached for ${county.name} yet — N/A, not estimated.`} />
+            ) : (
+              county.cecms.map((c) => (
+                <PersonRow
+                  key={c.id}
+                  person={c}
+                  onClick={() => navigate("rep", { id: c.id })}
+                  extra={c.verified ? <span className="text-[10px] text-emerald-600">Verified</span> : <span className="text-[10px] text-muted-foreground">Unverified</span>}
+                />
+              ))
+            )}
           </div>
         </Card>
       </div>
+
+      <CountyVoice countyName={county.name} />
 
       <Card className="p-5">
         <SectionTitle kicker="Directory" title={`All ${people.length} attached officials`} />
