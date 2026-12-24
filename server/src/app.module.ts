@@ -21,6 +21,7 @@ import { BudgetAbsorptionController } from "./budget-absorption.controller";
 import { TenderAnomaliesController } from "./tender-anomalies.controller";
 import { CecmController } from "./cecm.controller";
 import { CitizenVoiceController } from "./citizen-voice.controller";
+import { SourcesController } from "./sources.controller";
 
 @Module({
   imports: [
@@ -48,6 +49,7 @@ import { CitizenVoiceController } from "./citizen-voice.controller";
     TenderAnomaliesController,
     CecmController,
     CitizenVoiceController,
+    SourcesController,
   ],
   providers: [DatabaseService, { provide: APP_GUARD, useClass: ThrottlerGuard }],
 })

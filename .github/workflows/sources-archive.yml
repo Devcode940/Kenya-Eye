@@ -1,0 +1,49 @@
+name: Sources archive (scheduled PDF fetch)
+
+# Weekly fetch of every PDF cited by the repo (extract headers + manifest),
+# with sha256 pins refreshed and the archive uploaded as an artifact. Runs on
+# a schedule because PR CI must stay offline+deterministic; workflow_dispatch
+# allows a manual pull at any time.
+on:
+  schedule:
+    - cron: "17 3 * * 1" # Mondays 03:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    name: Download cited PDFs + refresh pins
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Download cited PDFs and refresh sha256 pins
+        run: node scripts/download-pdfs.mjs --update-pins --timeout 120000
+
+      - name: Commit refreshed pins
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add kenya-county-data/sources/pdf_manifest.json
+          if git diff --cached --quiet; then
+            echo "sha256 pins unchanged"
+          else
+            git commit -m "chore(sources): refresh PDF sha256 pins"
+            git push
+          fi
+
+      # Preserve whatever was fetched even when some upstream host was down
+      # (partial archives still verify via magic bytes + pins on re-run).
+      - name: Upload archive artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pdf-archive
+          path: kenya-county-data/sources/pdfs/
+          retention-days: 90
+          if-no-files-found: warn

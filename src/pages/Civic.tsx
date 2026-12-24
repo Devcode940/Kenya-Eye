@@ -958,6 +958,15 @@ export function OversightPage({ section }: { section: string }) {
     if (section !== "pending-bills") return 1;
     return Math.max(...effectiveCountyFinance().map((c) => c.pendingBills || 0), 1);
   }, [section]);
+  // Local archived copies of cited PDFs (empty until `npm run sources:pdfs`
+  // has run — the promise chain keeps this out of the effect body itself).
+  const [archivedPdfs, setArchivedPdfs] = useState<Record<string, string>>({});
+  useEffect(() => {
+    api
+      .sourcePdfs()
+      .then((d) => setArchivedPdfs(Object.fromEntries(d.files.map((f) => [f.url, f.id] as const))))
+      .catch(() => setArchivedPdfs({}));
+  }, []);
   // Hooks must run unconditionally — the archive early-return comes after them.
   if (section === "archive") return <ArchivePage />;
   const taRecords = TENDER_ANOMALIES.filter(
@@ -1022,7 +1031,20 @@ export function OversightPage({ section }: { section: string }) {
               ) : (
                 <span className="font-medium">{r.label}</span>
               )}
-              <span>{r.value}</span>
+              <div className="flex items-center gap-2">
+                <span>{r.value}</span>
+                {r.href && archivedPdfs[r.href] && (
+                  <a
+                    href={`/api/sources/pdfs/${archivedPdfs[r.href]}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    title="Archived copy served by this app (npm run sources:pdfs)"
+                    className="rounded-full border border-border px-2 py-0.5 text-[10px] text-muted-foreground hover:bg-muted/40"
+                  >
+                    local copy
+                  </a>
+                )}
+              </div>
             </div>
             {section === "pending-bills" && (
               <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-muted">

@@ -249,6 +249,22 @@ served as `.pdf` is rejected and reported, never archived. Files land in
 already-verified files are skipped unless `--force`. Exit code is non-zero if
 any source fails.
 
+**Integrity pins.** A manifest entry may carry `sha256`, enforced on every
+download *and* on skip (a stale or tampered archive file is re-downloaded; a
+content mismatch fails the run). `node scripts/download-pdfs.mjs --update-pins`
+writes the verified hash of every successful fetch back into the manifest —
+the **Sources archive workflow** (`.github/workflows/sources-archive.yml`,
+Mondays 03:17 UTC + manual dispatch) runs exactly that on a runner with real
+egress, commits refreshed pins, and uploads the fetched PDFs as a
+90-day `pdf-archive` artifact. PR CI only runs the offline `--self-test`
+(fixture HTTP server), so required checks stay deterministic.
+
+**Consumed by the app.** `GET /api/sources/pdfs` lists the archive with
+provenance; `GET /api/sources/pdfs/:id` serves the bytes as `application/pdf`
+(slug-validated ids, `nosniff`). The Reports & Portals cards show a
+`local copy` chip next to any source that exists in the local archive —
+without one, they keep linking to the official host as before.
+
 ### Backups
 
 ```bash
