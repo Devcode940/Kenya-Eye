@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "generatedAt": "2026-11-06T23:06:35.269Z",
+    "generatedAt": "2026-11-06T20:42:25.222Z",
     "source": "CoB BIRR development absorption (published proxy for project delivery); county CIDP project registers pending",
     "url": "https://cob.go.ke/reports",
     "note": "Individual project registers are not in the bundled extract — developmentAbsorption is shown as the published proxy."
@@ -18,11 +18,11 @@
     "Kwale": {
       "countyCode": 2,
       "developmentAbsorptionPct": null,
-      "overallAbsorptionPct": null,
+      "overallAbsorptionPct": 71.4,
       "pendingBillsKshsM": null,
       "activeProjects": null,
       "stalledProjects": null,
-      "dataAvailable": false
+      "dataAvailable": true
     },
     "Kilifi": {
       "countyCode": 3,

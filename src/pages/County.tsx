@@ -18,7 +18,13 @@ function DomainPanel({ countyName, domainKey }: { countyName: string; domainKey:
     <Card className="p-4">
       <div className="flex items-center justify-between gap-2">
         <p className="font-medium">{DOMAIN_LABELS[domainKey]}</p>
-        {data?.dataAvailable === false ? <Badge className="border-amber-300 bg-amber-50 text-amber-800">pending ingest</Badge> : <Badge className="border-emerald-300 bg-emerald-50 text-emerald-800">published</Badge>}
+        {data?.dataAvailable === false ? (
+          <Badge className="border-amber-300 bg-amber-50 text-amber-800">pending ingest</Badge>
+        ) : entries.length === 0 ? (
+          <Badge className="border-amber-300 bg-amber-50 text-amber-800">not published</Badge>
+        ) : (
+          <Badge className="border-emerald-300 bg-emerald-50 text-emerald-800">published</Badge>
+        )}
       </div>
       {entries.length > 0 ? (
         <dl className="mt-2 space-y-1 text-xs">

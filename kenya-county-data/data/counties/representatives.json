@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "generatedAt": "2026-11-06T23:06:35.269Z",
+    "generatedAt": "2026-11-06T20:42:25.222Z",
     "source": "IEBC 2022; parliament.go.ke; county gazettes",
     "total": 615
   },
@@ -197,7 +197,7 @@
     },
     {
       "id": "cecm-1-finance-economic-planning",
-      "name": "Not publicly verified",
+      "name": "Evans Oanda",
       "title": "CECM — Finance & Economic Planning",
       "party": "",
       "coalition": "Other",
@@ -206,17 +206,17 @@
       "countyCode": 1,
       "termStart": "2022-08-09",
       "termEnd": "2027-08-09",
-      "bio": "CECM name not published in a citable county gazette / county website snapshot used by GovDash.",
+      "bio": null,
       "bioSource": null,
       "email": null,
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": false
+      "verified": true
     },
     {
       "id": "cecm-1-health-services",
-      "name": "Not publicly verified",
+      "name": "Dr. Sabah Ahmed Omar",
       "title": "CECM — Health Services",
       "party": "",
       "coalition": "Other",
@@ -225,17 +225,17 @@
       "countyCode": 1,
       "termStart": "2022-08-09",
       "termEnd": "2027-08-09",
-      "bio": "CECM name not published in a citable county gazette / county website snapshot used by GovDash.",
+      "bio": null,
       "bioSource": null,
       "email": null,
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": false
+      "verified": true
     },
     {
       "id": "cecm-1-education-vocational-training-youth-sports",
-      "name": "Not publicly verified",
+      "name": "Mbwarali Kame",
       "title": "CECM — Education, Vocational Training, Youth & Sports",
       "party": "",
       "coalition": "Other",
@@ -244,17 +244,17 @@
       "countyCode": 1,
       "termStart": "2022-08-09",
       "termEnd": "2027-08-09",
-      "bio": "CECM name not published in a citable county gazette / county website snapshot used by GovDash.",
+      "bio": null,
       "bioSource": null,
       "email": null,
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": false
+      "verified": true
     },
     {
       "id": "cecm-1-agriculture-livestock-fisheries",
-      "name": "Not publicly verified",
+      "name": "Ibrahim Khamis Mutwafy",
       "title": "CECM — Agriculture, Livestock & Fisheries",
       "party": "",
       "coalition": "Other",
@@ -263,17 +263,17 @@
       "countyCode": 1,
       "termStart": "2022-08-09",
       "termEnd": "2027-08-09",
-      "bio": "CECM name not published in a citable county gazette / county website snapshot used by GovDash.",
+      "bio": null,
       "bioSource": null,
       "email": null,
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": false
+      "verified": true
     },
     {
       "id": "cecm-1-roads-public-works-transport-energy",
-      "name": "Not publicly verified",
+      "name": "Daniel Manyala",
       "title": "CECM — Roads, Public Works, Transport & Energy",
       "party": "",
       "coalition": "Other",
@@ -282,17 +282,17 @@
       "countyCode": 1,
       "termStart": "2022-08-09",
       "termEnd": "2027-08-09",
-      "bio": "CECM name not published in a citable county gazette / county website snapshot used by GovDash.",
+      "bio": null,
       "bioSource": null,
       "email": null,
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": false
+      "verified": true
     },
     {
       "id": "cecm-1-water-environment-natural-resources",
-      "name": "Not publicly verified",
+      "name": "Emmily Achieng",
       "title": "CECM — Water, Environment & Natural Resources",
       "party": "",
       "coalition": "Other",
@@ -301,17 +301,17 @@
       "countyCode": 1,
       "termStart": "2022-08-09",
       "termEnd": "2027-08-09",
-      "bio": "CECM name not published in a citable county gazette / county website snapshot used by GovDash.",
+      "bio": null,
       "bioSource": null,
       "email": null,
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": false
+      "verified": true
     },
     {
       "id": "cecm-1-lands-physical-planning-urban-development",
-      "name": "Not publicly verified",
+      "name": "Mohamed Hussein Mohamed",
       "title": "CECM — Lands, Physical Planning & Urban Development",
       "party": "",
       "coalition": "Other",
@@ -320,17 +320,17 @@
       "countyCode": 1,
       "termStart": "2022-08-09",
       "termEnd": "2027-08-09",
-      "bio": "CECM name not published in a citable county gazette / county website snapshot used by GovDash.",
+      "bio": null,
       "bioSource": null,
       "email": null,
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": false
+      "verified": true
     },
     {
       "id": "cecm-1-trade-industry-tourism-cooperatives",
-      "name": "Not publicly verified",
+      "name": "Mohamed Osman Ali",
       "title": "CECM — Trade, Industry, Tourism & Cooperatives",
       "party": "",
       "coalition": "Other",
@@ -339,17 +339,17 @@
       "countyCode": 1,
       "termStart": "2022-08-09",
       "termEnd": "2027-08-09",
-      "bio": "CECM name not published in a citable county gazette / county website snapshot used by GovDash.",
+      "bio": null,
       "bioSource": null,
       "email": null,
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": false
+      "verified": true
     },
     {
       "id": "cecm-1-public-service-administration-devolution",
-      "name": "Not publicly verified",
+      "name": "Jonathan Wepukhulu",
       "title": "CECM — Public Service, Administration & Devolution",
       "party": "",
       "coalition": "Other",
@@ -358,13 +358,13 @@
       "countyCode": 1,
       "termStart": "2022-08-09",
       "termEnd": "2027-08-09",
-      "bio": "CECM name not published in a citable county gazette / county website snapshot used by GovDash.",
+      "bio": null,
       "bioSource": null,
       "email": null,
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": false
+      "verified": true
     },
     {
       "id": "gov-2-fatuma-mohamed-achani",
