@@ -1,9 +1,9 @@
 {
   "_meta": {
-    "generatedAt": "2026-11-06T23:06:35.269Z",
+    "generatedAt": "2026-11-06T20:42:25.222Z",
     "source": "CoB County/National BIRRs; OAG Green Book; County Allocation of Revenue Act",
     "url": "https://cob.go.ke/reports",
-    "countyRows": 20,
+    "countyRows": 21,
     "nationalRows": 4,
     "auditSummary": {
       "countyExecutivesFY2324": {
@@ -781,6 +781,19 @@
       "pendingBills": 850,
       "complianceScore": 82,
       "source": "CoB Annual CG-BIRR FY 2023/24"
+    },
+    {
+      "countyName": "Kwale",
+      "fiscalYear": "2023/24",
+      "approvedBudget": 14300,
+      "equitableShare": 7897,
+      "osrTarget": 600,
+      "ownSourceRevenue": 427,
+      "actualExpenditure": 10180,
+      "overallAbsorption": 71.4,
+      "auditOpinion": "Qualified",
+      "notes": "Budget/revenue/absorption figures as published by the Kwale County Treasury C-BROP (October 2024); OAG audited expenditure for the year was KSh9.39bn on the audited basis. Recurrent/development split, pending bills and CoG compliance score are not published in the cited sources — N/A, not estimated.",
+      "source": "Kwale County Treasury C-BROP FY 2023/24; OAG County Executive report FY 2023/24"
     }
   ],
   "devolution": [

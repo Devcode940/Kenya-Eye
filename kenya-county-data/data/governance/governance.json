@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "generatedAt": "2026-11-06T23:06:35.269Z",
+    "generatedAt": "2026-11-06T20:42:25.222Z",
     "source": "IEBC 2022; parliament.go.ke; county government gazettes",
     "url": "https://www.parliament.go.ke/the-senate/senators",
     "senateLeadership": [
@@ -42,104 +42,84 @@
     ],
     "nominatedSenators": [
       {
-        "name": "Veronica Waheti Nduati",
-        "party": "UDA",
-        "group": "Women"
-      },
-      {
-        "name": "Roselinda Soipan Tuya",
-        "party": "UDA",
-        "group": "Women"
-      },
-      {
-        "name": "Miraj Abdillahi Abdulrahman",
-        "party": "UDA",
-        "group": "Women"
-      },
-      {
-        "name": "Gloria Magoma Orwoba",
-        "party": "UDA",
-        "group": "Women"
-      },
-      {
-        "name": "Joyce Chepkoech Korir",
-        "party": "UDA",
-        "group": "Women"
-      },
-      {
-        "name": "Karen Nyamu",
-        "party": "UDA",
-        "group": "Women"
-      },
-      {
-        "name": "Peris Pesi Tobiko",
-        "party": "UDA",
-        "group": "Women"
-      },
-      {
-        "name": "Maureen Tabitha Mutinda",
-        "party": "UDA",
-        "group": "Women"
-      },
-      {
-        "name": "Catherine Muyeka Mumma",
-        "party": "ODM",
-        "group": "Women"
-      },
-      {
         "name": "Beatrice Akinyi Ogolla",
-        "party": "ODM",
-        "group": "Women"
-      },
-      {
-        "name": "Hamida Ali Kibwana",
-        "party": "ODM",
-        "group": "Women"
-      },
-      {
-        "name": "Betty Batuli Montet",
-        "party": "ODM",
-        "group": "Women"
+        "party": "ODM"
       },
       {
         "name": "Beth Kalunda Syengo",
-        "party": "ODM",
-        "group": "Women"
+        "party": "ODM"
       },
       {
-        "name": "Margaret Jepkoech Kamar",
-        "party": "Jubilee",
-        "group": "Women"
+        "name": "Betty Batuli Montet",
+        "party": "ODM"
       },
       {
-        "name": "Mariam Sheikh Omar",
-        "party": "UDM",
-        "group": "Women"
+        "name": "Catherine Muyeka Mumma",
+        "party": "ODM"
       },
       {
-        "name": "Shakila Abdalla Mohamed",
-        "party": "Wiper",
-        "group": "Women"
+        "name": "Chimera Raphael Mwinzago",
+        "party": "UDA"
       },
       {
-        "name": "Hezena M. Lemaletian",
-        "party": "ODM",
-        "group": "Youth"
+        "name": "Consolata Nabwire Wakwabubi",
+        "party": "UDA"
       },
       {
-        "name": "Raphael Chimera Mwinzagu",
-        "party": "UDA",
-        "group": "Youth"
+        "name": "Crystal Asige",
+        "party": "ODM"
       },
       {
-        "name": "Crystal Kagehi Asige",
-        "party": "ODM",
-        "group": "PWD"
+        "name": "Essy Okenyuri Nyaituga Anyieni",
+        "party": "UDA"
       },
       {
         "name": "George Mungai Mbugua",
-        "party": "UDA",
-        "group": "PWD"
+        "party": "UDA"
+      },
+      {
+        "name": "Hamida Ali Kibwana",
+        "party": "ODM"
+      },
+      {
+        "name": "Hezena M. Lemaletian",
+        "party": "ODM"
+      },
+      {
+        "name": "Joyce Chepkoech Korir",
+        "party": "UDA"
+      },
+      {
+        "name": "Margaret Jepkoech Kamar",
+        "party": "JP"
+      },
+      {
+        "name": "Miraj Abdillahi Abdulrahman",
+        "party": "UDA"
+      },
+      {
+        "name": "Mutinda Maureen Tabitha",
+        "party": "UDA"
+      },
+      {
+        "name": "Nyamu Karen Njeri",
+        "party": "UDA"
+      },
+      {
+        "name": "Omar Mariam Sheikh",
+        "party": "UDM"
+      },
+      {
+        "name": "Pesi Peris Tobiko",
+        "party": "UDA"
+      },
+      {
+        "name": "Shakila Abdalla Mohamed",
+        "party": "WDM"
+      },
+      {
+        "name": "Veronica Waheti Nduati",
+        "party": "UDA"
       }
     ],
     "note": "CECM names require a citable county gazette/portal page — unverified seats are listed with verified=false."
@@ -180,57 +160,57 @@
       "cecms": [
         {
           "id": "cecm-1-finance-economic-planning",
-          "name": "Not publicly verified",
+          "name": "Evans Oanda",
           "portfolio": "Finance & Economic Planning",
-          "verified": false
+          "verified": true
         },
         {
           "id": "cecm-1-health-services",
-          "name": "Not publicly verified",
+          "name": "Dr. Sabah Ahmed Omar",
           "portfolio": "Health Services",
-          "verified": false
+          "verified": true
         },
         {
           "id": "cecm-1-education-vocational-training-youth-sports",
-          "name": "Not publicly verified",
+          "name": "Mbwarali Kame",
           "portfolio": "Education, Vocational Training, Youth & Sports",
-          "verified": false
+          "verified": true
         },
         {
           "id": "cecm-1-agriculture-livestock-fisheries",
-          "name": "Not publicly verified",
+          "name": "Ibrahim Khamis Mutwafy",
           "portfolio": "Agriculture, Livestock & Fisheries",
-          "verified": false
+          "verified": true
         },
         {
           "id": "cecm-1-roads-public-works-transport-energy",
-          "name": "Not publicly verified",
+          "name": "Daniel Manyala",
           "portfolio": "Roads, Public Works, Transport & Energy",
-          "verified": false
+          "verified": true
         },
         {
           "id": "cecm-1-water-environment-natural-resources",
-          "name": "Not publicly verified",
+          "name": "Emmily Achieng",
           "portfolio": "Water, Environment & Natural Resources",
-          "verified": false
+          "verified": true
         },
         {
           "id": "cecm-1-lands-physical-planning-urban-development",
-          "name": "Not publicly verified",
+          "name": "Mohamed Hussein Mohamed",
           "portfolio": "Lands, Physical Planning & Urban Development",
-          "verified": false
+          "verified": true
         },
         {
           "id": "cecm-1-trade-industry-tourism-cooperatives",
-          "name": "Not publicly verified",
+          "name": "Mohamed Osman Ali",
           "portfolio": "Trade, Industry, Tourism & Cooperatives",
-          "verified": false
+          "verified": true
         },
         {
           "id": "cecm-1-public-service-administration-devolution",
-          "name": "Not publicly verified",
+          "name": "Jonathan Wepukhulu",
           "portfolio": "Public Service, Administration & Devolution",
-          "verified": false
+          "verified": true
         }
       ],
       "constituencyMPs": [

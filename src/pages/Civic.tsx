@@ -812,6 +812,7 @@ const REPORTS = [
   { label: "CoB — County BIRRs (all reports)", value: "https://cob.go.ke/reports/consolidated-county-budget-implementation-review-reports", note: "Absorption, OSR, pending bills per county" },
   { label: "CoB — National Government BIRRs", value: "https://cob.go.ke/reports", note: "National budget execution" },
   { label: "Council of Governors", value: "https://cog.go.ke/", note: "Compliance scores, county status" },
+  { label: "PPRA — public procurement portal (PPIP)", value: "https://ppra.go.ke/", note: "Tenders, awards, contract & compliance records" },
   { label: "EACC — corruption reports", value: "https://eacc.go.ke/", note: "Ethics & anti-corruption" },
   { label: "Parliament of Kenya — members", value: "https://www.parliament.go.ke/", note: "MPs, senators, women reps" },
   { label: "KNBS 2019 Census volumes", value: "https://www.knbs.or.ke/?p=2972", note: "Population & housing census" },

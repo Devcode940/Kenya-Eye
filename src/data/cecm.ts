@@ -24,7 +24,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executive Committee (official county website)",
     "sourceUrl": "https://garissa.go.ke/county-executive-committee/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-garissa-02",
@@ -34,7 +34,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executive Committee (official county website)",
     "sourceUrl": "https://garissa.go.ke/county-executive-committee/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-garissa-03",
@@ -44,7 +44,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executive Committee (official county website)",
     "sourceUrl": "https://garissa.go.ke/county-executive-committee/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-garissa-04",
@@ -54,7 +54,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executive Committee (official county website)",
     "sourceUrl": "https://garissa.go.ke/county-executive-committee/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-garissa-05",
@@ -64,7 +64,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executive Committee (official county website)",
     "sourceUrl": "https://garissa.go.ke/county-executive-committee/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-garissa-06",
@@ -74,7 +74,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executive Committee (official county website)",
     "sourceUrl": "https://garissa.go.ke/county-executive-committee/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-garissa-07",
@@ -84,7 +84,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executive Committee (official county website)",
     "sourceUrl": "https://garissa.go.ke/county-executive-committee/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-garissa-08",
@@ -94,7 +94,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executive Committee (official county website)",
     "sourceUrl": "https://garissa.go.ke/county-executive-committee/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-garissa-09",
@@ -104,7 +104,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executive Committee (official county website)",
     "sourceUrl": "https://garissa.go.ke/county-executive-committee/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-garissa-10",
@@ -114,7 +114,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executive Committee (official county website)",
     "sourceUrl": "https://garissa.go.ke/county-executive-committee/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-kakamega-01",
@@ -124,7 +124,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "Cabinet (official county website) + county news of subsequent reassignments",
     "sourceUrl": "https://kakamega.go.ke/cabinet/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-kakamega-02",
@@ -134,7 +134,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "Cabinet (official county website) + county news of subsequent reassignments",
     "sourceUrl": "https://kakamega.go.ke/cabinet/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-kakamega-03",
@@ -144,7 +144,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "Cabinet (official county website) + county news of subsequent reassignments",
     "sourceUrl": "https://kakamega.go.ke/cabinet/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-kakamega-04",
@@ -154,7 +154,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "Cabinet (official county website) + county news of subsequent reassignments",
     "sourceUrl": "https://kakamega.go.ke/cabinet/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-kakamega-05",
@@ -164,7 +164,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "Cabinet (official county website) + county news of subsequent reassignments",
     "sourceUrl": "https://kakamega.go.ke/cabinet/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-kakamega-06",
@@ -174,7 +174,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "Cabinet (official county website) + county news of subsequent reassignments",
     "sourceUrl": "https://kakamega.go.ke/cabinet/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-kakamega-07",
@@ -184,7 +184,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "Cabinet (official county website) + county news of subsequent reassignments",
     "sourceUrl": "https://kakamega.go.ke/cabinet/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-kakamega-08",
@@ -194,7 +194,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "Cabinet (official county website) + county news of subsequent reassignments",
     "sourceUrl": "https://kakamega.go.ke/cabinet/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-kakamega-09",
@@ -204,7 +204,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "Cabinet (official county website) + county news of subsequent reassignments",
     "sourceUrl": "https://kakamega.go.ke/cabinet/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-kakamega-10",
@@ -214,7 +214,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "Cabinet (official county website) + county news of subsequent reassignments",
     "sourceUrl": "https://kakamega.go.ke/cabinet/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-kiambu-01",
@@ -224,7 +224,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executive Committee Members (official county website)",
     "sourceUrl": "https://kiambu.go.ke/cecm/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-kiambu-02",
@@ -234,7 +234,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executive Committee Members (official county website)",
     "sourceUrl": "https://kiambu.go.ke/cecm/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-kiambu-03",
@@ -244,7 +244,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executive Committee Members (official county website)",
     "sourceUrl": "https://kiambu.go.ke/cecm/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-kiambu-04",
@@ -254,7 +254,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executive Committee Members (official county website)",
     "sourceUrl": "https://kiambu.go.ke/cecm/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-kiambu-05",
@@ -264,7 +264,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executive Committee Members (official county website)",
     "sourceUrl": "https://kiambu.go.ke/cecm/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-kiambu-06",
@@ -274,7 +274,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executive Committee Members (official county website)",
     "sourceUrl": "https://kiambu.go.ke/cecm/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-kiambu-07",
@@ -284,7 +284,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executive Committee Members (official county website)",
     "sourceUrl": "https://kiambu.go.ke/cecm/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-kiambu-08",
@@ -294,7 +294,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executive Committee Members (official county website)",
     "sourceUrl": "https://kiambu.go.ke/cecm/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-kiambu-09",
@@ -304,7 +304,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executive Committee Members (official county website)",
     "sourceUrl": "https://kiambu.go.ke/cecm/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-kiambu-10",
@@ -314,7 +314,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executive Committee Members (official county website)",
     "sourceUrl": "https://kiambu.go.ke/cecm/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-kirinyaga-01",
@@ -324,7 +324,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executive Committee Members (official county website)",
     "sourceUrl": "https://kirinyaga.go.ke/county-executive-committee-members/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-kirinyaga-02",
@@ -334,7 +334,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executive Committee Members (official county website)",
     "sourceUrl": "https://kirinyaga.go.ke/county-executive-committee-members/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-kirinyaga-03",
@@ -344,7 +344,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executive Committee Members (official county website)",
     "sourceUrl": "https://kirinyaga.go.ke/county-executive-committee-members/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-kirinyaga-04",
@@ -354,7 +354,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executive Committee Members (official county website)",
     "sourceUrl": "https://kirinyaga.go.ke/county-executive-committee-members/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-kirinyaga-05",
@@ -364,7 +364,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executive Committee Members (official county website)",
     "sourceUrl": "https://kirinyaga.go.ke/county-executive-committee-members/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-kirinyaga-06",
@@ -374,7 +374,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executive Committee Members (official county website)",
     "sourceUrl": "https://kirinyaga.go.ke/county-executive-committee-members/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-kirinyaga-07",
@@ -384,7 +384,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executive Committee Members (official county website)",
     "sourceUrl": "https://kirinyaga.go.ke/county-executive-committee-members/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-kirinyaga-08",
@@ -394,7 +394,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executive Committee Members (official county website)",
     "sourceUrl": "https://kirinyaga.go.ke/county-executive-committee-members/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-kirinyaga-09",
@@ -404,7 +404,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executive Committee Members (official county website)",
     "sourceUrl": "https://kirinyaga.go.ke/county-executive-committee-members/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-kisumu-01",
@@ -414,7 +414,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executive Members 2022-2027 (official county website)",
     "sourceUrl": "https://www.kisumu.go.ke/county-executive-members-2022-2027/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-kisumu-02",
@@ -424,7 +424,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executive Members 2022-2027 (official county website)",
     "sourceUrl": "https://www.kisumu.go.ke/county-executive-members-2022-2027/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-kisumu-03",
@@ -434,7 +434,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executive Members 2022-2027 (official county website)",
     "sourceUrl": "https://www.kisumu.go.ke/county-executive-members-2022-2027/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-kisumu-04",
@@ -444,7 +444,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executive Members 2022-2027 (official county website)",
     "sourceUrl": "https://www.kisumu.go.ke/county-executive-members-2022-2027/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-kisumu-05",
@@ -454,7 +454,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executive Members 2022-2027 (official county website)",
     "sourceUrl": "https://www.kisumu.go.ke/county-executive-members-2022-2027/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-kisumu-06",
@@ -464,7 +464,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executive Members 2022-2027 (official county website)",
     "sourceUrl": "https://www.kisumu.go.ke/county-executive-members-2022-2027/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-kisumu-07",
@@ -474,7 +474,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executive Members 2022-2027 (official county website)",
     "sourceUrl": "https://www.kisumu.go.ke/county-executive-members-2022-2027/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-kisumu-08",
@@ -484,7 +484,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executive Members 2022-2027 (official county website)",
     "sourceUrl": "https://www.kisumu.go.ke/county-executive-members-2022-2027/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-kisumu-09",
@@ -494,7 +494,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executive Members 2022-2027 (official county website)",
     "sourceUrl": "https://www.kisumu.go.ke/county-executive-members-2022-2027/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-kisumu-10",
@@ -504,7 +504,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executive Members 2022-2027 (official county website)",
     "sourceUrl": "https://www.kisumu.go.ke/county-executive-members-2022-2027/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-lamu-01",
@@ -514,7 +514,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County leadership — County Executive Committee Members (official county website)",
     "sourceUrl": "https://lamu.go.ke/county-executive-committee-members/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-lamu-02",
@@ -524,7 +524,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County leadership — County Executive Committee Members (official county website)",
     "sourceUrl": "https://lamu.go.ke/county-executive-committee-members/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-lamu-03",
@@ -534,7 +534,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County leadership — County Executive Committee Members (official county website)",
     "sourceUrl": "https://lamu.go.ke/county-executive-committee-members/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-lamu-04",
@@ -544,7 +544,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County leadership — County Executive Committee Members (official county website)",
     "sourceUrl": "https://lamu.go.ke/county-executive-committee-members/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-lamu-05",
@@ -554,7 +554,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County leadership — County Executive Committee Members (official county website)",
     "sourceUrl": "https://lamu.go.ke/county-executive-committee-members/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-lamu-06",
@@ -564,7 +564,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County leadership — County Executive Committee Members (official county website)",
     "sourceUrl": "https://lamu.go.ke/county-executive-committee-members/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-lamu-07",
@@ -574,7 +574,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County leadership — County Executive Committee Members (official county website)",
     "sourceUrl": "https://lamu.go.ke/county-executive-committee-members/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-machakos-01",
@@ -584,7 +584,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executive Committee (official county website)",
     "sourceUrl": "https://machakos.go.ke/county-executive-committee/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-machakos-02",
@@ -594,7 +594,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executive Committee (official county website)",
     "sourceUrl": "https://machakos.go.ke/county-executive-committee/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-machakos-03",
@@ -604,7 +604,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executive Committee (official county website)",
     "sourceUrl": "https://machakos.go.ke/county-executive-committee/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-machakos-04",
@@ -614,7 +614,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executive Committee (official county website)",
     "sourceUrl": "https://machakos.go.ke/county-executive-committee/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-machakos-05",
@@ -624,7 +624,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executive Committee (official county website)",
     "sourceUrl": "https://machakos.go.ke/county-executive-committee/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-machakos-06",
@@ -634,7 +634,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executive Committee (official county website)",
     "sourceUrl": "https://machakos.go.ke/county-executive-committee/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-machakos-07",
@@ -644,7 +644,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executive Committee (official county website)",
     "sourceUrl": "https://machakos.go.ke/county-executive-committee/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-machakos-08",
@@ -654,7 +654,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executive Committee (official county website)",
     "sourceUrl": "https://machakos.go.ke/county-executive-committee/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-machakos-09",
@@ -664,7 +664,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executive Committee (official county website)",
     "sourceUrl": "https://machakos.go.ke/county-executive-committee/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-machakos-10",
@@ -674,7 +674,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executive Committee (official county website)",
     "sourceUrl": "https://machakos.go.ke/county-executive-committee/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-makueni-01",
@@ -684,7 +684,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executive Committee (official county website)",
     "sourceUrl": "https://makueni.go.ke/county-executive-committee/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-makueni-02",
@@ -694,7 +694,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executive Committee (official county website)",
     "sourceUrl": "https://makueni.go.ke/county-executive-committee/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-makueni-03",
@@ -704,7 +704,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executive Committee (official county website)",
     "sourceUrl": "https://makueni.go.ke/county-executive-committee/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-makueni-04",
@@ -714,7 +714,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executive Committee (official county website)",
     "sourceUrl": "https://makueni.go.ke/county-executive-committee/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-makueni-05",
@@ -724,7 +724,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executive Committee (official county website)",
     "sourceUrl": "https://makueni.go.ke/county-executive-committee/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-makueni-06",
@@ -734,7 +734,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executive Committee (official county website)",
     "sourceUrl": "https://makueni.go.ke/county-executive-committee/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-makueni-07",
@@ -744,7 +744,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executive Committee (official county website)",
     "sourceUrl": "https://makueni.go.ke/county-executive-committee/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-makueni-08",
@@ -754,7 +754,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executive Committee (official county website)",
     "sourceUrl": "https://makueni.go.ke/county-executive-committee/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-makueni-09",
@@ -764,7 +764,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executive Committee (official county website)",
     "sourceUrl": "https://makueni.go.ke/county-executive-committee/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-makueni-10",
@@ -774,7 +774,107 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executive Committee (official county website)",
     "sourceUrl": "https://makueni.go.ke/county-executive-committee/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
+  },
+  {
+    "id": "cecm-mombasa-01",
+    "county": "Mombasa",
+    "name": "Evans Oanda",
+    "portfolio": "CECM - Finance, Economic Planning & Digital transformation",
+    "appointmentDate": null,
+    "source": "County Executive Committee (official county website)",
+    "sourceUrl": "https://web.mombasa.go.ke/",
+    "lastUpdated": "2026-11-06"
+  },
+  {
+    "id": "cecm-mombasa-02",
+    "county": "Mombasa",
+    "name": "Dr. Sabah Ahmed Omar",
+    "portfolio": "CECM - Health Services",
+    "appointmentDate": null,
+    "source": "County Executive Committee (official county website)",
+    "sourceUrl": "https://web.mombasa.go.ke/",
+    "lastUpdated": "2026-11-06"
+  },
+  {
+    "id": "cecm-mombasa-03",
+    "county": "Mombasa",
+    "name": "Mbwarali Kame PhD",
+    "portfolio": "CECM Education",
+    "appointmentDate": null,
+    "source": "County Executive Committee (official county website)",
+    "sourceUrl": "https://web.mombasa.go.ke/",
+    "lastUpdated": "2026-11-06"
+  },
+  {
+    "id": "cecm-mombasa-04",
+    "county": "Mombasa",
+    "name": "Ibrahim Khamis Mutwafy",
+    "portfolio": "CECM - Blue Economy, Cooperatives, Agriculture & Livestock",
+    "appointmentDate": null,
+    "source": "County Executive Committee (official county website)",
+    "sourceUrl": "https://web.mombasa.go.ke/",
+    "lastUpdated": "2026-11-06"
+  },
+  {
+    "id": "cecm-mombasa-05",
+    "county": "Mombasa",
+    "name": "Jonathan Wepukhulu",
+    "portfolio": "CECM Public Service Administration ,Youth, Gender & Sports",
+    "appointmentDate": null,
+    "source": "County Executive Committee (official county website)",
+    "sourceUrl": "https://web.mombasa.go.ke/",
+    "lastUpdated": "2026-11-06"
+  },
+  {
+    "id": "cecm-mombasa-06",
+    "county": "Mombasa",
+    "name": "Mohamed Hussein Mohamed",
+    "portfolio": "CECM - Lands, Urban Planning, Housing and Serikali Mtaani",
+    "appointmentDate": null,
+    "source": "County Executive Committee (official county website)",
+    "sourceUrl": "https://web.mombasa.go.ke/",
+    "lastUpdated": "2026-11-06"
+  },
+  {
+    "id": "cecm-mombasa-07",
+    "county": "Mombasa",
+    "name": "Daniel Manyala",
+    "portfolio": "CECM - Transport, Infrastructure & Governance",
+    "appointmentDate": null,
+    "source": "County Executive Committee (official county website)",
+    "sourceUrl": "https://web.mombasa.go.ke/",
+    "lastUpdated": "2026-11-06"
+  },
+  {
+    "id": "cecm-mombasa-08",
+    "county": "Mombasa",
+    "name": "Mohamed Osman Ali",
+    "portfolio": "CECM - Tourism, Culture & Trade",
+    "appointmentDate": null,
+    "source": "County Executive Committee (official county website)",
+    "sourceUrl": "https://web.mombasa.go.ke/",
+    "lastUpdated": "2026-11-06"
+  },
+  {
+    "id": "cecm-mombasa-09",
+    "county": "Mombasa",
+    "name": "Emmily Achieng",
+    "portfolio": "CECM - Climate Change, Energy & Natural Resources",
+    "appointmentDate": null,
+    "source": "County Executive Committee (official county website)",
+    "sourceUrl": "https://web.mombasa.go.ke/",
+    "lastUpdated": "2026-11-06"
+  },
+  {
+    "id": "cecm-mombasa-10",
+    "county": "Mombasa",
+    "name": "Kibibi Abdallah",
+    "portfolio": "CECM - Environment, Waste Management and Energy",
+    "appointmentDate": null,
+    "source": "County Executive Committee (official county website)",
+    "sourceUrl": "https://web.mombasa.go.ke/",
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-nairobi-city-01",
@@ -784,7 +884,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executives (official county website)",
     "sourceUrl": "https://nairobi.go.ke/county-executives",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-nairobi-city-02",
@@ -794,7 +894,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executives (official county website)",
     "sourceUrl": "https://nairobi.go.ke/county-executives",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-nairobi-city-03",
@@ -804,7 +904,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executives (official county website)",
     "sourceUrl": "https://nairobi.go.ke/county-executives",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-nairobi-city-04",
@@ -814,7 +914,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executives (official county website)",
     "sourceUrl": "https://nairobi.go.ke/county-executives",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-nairobi-city-05",
@@ -824,7 +924,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executives (official county website)",
     "sourceUrl": "https://nairobi.go.ke/county-executives",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-nairobi-city-06",
@@ -834,7 +934,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executives (official county website)",
     "sourceUrl": "https://nairobi.go.ke/county-executives",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-nairobi-city-07",
@@ -844,7 +944,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executives (official county website)",
     "sourceUrl": "https://nairobi.go.ke/county-executives",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-nairobi-city-08",
@@ -854,7 +954,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executives (official county website)",
     "sourceUrl": "https://nairobi.go.ke/county-executives",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-nairobi-city-09",
@@ -864,7 +964,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executives (official county website)",
     "sourceUrl": "https://nairobi.go.ke/county-executives",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-nairobi-city-10",
@@ -874,7 +974,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executives (official county website)",
     "sourceUrl": "https://nairobi.go.ke/county-executives",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-nakuru-01",
@@ -884,7 +984,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executives (official county website)",
     "sourceUrl": "https://www.nakuru.go.ke/county-executives/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-nakuru-02",
@@ -894,7 +994,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executives (official county website)",
     "sourceUrl": "https://www.nakuru.go.ke/county-executives/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-nakuru-03",
@@ -904,7 +1004,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executives (official county website)",
     "sourceUrl": "https://www.nakuru.go.ke/county-executives/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-nakuru-04",
@@ -914,7 +1014,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executives (official county website)",
     "sourceUrl": "https://www.nakuru.go.ke/county-executives/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-nakuru-05",
@@ -924,7 +1024,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executives (official county website)",
     "sourceUrl": "https://www.nakuru.go.ke/county-executives/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-nakuru-06",
@@ -934,7 +1034,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executives (official county website)",
     "sourceUrl": "https://www.nakuru.go.ke/county-executives/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-nakuru-07",
@@ -944,7 +1044,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executives (official county website)",
     "sourceUrl": "https://www.nakuru.go.ke/county-executives/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-nakuru-08",
@@ -954,7 +1054,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executives (official county website)",
     "sourceUrl": "https://www.nakuru.go.ke/county-executives/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-nakuru-09",
@@ -964,7 +1064,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executives (official county website)",
     "sourceUrl": "https://www.nakuru.go.ke/county-executives/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-nakuru-10",
@@ -974,7 +1074,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executives (official county website)",
     "sourceUrl": "https://www.nakuru.go.ke/county-executives/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-siaya-01",
@@ -984,7 +1084,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "CEC Members (official county website)",
     "sourceUrl": "https://siaya.go.ke/county-executive-committee/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-siaya-02",
@@ -994,7 +1094,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "CEC Members (official county website)",
     "sourceUrl": "https://siaya.go.ke/county-executive-committee/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-siaya-03",
@@ -1004,7 +1104,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "CEC Members (official county website)",
     "sourceUrl": "https://siaya.go.ke/county-executive-committee/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-siaya-04",
@@ -1014,7 +1114,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "CEC Members (official county website)",
     "sourceUrl": "https://siaya.go.ke/county-executive-committee/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-siaya-05",
@@ -1024,7 +1124,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "CEC Members (official county website)",
     "sourceUrl": "https://siaya.go.ke/county-executive-committee/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-siaya-06",
@@ -1034,7 +1134,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "CEC Members (official county website)",
     "sourceUrl": "https://siaya.go.ke/county-executive-committee/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-siaya-07",
@@ -1044,7 +1144,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "CEC Members (official county website)",
     "sourceUrl": "https://siaya.go.ke/county-executive-committee/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-siaya-08",
@@ -1054,7 +1154,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "CEC Members (official county website)",
     "sourceUrl": "https://siaya.go.ke/county-executive-committee/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-siaya-09",
@@ -1064,7 +1164,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "CEC Members (official county website)",
     "sourceUrl": "https://siaya.go.ke/county-executive-committee/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   },
   {
     "id": "cecm-siaya-10",
@@ -1074,14 +1174,14 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "CEC Members (official county website)",
     "sourceUrl": "https://siaya.go.ke/county-executive-committee/",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-11-06"
   }
 ];
 
 export const CECM_META = {
-  "lastUpdated": "2026-12-22",
-  "recordCount": 106,
-  "countiesCovered": 11,
+  "lastUpdated": "2026-11-06",
+  "recordCount": 116,
+  "countiesCovered": 12,
   "countiesTotal": 47,
   "sources": [
     "CEC Members (official county website)",

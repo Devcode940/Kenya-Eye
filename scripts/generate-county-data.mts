@@ -5,7 +5,11 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { COUNTIES, flattenCounty } from "../src/data/counties";
 import { ALL_COUNTY_FINANCE, COUNTY_FINANCE, NATIONAL_FINANCE, AUDIT_SUMMARY, COUNTY_PENDING_TOTALS, DEVOLUTION_HISTORY } from "../src/data/finance";
-import { SENATE_LEADERSHIP, SENATE_NOMINATED } from "../src/data/senate";
+import { SENATE_LEADERSHIP, SENATE_ROSTER } from "../src/data/senate";
+
+// Nominated senators come from the build-time OpenSanctions roster (the old
+// hand-curated SENATE_NOMINATED export was removed with the roster refactor).
+const SENATE_NOMINATED = SENATE_ROSTER.filter((r) => r.seat === "Nominated").map((r) => ({ name: r.name, party: r.party }));
 
 const ROOT = join(dirname(new URL(import.meta.url).pathname), "..", "kenya-county-data", "data");
 const NOW = new Date().toISOString();

@@ -1,0 +1,26 @@
+# source: County Executive Committee (official county website)
+# publisher: Mombasa County
+# url: https://web.mombasa.go.ke/
+# reportDate: 2026-11-06
+# note: Verbatim name/portfolio lines retrieved 2026-11-06 from the official department pages at web.mombasa.go.ke (finance-economic-planning, health, education-digital-transformation, blue-economy-agriculture-livestock, public-service-administration-youth-gender-social-services-sports, lands-housing-urban-planning, transport-infrastructure, tourism-culture-trade, water-natural-resources-climate-change-resilience). Kibibi Abdallah's Environment and Water docket is per Executive Order No. 9 of 2025 (11 July 2025) as reported by The Star, 30 October 2025 — the environment department page was not retrievable at snapshot, so the appointment is noted here as appointment news. Emmily Achieng's name spelling follows the county page. Governor, Deputy Governor and Chief Officer entries excluded.
+
+Evans Oanda
+CECM - Finance, Economic Planning & Digital transformation
+Dr. Sabah Ahmed Omar
+CECM - Health Services
+Mbwarali Kame PhD
+CECM Education
+Ibrahim Khamis Mutwafy
+CECM - Blue Economy, Cooperatives, Agriculture & Livestock
+Jonathan Wepukhulu
+CECM Public Service Administration ,Youth, Gender & Sports
+Mohamed Hussein Mohamed
+CECM - Lands, Urban Planning, Housing and Serikali Mtaani
+Daniel Manyala
+CECM - Transport, Infrastructure & Governance
+Mohamed Osman Ali
+CECM - Tourism, Culture & Trade
+Emmily Achieng
+CECM - Climate Change, Energy & Natural Resources
+Kibibi Abdallah
+CECM - Environment, Waste Management and Energy

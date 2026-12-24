@@ -20,7 +20,7 @@ const OUT_TS = path.join(REPO, "src", "data", "cecm.ts");
 
 // Snapshot date of this build; deterministic so regenerating without source
 // changes yields byte-identical output.
-const LAST_UPDATED = "2026-12-22";
+const LAST_UPDATED = "2026-11-06";
 
 /**
  * One spec per county extract. Records mirror the county's published roster
@@ -198,6 +198,22 @@ const SPECS = [
       { name: "Mr. Osman Korar", portfolio: "CECM Youth, Sports and Communication" },
       { name: "ENG. NEWTON B. ITOBI", portfolio: "CECM, Roads, Transport & Public Works" },
       { name: "Ms. Salome M. Wainaina", portfolio: "CECM, Lands, Housing, Physical Planning, Municipal Administration, and Urban Development" },
+    ],
+  },
+  {
+    file: "mombasa.txt",
+    county: "Mombasa",
+    records: [
+      { name: "Evans Oanda", portfolio: "CECM - Finance, Economic Planning & Digital transformation" },
+      { name: "Dr. Sabah Ahmed Omar", portfolio: "CECM - Health Services" },
+      { name: "Mbwarali Kame PhD", portfolio: "CECM Education" },
+      { name: "Ibrahim Khamis Mutwafy", portfolio: "CECM - Blue Economy, Cooperatives, Agriculture & Livestock" },
+      { name: "Jonathan Wepukhulu", portfolio: "CECM Public Service Administration ,Youth, Gender & Sports" },
+      { name: "Mohamed Hussein Mohamed", portfolio: "CECM - Lands, Urban Planning, Housing and Serikali Mtaani" },
+      { name: "Daniel Manyala", portfolio: "CECM - Transport, Infrastructure & Governance" },
+      { name: "Mohamed Osman Ali", portfolio: "CECM - Tourism, Culture & Trade" },
+      { name: "Emmily Achieng", portfolio: "CECM - Climate Change, Energy & Natural Resources" },
+      { name: "Kibibi Abdallah", portfolio: "CECM - Environment, Waste Management and Energy" },
     ],
   },
 ];

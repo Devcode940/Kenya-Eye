@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "generatedAt": "2026-11-06T23:06:35.269Z",
+    "generatedAt": "2026-11-06T20:42:25.222Z",
     "source": "PPRA public procurement portal",
     "url": "https://www.ppra.go.ke/",
     "note": "Award-level tender data is NOT bundled — fetch from PPRA portal via ingestion. Nulls, never fabricated."

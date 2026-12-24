@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "generatedAt": "2026-11-06T23:06:35.269Z",
+    "generatedAt": "2026-11-06T20:42:25.222Z",
     "source": "IEBC 2022 results; KNBS 2019 Census; county government publications",
     "license": "CC-BY-4.0 data / MIT code",
     "counties": 47
@@ -47,7 +47,7 @@
         "coalition": "Azimio"
       },
       "cecmSeats": 9,
-      "cecmVerified": 0,
+      "cecmVerified": 9,
       "countySecretary": null,
       "countyAttorney": null,
       "mpCount": 6
