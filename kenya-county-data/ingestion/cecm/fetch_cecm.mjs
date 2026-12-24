@@ -272,11 +272,27 @@ for (const spec of SPECS) {
 
 records.sort((a, b) => (a.county === b.county ? (a.id < b.id ? -1 : 1) : a.county < b.county ? -1 : 1));
 
+// Explicit coverage: counties with a retrieved official listing versus the gaps
+// (counties with no retrieved official listing — surfaced, never filled with
+// placeholders). Computed from county_master so the split always totals 47.
+const covered = [...new Set(records.map((r) => r.county))].sort();
+const gaps = countyMaster.counties.map((c) => c.name).filter((n) => !covered.includes(n)).sort();
+if (covered.length + gaps.length !== countyMaster.counties.length) {
+  throw new Error(`coverage split ${covered.length}+${gaps.length} != ${countyMaster.counties.length}`);
+}
+
 const meta = {
   lastUpdated: LAST_UPDATED,
   recordCount: records.length,
-  countiesCovered: new Set(records.map((r) => r.county)).size,
+  countiesCovered: covered.length,
   countiesTotal: countyMaster.counties.length,
+  coverage: {
+    coveredCount: covered.length,
+    gapCount: gaps.length,
+    covered,
+    gaps,
+    note: "Counties with no retrieved official CECM listing at ingest are listed in gaps (N/A — never placeholder records). Sources: official county government listings and Kenya Gazette notices only.",
+  },
   sources: [...new Set(records.map((r) => r.source))].sort(),
 };
 
@@ -303,6 +319,12 @@ export interface CecmRecord {
 export const CECM_RECORDS: readonly CecmRecord[] = ${JSON.stringify(records, null, 2)};
 
 export const CECM_META = ${JSON.stringify(meta, null, 2)};
+
+/** Counties with a retrieved official CECM listing, sorted. */
+export const CECM_COVERAGE_COVERED: readonly string[] = ${JSON.stringify(covered, null, 2)};
+
+/** Counties with NO retrieved official listing — explicit gaps, never placeholders. */
+export const CECM_COVERAGE_GAPS: readonly string[] = ${JSON.stringify(gaps, null, 2)};
 `;
 writeFileSync(OUT_TS, ts, "utf8");
 

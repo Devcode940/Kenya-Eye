@@ -14,6 +14,11 @@
     "data:absorption": "node kenya-county-data/ingestion/treasury/fetch_cob_absorption.mjs",
     "data:tender-anomalies": "node kenya-county-data/ingestion/tender-anomalies/fetch_tender_anomalies.mjs",
     "data:cecm": "node kenya-county-data/ingestion/cecm/fetch_cecm.mjs",
+    "data:public-debt": "node kenya-county-data/ingestion/debt/fetch_public_debt.mjs",
+    "data:audit-opinions": "node kenya-county-data/ingestion/audit/fetch_audit_opinions.mjs",
+    "data:pending-bills": "node kenya-county-data/ingestion/pending-bills/fetch_pending_bills.mjs",
+    "data:refresh": "node scripts/refresh-data.mjs",
+    "data:validate": "node kenya-county-data/ingestion/validation/validate.mjs",
     "sources:fetch": "node scripts/download-sources.mjs",
     "sources:pdfs": "node scripts/download-sources.mjs"
   },

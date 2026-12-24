@@ -1,0 +1,15 @@
+# source: Controller of Budget national pending bills data for FY2023/24 and FY2022/23, as reported by Capital FM
+# publisher: Controller of Budget (Kenya), as reported
+# url: https://capitalfm.africa/pending-bills-drop-by-sh106-6bn-as-state-moves-to-clear-debt/
+# reportDate: 2024-09-06
+# note: Verbatim from the cited Capital FM report of Controller of Budget data (national government budget implementation review). The CoB PDF itself was not retrievable from this environment at ingest — figures are captured from the published report of it. Amounts are Kshs billions as published.
+
+The National Government's pending bills dropped by Sh106.6 billion to Sh516.27 billion in the full year ending June 30, 2024, partly driven by the recent state's initiative to clear outstanding debt.
+
+Latest Controller of Budget (CoB) data shows that the country's debt to various entities and individuals stood at Sh622.82 billion as of June 30, 2023.
+
+The arrears are distributed across various entities, including state corporations, which owe suppliers Sh379.81 billion, followed by ministries, departments, and agencies (Sh136.45 billion).
+
+In a similar period last year, corporations were owed Sh443.6 billion by suppliers and contractors, whereas MDAs owed Sh179.22 billion.
+
+"MDAs' pending bills are mainly historical pending bills comprising Kshs.100.73 billion (74 per cent) for recurrent expenditure and Kshs.35.72 billion (26 per cent) for development expenditure," the CoB said in the report.

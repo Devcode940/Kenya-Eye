@@ -288,6 +288,57 @@ try {
     );
   }
 
+  // --- Sourced datasets: public debt, audit opinions, pending bills ---
+  {
+    const dataDir = join(here, "..", "..", "kenya-county-data", "data");
+    const pd = JSON.parse(readFileSync(join(dataDir, "debt", "public-debt.json"), "utf8"));
+    const ao = JSON.parse(readFileSync(join(dataDir, "audit", "audit-opinions.json"), "utf8"));
+    const pb = JSON.parse(readFileSync(join(dataDir, "pending-bills", "pending-bills.json"), "utf8"));
+    const hasAttribution = (r) =>
+      r.source && r.sourceUrl?.startsWith("https://") && /^\d{4}-\d{2}-\d{2}$/.test(r.lastUpdated);
+    check(
+      "every debt/audit/pending record cites source + sourceUrl + lastUpdated",
+      pd.records.every(hasAttribution) && ao.records.every(hasAttribution) && pb.records.every(hasAttribution),
+    );
+
+    const pdRes = await fetch(`${BASE}/public-debt`);
+    const pdBody = await pdRes.json();
+    check(
+      "public-debt API serves every seeded record with attribution",
+      pdRes.status === 200 && Array.isArray(pdBody) && pdBody.length === pd.records.length && pdBody.every(hasAttribution),
+    );
+    const pdKind = await (await fetch(`${BASE}/public-debt?kind=stock`)).json();
+    check("public-debt kind filter returns only stock rows", pdKind.length > 0 && pdKind.every((r) => r.kind === "stock"));
+    const pdBad = await (await fetch(`${BASE}/public-debt?kind=bogus`)).json();
+    check("public-debt unknown kind → []", Array.isArray(pdBad) && pdBad.length === 0);
+
+    const aoRes = await fetch(`${BASE}/audit-opinions`);
+    const aoBody = await aoRes.json();
+    check(
+      "audit-opinions API serves every seeded record with attribution",
+      aoRes.status === 200 && Array.isArray(aoBody) && aoBody.length === ao.records.length && aoBody.every(hasAttribution),
+    );
+    const aoOp = await (await fetch(`${BASE}/audit-opinions?opinion=Qualified`)).json();
+    check("audit-opinions opinion filter matches the term", aoOp.length > 0 && aoOp.every((r) => r.opinion === "Qualified"));
+    const aoFy = await (await fetch(`${BASE}/audit-opinions?fy=2023%2F24`)).json();
+    check("audit-opinions fy filter returns only that year", aoFy.length > 0 && aoFy.every((r) => r.fiscalYear === "2023/24"));
+    const aoBad = await (await fetch(`${BASE}/audit-opinions?level=bogus`)).json();
+    check("audit-opinions unknown level → []", Array.isArray(aoBad) && aoBad.length === 0);
+
+    const pbRes = await fetch(`${BASE}/pending-bills`);
+    const pbBody = await pbRes.json();
+    check(
+      "pending-bills API serves every seeded record with attribution",
+      pbRes.status === 200 && Array.isArray(pbBody) && pbBody.length === pb.records.length && pbBody.every(hasAttribution),
+    );
+    const pbNat = await (await fetch(`${BASE}/pending-bills?level=national`)).json();
+    check("pending-bills national filter returns only national rows", pbNat.length > 0 && pbNat.every((r) => r.level === "national"));
+    const pbFy = await (await fetch(`${BASE}/pending-bills?fy=2023%2F24`)).json();
+    check("pending-bills fy filter returns only that year", pbFy.length > 0 && pbFy.every((r) => r.fiscalYear === "2023/24"));
+    const pbBad = await (await fetch(`${BASE}/pending-bills?level=bogus`)).json();
+    check("pending-bills unknown level → []", Array.isArray(pbBad) && pbBad.length === 0);
+  }
+
   // --- Citizen Voice (public UGC): multipart post + feed + comments + chat + media ---
   {
     const png = Buffer.from(

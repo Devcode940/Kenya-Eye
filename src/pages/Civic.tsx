@@ -3,6 +3,9 @@ import { Bot, Download, KeyRound, Lock, Search, Send, ShieldCheck, Upload } from
 import { COUNTIES, allRepresentatives, getCounty, searchAll } from "../data/counties";
 import { AUDIT_SUMMARY, COUNTY_PENDING_TOTALS, DEVOLUTION_HISTORY, HIGHLIGHTS_2425_9M, NATIONAL_FINANCE, SOURCES, getAggregateFrom } from "../data/finance";
 import { TENDER_ANOMALIES, TENDER_ANOMALIES_META, TENDER_ANOMALY_STATUS_LABELS, TENDER_ANOMALY_TYPE_LABELS, type TenderAnomalyType, type TenderAnomalyStatus } from "../data/tender-anomalies";
+import { PUBLIC_DEBT_META, PUBLIC_DEBT_RECORDS } from "../data/public-debt";
+import { AUDIT_OPINIONS_META, AUDIT_OPINIONS_RECORDS } from "../data/audit-opinions";
+import { PENDING_BILLS_META, PENDING_BILLS_RECORDS } from "../data/pending-bills";
 import { effectiveCountyFinance, getWb, saveWb, getCecmVerified, toggleCecm, upsertFinance, deleteFinance, type WbEnvelope } from "../data/store";
 import { adminToken, setAdminToken, ApiError, api, type AlertRow, type ApiPublicStats, type FeedbackRow, type WbRow } from "../lib/api";
 import { decryptEnvelope, encryptReport, ensureAdminKeypair, exportPrivateKeyPem, hasPrivateKeyInMemory, importPrivateKeyFromText } from "../lib/crypto";
@@ -821,11 +824,64 @@ const REPORTS = [
 const OVERSIGHT: Record<string, { title: string; body: string; rows: { label: string; value: string; note: string; href?: string }[] }> = {
   "pending-bills": {
     title: "Pending bills heatmap",
-    body: `CoB-reported pending bills. Latest national figure: county trade payables ${formatKesMillions(COUNTY_PENDING_TOTALS.totalTradePayables)}, Nairobi City ${formatKesMillions(COUNTY_PENDING_TOTALS.nairobiShare)} (~50%). ${COUNTY_PENDING_TOTALS.source}.`,
-    rows: effectiveCountyFinance()
-      .slice()
-      .sort((a, b) => (b.pendingBills || 0) - (a.pendingBills || 0))
-      .map((c) => ({ label: c.countyName, value: formatKesMillions(c.pendingBills), note: c.source })),
+    body: `CoB-reported pending bills. Latest national figure: county trade payables ${formatKesMillions(COUNTY_PENDING_TOTALS.totalTradePayables)}, Nairobi City ${formatKesMillions(COUNTY_PENDING_TOTALS.nairobiShare)} (~50%). ${COUNTY_PENDING_TOTALS.source}. Published aggregates and the OAG outstanding-bills measure come from the sourced pending-bills dataset (${PENDING_BILLS_RECORDS.length} records, last updated ${PENDING_BILLS_META.lastUpdated}) — ${PENDING_BILLS_META.notes[0]}`,
+    rows: [
+      ...PENDING_BILLS_RECORDS.filter((r) => r.entity === null || r.level === "national")
+        .slice()
+        .sort((a, b) => b.asOf.localeCompare(a.asOf))
+        .map((r) => ({
+          label: r.entity
+            ? `${r.entity} · FY ${r.fiscalYear}`
+            : `${r.level === "national" ? "National" : "All counties"} · FY ${r.fiscalYear} · as of ${r.asOf}`,
+          value: formatKesMillions(r.amountM),
+          note: `${r.source} · as of ${r.asOf}`,
+          href: r.sourceUrl,
+        })),
+      ...effectiveCountyFinance()
+        .slice()
+        .sort((a, b) => (b.pendingBills || 0) - (a.pendingBills || 0))
+        .map((c) => ({ label: c.countyName, value: formatKesMillions(c.pendingBills), note: c.source })),
+    ],
+  },
+  "public-debt": {
+    title: "Public debt & borrowing",
+    body: (() => {
+      const latest = PUBLIC_DEBT_RECORDS.filter((r) => r.kind === "stock" && r.label === "Total public debt")
+        .slice()
+        .sort((a, b) => b.asOf.localeCompare(a.asOf))[0];
+      const latestDom = PUBLIC_DEBT_RECORDS.find((r) => r.kind === "stock" && r.label === "Domestic debt" && r.asOf === latest?.asOf);
+      const latestExt = PUBLIC_DEBT_RECORDS.find((r) => r.kind === "stock" && r.label === "External debt" && r.asOf === latest?.asOf);
+      return `National Treasury Public Debt Bulletin stock: ${latest ? `total KSh ${latest.amountB.toLocaleString("en-US", { maximumFractionDigits: 2 })}B as of ${latest.asOf}` : "stock series held in the dataset"}${latestDom && latestExt ? ` (domestic KSh ${latestDom.amountB.toLocaleString("en-US", { maximumFractionDigits: 2 })}B · external KSh ${latestExt.amountB.toLocaleString("en-US", { maximumFractionDigits: 2 })}B)` : ""}. ${PUBLIC_DEBT_RECORDS.length} published records across stock dates, external creditors and guarantees, domestic holders and instruments (${PUBLIC_DEBT_META.unit}); CBK year-end anchors included. Shares are published only where the bulletin states them — ${PUBLIC_DEBT_META.notes[0]}`;
+    })(),
+    rows: PUBLIC_DEBT_RECORDS.slice()
+      .sort((a, b) => b.asOf.localeCompare(a.asOf) || a.kind.localeCompare(b.kind) || (a.label ?? "").localeCompare(b.label ?? ""))
+      .map((r) => ({
+        label: `${r.label ?? r.kind}${r.group ? ` · ${r.group}` : ""}`,
+        value: `KSh ${r.amountB.toLocaleString("en-US", { maximumFractionDigits: 2 })}B${r.sharePct != null ? ` · ${r.sharePct}%` : ""}`,
+        note: `${r.kind} · as of ${r.asOf} · ${r.source}`,
+        href: r.sourceUrl,
+      })),
+  },
+  "audit-opinions": {
+    title: "Audit opinions (Auditor-General)",
+    body: `Per-entity opinions for county governments and national consolidated entities, plus the published audited-entity distributions (national universe FY 2023/24, county executives and assemblies, county revenue funds, historical county distributions). ${AUDIT_OPINIONS_RECORDS.length} records, last updated ${AUDIT_OPINIONS_META.lastUpdated}. Entity rows carry an opinion; aggregate rows carry published counts — ${AUDIT_OPINIONS_META.notes[0]}`,
+    rows: AUDIT_OPINIONS_RECORDS.slice()
+      .sort(
+        (a, b) =>
+          b.fiscalYear.localeCompare(a.fiscalYear) ||
+          (a.entity === null ? 0 : 1) - (b.entity === null ? 0 : 1) ||
+          (a.entity ?? "").localeCompare(b.entity ?? ""),
+      )
+      .map((r) => ({
+        label: r.entity
+          ? `${r.entity} · FY ${r.fiscalYear}`
+          : `${r.level === "national" ? "National" : "County"} published distribution · FY ${r.fiscalYear}`,
+        value:
+          r.opinion ??
+          `${r.unmodifiedN ?? "—"} U / ${r.qualifiedN ?? "—"} Q / ${r.adverseN ?? "—"} A / ${r.disclaimerN ?? "—"} D${r.auditedN != null ? ` · ${r.auditedN} audited` : ""}`,
+        note: `${r.level} · FY ${r.fiscalYear} · ${r.source}`,
+        href: r.sourceUrl,
+      })),
   },
   projects: {
     title: "Development absorption (project proxy)",

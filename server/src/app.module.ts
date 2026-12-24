@@ -22,6 +22,9 @@ import { TenderAnomaliesController } from "./tender-anomalies.controller";
 import { CecmController } from "./cecm.controller";
 import { CitizenVoiceController } from "./citizen-voice.controller";
 import { SourcesController } from "./sources.controller";
+import { PublicDebtController } from "./public-debt.controller";
+import { AuditOpinionsController } from "./audit-opinions.controller";
+import { PendingBillsController } from "./pending-bills.controller";
 
 @Module({
   imports: [
@@ -50,6 +53,9 @@ import { SourcesController } from "./sources.controller";
     CecmController,
     CitizenVoiceController,
     SourcesController,
+    PublicDebtController,
+    AuditOpinionsController,
+    PendingBillsController,
   ],
   providers: [DatabaseService, { provide: APP_GUARD, useClass: ThrottlerGuard }],
 })

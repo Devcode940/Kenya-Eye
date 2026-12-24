@@ -1,0 +1,11 @@
+# source: Auditor-General's Popular Report on National Government 2023/2024 (audit opinion distribution), as reported by The Star
+# publisher: Office of the Auditor-General (Kenya), as reported
+# url: https://www.the-star.co.ke/counties/2025-06-23-auditor-general-report-flags-ifmis-inadequacies
+# reportDate: 2025-06-23
+# note: Verbatim from the cited report of the OAG Popular Report on National Government FY2023/24. The OAG PDF itself (oagkenya.go.ke) was not retrievable at ingest, so the opinion distribution is captured from the published report of it. Per-entity MDA opinions live in the OAG Blue Book appendices (Appendices A-D) which are not retrievable from this environment — entity-level national rows are therefore absent (N/A), not estimated; the audited-entity distribution below is the published aggregate.
+
+Out of the 336 entities audited, the Auditor General returned 248 unqualified opinions, 85 qualified opinions, two adverse opinions and one disclaimer.
+
+The report showed the government had outstanding bills amounting to Sh194.7 billion made up of Sh130.3 billion and Sh64.4 billion for MDAs and donor-funded projects, respectively.
+
+The Ministry of Defence had the highest outstanding payments of Sh22.9 billion, out of the amount Sh130.3 billion was owed by Ministries, Departments and Agencies (MDAs) while Kenya National Highways Authority had the highest outstanding payments of Sh49.99 billion, Sh64.4 billion for its donor-funded projects.

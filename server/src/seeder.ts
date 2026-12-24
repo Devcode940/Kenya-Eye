@@ -173,6 +173,64 @@ export async function seedIfEmpty(driver: DbDriver, opts: SeedOptions): Promise<
     }
   }
 
+  // Public debt records (National Treasury bulletin / CBK) — generated dataset.
+  if (existsSync(join(dataDir, "data", "debt", "public-debt.json"))) {
+    const pd = load("debt/public-debt.json");
+    for (const r of pd.records as Array<Record<string, unknown>>) {
+      const sql =
+        dialect === "postgres"
+          ? `INSERT INTO public_debt (id,kind,section,label,as_of,amount_b,share_pct,source,source_url,source_report_date,last_updated)
+             VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) ON CONFLICT (id) DO NOTHING`
+          : `INSERT OR REPLACE INTO public_debt (id,kind,section,label,as_of,amount_b,share_pct,source,source_url,source_report_date,last_updated)
+             VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)`;
+      await driver.execute(sql, [
+        r.id as string, r.kind as string, (r.group as string | null) ?? null, (r.label as string | null) ?? null,
+        r.asOf as string, r.amountB as number, (r.sharePct as number | null) ?? null, r.source as string,
+        r.sourceUrl as string, r.sourceReportDate as string, r.lastUpdated as string,
+      ]);
+    }
+  }
+
+  // Audit opinion records (OAG) — generated dataset.
+  if (existsSync(join(dataDir, "data", "audit", "audit-opinions.json"))) {
+    const ao = load("audit/audit-opinions.json");
+    for (const r of ao.records as Array<Record<string, unknown>>) {
+      const sql =
+        dialect === "postgres"
+          ? `INSERT INTO audit_opinions (id,level,entity,fiscal_year,opinion,audited_n,unmodified_n,qualified_n,adverse_n,disclaimer_n,source,source_url,source_report_date,last_updated)
+             VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14) ON CONFLICT (id) DO NOTHING`
+          : `INSERT OR REPLACE INTO audit_opinions (id,level,entity,fiscal_year,opinion,audited_n,unmodified_n,qualified_n,adverse_n,disclaimer_n,source,source_url,source_report_date,last_updated)
+             VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14)`;
+      await driver.execute(sql, [
+        r.id as string, r.level as string, (r.entity as string | null) ?? null, r.fiscalYear as string,
+        (r.opinion as string | null) ?? null, (r.auditedN as number | null) ?? null,
+        (r.unmodifiedN as number | null) ?? null, (r.qualifiedN as number | null) ?? null,
+        (r.adverseN as number | null) ?? null, (r.disclaimerN as number | null) ?? null,
+        r.source as string, r.sourceUrl as string, r.sourceReportDate as string, r.lastUpdated as string,
+      ]);
+    }
+  }
+
+  // Pending bills records (CoB / OAG) — generated dataset.
+  if (existsSync(join(dataDir, "data", "pending-bills", "pending-bills.json"))) {
+    const pb = load("pending-bills/pending-bills.json");
+    for (const r of pb.records as Array<Record<string, unknown>>) {
+      const sql =
+        dialect === "postgres"
+          ? `INSERT INTO pending_bills (id,level,entity,fiscal_year,as_of,amount_m,state_corporations_m,mdas_m,executive_m,assembly_m,donor_funded_m,source,source_url,source_report_date,last_updated)
+             VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15) ON CONFLICT (id) DO NOTHING`
+          : `INSERT OR REPLACE INTO pending_bills (id,level,entity,fiscal_year,as_of,amount_m,state_corporations_m,mdas_m,executive_m,assembly_m,donor_funded_m,source,source_url,source_report_date,last_updated)
+             VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15)`;
+      await driver.execute(sql, [
+        r.id as string, r.level as string, (r.entity as string | null) ?? null, r.fiscalYear as string,
+        r.asOf as string, r.amountM as number, (r.stateCorporationsM as number | null) ?? null,
+        (r.mdasM as number | null) ?? null, (r.executiveM as number | null) ?? null,
+        (r.assemblyM as number | null) ?? null, (r.donorFundedM as number | null) ?? null,
+        r.source as string, r.sourceUrl as string, r.sourceReportDate as string, r.lastUpdated as string,
+      ]);
+    }
+  }
+
   const domainBuilders: Record<string, (d: Record<string, unknown>, c: number | null) => { cols: string[]; vals: SqlParam[] }> = {
     domain_health: (d, c) => ({
       cols: ["county_code", "referral_hospital", "total_facilities", "hospital_beds", "health_workers", "under5_mortality", "source", "updated_at"],

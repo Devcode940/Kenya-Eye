@@ -157,6 +157,167 @@ if (!Array.isArray(cecm.records) || cecm.records.length < 1) {
   if (!Array.isArray(cecm._meta?.sources) || cecm._meta.sources.length < 1) errors.push("cecm: _meta.sources missing");
   if (cecm._meta?.recordCount !== cecm.records.length) errors.push("cecm: _meta.recordCount mismatch");
   if (!(cecm._meta?.countiesCovered >= 1 && cecm._meta.countiesCovered <= 47)) errors.push("cecm: bad _meta.countiesCovered");
+  // Coverage split: counties with records vs explicit gaps (never placeholders).
+  const cov = cecm._meta?.coverage?.covered;
+  const gapList = cecm._meta?.coverage?.gaps;
+  if (!Array.isArray(cov) || !Array.isArray(gapList)) {
+    errors.push("cecm: _meta.coverage missing");
+  } else {
+    const covSet = new Set(cov);
+    const gapSet = new Set(gapList);
+    if (cov.length !== covSet.size || gapList.length !== gapSet.size) errors.push("cecm: coverage lists contain duplicates");
+    if (cov.length + gapList.length !== 47) errors.push(`cecm: coverage split ${cov.length}+${gapList.length} != 47`);
+    if (cecm._meta?.coverage?.coveredCount !== cov.length || cecm._meta?.coverage?.gapCount !== gapList.length) {
+      errors.push("cecm: coverage counts mismatch");
+    }
+    if (cecm._meta?.countiesCovered !== cov.length) errors.push("cecm: countiesCovered != coverage.coveredCount");
+    const countiesWithRecords = new Set(cecm.records.map((r) => r.county));
+    for (const n of cov) {
+      if (!names.has(n)) errors.push(`cecm: coverage covered unknown county ${n}`);
+      if (gapSet.has(n)) errors.push(`cecm: county listed as both covered and gap: ${n}`);
+      if (!countiesWithRecords.has(n)) errors.push(`cecm: coverage covered but no records: ${n}`);
+    }
+    for (const n of gapList) {
+      if (!names.has(n)) errors.push(`cecm: coverage gap unknown county ${n}`);
+      if (countiesWithRecords.has(n)) errors.push(`cecm: gap county has records: ${n}`);
+    }
+    for (const n of countiesWithRecords) {
+      if (!covSet.has(n)) errors.push(`cecm: records county missing from coverage: ${n}`);
+    }
+  }
+}
+
+// Public debt dataset: structure, enums, published-share ranges, per-stock-date
+// cross-checks (domestic + external = total; holder and instrument annex sums equal
+// the domestic stock), attribution and date formats.
+const pd = load("debt/public-debt.json");
+const PD_KINDS = new Set(["stock", "creditor", "domestic-holder", "domestic-instrument"]);
+if (!Array.isArray(pd.records) || pd.records.length < 1) {
+  errors.push("public-debt: records array missing or empty");
+} else {
+  const pdIds = new Set();
+  const stockByDate = new Map();
+  const holderSum = new Map();
+  const instSum = new Map();
+  for (const r of pd.records) {
+    const tag = `public-debt:${r.id ?? "<no id>"}`;
+    if (!r.id || typeof r.id !== "string") errors.push("public-debt: record without string id");
+    else if (pdIds.has(r.id)) errors.push(`${tag}: duplicate id`);
+    else pdIds.add(r.id);
+    if (!PD_KINDS.has(r.kind)) errors.push(`${tag}: bad kind ${r.kind}`);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(r.asOf ?? "")) errors.push(`${tag}: bad asOf ${r.asOf}`);
+    if (!(typeof r.amountB === "number" && r.amountB > 0)) errors.push(`${tag}: amountB must be > 0`);
+    if (r.sharePct != null && !(typeof r.sharePct === "number" && r.sharePct > 0 && r.sharePct <= 100)) {
+      errors.push(`${tag}: sharePct out of range`);
+    }
+    if (r.kind === "stock") {
+      const v = stockByDate.get(r.asOf) ?? {};
+      if (r.label === "Total public debt") v.total = r.amountB;
+      else if (r.label === "Domestic debt") v.dom = r.amountB;
+      else if (r.label === "External debt") v.ext = r.amountB;
+      stockByDate.set(r.asOf, v);
+    }
+    if (r.kind === "domestic-holder") holderSum.set(r.asOf, (holderSum.get(r.asOf) ?? 0) + r.amountB);
+    if (r.kind === "domestic-instrument") instSum.set(r.asOf, (instSum.get(r.asOf) ?? 0) + r.amountB);
+    if (!r.source) errors.push(`${tag}: missing source`);
+    if (typeof r.sourceUrl !== "string" || !r.sourceUrl.startsWith("https://")) errors.push(`${tag}: missing https sourceUrl`);
+    if (!/^\d{4}(-\d{2}){0,2}$/.test(r.sourceReportDate ?? "")) errors.push(`${tag}: bad sourceReportDate ${r.sourceReportDate}`);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(r.lastUpdated ?? "")) errors.push(`${tag}: bad lastUpdated ${r.lastUpdated}`);
+  }
+  for (const [asOf, v] of stockByDate) {
+    if (v.total != null && v.dom != null && v.ext != null && Math.abs(v.dom + v.ext - v.total) > 0.11) {
+      errors.push(`public-debt: stock ${asOf}: domestic + external != total`);
+    }
+  }
+  for (const [asOf, sum] of holderSum) {
+    const dom = stockByDate.get(asOf)?.dom;
+    if (dom != null && Math.abs(sum - dom) > 0.11) errors.push(`public-debt: holders ${asOf}: sum != domestic stock`);
+  }
+  for (const [asOf, sum] of instSum) {
+    const dom = stockByDate.get(asOf)?.dom;
+    if (dom != null && Math.abs(sum - dom) > 0.11) errors.push(`public-debt: instruments ${asOf}: sum != domestic stock`);
+  }
+  if (!pd._meta?.lastUpdated) errors.push("public-debt: _meta.lastUpdated missing");
+  if (!Array.isArray(pd._meta?.sources) || pd._meta.sources.length < 1) errors.push("public-debt: _meta.sources missing");
+}
+
+// Audit opinions dataset: structure, opinion/count exclusivity, complete-distribution
+// sum checks, entity resolution, attribution and date formats.
+const ao = load("audit/audit-opinions.json");
+const AO_LEVELS = new Set(["national", "county"]);
+const AO_OPINIONS = new Set(["Unmodified", "Qualified", "Adverse", "Disclaimer", "Not Audited"]);
+const AO_COUNT_KEYS = ["unmodifiedN", "qualifiedN", "adverseN", "disclaimerN"];
+if (!Array.isArray(ao.records) || ao.records.length < 1) {
+  errors.push("audit-opinions: records array missing or empty");
+} else {
+  const aoIds = new Set();
+  for (const r of ao.records) {
+    const tag = `audit-opinions:${r.id ?? "<no id>"}`;
+    if (!r.id || typeof r.id !== "string") errors.push("audit-opinions: record without string id");
+    else if (aoIds.has(r.id)) errors.push(`${tag}: duplicate id`);
+    else aoIds.add(r.id);
+    if (!AO_LEVELS.has(r.level)) errors.push(`${tag}: bad level ${r.level}`);
+    if (!/^\d{4}\/\d{2}$/.test(r.fiscalYear ?? "")) errors.push(`${tag}: bad fiscalYear ${r.fiscalYear}`);
+    if (r.level === "county" && r.entity != null && !names.has(r.entity)) errors.push(`${tag}: unknown county entity ${r.entity}`);
+    if (r.level === "national" && r.entity != null && typeof r.entity !== "string") errors.push(`${tag}: bad entity`);
+    const counts = AO_COUNT_KEYS.map((k) => r[k]);
+    if (r.opinion != null) {
+      if (!AO_OPINIONS.has(r.opinion)) errors.push(`${tag}: bad opinion ${r.opinion}`);
+      if (counts.some((c) => c != null)) errors.push(`${tag}: opinion record must not carry counts`);
+    } else {
+      if (r.entity != null) errors.push(`${tag}: aggregate record must not carry an entity`);
+      if (counts.every((c) => c == null)) errors.push(`${tag}: aggregate without published counts`);
+      if (counts.every((c) => c != null)) {
+        const sum = counts.reduce((a, b) => a + b, 0);
+        if (r.auditedN == null) errors.push(`${tag}: complete counts require auditedN`);
+        else if (sum !== r.auditedN) errors.push(`${tag}: counts sum ${sum} != auditedN ${r.auditedN}`);
+      }
+    }
+    for (const k of [...AO_COUNT_KEYS, "auditedN"]) {
+      const v = r[k];
+      if (v != null && !(typeof v === "number" && Number.isInteger(v) && v >= 0)) errors.push(`${tag}: bad ${k} ${v}`);
+    }
+    if (!r.source) errors.push(`${tag}: missing source`);
+    if (typeof r.sourceUrl !== "string" || !r.sourceUrl.startsWith("https://")) errors.push(`${tag}: missing https sourceUrl`);
+    if (!/^\d{4}(-\d{2}){0,2}$/.test(r.sourceReportDate ?? "")) errors.push(`${tag}: bad sourceReportDate ${r.sourceReportDate}`);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(r.lastUpdated ?? "")) errors.push(`${tag}: bad lastUpdated ${r.lastUpdated}`);
+  }
+  if (!ao._meta?.lastUpdated) errors.push("audit-opinions: _meta.lastUpdated missing");
+  if (!Array.isArray(ao._meta?.sources) || ao._meta.sources.length < 1) errors.push("audit-opinions: _meta.sources missing");
+}
+
+// Pending bills dataset: structure, ranges, entity resolution, attribution and
+// date formats. Records are as published and never summed across sources.
+const pb = load("pending-bills/pending-bills.json");
+const PB_LEVELS = new Set(["national", "county"]);
+if (!Array.isArray(pb.records) || pb.records.length < 1) {
+  errors.push("pending-bills: records array missing or empty");
+} else {
+  const pbIds = new Set();
+  for (const r of pb.records) {
+    const tag = `pending-bills:${r.id ?? "<no id>"}`;
+    if (!r.id || typeof r.id !== "string") errors.push("pending-bills: record without string id");
+    else if (pbIds.has(r.id)) errors.push(`${tag}: duplicate id`);
+    else pbIds.add(r.id);
+    if (!PB_LEVELS.has(r.level)) errors.push(`${tag}: bad level ${r.level}`);
+    if (!/^\d{4}\/\d{2}$/.test(r.fiscalYear ?? "")) errors.push(`${tag}: bad fiscalYear ${r.fiscalYear}`);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(r.asOf ?? "")) errors.push(`${tag}: bad asOf ${r.asOf}`);
+    if (r.level === "county" && r.entity != null && !names.has(r.entity)) errors.push(`${tag}: unknown county entity ${r.entity}`);
+    if (r.level === "national" && r.entity != null && (typeof r.entity !== "string" || r.entity === "")) {
+      errors.push(`${tag}: bad national entity`);
+    }
+    if (!(typeof r.amountM === "number" && r.amountM > 0)) errors.push(`${tag}: amountM must be > 0`);
+    for (const k of ["stateCorporationsM", "mdasM", "executiveM", "assemblyM", "donorFundedM"]) {
+      const v = r[k];
+      if (v != null && !(typeof v === "number" && v > 0)) errors.push(`${tag}: ${k} must be null or > 0`);
+    }
+    if (!r.source) errors.push(`${tag}: missing source`);
+    if (typeof r.sourceUrl !== "string" || !r.sourceUrl.startsWith("https://")) errors.push(`${tag}: missing https sourceUrl`);
+    if (!/^\d{4}(-\d{2}){0,2}$/.test(r.sourceReportDate ?? "")) errors.push(`${tag}: bad sourceReportDate ${r.sourceReportDate}`);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(r.lastUpdated ?? "")) errors.push(`${tag}: bad lastUpdated ${r.lastUpdated}`);
+  }
+  if (!pb._meta?.lastUpdated) errors.push("pending-bills: _meta.lastUpdated missing");
+  if (!Array.isArray(pb._meta?.sources) || pb._meta.sources.length < 1) errors.push("pending-bills: _meta.sources missing");
 }
 
 // every JSON file under data/ must parse
