@@ -237,10 +237,11 @@ async function upload<T>(path: string, fd: FormData): Promise<T> {
   return (await res.json()) as T;
 }
 
-/** One archived source PDF (from GET /api/sources/pdfs). */
-export interface SourcePdf {
+/** One archived source (PDF or video, from GET /api/sources/media). */
+export interface SourceMedia {
   id: string;
   url: string;
+  kind: "pdf" | "video";
   title: string | null;
   publisher: string | null;
   fiscalYear: string | null;
@@ -254,8 +255,8 @@ export const api = {
   /** Public, non-PII aggregate counts for the UI. */
   publicStats: () => req<ApiPublicStats>("/public-stats"),
 
-  /** Local build-time PDF archive — empty until `npm run sources:pdfs` has run. */
-  sourcePdfs: () => req<{ count: number; files: SourcePdf[] }>("/sources/pdfs"),
+  /** Local build-time source archive (PDFs + videos) — empty until `npm run sources:fetch` has run. */
+  sourceMedia: () => req<{ count: number; files: SourceMedia[] }>("/sources/media"),
 
   /** Senate Hansard search via the server-side DSpace proxy (GET /api/hansard). */
   hansardSearch: (q: string, page = 0) =>
