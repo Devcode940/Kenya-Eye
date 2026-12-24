@@ -341,16 +341,19 @@ try {
     );
   }
 
-  // --- Source PDF archive (an empty archive in CI is a valid state) ---
+  // --- Source archive: PDFs + videos (an empty archive in CI is a valid state) ---
   {
-    const listRes = await fetch(`${BASE}/sources/pdfs`);
+    const listRes = await fetch(`${BASE}/sources/media`);
     const listBody = await listRes.json();
     check(
-      "sources pdf list answers 200 with files array",
+      "sources media list answers 200 with files array",
       listRes.status === 200 && typeof listBody.count === "number" && Array.isArray(listBody.files),
     );
-    const missing = await fetch(`${BASE}/sources/pdfs/not-archived`);
-    check("unknown archived pdf → 404", missing.status === 404);
+    // legacy alias from the PDF-only era must keep answering too
+    const alias = await fetch(`${BASE}/sources/pdfs`);
+    check("legacy /sources/pdfs alias still works", alias.status === 200);
+    const missing = await fetch(`${BASE}/sources/media/not-archived`);
+    check("unknown archived source → 404", missing.status === 404);
   }
 } catch (err) {
   console.error("smoke test error:", err.message ?? err);

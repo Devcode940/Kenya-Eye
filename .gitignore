@@ -17,7 +17,7 @@ dist/
 server/dist/
 server/backups/
 server/uploads/
-kenya-county-data/sources/pdfs/
+kenya-county-data/sources/media/
 kenya-county-data/backend/dev.db
 kenya-county-data/backend/dev.pglite/
 

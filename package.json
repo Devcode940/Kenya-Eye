@@ -14,7 +14,8 @@
     "data:absorption": "node kenya-county-data/ingestion/treasury/fetch_cob_absorption.mjs",
     "data:tender-anomalies": "node kenya-county-data/ingestion/tender-anomalies/fetch_tender_anomalies.mjs",
     "data:cecm": "node kenya-county-data/ingestion/cecm/fetch_cecm.mjs",
-    "sources:pdfs": "node scripts/download-pdfs.mjs"
+    "sources:fetch": "node scripts/download-sources.mjs",
+    "sources:pdfs": "node scripts/download-sources.mjs"
   },
   "dependencies": {
     "clsx": "2.1.1",

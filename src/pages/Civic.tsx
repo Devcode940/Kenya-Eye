@@ -958,14 +958,14 @@ export function OversightPage({ section }: { section: string }) {
     if (section !== "pending-bills") return 1;
     return Math.max(...effectiveCountyFinance().map((c) => c.pendingBills || 0), 1);
   }, [section]);
-  // Local archived copies of cited PDFs (empty until `npm run sources:pdfs`
+  // Local archived copies of cited sources (empty until `npm run sources:fetch`
   // has run — the promise chain keeps this out of the effect body itself).
-  const [archivedPdfs, setArchivedPdfs] = useState<Record<string, string>>({});
+  const [archivedSources, setArchivedSources] = useState<Record<string, string>>({});
   useEffect(() => {
     api
-      .sourcePdfs()
-      .then((d) => setArchivedPdfs(Object.fromEntries(d.files.map((f) => [f.url, f.id] as const))))
-      .catch(() => setArchivedPdfs({}));
+      .sourceMedia()
+      .then((d) => setArchivedSources(Object.fromEntries(d.files.map((f) => [f.url, f.id] as const))))
+      .catch(() => setArchivedSources({}));
   }, []);
   // Hooks must run unconditionally — the archive early-return comes after them.
   if (section === "archive") return <ArchivePage />;
@@ -1033,12 +1033,12 @@ export function OversightPage({ section }: { section: string }) {
               )}
               <div className="flex items-center gap-2">
                 <span>{r.value}</span>
-                {r.href && archivedPdfs[r.href] && (
+                {r.href && archivedSources[r.href] && (
                   <a
-                    href={`/api/sources/pdfs/${archivedPdfs[r.href]}`}
+                    href={`/api/sources/media/${archivedSources[r.href]}`}
                     target="_blank"
                     rel="noreferrer"
-                    title="Archived copy served by this app (npm run sources:pdfs)"
+                    title="Archived copy served by this app (npm run sources:fetch)"
                     className="rounded-full border border-border px-2 py-0.5 text-[10px] text-muted-foreground hover:bg-muted/40"
                   >
                     local copy

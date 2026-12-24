@@ -1,0 +1,81 @@
+{
+  "_comment": "Sources cited in application code and curated additions that are NOT already discovered via '# url:' headers in kenya-county-data/ingestion/**/sources/*.txt. Downloaded by `npm run sources:fetch` into sources/media/ (gitignored). Fields: id (slug), url, kind (pdf|video), via ('yt-dlp' for YouTube/Vimeo), title, publisher, fiscalYear?, maxBytes?/maxHeight? (video caps), sha256 pin (written by --update-pins), citedIn.",
+  "sources": [
+    {
+      "id": "oag-green-book-executives-fy2023-24",
+      "url": "https://www.oagkenya.go.ke/wp-content/uploads/2025/02/GREEN-BOOK-EXECUTIVES-2024-FINAL-5.3.2025-SIGNED.pdf",
+      "kind": "pdf",
+      "title": "OAG Green Book Vol 1 — County Executives FY 2023/24",
+      "publisher": "Office of the Auditor-General (Kenya)",
+      "fiscalYear": "2023/24",
+      "citedIn": "src/pages/Civic.tsx (REPORTS)"
+    },
+    {
+      "id": "oag-green-book-assemblies-fy2023-24",
+      "url": "https://www.oagkenya.go.ke/wp-content/uploads/2025/02/GREEN-BOOK-ASSEMBLIES-2024-FINAL-01-April-2025-KLB.pdf",
+      "kind": "pdf",
+      "title": "OAG Green Book Vol 2 — County Assemblies FY 2023/24",
+      "publisher": "Office of the Auditor-General (Kenya)",
+      "fiscalYear": "2023/24",
+      "citedIn": "src/pages/Civic.tsx (REPORTS)"
+    },
+    {
+      "id": "oag-summary-county-revenue-funds-fy2022-23",
+      "url": "https://www.oagkenya.go.ke/wp-content/uploads/2024/07/Combined-Summary-Report-County-Governments-Revenue-Funds-2023.pdf",
+      "kind": "pdf",
+      "title": "OAG Summary Report — County Governments Revenue Funds FY 2022/23",
+      "publisher": "Office of the Auditor-General (Kenya)",
+      "fiscalYear": "2022/23",
+      "citedIn": "src/pages/Civic.tsx (REPORTS)"
+    },
+    {
+      "id": "cob-counties-sep-2022",
+      "url": "https://cob.go.ke/wp-content/uploads/2022/09/Counties-Sep-2022-web.pdf",
+      "kind": "pdf",
+      "title": "Controller of Budget — Counties (September 2022)",
+      "publisher": "Controller of Budget (Kenya)",
+      "citedIn": "kenya-county-data/ingestion/treasury/fetch_cob_absorption.mjs"
+    },
+    {
+      "id": "senate-mashinani-kilifi-2026",
+      "url": "https://www.youtube.com/watch?v=iuP3A_jtVwg",
+      "kind": "video",
+      "via": "yt-dlp",
+      "maxBytes": 524288000,
+      "title": "Senate Mashinani 2026 — Kilifi County",
+      "publisher": "Parliament of Kenya (official YouTube)",
+      "citedIn": "curated video source — county devolution sitting"
+    },
+    {
+      "id": "pic-special-audit-ku-fy2018-21",
+      "url": "https://www.youtube.com/watch?v=jQuebBBugVw",
+      "kind": "video",
+      "via": "yt-dlp",
+      "maxBytes": 524288000,
+      "maxHeight": 360,
+      "title": "Public Investments Committee — Special Audit Report, Kenyatta University FY 2018/19–2020/21",
+      "publisher": "Parliament of Kenya (official YouTube)",
+      "citedIn": "curated video source — parliamentary audit oversight"
+    },
+    {
+      "id": "process-of-impeachment",
+      "url": "https://www.youtube.com/watch?v=VPvidOYZ_14",
+      "kind": "video",
+      "via": "yt-dlp",
+      "title": "The Process of Impeachment (county assembly → Senate)",
+      "publisher": "Parliament of Kenya (official YouTube)",
+      "citedIn": "curated video source — county accountability explainer"
+    },
+    {
+      "id": "kericho-pending-bills-committee-report",
+      "url": "https://www.youtube.com/watch?v=6JsdnGW5JMU",
+      "kind": "video",
+      "via": "yt-dlp",
+      "maxBytes": 524288000,
+      "maxHeight": 240,
+      "title": "County Assembly of Kericho — Ad-Hoc Committee Report on Pending Bills (23 Jul 2025)",
+      "publisher": "KONTES (recording of County Assembly of Kericho proceedings)",
+      "citedIn": "curated video source — county pending-bills oversight"
+    }
+  ]
+}

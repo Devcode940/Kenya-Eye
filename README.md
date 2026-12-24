@@ -226,43 +226,55 @@ The UI lives at `/voice` (Citizen Voice): Feed, Complaints and Chat tabs reusing
 the established pills/list/filter patterns. Structural checks are covered by the
 jest e2e suite and the Postgres smoke test.
 
-### Source PDF archive
+### Source archive (PDFs + videos)
 
-The verbatim extracts and the app both cite official PDF reports (OAG Green
-Books, CoB BIRRs, county audit papers). They are archived locally at build
-time — the browser never downloads them:
+The verbatim extracts and the app both cite official sources — PDF reports
+(OAG Green Books, CoB BIRRs, county audit papers) **and videos** (Parliament
+of Kenya sittings/explainers, county-assembly proceedings). They are archived
+locally at build time — the browser never downloads them:
 
 ```bash
-npm run sources:pdfs          # download every cited PDF that is not yet archived
-node scripts/download-pdfs.mjs --dry-run    # print the plan, fetch nothing
-node scripts/download-pdfs.mjs --self-test  # offline e2e proof (local fixture server)
+npm run sources:fetch           # download every cited source not yet archived
+node scripts/download-sources.mjs --dry-run    # print the plan, fetch nothing
+node scripts/download-sources.mjs --self-test  # offline e2e proof (local fixture server)
 ```
 
-Discovery is automatic: every `# url: …pdf` header under
+Discovery is automatic: every archivable `# url:` header (`.pdf`/`.mp4`/
+`.webm`/`.mkv` or a YouTube/Vimeo page) under
 `kenya-county-data/ingestion/**/sources/*.txt` plus the explicit entries in
-`kenya-county-data/sources/pdf_manifest.json` (PDFs cited in code arrays such
-as the Reports & Portals list), deduplicated by URL. Each download must pass an
-HTTP check, a 200 MB byte cap and the `%PDF-` magic — an HTML error page
-served as `.pdf` is rejected and reported, never archived. Files land in
-`kenya-county-data/sources/pdfs/<id>.pdf` (gitignored) with a
-`<id>.pdf.meta.json` sidecar recording url, sha256, bytes and provenance;
-already-verified files are skipped unless `--force`. Exit code is non-zero if
-any source fails.
+`kenya-county-data/sources/sources_manifest.json` (sources cited in code
+arrays such as the Reports & Portals list, plus curated video sources),
+deduplicated by URL. Each download must pass an HTTP check, a per-entry byte
+cap (200 MB default, 512 MB ceiling via `maxBytes`) and magic bytes —
+`%PDF-` for pdf, EBML or `ftyp` for video — so an HTML error page is never
+archived. Files land in `kenya-county-data/sources/media/<id>.<ext>`
+(gitignored) with a `<id>.<ext>.meta.json` sidecar recording url, kind,
+sha256, bytes and provenance; already-verified files are skipped unless
+`--force`. Exit code is non-zero if any source fails.
+
+**YouTube/Vimeo** entries run through [yt-dlp](https://github.com/yt-dlp/yt-dlp)
+(`pip install yt-dlp`) — single-file progressive format up to `maxHeight`
+(default 480p), never playlists or live streams; a missing binary fails those
+entries with an install hint. The seeded video sources (Parliament of Kenya
+official channel ×3, Kericho pending-bills proceedings ×1) carry per-entry
+`maxBytes`/`maxHeight` tuned to their runtime.
 
 **Integrity pins.** A manifest entry may carry `sha256`, enforced on every
 download *and* on skip (a stale or tampered archive file is re-downloaded; a
-content mismatch fails the run). `node scripts/download-pdfs.mjs --update-pins`
-writes the verified hash of every successful fetch back into the manifest —
-the **Sources archive workflow** (`.github/workflows/sources-archive.yml`,
-Mondays 03:17 UTC + manual dispatch) runs exactly that on a runner with real
-egress, commits refreshed pins, and uploads the fetched PDFs as a
-90-day `pdf-archive` artifact. PR CI only runs the offline `--self-test`
+content mismatch fails the run). `node scripts/download-sources.mjs
+--update-pins` writes the verified hash of every successful fetch back into
+the manifest — the **Sources archive workflow**
+(`.github/workflows/sources-archive.yml`, **daily** 03:17 UTC + manual
+dispatch) runs exactly that on a runner with real egress (installing yt-dlp
+first), commits refreshed pins, and uploads the fetched archive as a
+90-day `source-archive` artifact. PR CI only runs the offline `--self-test`
 (fixture HTTP server), so required checks stay deterministic.
 
-**Consumed by the app.** `GET /api/sources/pdfs` lists the archive with
-provenance; `GET /api/sources/pdfs/:id` serves the bytes as `application/pdf`
-(slug-validated ids, `nosniff`). The Reports & Portals cards show a
-`local copy` chip next to any source that exists in the local archive —
+**Consumed by the app.** `GET /api/sources/media` lists the archive with
+provenance and `kind`; `GET /api/sources/media/:id` serves the bytes as
+`application/pdf` or `video/*` (slug-validated ids, `nosniff`; the legacy
+`/api/sources/pdfs` routes remain as aliases). The Reports & Portals cards
+show a `local copy` chip next to any source that exists in the local archive —
 without one, they keep linking to the official host as before.
 
 ### Backups

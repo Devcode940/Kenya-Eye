@@ -1,12 +1,13 @@
-name: Sources archive (scheduled PDF fetch)
+name: Sources archive (daily fetch)
 
-# Weekly fetch of every PDF cited by the repo (extract headers + manifest),
-# with sha256 pins refreshed and the archive uploaded as an artifact. Runs on
-# a schedule because PR CI must stay offline+deterministic; workflow_dispatch
-# allows a manual pull at any time.
+# Daily fetch of every source cited by the repo (extract headers + manifest):
+# PDFs over HTTP, YouTube/Vimeo videos through yt-dlp. sha256 pins are
+# refreshed and the archive uploaded as an artifact. Runs daily because the
+# user asked for everyday info including videos; PR CI stays
+# offline+deterministic (workflow_dispatch allows a manual pull at any time).
 on:
   schedule:
-    - cron: "17 3 * * 1" # Mondays 03:17 UTC
+    - cron: "17 3 * * *" # every day 03:17 UTC
   workflow_dispatch:
 
 permissions:
@@ -14,7 +15,7 @@ permissions:
 
 jobs:
   fetch:
-    name: Download cited PDFs + refresh pins
+    name: Download cited sources + refresh pins
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -22,18 +23,23 @@ jobs:
         with:
           node-version: 22
 
-      - name: Download cited PDFs and refresh sha256 pins
-        run: node scripts/download-pdfs.mjs --update-pins --timeout 120000
+      - name: Install yt-dlp (YouTube/Vimeo sources)
+        run: |
+          python3 -m pip install --user --quiet yt-dlp
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Download cited sources and refresh sha256 pins
+        run: node scripts/download-sources.mjs --update-pins --timeout 300000
 
       - name: Commit refreshed pins
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add kenya-county-data/sources/pdf_manifest.json
+          git add kenya-county-data/sources/sources_manifest.json
           if git diff --cached --quiet; then
             echo "sha256 pins unchanged"
           else
-            git commit -m "chore(sources): refresh PDF sha256 pins"
+            git commit -m "chore(sources): refresh source sha256 pins"
             git push
           fi
 
@@ -43,7 +49,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: pdf-archive
-          path: kenya-county-data/sources/pdfs/
+          name: source-archive
+          path: kenya-county-data/sources/media/
           retention-days: 90
           if-no-files-found: warn
