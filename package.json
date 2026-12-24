@@ -16,6 +16,7 @@
     "data:cecm": "node kenya-county-data/ingestion/cecm/fetch_cecm.mjs",
     "data:public-debt": "node kenya-county-data/ingestion/debt/fetch_public_debt.mjs",
     "data:audit-opinions": "node kenya-county-data/ingestion/audit/fetch_audit_opinions.mjs",
+    "data:audit-findings": "node kenya-county-data/ingestion/audit/fetch_audit_findings.mjs",
     "data:pending-bills": "node kenya-county-data/ingestion/pending-bills/fetch_pending_bills.mjs",
     "data:verified-sources": "node kenya-county-data/ingestion/verification/fetch_verified_sources.mjs",
     "data:crosschecks": "node kenya-county-data/ingestion/verification/fetch_crosschecks.mjs",

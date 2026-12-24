@@ -25,6 +25,7 @@ const STEPS = [
   { name: "cecm", cmd: "npm", args: ["run", "data:cecm"] },
   { name: "public-debt", cmd: "npm", args: ["run", "data:public-debt"] },
   { name: "audit-opinions", cmd: "npm", args: ["run", "data:audit-opinions"] },
+  { name: "audit-findings", cmd: "npm", args: ["run", "data:audit-findings"] },
   { name: "pending-bills", cmd: "npm", args: ["run", "data:pending-bills"] },
   { name: "verified-sources", cmd: "npm", args: ["run", "data:verified-sources"] },
   { name: "crosschecks", cmd: "npm", args: ["run", "data:crosschecks"] },

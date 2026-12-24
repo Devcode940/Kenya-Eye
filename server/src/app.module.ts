@@ -25,6 +25,7 @@ import { SourcesController } from "./sources.controller";
 import { PublicDebtController } from "./public-debt.controller";
 import { AuditOpinionsController } from "./audit-opinions.controller";
 import { PendingBillsController } from "./pending-bills.controller";
+import { AuditFindingsController } from "./audit-findings.controller";
 import { VerifiedSourcesController } from "./verified-sources.controller";
 import { CrossChecksController } from "./crosschecks.controller";
 import { GazetteNoticesController } from "./gazette.controller";
@@ -59,6 +60,7 @@ import { GazetteNoticesController } from "./gazette.controller";
     PublicDebtController,
     AuditOpinionsController,
     PendingBillsController,
+    AuditFindingsController,
     VerifiedSourcesController,
     CrossChecksController,
     GazetteNoticesController,
