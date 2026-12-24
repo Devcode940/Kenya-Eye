@@ -1,0 +1,40 @@
+# source: Public Debt Management Office (PDMO), The National Treasury — External debt by creditor category (monthly), Jul 2025 – Aug 2026
+# publisher: Public Debt Management Office, The National Treasury, Kenya
+# url: https://pdmo.treasury.go.ke/external-debt
+# reportDate: 2026-10-30
+# note: Verbatim figures from the PDMO external-debt page table and summary (page updated 30 Oct 2026), retrieved 2026-11-06 through the search index of the published page — the direct fetch returned HTTP 500 at ingest. Values in KES billions as published; the page also states the USD total. Every figure used in cross-checks is asserted verbatim at ingest. PDMO's "Commercial" category is commercial bank loans only (it is listed separately from Suppliers' Credit and International Sovereign Bonds on the page); "World Bank (IDA/IBRD)" is the combined World Bank creditor total.
+
+Kenya external debt by creditor — multilateral, bilateral and commercial. Multilateral · Bilateral · Commercial · Sovereign Bonds · Guaranteed · Jul 2025 – Aug 2026
+Total (Aug-26)
+KES 5.80T Total external (KES) · Aug-26
+5.80TKES
++7.68% since Jul-25
+Total external (USD)
+42.34USD Bn Multilateral share
+55.3%
+Largest category
+World Bank (IDA/IBRD)
+2.10TKES
+Largest single creditor shown
+Aug-26
+- Multilateral KES 3.21T, 55.3% of total
+- International Sovereign Bond KES 1.36T, 23.5% of total
+- Bilateral KES 985.7B, 17.0% of total
+- Commercial KES 161.8B, 2.8% of total
+- Guaranteed Debt KES 70.6B, 1.2% of total
+- Suppliers' Credit KES 14.3B, 0.2% of total
+- World Bank (IDA/IBRD) KES 2.10T, 36.2% of total
+- China KES 604.8B, 10.4% of total
+- AfDB KES 567.9B, 9.8% of total
+- IMF KES 447.3B, 7.7% of total
+- France KES 103.1B, 1.8% of total
+- Japan KES 92.2B, 1.6% of total
+
+External debt by creditor category (monthly), KES Bn, Jul 2025 – Aug 2026
+Values in KES Bn. Source: PDMO, The National Treasury · Jul 2025 – Aug 2026. Updated 30 Oct 2026.
+
+| Creditor / category (KES Bn) | Jul-25 | Jul-26 | Aug-26 |
+| --- | --- | --- | --- |
+| Bilateral | 977.5 | 967.2 | 985.7 |
+| of which: China | 608.3 | 595.1 | 604.8 |
+| of which: France | 96.94 | 101.1 | 103.1 |

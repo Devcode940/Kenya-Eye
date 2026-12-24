@@ -169,3 +169,76 @@ export interface PendingBillRecord {
   sourceReportDate: string;
   lastUpdated: string;
 }
+
+/**
+ * Source tier for the verified-data layer: `primary` = official Kenyan sources
+ * (National Treasury, PDMO, CBK, CoB, OAG, EACC/ODPP, PPRA/PPARD, KNBS,
+ * Gazette, CBK-regulated CRB publications); `secondary` = international
+ * verification sources (World Bank, IMF) — used for cross-checking only and
+ * never preferred over primary Kenyan sources.
+ */
+export type SourceTier = "primary" | "secondary";
+
+/**
+ * One registered official / high-trust source of the verified-data layer.
+ * `status: "figures-ingested"` means published figures were extracted and
+ * validated; `"registered"` means the source is onboarded but no figure has
+ * been asserted yet (explicit gap — never estimated).
+ */
+export interface VerifiedSourceRecord {
+  id: string;
+  category: string;
+  publisher: string;
+  tier: SourceTier;
+  officialUrl: string;
+  retrieval: string;
+  status: "figures-ingested" | "registered";
+  usedIn: string[];
+  notes: string;
+  lastUpdated: string;
+}
+
+/** One side of a cross-check: a single figure exactly as its source published it. */
+export interface CrossCheckSide {
+  value: number;
+  unit: string;
+  source: string;
+  sourceUrl: string;
+  reportDate: string;
+  tier: SourceTier;
+}
+
+/**
+ * Pairwise comparison of one figure as published by two sources.
+ * `status`: `confirming` (gap ≤ 1.0%), `discrepancy` (gap > 1.0%),
+ * `different-basis` (not comparable — `gapPct` is null and `basisNote`
+ * explains why). No side is ever silently preferred; both are recorded with
+ * full provenance and tiers.
+ */
+export interface CrossCheckRecord {
+  id: string;
+  topic: string;
+  figure: string;
+  status: "confirming" | "discrepancy" | "different-basis";
+  basisNote: string;
+  sideA: CrossCheckSide;
+  sideB: CrossCheckSide;
+  gapPct: number | null;
+  lastUpdated: string;
+}
+
+/** Kenya Gazette appointment notice (verbatim; only retrieved notices are ingested). */
+export interface GazetteRecord {
+  id: string;
+  appointee: string;
+  position: string;
+  instrument: string;
+  noticeNumber: string | null;
+  appointmentDate: string | null;
+  gazetteDate: string;
+  term: string | null;
+  source: string;
+  sourceUrl: string;
+  sourceReportDate: string;
+  lastUpdated: string;
+}

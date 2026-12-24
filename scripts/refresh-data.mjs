@@ -26,6 +26,9 @@ const STEPS = [
   { name: "public-debt", cmd: "npm", args: ["run", "data:public-debt"] },
   { name: "audit-opinions", cmd: "npm", args: ["run", "data:audit-opinions"] },
   { name: "pending-bills", cmd: "npm", args: ["run", "data:pending-bills"] },
+  { name: "verified-sources", cmd: "npm", args: ["run", "data:verified-sources"] },
+  { name: "crosschecks", cmd: "npm", args: ["run", "data:crosschecks"] },
+  { name: "gazette", cmd: "npm", args: ["run", "data:gazette"] },
 ];
 
 const argv = process.argv.slice(2);

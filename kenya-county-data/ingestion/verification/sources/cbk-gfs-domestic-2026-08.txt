@@ -1,0 +1,11 @@
+# source: Central Bank of Kenya Government Finance Statistics — gross domestic debt as of 21 August 2026, published 28 August 2026, as reported by Tuko.co.ke
+# publisher: Central Bank of Kenya (Government Finance Statistics), as reported
+# url: https://www.tuko.co.ke/business-economy/economy/637978-kenyas-domestic-debt-hits-ksh-767t-govt-borrows-households-sources/
+# reportDate: 2026-08-28
+# note: Verbatim from the cited report of CBK Government Finance Statistics published Friday 28 August 2026 (data as of 21 August 2026). Retrieved 2026-11-06 through the search index of the report. Amounts are KSh trillions as published; converted to billions for cross-checks (1 trillion = 1,000 billions) and asserted verbatim at ingest. The reference date (21 August) differs from the National Treasury monthly bulletin's month-end date (31 August) — the two are never treated as the same reading.
+
+Kenya's gross domestic debt stood at KSh 7.664 trillion as of August 21, 2026. This is according to government finance statistics published by the Central Bank of Kenya (CBK) on Friday, August 28, marking a sharp rise from KSh 6.660 trillion recorded at the end of September 2025.
+
+Treasury bills, by contrast, recorded a more modest increase, rising from KSh 1.082 trillion to KSh 1.167 trillion, a gain of roughly KSh 86 billion over the same period.
+
+CBK data reveals that financial corporations held 80.1% of Kenya's total domestic government debt as of August 21, 2026, up from 78.8% in July 2025. Within that category, commercial banks accounted for the largest share at 34.9%, or roughly KSh 2.67 trillion. Beyond the financial sector, general government entities held 6.9% of the stock, amounting to KSh 529 billion, while households accounted for 6.2%, or KSh 475 billion. Non-residents held 4.4% of the total, approximately KSh 337 billion.

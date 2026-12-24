@@ -1,0 +1,546 @@
+{
+  "_meta": {
+    "dataset": "crosschecks",
+    "description": "Pairwise cross-checks of the same figure as published by two sources: primary Kenyan sources against each other and against secondary international sources (World Bank, IMF). Discrepancies and non-comparable bases are recorded explicitly — no side is silently preferred.",
+    "lastUpdated": "2026-11-06",
+    "sources": [
+      {
+        "name": "Public Debt Management Office (PDMO), The National Treasury — External debt by creditor category (monthly), Jul 2025 – Aug 2026",
+        "url": "https://pdmo.treasury.go.ke/external-debt",
+        "reportDate": "2026-10-30"
+      },
+      {
+        "name": "Central Bank of Kenya Weekly Bulletin of 23 October 2026 — provisional public debt table (end-August 2026), as reported by The Rio Times",
+        "url": "https://www.riotimesonline.com/kenya-public-debt-nears-us104-billion-2026/",
+        "reportDate": "2026-10-23"
+      },
+      {
+        "name": "Central Bank of Kenya Government Finance Statistics — gross domestic debt as of 21 August 2026, published 28 August 2026, as reported by Tuko.co.ke",
+        "url": "https://www.tuko.co.ke/business-economy/economy/637978-kenyas-domestic-debt-hits-ksh-767t-govt-borrows-households-sources/",
+        "reportDate": "2026-08-28"
+      },
+      {
+        "name": "World Bank — Kenya public debt note (BOSIB), text tables on public debt at end-2023",
+        "url": "https://documents1.worldbank.org/curated/en/099110624111018208/pdf/BOSIB-8d64ed0e-a0b3-4ea6-ac91-82e5a88d3391.pdf",
+        "reportDate": "2023-12-31"
+      },
+      {
+        "name": "IMF Technical Assistance Report — Data Quality Assessment for Public Sector Debt Statistics, Kenya (mission 23–29 July 2025)",
+        "url": "https://www.imf.org/en/publications/technical-assistance-reports/issues/2026/04/09/kenya-technical-assistance-report-report-on-data-quality-assessment-for-public-sector-debt-575297",
+        "reportDate": "2026-04-10"
+      },
+      {
+        "name": "The National Treasury Public Debt Bulletin, August 2026",
+        "url": "https://www.treasury.go.ke/sites/default/files/Debt%20Monthly%20Bulletins/August%202026%20Monthly%20Bulletin%20Approved.pdf",
+        "reportDate": "2026-08-31"
+      }
+    ],
+    "notes": [
+      "Status rules: confirming → gapPct <= 1.0; discrepancy → gapPct > 1.0; different-basis → gapPct null with basisNote explaining non-comparability.",
+      "Secondary sources (World Bank, IMF) are verification-only: never preferred over primary Kenyan sources, never used to adjust them.",
+      "Figures are recorded exactly as published (units and dates kept per side); no conversion, interpolation or estimation is applied."
+    ]
+  },
+  "records": [
+    {
+      "id": "xk-ext-total-pdmo-2026-08",
+      "topic": "External debt — Treasury vs PDMO (Aug 2026)",
+      "figure": "External debt total (KSh bn)",
+      "status": "confirming",
+      "basisNote": "Same end-August 2026 external-debt stock published by two primary Kenyan sources: the Treasury monthly bulletin (31 Aug 2026) and the PDMO external-debt page (updated 30 Oct 2026, rounded to KES 5.80T). Values agree within published rounding; both are recorded, neither preferred.",
+      "sideA": {
+        "value": 5799.13,
+        "unit": "KSh billions",
+        "source": "The National Treasury Public Debt Bulletin, August 2026",
+        "sourceUrl": "https://www.treasury.go.ke/sites/default/files/Debt%20Monthly%20Bulletins/August%202026%20Monthly%20Bulletin%20Approved.pdf",
+        "reportDate": "2026-08-31",
+        "tier": "primary"
+      },
+      "sideB": {
+        "value": 5800,
+        "unit": "KSh billions",
+        "source": "Public Debt Management Office (PDMO), The National Treasury — External debt by creditor category (monthly), Jul 2025 – Aug 2026",
+        "sourceUrl": "https://pdmo.treasury.go.ke/external-debt",
+        "reportDate": "2026-10-30",
+        "tier": "primary"
+      },
+      "gapPct": 0.015,
+      "lastUpdated": "2026-11-06"
+    },
+    {
+      "id": "xk-ext-bilateral-pdmo-2026-08",
+      "topic": "External debt — Treasury vs PDMO (Aug 2026)",
+      "figure": "Bilateral creditors subtotal (KSh bn)",
+      "status": "confirming",
+      "basisNote": "Bilateral-creditor subtotal for end-August 2026 from the Treasury bulletin Annex II vs the PDMO table (KES 985.7B, rounded). Same institution group, same date, two primary publications.",
+      "sideA": {
+        "value": 985.69,
+        "unit": "KSh billions",
+        "source": "The National Treasury Public Debt Bulletin, August 2026",
+        "sourceUrl": "https://www.treasury.go.ke/sites/default/files/Debt%20Monthly%20Bulletins/August%202026%20Monthly%20Bulletin%20Approved.pdf",
+        "reportDate": "2026-08-31",
+        "tier": "primary"
+      },
+      "sideB": {
+        "value": 985.7,
+        "unit": "KSh billions",
+        "source": "Public Debt Management Office (PDMO), The National Treasury — External debt by creditor category (monthly), Jul 2025 – Aug 2026",
+        "sourceUrl": "https://pdmo.treasury.go.ke/external-debt",
+        "reportDate": "2026-10-30",
+        "tier": "primary"
+      },
+      "gapPct": 0.001,
+      "lastUpdated": "2026-11-06"
+    },
+    {
+      "id": "xk-ext-multilateral-pdmo-2026-08",
+      "topic": "External debt — Treasury vs PDMO (Aug 2026)",
+      "figure": "Multilateral creditors subtotal (KSh bn)",
+      "status": "confirming",
+      "basisNote": "Multilateral-creditor subtotal for end-August 2026 from the Treasury bulletin Annex II vs the PDMO table (KES 3.21T rounded to two decimals of a trillion). Same date, two primary publications; rounding accounts for the gap.",
+      "sideA": {
+        "value": 3205.84,
+        "unit": "KSh billions",
+        "source": "The National Treasury Public Debt Bulletin, August 2026",
+        "sourceUrl": "https://www.treasury.go.ke/sites/default/files/Debt%20Monthly%20Bulletins/August%202026%20Monthly%20Bulletin%20Approved.pdf",
+        "reportDate": "2026-08-31",
+        "tier": "primary"
+      },
+      "sideB": {
+        "value": 3210,
+        "unit": "KSh billions",
+        "source": "Public Debt Management Office (PDMO), The National Treasury — External debt by creditor category (monthly), Jul 2025 – Aug 2026",
+        "sourceUrl": "https://pdmo.treasury.go.ke/external-debt",
+        "reportDate": "2026-10-30",
+        "tier": "primary"
+      },
+      "gapPct": 0.13,
+      "lastUpdated": "2026-11-06"
+    },
+    {
+      "id": "xk-ext-commercial-bank-pdmo-2026-08",
+      "topic": "External debt — Treasury vs PDMO (Aug 2026)",
+      "figure": "Commercial bank loans (KSh bn)",
+      "status": "confirming",
+      "basisNote": "PDMO's 'Commercial' category (KES 161.8B) is commercial bank loans only — the bulletin's Commercial Bank line — so the two figures are the same measure; ISB and Suppliers' Credit are listed separately on both sides.",
+      "sideA": {
+        "value": 161.78,
+        "unit": "KSh billions",
+        "source": "The National Treasury Public Debt Bulletin, August 2026",
+        "sourceUrl": "https://www.treasury.go.ke/sites/default/files/Debt%20Monthly%20Bulletins/August%202026%20Monthly%20Bulletin%20Approved.pdf",
+        "reportDate": "2026-08-31",
+        "tier": "primary"
+      },
+      "sideB": {
+        "value": 161.8,
+        "unit": "KSh billions",
+        "source": "Public Debt Management Office (PDMO), The National Treasury — External debt by creditor category (monthly), Jul 2025 – Aug 2026",
+        "sourceUrl": "https://pdmo.treasury.go.ke/external-debt",
+        "reportDate": "2026-10-30",
+        "tier": "primary"
+      },
+      "gapPct": 0.012,
+      "lastUpdated": "2026-11-06"
+    },
+    {
+      "id": "xk-ext-guaranteed-pdmo-2026-08",
+      "topic": "External debt — Treasury vs PDMO (Aug 2026)",
+      "figure": "Guaranteed debt subtotal (KSh bn)",
+      "status": "confirming",
+      "basisNote": "External guaranteed-debt subtotal for end-August 2026 from the Treasury bulletin vs the PDMO table (KES 70.6B rounded). Same date, two primary publications.",
+      "sideA": {
+        "value": 70.58,
+        "unit": "KSh billions",
+        "source": "The National Treasury Public Debt Bulletin, August 2026",
+        "sourceUrl": "https://www.treasury.go.ke/sites/default/files/Debt%20Monthly%20Bulletins/August%202026%20Monthly%20Bulletin%20Approved.pdf",
+        "reportDate": "2026-08-31",
+        "tier": "primary"
+      },
+      "sideB": {
+        "value": 70.6,
+        "unit": "KSh billions",
+        "source": "Public Debt Management Office (PDMO), The National Treasury — External debt by creditor category (monthly), Jul 2025 – Aug 2026",
+        "sourceUrl": "https://pdmo.treasury.go.ke/external-debt",
+        "reportDate": "2026-10-30",
+        "tier": "primary"
+      },
+      "gapPct": 0.028,
+      "lastUpdated": "2026-11-06"
+    },
+    {
+      "id": "xk-ext-china-pdmo-2026-08",
+      "topic": "External debt — Treasury vs PDMO (Aug 2026)",
+      "figure": "China creditor stock (KSh bn)",
+      "status": "confirming",
+      "basisNote": "China's bilateral stock for end-August 2026 from the Treasury bulletin Annex II vs the PDMO table (KES 604.8B rounded). Same date, two primary publications.",
+      "sideA": {
+        "value": 604.79,
+        "unit": "KSh billions",
+        "source": "The National Treasury Public Debt Bulletin, August 2026",
+        "sourceUrl": "https://www.treasury.go.ke/sites/default/files/Debt%20Monthly%20Bulletins/August%202026%20Monthly%20Bulletin%20Approved.pdf",
+        "reportDate": "2026-08-31",
+        "tier": "primary"
+      },
+      "sideB": {
+        "value": 604.8,
+        "unit": "KSh billions",
+        "source": "Public Debt Management Office (PDMO), The National Treasury — External debt by creditor category (monthly), Jul 2025 – Aug 2026",
+        "sourceUrl": "https://pdmo.treasury.go.ke/external-debt",
+        "reportDate": "2026-10-30",
+        "tier": "primary"
+      },
+      "gapPct": 0.002,
+      "lastUpdated": "2026-11-06"
+    },
+    {
+      "id": "xk-ext-isb-pdmo-2026-08",
+      "topic": "External debt — Treasury vs PDMO (Aug 2026)",
+      "figure": "International Sovereign Bonds (KSh bn)",
+      "status": "confirming",
+      "basisNote": "ISB stock for end-August 2026 from the Treasury bulletin vs the PDMO table (KES 1.36T rounded to two decimals of a trillion). Same date, two primary publications.",
+      "sideA": {
+        "value": 1360.9,
+        "unit": "KSh billions",
+        "source": "The National Treasury Public Debt Bulletin, August 2026",
+        "sourceUrl": "https://www.treasury.go.ke/sites/default/files/Debt%20Monthly%20Bulletins/August%202026%20Monthly%20Bulletin%20Approved.pdf",
+        "reportDate": "2026-08-31",
+        "tier": "primary"
+      },
+      "sideB": {
+        "value": 1360,
+        "unit": "KSh billions",
+        "source": "Public Debt Management Office (PDMO), The National Treasury — External debt by creditor category (monthly), Jul 2025 – Aug 2026",
+        "sourceUrl": "https://pdmo.treasury.go.ke/external-debt",
+        "reportDate": "2026-10-30",
+        "tier": "primary"
+      },
+      "gapPct": 0.066,
+      "lastUpdated": "2026-11-06"
+    },
+    {
+      "id": "xk-ext-japan-pdmo-2026-08",
+      "topic": "External debt — Treasury vs PDMO (Aug 2026)",
+      "figure": "Japan creditor stock (KSh bn)",
+      "status": "confirming",
+      "basisNote": "Japan's bilateral stock for end-August 2026 from the Treasury bulletin Annex II vs the PDMO table (KES 92.2B rounded). Same date, two primary publications.",
+      "sideA": {
+        "value": 92.23,
+        "unit": "KSh billions",
+        "source": "The National Treasury Public Debt Bulletin, August 2026",
+        "sourceUrl": "https://www.treasury.go.ke/sites/default/files/Debt%20Monthly%20Bulletins/August%202026%20Monthly%20Bulletin%20Approved.pdf",
+        "reportDate": "2026-08-31",
+        "tier": "primary"
+      },
+      "sideB": {
+        "value": 92.2,
+        "unit": "KSh billions",
+        "source": "Public Debt Management Office (PDMO), The National Treasury — External debt by creditor category (monthly), Jul 2025 – Aug 2026",
+        "sourceUrl": "https://pdmo.treasury.go.ke/external-debt",
+        "reportDate": "2026-10-30",
+        "tier": "primary"
+      },
+      "gapPct": 0.033,
+      "lastUpdated": "2026-11-06"
+    },
+    {
+      "id": "xk-ext-imf-pdmo-2026-08",
+      "topic": "External debt — Treasury vs PDMO (Aug 2026)",
+      "figure": "IMF creditor stock (KSh bn)",
+      "status": "confirming",
+      "basisNote": "IMF's bilateral stock for end-August 2026 from the Treasury bulletin Annex II vs the PDMO table (KES 447.3B rounded). Same date, two primary publications.",
+      "sideA": {
+        "value": 447.33,
+        "unit": "KSh billions",
+        "source": "The National Treasury Public Debt Bulletin, August 2026",
+        "sourceUrl": "https://www.treasury.go.ke/sites/default/files/Debt%20Monthly%20Bulletins/August%202026%20Monthly%20Bulletin%20Approved.pdf",
+        "reportDate": "2026-08-31",
+        "tier": "primary"
+      },
+      "sideB": {
+        "value": 447.3,
+        "unit": "KSh billions",
+        "source": "Public Debt Management Office (PDMO), The National Treasury — External debt by creditor category (monthly), Jul 2025 – Aug 2026",
+        "sourceUrl": "https://pdmo.treasury.go.ke/external-debt",
+        "reportDate": "2026-10-30",
+        "tier": "primary"
+      },
+      "gapPct": 0.007,
+      "lastUpdated": "2026-11-06"
+    },
+    {
+      "id": "xk-ext-afdb-pdmo-2026-08",
+      "topic": "External debt — Treasury vs PDMO (Aug 2026)",
+      "figure": "AfDB/ADF creditor stock (KSh bn)",
+      "status": "confirming",
+      "basisNote": "African Development Bank / ADF stock for end-August 2026 from the Treasury bulletin Annex II vs the PDMO table (KES 567.9B rounded). Same date, two primary publications.",
+      "sideA": {
+        "value": 567.89,
+        "unit": "KSh billions",
+        "source": "The National Treasury Public Debt Bulletin, August 2026",
+        "sourceUrl": "https://www.treasury.go.ke/sites/default/files/Debt%20Monthly%20Bulletins/August%202026%20Monthly%20Bulletin%20Approved.pdf",
+        "reportDate": "2026-08-31",
+        "tier": "primary"
+      },
+      "sideB": {
+        "value": 567.9,
+        "unit": "KSh billions",
+        "source": "Public Debt Management Office (PDMO), The National Treasury — External debt by creditor category (monthly), Jul 2025 – Aug 2026",
+        "sourceUrl": "https://pdmo.treasury.go.ke/external-debt",
+        "reportDate": "2026-10-30",
+        "tier": "primary"
+      },
+      "gapPct": 0.002,
+      "lastUpdated": "2026-11-06"
+    },
+    {
+      "id": "xk-wb-scope-pdmo-2026-08",
+      "topic": "External debt — Treasury vs PDMO (Aug 2026)",
+      "figure": "World Bank creditor stock (KSh bn)",
+      "status": "different-basis",
+      "basisNote": "Different scope, same date: the bulletin's IDA line counts IDA only (KSh 1,793.66bn), while the PDMO page's 'World Bank (IDA/IBRD)' line (KES 2.10T) combines IDA and IBRD. Not comparable as published — neither figure is adjusted or preferred; both are recorded.",
+      "sideA": {
+        "value": 1793.66,
+        "unit": "KSh billions",
+        "source": "The National Treasury Public Debt Bulletin, August 2026",
+        "sourceUrl": "https://www.treasury.go.ke/sites/default/files/Debt%20Monthly%20Bulletins/August%202026%20Monthly%20Bulletin%20Approved.pdf",
+        "reportDate": "2026-08-31",
+        "tier": "primary"
+      },
+      "sideB": {
+        "value": 2100,
+        "unit": "KSh billions",
+        "source": "Public Debt Management Office (PDMO), The National Treasury — External debt by creditor category (monthly), Jul 2025 – Aug 2026",
+        "sourceUrl": "https://pdmo.treasury.go.ke/external-debt",
+        "reportDate": "2026-10-30",
+        "tier": "primary"
+      },
+      "gapPct": null,
+      "lastUpdated": "2026-11-06"
+    },
+    {
+      "id": "xk-total-debt-cbk-2026-08",
+      "topic": "Total public debt — Treasury vs CBK weekly (end-Aug 2026)",
+      "figure": "Total public debt (KSh bn)",
+      "status": "confirming",
+      "basisNote": "Treasury monthly bulletin (31 Aug 2026) vs the CBK Weekly Bulletin of 23 Oct 2026 (provisional end-Aug table crediting Treasury and CBK): two primary publications of the same stock, agreeing within published rounding/trillions precision.",
+      "sideA": {
+        "value": 13467.52,
+        "unit": "KSh billions",
+        "source": "The National Treasury Public Debt Bulletin, August 2026",
+        "sourceUrl": "https://www.treasury.go.ke/sites/default/files/Debt%20Monthly%20Bulletins/August%202026%20Monthly%20Bulletin%20Approved.pdf",
+        "reportDate": "2026-08-31",
+        "tier": "primary"
+      },
+      "sideB": {
+        "value": 13480,
+        "unit": "KSh billions",
+        "source": "Central Bank of Kenya Weekly Bulletin of 23 October 2026 — provisional public debt table (end-August 2026), as reported by The Rio Times",
+        "sourceUrl": "https://www.riotimesonline.com/kenya-public-debt-nears-us104-billion-2026/",
+        "reportDate": "2026-10-23",
+        "tier": "primary"
+      },
+      "gapPct": 0.093,
+      "lastUpdated": "2026-11-06"
+    },
+    {
+      "id": "xk-domestic-debt-cbk-2026-08",
+      "topic": "Domestic debt — Treasury vs CBK weekly (end-Aug 2026)",
+      "figure": "Domestic debt (KSh bn)",
+      "status": "confirming",
+      "basisNote": "Treasury monthly bulletin domestic stock (31 Aug 2026) vs CBK Weekly Bulletin (23 Oct 2026, end-August): two primary publications of the same stock, agreeing within trillions precision (57.0% vs 56.9% shares are rounding of the same ratio).",
+      "sideA": {
+        "value": 7668.39,
+        "unit": "KSh billions",
+        "source": "The National Treasury Public Debt Bulletin, August 2026",
+        "sourceUrl": "https://www.treasury.go.ke/sites/default/files/Debt%20Monthly%20Bulletins/August%202026%20Monthly%20Bulletin%20Approved.pdf",
+        "reportDate": "2026-08-31",
+        "tier": "primary"
+      },
+      "sideB": {
+        "value": 7680,
+        "unit": "KSh billions",
+        "source": "Central Bank of Kenya Weekly Bulletin of 23 October 2026 — provisional public debt table (end-August 2026), as reported by The Rio Times",
+        "sourceUrl": "https://www.riotimesonline.com/kenya-public-debt-nears-us104-billion-2026/",
+        "reportDate": "2026-10-23",
+        "tier": "primary"
+      },
+      "gapPct": 0.151,
+      "lastUpdated": "2026-11-06"
+    },
+    {
+      "id": "xk-external-debt-cbk-2026-08",
+      "topic": "External debt — Treasury vs CBK weekly (end-Aug 2026)",
+      "figure": "External debt (KSh bn)",
+      "status": "confirming",
+      "basisNote": "Treasury monthly bulletin external stock (31 Aug 2026) vs CBK Weekly Bulletin (23 Oct 2026, Sh5.80T end-August): two primary publications of the same stock, agreeing within trillions precision.",
+      "sideA": {
+        "value": 5799.13,
+        "unit": "KSh billions",
+        "source": "The National Treasury Public Debt Bulletin, August 2026",
+        "sourceUrl": "https://www.treasury.go.ke/sites/default/files/Debt%20Monthly%20Bulletins/August%202026%20Monthly%20Bulletin%20Approved.pdf",
+        "reportDate": "2026-08-31",
+        "tier": "primary"
+      },
+      "sideB": {
+        "value": 5800,
+        "unit": "KSh billions",
+        "source": "Central Bank of Kenya Weekly Bulletin of 23 October 2026 — provisional public debt table (end-August 2026), as reported by The Rio Times",
+        "sourceUrl": "https://www.riotimesonline.com/kenya-public-debt-nears-us104-billion-2026/",
+        "reportDate": "2026-10-23",
+        "tier": "primary"
+      },
+      "gapPct": 0.015,
+      "lastUpdated": "2026-11-06"
+    },
+    {
+      "id": "xk-ext-usd-pdmo-cbk-2026-08",
+      "topic": "External debt in USD — PDMO vs CBK weekly (end-Aug 2026)",
+      "figure": "External debt (US$ bn)",
+      "status": "discrepancy",
+      "basisNote": "Both primary sources report the same end-August 2026 external stock (KSh 5.80T) but publish different US dollar totals: PDMO US$42.34bn vs the CBK bulletin US$44.8bn (CBK converts at its Sh129.91 rate of 22 Oct 2026). The ~5.5% gap is an FX-conversion-basis discrepancy in the published USD figures — recorded on both sides, neither converted or preferred.",
+      "sideA": {
+        "value": 42.34,
+        "unit": "US$ billions",
+        "source": "Public Debt Management Office (PDMO), The National Treasury — External debt by creditor category (monthly), Jul 2025 – Aug 2026",
+        "sourceUrl": "https://pdmo.treasury.go.ke/external-debt",
+        "reportDate": "2026-10-30",
+        "tier": "primary"
+      },
+      "sideB": {
+        "value": 44.8,
+        "unit": "US$ billions",
+        "source": "Central Bank of Kenya Weekly Bulletin of 23 October 2026 — provisional public debt table (end-August 2026), as reported by The Rio Times",
+        "sourceUrl": "https://www.riotimesonline.com/kenya-public-debt-nears-us104-billion-2026/",
+        "reportDate": "2026-10-23",
+        "tier": "primary"
+      },
+      "gapPct": 5.491,
+      "lastUpdated": "2026-11-06"
+    },
+    {
+      "id": "xk-domestic-gfs-cbk-2026-08",
+      "topic": "Domestic debt — Treasury vs CBK GFS (Aug 2026)",
+      "figure": "Domestic debt (KSh bn)",
+      "status": "different-basis",
+      "basisNote": "Different reference dates: the Treasury bulletin reads the stock at 31 Aug 2026, while CBK Government Finance Statistics read it at 2026-21 Aug 2026 (published 28 Aug 2026) — a 10-day window, not the same reading. Shown side by side without adjustment; neither date's value is preferred.",
+      "sideA": {
+        "value": 7668.39,
+        "unit": "KSh billions",
+        "source": "The National Treasury Public Debt Bulletin, August 2026",
+        "sourceUrl": "https://www.treasury.go.ke/sites/default/files/Debt%20Monthly%20Bulletins/August%202026%20Monthly%20Bulletin%20Approved.pdf",
+        "reportDate": "2026-08-31",
+        "tier": "primary"
+      },
+      "sideB": {
+        "value": 7664,
+        "unit": "KSh billions",
+        "source": "Central Bank of Kenya Government Finance Statistics — gross domestic debt as of 21 August 2026, published 28 August 2026, as reported by Tuko.co.ke",
+        "sourceUrl": "https://www.tuko.co.ke/business-economy/economy/637978-kenyas-domestic-debt-hits-ksh-767t-govt-borrows-households-sources/",
+        "reportDate": "2026-08-28",
+        "tier": "primary"
+      },
+      "gapPct": null,
+      "lastUpdated": "2026-11-06"
+    },
+    {
+      "id": "xk-pending-vs-outstanding-fy2023-24",
+      "topic": "FY 2023/24 pending bills — CoB vs OAG",
+      "figure": "FY 2023/24 national pending bills (KSh m)",
+      "status": "different-basis",
+      "basisNote": "Different measures, same fiscal year: the CoB figure is the pending-bills total (KSh 516,270m reported Sep 2024), while the OAG figure is outstanding payables not settled as at end-June 2024 (KSh 194,700m, national aggregate from the Star's FY report). 'Pending bills' and 'outstanding payables' are not interchangeable — both figures are recorded verbatim; neither is preferred and no gap is computed.",
+      "sideA": {
+        "value": 516270,
+        "unit": "KSh millions",
+        "source": "Controller of Budget national pending bills data for FY2023/24 and FY2022/23, as reported by Capital FM",
+        "sourceUrl": "https://capitalfm.africa/pending-bills-drop-by-sh106-6bn-as-state-moves-to-clear-debt/",
+        "reportDate": "2024-09-06",
+        "tier": "primary"
+      },
+      "sideB": {
+        "value": 194700,
+        "unit": "KSh millions",
+        "source": "Auditor-General's Popular Report on National Government 2023/2024 (audit opinion distribution), as reported by The Star",
+        "sourceUrl": "https://www.the-star.co.ke/counties/2025-06-23-auditor-general-report-flags-ifmis-inadequacies",
+        "reportDate": "2025-06-23",
+        "tier": "primary"
+      },
+      "gapPct": null,
+      "lastUpdated": "2026-11-06"
+    },
+    {
+      "id": "xk-debt-gdp-wb-end2023",
+      "topic": "Debt-to-GDP — Treasury vs World Bank (secondary)",
+      "figure": "Public debt (% of GDP)",
+      "status": "different-basis",
+      "basisNote": "Different reference dates and vintages: the Treasury bulletin reports 72.3% of GDP for Aug 2026 (nominal), the World Bank public debt note reports 73.1% for end-2023. SECONDARY cross-check only — the World Bank figure is recorded for verification context and never preferred over the primary Kenyan figure; no interpolation between dates is made.",
+      "sideA": {
+        "value": 72.3,
+        "unit": "% of GDP",
+        "source": "The National Treasury Public Debt Bulletin, August 2026",
+        "sourceUrl": "https://www.treasury.go.ke/sites/default/files/Debt%20Monthly%20Bulletins/August%202026%20Monthly%20Bulletin%20Approved.pdf",
+        "reportDate": "2026-08-31",
+        "tier": "primary"
+      },
+      "sideB": {
+        "value": 73.1,
+        "unit": "% of GDP",
+        "source": "World Bank — Kenya public debt note (BOSIB), text tables on public debt at end-2023",
+        "sourceUrl": "https://documents1.worldbank.org/curated/en/099110624111018208/pdf/BOSIB-8d64ed0e-a0b3-4ea6-ac91-82e5a88d3391.pdf",
+        "reportDate": "2023-12-31",
+        "tier": "secondary"
+      },
+      "gapPct": null,
+      "lastUpdated": "2026-11-06"
+    },
+    {
+      "id": "xk-ext-stock-wb-end2023",
+      "topic": "External debt stock — Treasury vs World Bank (secondary)",
+      "figure": "External debt stock",
+      "status": "different-basis",
+      "basisNote": "Different units and dates: the Treasury bulletin publishes KSh 5,799.13bn for end-Aug 2026, the World Bank note publishes US$38,995m for end-2023. No FX conversion is applied — converting would derive a value neither source published. SECONDARY cross-check recorded side by side only; the primary Kenyan figure stands unadjusted.",
+      "sideA": {
+        "value": 5799.13,
+        "unit": "KSh billions",
+        "source": "The National Treasury Public Debt Bulletin, August 2026",
+        "sourceUrl": "https://www.treasury.go.ke/sites/default/files/Debt%20Monthly%20Bulletins/August%202026%20Monthly%20Bulletin%20Approved.pdf",
+        "reportDate": "2026-08-31",
+        "tier": "primary"
+      },
+      "sideB": {
+        "value": 38.995,
+        "unit": "US$ billions",
+        "source": "World Bank — Kenya public debt note (BOSIB), text tables on public debt at end-2023",
+        "sourceUrl": "https://documents1.worldbank.org/curated/en/099110624111018208/pdf/BOSIB-8d64ed0e-a0b3-4ea6-ac91-82e5a88d3391.pdf",
+        "reportDate": "2023-12-31",
+        "tier": "secondary"
+      },
+      "gapPct": null,
+      "lastUpdated": "2026-11-06"
+    },
+    {
+      "id": "xk-debt-gdp-imf-fy2023-24",
+      "topic": "Debt-to-GDP — Treasury vs IMF (secondary)",
+      "figure": "Public debt (% of GDP)",
+      "status": "different-basis",
+      "basisNote": "Different reference periods: the Treasury bulletin reports 72.3% of GDP for Aug 2026 (nominal), while the IMF Data Quality Assessment TA report cites 66% at the end of FY 2023/24 on a fiscal-year-end basis. SECONDARY cross-check only — recorded for verification context, never preferred over the primary Kenyan figure; no value is adjusted to match.",
+      "sideA": {
+        "value": 72.3,
+        "unit": "% of GDP",
+        "source": "The National Treasury Public Debt Bulletin, August 2026",
+        "sourceUrl": "https://www.treasury.go.ke/sites/default/files/Debt%20Monthly%20Bulletins/August%202026%20Monthly%20Bulletin%20Approved.pdf",
+        "reportDate": "2026-08-31",
+        "tier": "primary"
+      },
+      "sideB": {
+        "value": 66,
+        "unit": "% of GDP",
+        "source": "IMF Technical Assistance Report — Data Quality Assessment for Public Sector Debt Statistics, Kenya (mission 23–29 July 2025)",
+        "sourceUrl": "https://www.imf.org/en/publications/technical-assistance-reports/issues/2026/04/09/kenya-technical-assistance-report-report-on-data-quality-assessment-for-public-sector-debt-575297",
+        "reportDate": "2026-04-10",
+        "tier": "secondary"
+      },
+      "gapPct": null,
+      "lastUpdated": "2026-11-06"
+    }
+  ]
+}

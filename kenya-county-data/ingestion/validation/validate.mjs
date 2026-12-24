@@ -320,6 +320,152 @@ if (!Array.isArray(pb.records) || pb.records.length < 1) {
   if (!Array.isArray(pb._meta?.sources) || pb._meta.sources.length < 1) errors.push("pending-bills: _meta.sources missing");
 }
 
+// ---- verified-data layer: source registry, cross-checks, gazette notices ----
+const vs = load("verified-sources/verified-sources.json");
+const VS_CATEGORIES = new Set([
+  "cbk", "pdmo", "treasury", "cob", "oag", "eacc-odpp",
+  "ppra-ppard", "knbs", "gazette", "crb", "wb-imf",
+]);
+const VS_TIERS = new Set(["primary", "secondary"]);
+const VS_STATUSES = new Set(["figures-ingested", "registered"]);
+const VS_RETRIEVALS = new Set(["direct-fetch", "search-index", "via-published-report", "registered-only"]);
+if (!Array.isArray(vs.records) || vs.records.length < 1) {
+  errors.push("verified-sources: records array missing or empty");
+} else {
+  const vsIds = new Set();
+  for (const r of vs.records) {
+    const tag = `verified-sources:${r.id ?? "<no id>"}`;
+    if (!r.id || typeof r.id !== "string") errors.push("verified-sources: record without string id");
+    else if (vsIds.has(r.id)) errors.push(`${tag}: duplicate id`);
+    else vsIds.add(r.id);
+    if (!VS_CATEGORIES.has(r.category)) errors.push(`${tag}: unknown category ${r.category}`);
+    if (!VS_TIERS.has(r.tier)) errors.push(`${tag}: bad tier ${r.tier}`);
+    if (!VS_STATUSES.has(r.status)) errors.push(`${tag}: bad status ${r.status}`);
+    if (!VS_RETRIEVALS.has(r.retrieval)) errors.push(`${tag}: bad retrieval ${r.retrieval}`);
+    if (!r.publisher) errors.push(`${tag}: missing publisher`);
+    if (typeof r.officialUrl !== "string" || !r.officialUrl.startsWith("https://")) {
+      errors.push(`${tag}: officialUrl must be https`);
+    }
+    if (!Array.isArray(r.usedIn)) errors.push(`${tag}: usedIn must be an array`);
+    else if (r.status === "figures-ingested" && r.usedIn.length < 1) {
+      errors.push(`${tag}: figures-ingested requires non-empty usedIn`);
+    } else if (r.status === "registered" && r.usedIn.length !== 0) {
+      errors.push(`${tag}: registered source must have empty usedIn`);
+    }
+    if (typeof r.notes !== "string" || r.notes.length < 40) errors.push(`${tag}: notes must explain provenance`);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(r.lastUpdated ?? "")) errors.push(`${tag}: bad lastUpdated`);
+    // Tier rule: primary = official Kenyan source; secondary = World Bank / IMF only.
+    const shouldBeSecondary = r.category === "wb-imf";
+    if (shouldBeSecondary !== (r.tier === "secondary")) {
+      errors.push(`${tag}: tier ${r.tier} violates primary-Kenyan vs secondary-international rule`);
+    }
+  }
+  // All eleven supported source categories must be present.
+  const seenCats = new Set(vs.records.map((r) => r.category));
+  for (const c of VS_CATEGORIES) {
+    if (!seenCats.has(c)) errors.push(`verified-sources: missing required category ${c}`);
+  }
+  if (vs.records.length !== VS_CATEGORIES.size) {
+    errors.push(`verified-sources: ${vs.records.length} records, expected ${VS_CATEGORIES.size} (one per category)`);
+  }
+  if (!vs._meta?.lastUpdated) errors.push("verified-sources: _meta.lastUpdated missing");
+}
+
+const xc = load("crosschecks/crosschecks.json");
+const XC_STATUS = new Set(["confirming", "discrepancy", "different-basis"]);
+const XC_TIERS = new Set(["primary", "secondary"]);
+if (!Array.isArray(xc.records) || xc.records.length < 1) {
+  errors.push("crosschecks: records array missing or empty");
+} else {
+  const xcIds = new Set();
+  const xcStatuses = new Set();
+  let hasPrimaryPair = false;
+  let hasSecondaryPair = false;
+  for (const r of xc.records) {
+    const tag = `crosschecks:${r.id ?? "<no id>"}`;
+    if (!r.id || typeof r.id !== "string") errors.push("crosschecks: record without string id");
+    else if (xcIds.has(r.id)) errors.push(`${tag}: duplicate id`);
+    else xcIds.add(r.id);
+    if (!XC_STATUS.has(r.status)) errors.push(`${tag}: bad status ${r.status}`);
+    else xcStatuses.add(r.status);
+    if (!r.topic || !r.figure) errors.push(`${tag}: missing topic/figure`);
+    if (typeof r.basisNote !== "string" || r.basisNote.length < 25) {
+      errors.push(`${tag}: basisNote must explain the comparison`);
+    }
+    for (const [key, side] of [["sideA", r.sideA], ["sideB", r.sideB]]) {
+      if (!side || typeof side !== "object") { errors.push(`${tag}: ${key} missing`); continue; }
+      if (typeof side.value !== "number" || !Number.isFinite(side.value) || side.value <= 0) {
+        errors.push(`${tag}: ${key}.value must be a positive finite number`);
+      }
+      if (!side.unit) errors.push(`${tag}: ${key}.unit missing`);
+      if (typeof side.source !== "string" || !side.source) errors.push(`${tag}: ${key}.source missing`);
+      if (typeof side.sourceUrl !== "string" || !side.sourceUrl.startsWith("https://")) {
+        errors.push(`${tag}: ${key}.sourceUrl must be https`);
+      }
+      if (!/^\d{4}(-\d{2}){0,2}$/.test(side.reportDate ?? "")) errors.push(`${tag}: ${key}.bad reportDate ${side.reportDate}`);
+      if (!XC_TIERS.has(side.tier)) errors.push(`${tag}: ${key}.bad tier ${side.tier}`);
+    }
+    if (r.sideA?.tier === "primary" && r.sideB?.tier === "primary") hasPrimaryPair = true;
+    if ((r.sideA?.tier === "primary" && r.sideB?.tier === "secondary") ||
+        (r.sideA?.tier === "secondary" && r.sideB?.tier === "primary")) hasSecondaryPair = true;
+    // Status/gapPct rules: confirming ≤1.0; discrepancy >1.0; different-basis null.
+    const sameUnit = r.sideA?.unit === r.sideB?.unit;
+    if (r.status === "confirming" || r.status === "discrepancy") {
+      if (!sameUnit) errors.push(`${tag}: ${r.status} requires same unit on both sides`);
+      if (typeof r.gapPct !== "number" || !Number.isFinite(r.gapPct)) {
+        errors.push(`${tag}: ${r.status} requires a numeric gapPct`);
+      } else if (r.status === "confirming" && r.gapPct > 1.0) {
+        errors.push(`${tag}: confirming gapPct ${r.gapPct} > 1.0`);
+      } else if (r.status === "discrepancy" && r.gapPct <= 1.0) {
+        errors.push(`${tag}: discrepancy gapPct ${r.gapPct} <= 1.0`);
+      }
+    } else if (r.status === "different-basis" && r.gapPct != null) {
+      errors.push(`${tag}: different-basis must carry null gapPct`);
+    }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(r.lastUpdated ?? "")) errors.push(`${tag}: bad lastUpdated`);
+  }
+  for (const s of XC_STATUS) {
+    if (!xcStatuses.has(s)) errors.push(`crosschecks: status '${s}' never occurs`);
+  }
+  if (!hasPrimaryPair) errors.push("crosschecks: missing primary×primary pair");
+  if (!hasSecondaryPair) errors.push("crosschecks: missing primary×secondary pair (secondary verification)");
+  if (!xc._meta?.lastUpdated) errors.push("crosschecks: _meta.lastUpdated missing");
+  if (!Array.isArray(xc._meta?.sources) || xc._meta.sources.length < 1) {
+    errors.push("crosschecks: _meta.sources missing");
+  }
+}
+
+const gz = load("gazette/gazette.json");
+if (!Array.isArray(gz.records) || gz.records.length < 1) {
+  errors.push("gazette: records array missing or empty");
+} else {
+  const gzIds = new Set();
+  for (const r of gz.records) {
+    const tag = `gazette:${r.id ?? "<no id>"}`;
+    if (!r.id || typeof r.id !== "string") errors.push("gazette: record without string id");
+    else if (gzIds.has(r.id)) errors.push(`${tag}: duplicate id`);
+    else gzIds.add(r.id);
+    if (typeof r.appointee !== "string" || !r.appointee) errors.push(`${tag}: missing appointee`);
+    if (typeof r.position !== "string" || !r.position) errors.push(`${tag}: missing position`);
+    if (typeof r.instrument !== "string" || !r.instrument) errors.push(`${tag}: missing instrument`);
+    if (r.noticeNumber != null && (typeof r.noticeNumber !== "string" || r.noticeNumber === "")) {
+      errors.push(`${tag}: noticeNumber must be null or a non-empty string`);
+    }
+    if (r.appointmentDate != null && !/^\d{4}-\d{2}-\d{2}$/.test(r.appointmentDate)) {
+      errors.push(`${tag}: bad appointmentDate ${r.appointmentDate}`);
+    }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(r.gazetteDate ?? "")) errors.push(`${tag}: bad gazetteDate`);
+    if (r.term != null && (typeof r.term !== "string" || r.term === "")) errors.push(`${tag}: term must be null or string`);
+    if (typeof r.source !== "string" || !r.source.includes("Kenya Gazette")) errors.push(`${tag}: source must name the Kenya Gazette`);
+    if (typeof r.sourceUrl !== "string" || !r.sourceUrl.startsWith("https://")) errors.push(`${tag}: sourceUrl must be https`);
+    if (!/^\d{4}(-\d{2}){0,2}$/.test(r.sourceReportDate ?? "")) errors.push(`${tag}: bad sourceReportDate`);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(r.lastUpdated ?? "")) errors.push(`${tag}: bad lastUpdated`);
+    if (r.sourceReportDate !== r.gazetteDate) errors.push(`${tag}: sourceReportDate != gazetteDate`);
+  }
+  if (!gz._meta?.lastUpdated) errors.push("gazette: _meta.lastUpdated missing");
+  if (!Array.isArray(gz._meta?.sources) || gz._meta.sources.length < 1) errors.push("gazette: _meta.sources missing");
+}
+
 // every JSON file under data/ must parse
 (function walk(dir) {
   for (const e of readdirSync(dir)) {

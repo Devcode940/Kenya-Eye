@@ -6,6 +6,9 @@ import { TENDER_ANOMALIES, TENDER_ANOMALIES_META, TENDER_ANOMALY_STATUS_LABELS, 
 import { PUBLIC_DEBT_META, PUBLIC_DEBT_RECORDS } from "../data/public-debt";
 import { AUDIT_OPINIONS_META, AUDIT_OPINIONS_RECORDS } from "../data/audit-opinions";
 import { PENDING_BILLS_META, PENDING_BILLS_RECORDS } from "../data/pending-bills";
+import { CROSSCHECKS, CROSSCHECKS_META } from "../data/crosschecks";
+import { VERIFIED_SOURCES, VERIFIED_SOURCES_META } from "../data/verified-sources";
+import { GAZETTE_META, GAZETTE_NOTICES } from "../data/gazette";
 import { effectiveCountyFinance, getWb, saveWb, getCecmVerified, toggleCecm, upsertFinance, deleteFinance, type WbEnvelope } from "../data/store";
 import { adminToken, setAdminToken, ApiError, api, type AlertRow, type ApiPublicStats, type FeedbackRow, type WbRow } from "../lib/api";
 import { decryptEnvelope, encryptReport, ensureAdminKeypair, exportPrivateKeyPem, hasPrivateKeyInMemory, importPrivateKeyFromText } from "../lib/crypto";
@@ -882,6 +885,51 @@ const OVERSIGHT: Record<string, { title: string; body: string; rows: { label: st
         note: `${r.level} · FY ${r.fiscalYear} · ${r.source}`,
         href: r.sourceUrl,
       })),
+  },
+  "cross-checks": {
+    title: "Cross-checks (source vs source)",
+    body: (() => {
+      const n = { confirming: 0, discrepancy: 0, "different-basis": 0 };
+      for (const r of CROSSCHECKS) n[r.status] += 1;
+      return `The same figure as published by two sources — primary Kenyan official sources against each other, and secondary international sources (World Bank / IMF) as independent verification: ${n.confirming} confirming (gap ≤ 1.0%), ${n.discrepancy} discrepancy (> 1.0% — cause recorded, no value preferred), ${n["different-basis"]} different-basis (not comparable as published — no gap computed, basis note explains). ${CROSSCHECKS.length} records, last updated ${CROSSCHECKS_META.lastUpdated}. Every side carries value, unit, source, source URL, reporting date and tier — ${CROSSCHECKS_META.notes[0]}`;
+    })(),
+    rows: CROSSCHECKS.map((r) => ({
+      label: `${r.figure} · ${r.topic}`,
+      value:
+        r.status === "confirming"
+          ? `confirming · gap ${r.gapPct}%`
+          : r.status === "discrepancy"
+            ? `discrepancy · gap ${r.gapPct}%`
+            : "different basis · no gap",
+      note: `${r.basisNote} — A [${r.sideA.tier}] ${r.sideA.source} (${r.sideA.reportDate}, ${r.sideA.value} ${r.sideA.unit}) vs B [${r.sideB.tier}] ${r.sideB.source} (${r.sideB.reportDate}, ${r.sideB.value} ${r.sideB.unit})`,
+      href: r.sideA.sourceUrl,
+    })),
+  },
+  "verified-sources": {
+    title: "Verified sources registry",
+    body: (() => {
+      const primary = VERIFIED_SOURCES.filter((s) => s.tier === "primary").length;
+      const secondary = VERIFIED_SOURCES.length - primary;
+      const ingested = VERIFIED_SOURCES.filter((s) => s.status === "figures-ingested").length;
+      const registered = VERIFIED_SOURCES.length - ingested;
+      return `Every official and high-trust source category the verified-data layer relies on: ${VERIFIED_SOURCES.length} categories — ${primary} primary (official Kenyan sources) and ${secondary} secondary (World Bank / IMF — cross-check verification only, never preferred over primary Kenyan sources). ${ingested} carry figures ingested under the same strict extraction and validation rules as the absorption and tender-anomaly datasets; ${registered} is registered without figures (explicit gap — never estimated). Last updated ${VERIFIED_SOURCES_META.lastUpdated}.`;
+    })(),
+    rows: VERIFIED_SOURCES.map((s) => ({
+      label: `${s.publisher} · ${s.category}`,
+      value: `${s.tier === "primary" ? "PRIMARY (Kenya)" : "SECONDARY (intl)"} · ${s.status === "figures-ingested" ? "figures ingested" : "registered"}`,
+      note: `${s.retrieval} · used in: ${s.usedIn.length > 0 ? s.usedIn.join(", ") : "none yet — no figures asserted"} · ${s.notes}`,
+      href: s.officialUrl,
+    })),
+  },
+  gazette: {
+    title: "Kenya Gazette notices",
+    body: `Appointment notices asserted verbatim from Kenya Law official gazette PDFs — ${GAZETTE_NOTICES.length} notices across ${GAZETTE_META.sources.length} gazette issues, last updated ${GAZETTE_META.lastUpdated}. ${GAZETTE_META.notes[0]} ${GAZETTE_META.notes[1]}`,
+    rows: GAZETTE_NOTICES.map((n) => ({
+      label: `${n.appointee} · ${n.position}`,
+      value: n.gazetteDate,
+      note: `${n.instrument}${n.noticeNumber ? ` · Gazette Notice No. ${n.noticeNumber}` : " · notice number not stated in the source"}${n.term ? ` · ${n.term}` : ""}${n.appointmentDate ? ` · dated ${n.appointmentDate}` : ""} · ${n.source}`,
+      href: n.sourceUrl,
+    })),
   },
   projects: {
     title: "Development absorption (project proxy)",

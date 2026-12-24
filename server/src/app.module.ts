@@ -25,6 +25,9 @@ import { SourcesController } from "./sources.controller";
 import { PublicDebtController } from "./public-debt.controller";
 import { AuditOpinionsController } from "./audit-opinions.controller";
 import { PendingBillsController } from "./pending-bills.controller";
+import { VerifiedSourcesController } from "./verified-sources.controller";
+import { CrossChecksController } from "./crosschecks.controller";
+import { GazetteNoticesController } from "./gazette.controller";
 
 @Module({
   imports: [
@@ -56,6 +59,9 @@ import { PendingBillsController } from "./pending-bills.controller";
     PublicDebtController,
     AuditOpinionsController,
     PendingBillsController,
+    VerifiedSourcesController,
+    CrossChecksController,
+    GazetteNoticesController,
   ],
   providers: [DatabaseService, { provide: APP_GUARD, useClass: ThrottlerGuard }],
 })

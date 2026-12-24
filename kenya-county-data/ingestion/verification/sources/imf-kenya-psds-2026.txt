@@ -1,0 +1,11 @@
+# source: IMF Technical Assistance Report — Data Quality Assessment for Public Sector Debt Statistics, Kenya (mission 23–29 July 2025)
+# publisher: International Monetary Fund (Statistics Department), secondary verification source
+# url: https://www.imf.org/en/publications/technical-assistance-reports/issues/2026/04/09/kenya-technical-assistance-report-report-on-data-quality-assessment-for-public-sector-debt-575297
+# reportDate: 2026-04-10
+# note: Verbatim from the IMF Technical Assistance Report (publication date 10 April 2026), retrieved 2026-11-06 through the search index of the published report (elibrary.imf.org / imf.org). SECONDARY verification source: international assessment quoting national debt reports on a fiscal-year-end basis — never preferred over primary Kenyan sources; compared side by side with explicit basis notes. Every figure used in cross-checks is asserted verbatim at ingest.
+
+This report presents the findings and recommendations from an assessment of Kenya's public sector debt statistics (PSDS) using the IMF's Data Quality Assessment Framework (DQAF) for PSDS. The assessment was undertaken in July 2025 as part of an initiative—funded by the Government of Japan—to strengthen the quality of public sector debt data in select African countries.
+
+Kenya's public debt is considered sustainable but remains at high risk of debt distress, according to the IMF-World Bank debt sustainability analysis (DSA) of October 2024. The public debt-to-GDP ratio reached a peak of 72 percent at the end of the 2022/23 fiscal year. Since then, debt-to-GDP levels have dropped somewhat, with debt reported at 66 percent of GDP at the end of the 2023/24 fiscal year, according to national debt reports. Around half of the total debt stock is external, mainly provided on concessional terms, and the other half is domestic.
+
+The report concludes that, while Kenya's public debt statistics are broadly accurate and timely, improvements are needed to broaden the scope of public sector debt reporting. In particular, it recommends expanding the coverage to comprehensively cover the non-guaranteed borrowing of public units outside of central government and to include the stock of other accounts payable (pending bills).
