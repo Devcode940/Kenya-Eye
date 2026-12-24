@@ -21,7 +21,14 @@
 //   node scripts/download-pdfs.mjs --self-test     # offline e2e proof (local HTTP fixture)
 //
 // Flags: --dry-run --force --only ID --timeout MS --concurrency N
-//        --out DIR --manifest PATH --sources-dir DIR --self-test
+//        --out DIR --manifest PATH --sources-dir DIR --update-pins --self-test
+//
+// Integrity pins: a manifest entry may carry `sha256`. When present it is
+// enforced on every download AND on skip (a stale/tampered archive file is
+// re-downloaded; a content mismatch fails the run). `--update-pins` writes
+// the verified sha256 of every successful fetch back into the manifest —
+// the scheduled workflow commits those pins so upstream changes are visible
+// in git history.
 //
 // Exit codes: 0 = all entries downloaded/skipped; 1 = at least one failure
 // (or bad usage); self-test: 0 = all checks passed.
@@ -46,7 +53,7 @@ const RETRIES = 2;
 /* ------------------------------ arg parsing ------------------------------ */
 
 function parseArgs(argv) {
-  const args = { dryRun: false, force: false, selfTest: false, only: null, timeout: DEFAULT_TIMEOUT_MS, concurrency: DEFAULT_CONCURRENCY, out: DEFAULT_OUT, manifest: DEFAULT_MANIFEST, sourcesDir: DEFAULT_SOURCES_DIR };
+  const args = { dryRun: false, force: false, selfTest: false, updatePins: false, only: null, timeout: DEFAULT_TIMEOUT_MS, concurrency: DEFAULT_CONCURRENCY, out: DEFAULT_OUT, manifest: DEFAULT_MANIFEST, sourcesDir: DEFAULT_SOURCES_DIR };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     const next = () => {
@@ -57,6 +64,7 @@ function parseArgs(argv) {
     if (a === "--dry-run") args.dryRun = true;
     else if (a === "--force") args.force = true;
     else if (a === "--self-test") args.selfTest = true;
+    else if (a === "--update-pins") args.updatePins = true;
     else if (a === "--only") args.only = next();
     else if (a === "--timeout") args.timeout = Math.max(1000, Number.parseInt(next(), 10) || DEFAULT_TIMEOUT_MS);
     else if (a === "--concurrency") args.concurrency = Math.max(1, Math.min(4, Number.parseInt(next(), 10) || DEFAULT_CONCURRENCY));
@@ -142,16 +150,18 @@ function discoverFromExtracts(sourcesDir) {
   return entries;
 }
 
-/** Track 2 — explicit manifest (code-cited PDFs). */
+/** Track 2 — explicit manifest (code-cited PDFs). Returns the raw document
+ * (so --update-pins can write sha256 values back) plus its parsed entries. */
 function loadManifest(path) {
-  if (!existsSync(path)) return [];
-  const parsed = JSON.parse(readFileSync(path, "utf8"));
-  if (!Array.isArray(parsed.pdfs)) throw new Error(`${path}: "pdfs" array missing`);
-  return parsed.pdfs.map((p, i) => {
+  const raw = existsSync(path) ? JSON.parse(readFileSync(path, "utf8")) : { pdfs: [] };
+  if (!Array.isArray(raw.pdfs)) throw new Error(`${path}: "pdfs" array missing`);
+  const entries = raw.pdfs.map((p, i) => {
     if (!p.id || !/^[a-z0-9][a-z0-9-]*$/.test(p.id)) throw new Error(`${path}: pdfs[${i}] needs a lowercase slug id`);
     if (!p.url || !isPdfUrl(p.url)) throw new Error(`${path}: pdfs[${i}] needs a valid http(s) url`);
+    if (p.sha256 !== undefined && !/^[0-9a-f]{64}$/.test(p.sha256)) throw new Error(`${path}: pdfs[${i}].sha256 must be 64 lowercase hex chars`);
     return { ...p, citedIn: p.citedIn ?? null };
   });
+  return { raw, entries };
 }
 
 /** Merge by URL: manifest metadata wins; extract provenance is appended. */
@@ -169,6 +179,35 @@ function mergeEntries(manifestEntries, discoveredEntries) {
     }
   }
   return [...byUrl.values()];
+}
+
+/** --update-pins: record the verified sha256 of every successful fetch into
+ * the raw manifest document (existing entries get refreshed, new URLs are
+ * appended with their provenance). Returns how many entries changed. */
+function applyPins(raw, results) {
+  if (!raw || !Array.isArray(raw.pdfs)) return 0;
+  let changed = 0;
+  for (const r of results) {
+    if ((r.status !== "downloaded" && r.status !== "skipped") || !r.sha256) continue;
+    const entry = raw.pdfs.find((p) => p.url === r.url);
+    if (entry) {
+      if (entry.sha256 !== r.sha256) {
+        entry.sha256 = r.sha256;
+        changed++;
+      }
+    } else {
+      const added = { id: r.id, url: r.url };
+      if (r.title) added.title = r.title;
+      if (r.publisher) added.publisher = r.publisher;
+      if (r.fiscalYear) added.fiscalYear = r.fiscalYear;
+      if (r.citedIn) added.citedIn = r.citedIn;
+      if (r.discoveredFrom) added.discoveredFrom = r.discoveredFrom;
+      added.sha256 = r.sha256;
+      raw.pdfs.push(added);
+      changed++;
+    }
+  }
+  return changed;
 }
 
 /* ------------------------------- downloading ------------------------------ */
@@ -200,10 +239,21 @@ async function fetchWithRetry(url, timeoutMs) {
 }
 
 async function downloadOne(item, { force, timeout }) {
+  const pin = item.sha256 ?? null;
   if (!force && existsSync(item.dest) && existsSync(item.meta)) {
     try {
       const head = readFileSync(item.dest).subarray(0, 5).toString("latin1");
-      if (head.startsWith("%PDF-")) return { ...item, status: "skipped" };
+      if (head.startsWith("%PDF-")) {
+        let archivedSha = null;
+        try {
+          archivedSha = JSON.parse(readFileSync(item.meta, "utf8")).sha256 ?? null;
+        } catch {
+          /* unreadable sidecar → treat as unpinned and keep the skip */
+        }
+        // A pin mismatch means the archive is stale or tampered with: fall
+        // through and re-download instead of silently skipping.
+        if (!pin || archivedSha === pin) return { ...item, status: "skipped", sha256: archivedSha };
+      }
     } catch {
       /* corrupt archive entry — re-download below */
     }
@@ -219,6 +269,8 @@ async function downloadOne(item, { force, timeout }) {
       const ctype = res.headers.get("content-type") ?? "unknown";
       throw new Error(`not a PDF (content-type: ${ctype}, first bytes: ${JSON.stringify(buf.subarray(0, 16).toString("latin1"))})`);
     }
+    const sha256 = createHash("sha256").update(buf).digest("hex");
+    if (pin && sha256 !== pin) throw new Error(`checksum mismatch (manifest pins ${pin}, got ${sha256})`);
     const meta = {
       id: item.id,
       url: item.url,
@@ -229,14 +281,14 @@ async function downloadOne(item, { force, timeout }) {
       discoveredFrom: item.discoveredFrom ?? null,
       reportDate: item.reportDate ?? null,
       bytes: buf.length,
-      sha256: createHash("sha256").update(buf).digest("hex"),
+      sha256,
       contentType: res.headers.get("content-type"),
       downloadedAt: new Date().toISOString(),
     };
     mkdirSync(dirname(item.dest), { recursive: true });
     writeFileSync(item.dest, buf);
     writeFileSync(item.meta, JSON.stringify(meta, null, 2) + "\n");
-    return { ...item, status: "downloaded", bytes: buf.length };
+    return { ...item, status: "downloaded", bytes: buf.length, sha256 };
   } catch (err) {
     return { ...item, status: "failed", error: err instanceof Error ? err.message : String(err) };
   }
@@ -258,7 +310,7 @@ async function pool(items, limit, worker) {
 /* --------------------------------- main ---------------------------------- */
 
 async function main(args) {
-  const manifestEntries = loadManifest(args.manifest);
+  const { raw: manifestRaw, entries: manifestEntries } = loadManifest(args.manifest);
   const discovered = discoverFromExtracts(args.sourcesDir);
   let entries = mergeEntries(manifestEntries, discovered);
   if (args.only) entries = entries.filter((e) => e.id === args.only);
@@ -287,6 +339,16 @@ async function main(args) {
     else console.log(`SKIP ${r.id} (already archived)`);
   }
   console.log(`download-pdfs: ${counts.downloaded} downloaded, ${counts.skipped} skipped, ${counts.failed} failed (${plan.length} total)`);
+  if (args.updatePins) {
+    const changed = applyPins(manifestRaw, results);
+    if (changed > 0) {
+      mkdirSync(dirname(args.manifest), { recursive: true });
+      writeFileSync(args.manifest, JSON.stringify(manifestRaw, null, 2) + "\n");
+      console.log(`download-pdfs: wrote ${changed} sha256 pin(s) → ${args.manifest}`);
+    } else {
+      console.log("download-pdfs: sha256 pins already current");
+    }
+  }
   if (counts.failed > 0) process.exitCode = 1;
 }
 
@@ -304,7 +366,7 @@ async function selfTest() {
 
   const fixturePdf = Buffer.concat([Buffer.from("%PDF-1.4\n1 0 obj<<>>endobj\ntrailer<<>>\n", "latin1"), Buffer.alloc(64, 0x20), Buffer.from("\n%%EOF\n", "latin1")]);
   const server = createServer((req, res) => {
-    if (req.url === "/ok.pdf") {
+    if (req.url === "/ok.pdf" || req.url === "/ok2.pdf") {
       res.writeHead(200, { "content-type": "application/pdf" });
       res.end(fixturePdf);
     } else if (req.url === "/fake.pdf") {
@@ -328,6 +390,7 @@ async function selfTest() {
       JSON.stringify({
         pdfs: [
           { id: "fixture-ok", url: `${base}/ok.pdf`, title: "Fixture PDF", publisher: "self-test" },
+          { id: "fixture-pinned", url: `${base}/ok2.pdf`, title: "Pinned but wrong", publisher: "self-test", sha256: "0".repeat(64) },
           { id: "fixture-fake", url: `${base}/fake.pdf`, title: "HTML masquerade", publisher: "self-test" },
           { id: "fixture-missing", url: `${base}/missing.pdf`, title: "Gone", publisher: "self-test" },
         ],
@@ -349,9 +412,10 @@ async function selfTest() {
 
     // Run 1 — but main() uses process.exit on failure paths; call internals
     // directly for assertion granularity instead.
-    const entries = mergeEntries(loadManifest(manifestPath), discoverFromExtracts(sourcesDir));
+    const { raw: manifestRaw, entries: manifestEntries } = loadManifest(manifestPath);
+    const entries = mergeEntries(manifestEntries, discoverFromExtracts(sourcesDir));
     check("discovery finds the extract's # url: pdf", entries.some((e) => e.discoveredFrom?.endsWith("fixture-extract.txt")));
-    check("manifest and discovery merged and deduped by url", entries.length === 3); // ok.pdf cited twice → 3 unique urls
+    check("manifest and discovery merged and deduped by url", entries.length === 4); // ok.pdf cited twice → 4 unique urls
 
     const plan = planFor(entries, outDir);
     const results = await pool(plan, 2, (item) => downloadOne(item, { force: false, timeout: 5000 }));
@@ -365,6 +429,7 @@ async function selfTest() {
 
     check("html masquerading as pdf is rejected", byId["fixture-fake"]?.status === "failed" && /not a PDF/.test(byId["fixture-fake"].error));
     check("404 is a failure, not an archive entry", byId["fixture-missing"]?.status === "failed" && !existsSync(join(outDir, "fixture-missing.pdf")));
+    check("manifest pin mismatch fails the download", byId["fixture-pinned"]?.status === "failed" && /checksum mismatch/.test(byId["fixture-pinned"].error));
 
     // Run 2 — idempotent skip.
     const again = await downloadOne(okEntry, { force: false, timeout: 5000 });
@@ -372,7 +437,29 @@ async function selfTest() {
 
     // Dry-run never touches the network.
     const dryEntries = planFor(entries, outDir);
-    check("dry-run plan covers every entry", dryEntries.length === 3);
+    check("dry-run plan covers every entry", dryEntries.length === 4);
+
+    // Pin flow: --update-pins records verified hashes; pinned entries then
+    // enforce them on skip (stale/tampered archives re-download).
+    const changedPins = applyPins(manifestRaw, results);
+    writeFileSync(manifestPath, JSON.stringify(manifestRaw, null, 2) + "\n");
+    const repinned = JSON.parse(readFileSync(manifestPath, "utf8"));
+    check(
+      "--update-pins writes the verified sha256 into the manifest",
+      changedPins === 1 && repinned.pdfs.find((p) => p.id === "fixture-ok")?.sha256 === meta.sha256,
+    );
+
+    const pinnedOk = planFor(loadManifest(manifestPath).entries, outDir).find((p) => p.id === "fixture-ok");
+    const skipWithPin = await downloadOne(pinnedOk, { force: false, timeout: 5000 });
+    check("pinned archive entry still skips when the checksum matches", skipWithPin.status === "skipped");
+
+    const tamperedMeta = JSON.parse(readFileSync(pinnedOk.meta, "utf8"));
+    writeFileSync(pinnedOk.meta, JSON.stringify({ ...tamperedMeta, sha256: "0".repeat(64) }));
+    const repaired = await downloadOne(pinnedOk, { force: false, timeout: 5000 });
+    check(
+      "pin mismatch on a stale archive forces a re-download",
+      repaired.status === "downloaded" && JSON.parse(readFileSync(pinnedOk.meta, "utf8")).sha256 === meta.sha256,
+    );
 
     // And the CLI end-to-end (only the valid id → overall exit 0 path).
     process.exitCode = 0;

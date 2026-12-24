@@ -15,6 +15,10 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      # Offline proof that the PDF source pipeline works (fixture HTTP server,
+      # no external network) — runs before npm ci because it needs no deps.
+      - name: PDF source pipeline self-test
+        run: node scripts/download-pdfs.mjs --self-test
       - run: npm ci
       - run: npm run lint
       - run: npx tsc --noEmit

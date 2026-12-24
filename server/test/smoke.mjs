@@ -340,6 +340,18 @@ try {
       chatPost.status === 201 && Array.isArray(chatList) && chatList.some((m) => m.body === "Chat fixture."),
     );
   }
+
+  // --- Source PDF archive (an empty archive in CI is a valid state) ---
+  {
+    const listRes = await fetch(`${BASE}/sources/pdfs`);
+    const listBody = await listRes.json();
+    check(
+      "sources pdf list answers 200 with files array",
+      listRes.status === 200 && typeof listBody.count === "number" && Array.isArray(listBody.files),
+    );
+    const missing = await fetch(`${BASE}/sources/pdfs/not-archived`);
+    check("unknown archived pdf → 404", missing.status === 404);
+  }
 } catch (err) {
   console.error("smoke test error:", err.message ?? err);
   results.push(["uncaught exception", false]);
