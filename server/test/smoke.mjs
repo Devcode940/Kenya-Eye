@@ -416,6 +416,30 @@ try {
     );
     const gzBad = await (await fetch(`${BASE}/gazette-notices?from=not-a-date`)).json();
     check("gazette bad date filter → []", Array.isArray(gzBad) && gzBad.length === 0);
+
+    // Summarized Auditor-General report findings
+    const af = JSON.parse(readFileSync(join(dataDir, "audit", "audit-findings.json"), "utf8"));
+    check(
+      "audit-findings: every record carries provenance and verbatim key issues",
+      af.records.length > 0 && af.records.every(
+        (r) => r.source && r.sourceUrl?.startsWith("https://") && /^\d{4}-\d{2}-\d{2}$/.test(r.lastUpdated) &&
+          Array.isArray(r.keyIssues) && r.keyIssues.length > 0 && r.keyIssues.every((q) => typeof q === "string" && q.length >= 30) &&
+          (r.level === "county" ? typeof r.entity === "string" : r.entity == null),
+      ),
+    );
+    const afRes = await fetch(`${BASE}/audit-findings`);
+    const afBody = await afRes.json();
+    check(
+      "audit-findings API serves every seeded record",
+      afRes.status === 200 && Array.isArray(afBody) && afBody.length === af.records.length,
+    );
+    const afCounty = await (await fetch(`${BASE}/audit-findings?level=county&entity=Nakuru`)).json();
+    check(
+      "audit-findings entity filter returns only that county",
+      afCounty.length > 0 && afCounty.every((r) => r.level === "county" && r.entity === "Nakuru" && r.keyIssues.length > 0),
+    );
+    const afBad = await (await fetch(`${BASE}/audit-findings?level=bogus`)).json();
+    check("audit-findings unknown level → []", Array.isArray(afBad) && afBad.length === 0);
   }
 
   // --- Citizen Voice (public UGC): multipart post + feed + comments + chat + media ---

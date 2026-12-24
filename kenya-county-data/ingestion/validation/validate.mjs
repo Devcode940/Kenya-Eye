@@ -320,6 +320,46 @@ if (!Array.isArray(pb.records) || pb.records.length < 1) {
   if (!Array.isArray(pb._meta?.sources) || pb._meta.sources.length < 1) errors.push("pending-bills: _meta.sources missing");
 }
 
+// Summarized Auditor-General report findings: verbatim-asserted summaries with
+// explicit gaps (fiscalYear null when unstated; only retrieved counties present).
+const af = load("audit/audit-findings.json");
+if (!Array.isArray(af.records) || af.records.length < 1) {
+  errors.push("audit-findings: records array missing or empty");
+} else {
+  const afIds = new Set();
+  let afCounties = 0;
+  for (const r of af.records) {
+    const tag = `audit-findings:${r.id ?? "<no id>"}`;
+    if (!r.id || typeof r.id !== "string") errors.push("audit-findings: record without string id");
+    else if (afIds.has(r.id)) errors.push(`${tag}: duplicate id`);
+    else afIds.add(r.id);
+    if (!["national", "county"].includes(r.level)) errors.push(`${tag}: bad level ${r.level}`);
+    if (r.level === "county") {
+      if (typeof r.entity !== "string" || !names.has(r.entity)) errors.push(`${tag}: county entity not in county_master: ${r.entity}`);
+      else afCounties += 1;
+    } else if (r.entity !== null) {
+      errors.push(`${tag}: national-level record must have entity null`);
+    }
+    if (r.fiscalYear !== null && !/^\d{4}\/\d{2}$/.test(r.fiscalYear)) {
+      errors.push(`${tag}: bad fiscalYear ${r.fiscalYear} (null allowed when unstated)`);
+    }
+    if (typeof r.summary !== "string" || r.summary.length < 40) errors.push(`${tag}: summary missing or too short`);
+    if (!Array.isArray(r.keyIssues) || r.keyIssues.length < 1) errors.push(`${tag}: keyIssues must be a non-empty array`);
+    else {
+      for (const q of r.keyIssues) {
+        if (typeof q !== "string" || q.length < 30) errors.push(`${tag}: keyIssue must be a verbatim quote (>=30 chars)`);
+      }
+    }
+    if (!r.source) errors.push(`${tag}: missing source`);
+    if (typeof r.sourceUrl !== "string" || !r.sourceUrl.startsWith("https://")) errors.push(`${tag}: sourceUrl must be https`);
+    if (!/^\d{4}(-\d{2}){0,2}$/.test(r.sourceReportDate ?? "")) errors.push(`${tag}: bad sourceReportDate`);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(r.lastUpdated ?? "")) errors.push(`${tag}: bad lastUpdated`);
+  }
+  if (afCounties < 10) errors.push(`audit-findings: only ${afCounties} counties covered`);
+  if (!af._meta?.lastUpdated) errors.push("audit-findings: _meta.lastUpdated missing");
+  if (!Array.isArray(af._meta?.sources) || af._meta.sources.length < 1) errors.push("audit-findings: _meta.sources missing");
+}
+
 // ---- verified-data layer: source registry, cross-checks, gazette notices ----
 const vs = load("verified-sources/verified-sources.json");
 const VS_CATEGORIES = new Set([

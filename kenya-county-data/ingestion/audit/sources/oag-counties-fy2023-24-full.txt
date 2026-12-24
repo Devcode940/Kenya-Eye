@@ -1,0 +1,31 @@
+# source: Auditor-General report on County Executives for FY2023/2024 (People Daily, 11 August 2025)
+# publisher: Office of the Auditor-General (Kenya), as reported
+# url: https://peopledaily.digital/news/32-devolved-units-flagged-for-sh10b-irregularities
+# reportDate: 2025-08-11
+# note: Verbatim from the cited report of the OAG FY2023/2024 County Executives audit, retrieved 2026-11-06 through the search index of the published article (oagkenya.go.ke PDFs are fetch-blocked in this environment). Full article text as retrieved, including the named per-county irregularity amounts and the report-level systemic findings. Every figure and quote used in the audit-findings dataset is asserted verbatim against this extract at ingest. Amounts are those the report attributes to each county; per-county opinion types are NOT stated in this extract and stay in the audit-opinions dataset instead (never derived here).
+
+The report, by the Auditor General Nancy Gathungu for the 2023/2024 Financial Year, raises concerns that contracts were awarded to suppliers without verifying their qualifications, contrary to the Public Procurement and Asset Disposal Regulations, 2020 (PPADR).
+
+PPAADR requires that suppliers' credentials be verified to ensure that only competent and reliable suppliers are engaged. Reads the report: "Review of the County Executives' procurement records revealed that thirty-two (32) County Executives had various procurement irregularities amounting to Sh10,094,695,416."
+
+It adds: "Use of direct procurement method without qualifications contrary to Section 91 of the Public Procurement and Asset Disposal Act, 2015 which provides that open tendering shall be the preferred procurement method for procurement of goods, works and services."
+
+The report ranks Governor Johnson Sakaja's Nairobi City County and Eric Mutai's Kericho County as the counties with highest anomalies, Sh3.3 billion and Sh1.9 billion respectively.
+
+The other counties with irregularities include Kakamega Sh531.5 million, Nyandarua445.2 million, Kisii364.1 million, Migori338.8 million, Samburu335.3 million, Machakos292.4 million, Narok273.4 million, Kiambu271.4 million, Kilifi243 million, West Pokot232 million, Uasin Gishu225.5 million, Tana River200 million, Lamu169.9 million, Nandi109.9 million, Isiolo104.4 million, Laikipia94.4 million, Nyeri76.7 million, Bomet65.8 million, Nakuru51.6 million, Elgeyo Marakwet16.5 million and Wajir13.7 million.
+
+The report shows that procurement plans for the financial year 2023/2024 were not submitted by the required deadline of June 30, as specified under Regulation 8 of the Public Procurement and Asset Disposal Regulations.
+
+Procurement activities exceeding the 2023/2024 financial year budget were undertaken without the requisite supplementary budget approval, in contravention of Section 67(1) of the Public Finance Management (County Governments) Regulations.
+
+In addition, the report shows that procurement of goods and services that exceeded the specified limits was conducted without obtaining the approval of the Public Procurement Regulatory Authority, contrary to Section 66(3) of the Public Procurement and Asset Disposal Act, 2015, which mandates that PPRA approval is required for procurement exceeding certain thresholds.
+
+The report shows that in some counties, disadvantaged groups of youth, women and persons with disabilities were awarded less than 30 percent of the total procurement value, contrary to Section 157(2) of the Public Procurement and Asset Disposal Act, 2015 (PPADA), which requires that at least 30 percent of public procurement opportunities be reserved for these groups to ensure inclusivity.
+
+The procurement of goods and services was not adequately advertised, failing to comply with Section 63(1) of the Public Procurement and Asset Disposal Act, 2015, which stipulates that procurement opportunities must be advertised to ensure transparency and fair competition.
+
+The report further raises concerns that use of Request for Quotation to procure items was beyond the prescribed threshold of Sh3 million instead of open tender.
+
+This is contrary to Section 45(3)(b) of the Public Procurement and Asset Disposal Act, 2015 which states that all procurement processes shall be undertaken by a procuring entity as per the threshold matrix prescribed under the Second Schedule of the Public Procurement and Asset Disposal Regulations, 2020.
+
+Meanwhile the report has called out 17 counties for incurring expenditures totaling Sh 1.4 billion on various matters that could have been avoided and another 23 county executives for making irregular contributions to the Council of Governors (CoG) amounting to Sh79.8 million, contrary to Section 37 of the Intergovernmental Relations Act, 2012.

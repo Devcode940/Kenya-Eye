@@ -11,6 +11,7 @@ import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { DOMAIN_LABELS, getDomain, domainMeta, type DomainKey } from "../data/domains";
 import { BUDGET_ABSORPTION, BUDGET_ABSORPTION_META } from "../data/absorption";
 import { AUDIT_OPINIONS_RECORDS, AUDIT_OPINIONS_META } from "../data/audit-opinions";
+import { AUDIT_FINDINGS, AUDIT_FINDINGS_META, type AuditFindingRecord } from "../data/audit-findings";
 import { PENDING_BILLS_RECORDS, PENDING_BILLS_META } from "../data/pending-bills";
 import { TENDER_ANOMALIES, TENDER_ANOMALIES_META, TENDER_ANOMALY_STATUS_LABELS, TENDER_ANOMALY_TYPE_LABELS } from "../data/tender-anomalies";
 import { api, ApiError, type VoicePost } from "../lib/api";
@@ -46,6 +47,102 @@ function DomainPanel({ countyName, domainKey }: { countyName: string; domainKey:
       )}
       <p className="mt-2 text-[10px] text-muted-foreground">{meta.source}</p>
     </Card>
+  );
+}
+
+function AuditFindingBlock({ finding }: { finding: AuditFindingRecord }) {
+  return (
+    <div className="rounded-xl border border-border bg-card p-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="text-sm font-medium">
+          {finding.fiscalYear ? `FY ${finding.fiscalYear}` : "Fiscal year not stated in the source"}
+        </p>
+        <a href={finding.sourceUrl} target="_blank" rel="noreferrer" className="text-xs text-ke-green underline">
+          {finding.source}
+        </a>
+      </div>
+      <p className="mt-2 text-sm leading-relaxed">{finding.summary}</p>
+      <ul className="mt-2 space-y-1">
+        {finding.keyIssues.map((q, i) => (
+          <li key={`${finding.id}-${i}`} className="text-xs text-muted-foreground">
+            &ldquo;{q}&rdquo;
+          </li>
+        ))}
+      </ul>
+      <p className="mt-2 text-[10px] text-muted-foreground">
+        verbatim from the official report extract · reported {finding.sourceReportDate} · updated {finding.lastUpdated}
+      </p>
+    </div>
+  );
+}
+
+/**
+ * Prominent Auditor-General summary for the selected county: opinion type
+ * (joined from the audit-opinions dataset, labelled with its own FY) plus the
+ * summarized official report findings (verbatim key issues, FY, source
+ * attribution) and the national/report-level summaries as context. Missing
+ * pieces render explicit gaps — nothing is invented or generalised.
+ */
+function CountyAuditSummary({ countyName }: { countyName: string }) {
+  const opinionRec = AUDIT_OPINIONS_RECORDS.filter((r) => r.level === "county" && r.entity === countyName)
+    .slice()
+    .sort((a, b) => b.fiscalYear.localeCompare(a.fiscalYear))[0];
+  const findings = AUDIT_FINDINGS.filter((r) => r.level === "county" && r.entity === countyName)
+    .slice()
+    .sort((a, b) => (b.fiscalYear ?? "0").localeCompare(a.fiscalYear ?? "0") || a.id.localeCompare(b.id));
+  const national = AUDIT_FINDINGS.filter((r) => r.level === "national");
+
+  return (
+    <section>
+      <SectionTitle
+        kicker="Auditor-General"
+        title={`Audit summary — ${countyName}`}
+        action={<span className="text-xs text-muted-foreground">findings dataset updated {AUDIT_FINDINGS_META.lastUpdated}</span>}
+      />
+      <Card className="space-y-3 p-5">
+        <div className="rounded-xl border border-border bg-card p-3">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">Audit opinion</p>
+          {opinionRec ? (
+            <div className="mt-1 flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                {opinionRec.opinion ? (
+                  <AuditBadge opinion={opinionRec.opinion} />
+                ) : (
+                  <span className="text-sm text-muted-foreground">N/A</span>
+                )}
+                <span className="text-xs text-muted-foreground">FY {opinionRec.fiscalYear}</span>
+              </div>
+              <a href={opinionRec.sourceUrl} target="_blank" rel="noreferrer" className="text-[11px] text-ke-green underline">
+                {opinionRec.source} · reported {opinionRec.sourceReportDate} · updated {opinionRec.lastUpdated}
+              </a>
+            </div>
+          ) : (
+            <div className="mt-1">
+              <DataGap note={`No published audit opinion record for ${countyName} — N/A, not estimated.`} />
+            </div>
+          )}
+        </div>
+
+        {findings.length === 0 ? (
+          <DataGap
+            note={`No summarized Auditor-General report findings for ${countyName} in the retrieved official report extracts — N/A, not estimated. Findings appear only where the official report text was retrieved and asserted verbatim.`}
+          />
+        ) : (
+          findings.map((f) => <AuditFindingBlock key={f.id} finding={f} />)
+        )}
+
+        <div>
+          <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+            National &amp; report-level summaries (context)
+          </p>
+          <div className="space-y-3">
+            {national.map((f) => (
+              <AuditFindingBlock key={f.id} finding={f} />
+            ))}
+          </div>
+        </div>
+      </Card>
+    </section>
   );
 }
 
@@ -333,6 +430,8 @@ export function CountyPage({ code }: { code: string }) {
         <StatCard label="Absorption FY23/24" value={formatPct(fin?.overallAbsorption)} hint={fin ? "CoB CG-BIRR" : "Not in published extract"} />
         <StatCard label="CoG compliance" value={fin?.complianceScore != null ? String(fin.complianceScore) : "N/A"} hint={fin?.auditOpinion ?? "Audit N/A"} />
       </div>
+
+      <CountyAuditSummary countyName={county.name} />
 
       <CountyOversight countyName={county.name} />
 

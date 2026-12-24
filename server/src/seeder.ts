@@ -231,6 +231,24 @@ export async function seedIfEmpty(driver: DbDriver, opts: SeedOptions): Promise<
     }
   }
 
+  if (existsSync(join(dataDir, "data", "audit", "audit-findings.json"))) {
+    const af = load("audit/audit-findings.json");
+    for (const r of af.records as Array<Record<string, unknown>>) {
+      const sql =
+        dialect === "postgres"
+          ? `INSERT INTO audit_findings (id,level,entity,fiscal_year,summary,key_issues,source,source_url,source_report_date,last_updated)
+             VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) ON CONFLICT (id) DO NOTHING`
+          : `INSERT OR REPLACE INTO audit_findings (id,level,entity,fiscal_year,summary,key_issues,source,source_url,source_report_date,last_updated)
+             VALUES (?,?,?,?,?,?,?,?,?,?)`;
+      await driver.execute(sql, [
+        r.id as string, r.level as string, (r.entity as string | null) ?? null,
+        (r.fiscalYear as string | null) ?? null, r.summary as string,
+        JSON.stringify(r.keyIssues as string[]), r.source as string,
+        r.sourceUrl as string, r.sourceReportDate as string, r.lastUpdated as string,
+      ]);
+    }
+  }
+
   if (existsSync(join(dataDir, "data", "verified-sources", "verified-sources.json"))) {
     const vs = load("verified-sources/verified-sources.json");
     for (const r of vs.records as Array<Record<string, unknown>>) {
