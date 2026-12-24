@@ -339,6 +339,85 @@ try {
     check("pending-bills unknown level → []", Array.isArray(pbBad) && pbBad.length === 0);
   }
 
+  // --- Verified-data layer: source registry, cross-checks, gazette notices ---
+  {
+    const dataDir = join(here, "..", "..", "kenya-county-data", "data");
+    const vs = JSON.parse(readFileSync(join(dataDir, "verified-sources", "verified-sources.json"), "utf8"));
+    const xc = JSON.parse(readFileSync(join(dataDir, "crosschecks", "crosschecks.json"), "utf8"));
+    const gz = JSON.parse(readFileSync(join(dataDir, "gazette", "gazette.json"), "utf8"));
+
+    check(
+      "verified-sources: all eleven categories present",
+      vs.records.length === 11 && new Set(vs.records.map((r) => r.category)).size === 11,
+    );
+    check(
+      "verified-sources: tier rule (Kenyan primary / WB-IMF secondary)",
+      vs.records.every((r) => (r.category === "wb-imf") === (r.tier === "secondary")),
+    );
+    const vsRes = await fetch(`${BASE}/verified-sources`);
+    const vsBody = await vsRes.json();
+    check(
+      "verified-sources API serves every registered category with official URLs",
+      vsRes.status === 200 && Array.isArray(vsBody) && vsBody.length === vs.records.length &&
+        vsBody.every((r) => r.officialUrl.startsWith("https://") && Array.isArray(r.usedIn)),
+    );
+    const vsTier = await (await fetch(`${BASE}/verified-sources?tier=secondary`)).json();
+    check(
+      "verified-sources tier filter returns only the secondary (WB/IMF) source",
+      vsTier.length > 0 && vsTier.every((r) => r.category === "wb-imf"),
+    );
+    const vsBad = await (await fetch(`${BASE}/verified-sources?tier=bogus`)).json();
+    check("verified-sources unknown tier → []", Array.isArray(vsBad) && vsBad.length === 0);
+
+    check(
+      "crosschecks: status/gapPct rules hold (confirming ≤1.0 / discrepancy >1.0 / different-basis null)",
+      xc.records.length > 0 && xc.records.every((r) =>
+        r.status === "confirming"
+          ? typeof r.gapPct === "number" && r.gapPct <= 1.0
+          : r.status === "discrepancy"
+            ? typeof r.gapPct === "number" && r.gapPct > 1.0
+            : r.gapPct == null,
+      ),
+    );
+    check(
+      "crosschecks: primary×primary and primary×secondary pairs both present",
+      xc.records.some((r) => r.sideA.tier === "primary" && r.sideB.tier === "primary") &&
+        xc.records.some((r) => r.sideA.tier === "secondary" || r.sideB.tier === "secondary"),
+    );
+    const xcRes = await fetch(`${BASE}/crosschecks`);
+    const xcBody = await xcRes.json();
+    check(
+      "crosschecks API serves every record with both sides attributed",
+      xcRes.status === 200 && Array.isArray(xcBody) && xcBody.length === xc.records.length &&
+        xcBody.every((r) => r.sideA.sourceUrl?.startsWith("https://") && r.sideB.sourceUrl?.startsWith("https://")),
+    );
+    const xcDisc = await (await fetch(`${BASE}/crosschecks?status=discrepancy`)).json();
+    check("crosschecks discrepancy filter → only >1.0% gaps", xcDisc.length > 0 && xcDisc.every((r) => r.gapPct > 1.0));
+    const xcBad = await (await fetch(`${BASE}/crosschecks?status=bogus`)).json();
+    check("crosschecks unknown status → []", Array.isArray(xcBad) && xcBad.length === 0);
+
+    check(
+      "gazette: every notice carries verbatim provenance",
+      gz.records.length > 0 && gz.records.every(
+        (r) => r.appointee && r.position && r.instrument && r.source.includes("Kenya Gazette") &&
+          r.sourceUrl.startsWith("https://") && /^\d{4}-\d{2}-\d{2}$/.test(r.gazetteDate),
+      ),
+    );
+    const gzRes = await fetch(`${BASE}/gazette-notices`);
+    const gzBody = await gzRes.json();
+    check(
+      "gazette API serves every seeded notice",
+      gzRes.status === 200 && Array.isArray(gzBody) && gzBody.length === gz.records.length,
+    );
+    const gzQ = await (await fetch(`${BASE}/gazette-notices?q=Maina`)).json();
+    check(
+      "gazette q filter matches appointee/position/instrument",
+      gzQ.length > 0 && gzQ.every((r) => `${r.appointee} ${r.position} ${r.instrument}`.toLowerCase().includes("maina")),
+    );
+    const gzBad = await (await fetch(`${BASE}/gazette-notices?from=not-a-date`)).json();
+    check("gazette bad date filter → []", Array.isArray(gzBad) && gzBad.length === 0);
+  }
+
   // --- Citizen Voice (public UGC): multipart post + feed + comments + chat + media ---
   {
     const png = Buffer.from(

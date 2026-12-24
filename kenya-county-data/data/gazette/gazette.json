@@ -1,0 +1,96 @@
+{
+  "_meta": {
+    "dataset": "gazette",
+    "description": "Kenya Gazette appointment notices asserted verbatim from Kenya Law official gazette PDFs.",
+    "lastUpdated": "2026-11-06",
+    "sources": [
+      {
+        "name": "The Kenya Gazette, Vol. CXXVIII—No. 80, Nairobi, 8th May 2026 — Gazette Notices (appointments)",
+        "url": "https://kenyalaw.org/akn/ke/officialGazette/2026-05-08/80/eng@2026-05-08/source.pdf",
+        "reportDate": "2026-05-08"
+      },
+      {
+        "name": "The Kenya Gazette, Vol. CXXVII—No. 185, Nairobi, 29th August 2025 — Gazette Notice addendum (appointments)",
+        "url": "https://kenyalaw.org/akn/ke/officialGazette/2025-08-29/185/eng@2025-08-29/source.pdf",
+        "reportDate": "2025-08-29"
+      }
+    ],
+    "notes": [
+      "Only notices whose full text was retrieved are ingested; all other notices in each issue are absent (N/A) — never reconstructed.",
+      "The 29 Aug 2025 addendum's own notice number is not stated in the retrieved text and stays null; the referenced Notice No. 12002 of 2025 is recorded in the instrument instead.",
+      "Gazette layout letter-spacing is normalised in the extracts; wording is verbatim."
+    ]
+  },
+  "records": [
+    {
+      "id": "gaz-2026-05-08-6562-ambassador",
+      "appointee": "JULIUS MURORI MBIJIWE (DR.)",
+      "position": "Ambassador within the Foreign Service of the Republic of Kenya",
+      "instrument": "Constitution of Kenya, Article 132 (2) (e)",
+      "noticeNumber": "6562",
+      "appointmentDate": "2026-05-06",
+      "gazetteDate": "2026-05-08",
+      "term": null,
+      "source": "The Kenya Gazette, Vol. CXXVIII—No. 80,8 May 2026 (Kenya Law official gazette)",
+      "sourceUrl": "https://kenyalaw.org/akn/ke/officialGazette/2026-05-08/80/eng@2026-05-08/source.pdf",
+      "sourceReportDate": "2026-05-08",
+      "lastUpdated": "2026-11-06"
+    },
+    {
+      "id": "gaz-2026-05-08-ncic-chair",
+      "appointee": "KEPHA NYAMWEYA OMAE (DR.)",
+      "position": "Chairperson of the National Cohesion and Integration Commission",
+      "instrument": "National Cohesion and Integration Act, section 17 (1) (a)",
+      "noticeNumber": null,
+      "appointmentDate": "2026-05-06",
+      "gazetteDate": "2026-05-08",
+      "term": "for a term of six (6) years",
+      "source": "The Kenya Gazette, Vol. CXXVIII—No. 80,8 May 2026 (Kenya Law official gazette)",
+      "sourceUrl": "https://kenyalaw.org/akn/ke/officialGazette/2026-05-08/80/eng@2026-05-08/source.pdf",
+      "sourceReportDate": "2026-05-08",
+      "lastUpdated": "2026-11-06"
+    },
+    {
+      "id": "gaz-2025-08-29-panel-member-maina",
+      "appointee": "John Maina",
+      "position": "Member, Panel of Experts on Compensation of Victims of Demonstrations and Public Protests",
+      "instrument": "Constitution of Kenya — further to Gazette Notice No. 12002 of 2025",
+      "noticeNumber": null,
+      "appointmentDate": "2025-08-29",
+      "gazetteDate": "2025-08-29",
+      "term": null,
+      "source": "The Kenya Gazette, Vol. CXXVII—No. 185,29 August 2025 (Kenya Law official gazette)",
+      "sourceUrl": "https://kenyalaw.org/akn/ke/officialGazette/2025-08-29/185/eng@2025-08-29/source.pdf",
+      "sourceReportDate": "2025-08-29",
+      "lastUpdated": "2026-11-06"
+    },
+    {
+      "id": "gaz-2025-08-29-panel-tech-suba",
+      "appointee": "Churchill Suba",
+      "position": "Technical Team, Panel of Experts on Compensation of Victims of Demonstrations and Public Protests",
+      "instrument": "Constitution of Kenya — further to Gazette Notice No. 12002 of 2025",
+      "noticeNumber": null,
+      "appointmentDate": "2025-08-29",
+      "gazetteDate": "2025-08-29",
+      "term": null,
+      "source": "The Kenya Gazette, Vol. CXXVII—No. 185,29 August 2025 (Kenya Law official gazette)",
+      "sourceUrl": "https://kenyalaw.org/akn/ke/officialGazette/2025-08-29/185/eng@2025-08-29/source.pdf",
+      "sourceReportDate": "2025-08-29",
+      "lastUpdated": "2026-11-06"
+    },
+    {
+      "id": "gaz-2025-08-29-panel-secretary-guyo",
+      "appointee": "Daki Guyo",
+      "position": "Joint Secretary, Panel of Experts on Compensation of Victims of Demonstrations and Public Protests",
+      "instrument": "Constitution of Kenya — further to Gazette Notice No. 12002 of 2025",
+      "noticeNumber": null,
+      "appointmentDate": "2025-08-29",
+      "gazetteDate": "2025-08-29",
+      "term": null,
+      "source": "The Kenya Gazette, Vol. CXXVII—No. 185,29 August 2025 (Kenya Law official gazette)",
+      "sourceUrl": "https://kenyalaw.org/akn/ke/officialGazette/2025-08-29/185/eng@2025-08-29/source.pdf",
+      "sourceReportDate": "2025-08-29",
+      "lastUpdated": "2026-11-06"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+# source: World Bank — Kenya public debt note (BOSIB), text tables on public debt at end-2023
+# publisher: World Bank (International Bank for Reconstruction and Development / IDA), secondary verification source
+# url: https://documents1.worldbank.org/curated/en/099110624111018208/pdf/BOSIB-8d64ed0e-a0b3-4ea6-ac91-82e5a88d3391.pdf
+# reportDate: 2023-12-31
+# note: Verbatim from the World Bank Kenya public debt note (approved by Manuela Francisco and Hassan Zaman, IDA), retrieved 2026-11-06 through the search index of the published PDF. SECONDARY verification source: international, calendar-year (end-2023) basis, US dollars — never preferred over primary Kenyan sources; compared side by side with explicit basis notes. Table columns as published: US$ millions, percent of total, percent of GDP. Every figure used in cross-checks is asserted verbatim at ingest.
+
+For the purposes of this analysis, the perimeter of public debt covers the debt of the central government, Social Security Fund, central bank debt taken on behalf of the government, and government guaranteed debt (Text Tables 1 and 2). Debt data include both external and domestic obligations and guarantees:
+
+Kenya's overall public debt has increased sharply in recent years, reaching highest level in two decades in 2023. Gross public debt reached to 73.1 percent of GDP at end-2023 (Table 1), reflecting legacy high deficits, the impact of the COVID-19 and natural disasters, and more recently depreciation of the exchange rate, fiscal slippages, and elevated borrowing costs. External public debt amounts to 55 percent of Kenya's overall public debt (Text Table 2).
+
+| Aggregate / creditor | US$ millions | Percent of total | Percent of GDP |
+| --- | --- | --- | --- |
+| Total | 70,606 | 100.0 | 73.1 |
+| External | 38,995 | 55.2 | 40.4 |
+| World Bank | 12,387 | 17.5 | 12.8 |
+
+Nominal public and publicly guaranteed (PPG) external debt at end-2023 amounted to 40.4 percent of GDP, corresponding to 32.1 percent of GDP in present value terms (Text Table 2 and Table 1).

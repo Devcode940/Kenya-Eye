@@ -231,6 +231,63 @@ export async function seedIfEmpty(driver: DbDriver, opts: SeedOptions): Promise<
     }
   }
 
+  if (existsSync(join(dataDir, "data", "verified-sources", "verified-sources.json"))) {
+    const vs = load("verified-sources/verified-sources.json");
+    for (const r of vs.records as Array<Record<string, unknown>>) {
+      const sql =
+        dialect === "postgres"
+          ? `INSERT INTO verified_sources (id,category,publisher,tier,official_url,retrieval,status,used_in,notes,last_updated)
+             VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) ON CONFLICT (id) DO NOTHING`
+          : `INSERT OR REPLACE INTO verified_sources (id,category,publisher,tier,official_url,retrieval,status,used_in,notes,last_updated)
+             VALUES (?,?,?,?,?,?,?,?,?,?)`;
+      await driver.execute(sql, [
+        r.id as string, r.category as string, r.publisher as string, r.tier as string,
+        r.officialUrl as string, r.retrieval as string, r.status as string,
+        JSON.stringify(r.usedIn as string[]), r.notes as string, r.lastUpdated as string,
+      ]);
+    }
+  }
+
+  if (existsSync(join(dataDir, "data", "crosschecks", "crosschecks.json"))) {
+    const xc = load("crosschecks/crosschecks.json");
+    for (const r of xc.records as Array<Record<string, unknown>>) {
+      const a = r.sideA as Record<string, unknown>;
+      const b = r.sideB as Record<string, unknown>;
+      const sql =
+        dialect === "postgres"
+          ? `INSERT INTO crosschecks (id,topic,figure,status,basis_note,unit_a,value_a,source_a,source_url_a,report_date_a,tier_a,unit_b,value_b,source_b,source_url_b,report_date_b,tier_b,gap_pct,last_updated)
+             VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19) ON CONFLICT (id) DO NOTHING`
+          : `INSERT OR REPLACE INTO crosschecks (id,topic,figure,status,basis_note,unit_a,value_a,source_a,source_url_a,report_date_a,tier_a,unit_b,value_b,source_b,source_url_b,report_date_b,tier_b,gap_pct,last_updated)
+             VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`;
+      await driver.execute(sql, [
+        r.id as string, r.topic as string, r.figure as string, r.status as string,
+        r.basisNote as string, a.unit as string, a.value as number, a.source as string,
+        a.sourceUrl as string, a.reportDate as string, a.tier as string,
+        b.unit as string, b.value as number, b.source as string,
+        b.sourceUrl as string, b.reportDate as string, b.tier as string,
+        (r.gapPct as number | null) ?? null, r.lastUpdated as string,
+      ]);
+    }
+  }
+
+  if (existsSync(join(dataDir, "data", "gazette", "gazette.json"))) {
+    const gz = load("gazette/gazette.json");
+    for (const r of gz.records as Array<Record<string, unknown>>) {
+      const sql =
+        dialect === "postgres"
+          ? `INSERT INTO gazette_notices (id,appointee,position,instrument,notice_number,appointment_date,gazette_date,term,source,source_url,source_report_date,last_updated)
+             VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) ON CONFLICT (id) DO NOTHING`
+          : `INSERT OR REPLACE INTO gazette_notices (id,appointee,position,instrument,notice_number,appointment_date,gazette_date,term,source,source_url,source_report_date,last_updated)
+             VALUES (?,?,?,?,?,?,?,?,?,?,?,?)`;
+      await driver.execute(sql, [
+        r.id as string, r.appointee as string, r.position as string, r.instrument as string,
+        (r.noticeNumber as string | null) ?? null, (r.appointmentDate as string | null) ?? null,
+        r.gazetteDate as string, (r.term as string | null) ?? null,
+        r.source as string, r.sourceUrl as string, r.sourceReportDate as string, r.lastUpdated as string,
+      ]);
+    }
+  }
+
   const domainBuilders: Record<string, (d: Record<string, unknown>, c: number | null) => { cols: string[]; vals: SqlParam[] }> = {
     domain_health: (d, c) => ({
       cols: ["county_code", "referral_hospital", "total_facilities", "hospital_beds", "health_workers", "under5_mortality", "source", "updated_at"],

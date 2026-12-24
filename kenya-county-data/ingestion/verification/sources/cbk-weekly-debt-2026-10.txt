@@ -1,0 +1,13 @@
+# source: Central Bank of Kenya Weekly Bulletin of 23 October 2026 — provisional public debt table (end-August 2026), as reported by The Rio Times
+# publisher: Central Bank of Kenya (weekly bulletin), as reported
+# url: https://www.riotimesonline.com/kenya-public-debt-nears-us104-billion-2026/
+# reportDate: 2026-10-23
+# note: Verbatim from the cited report of the CBK Weekly Bulletin of Friday 23 October 2026 (the bulletin table credits the National Treasury together with CBK; the August figure is marked provisional). Retrieved 2026-11-06 through the search index of the report. Amounts are shillings trillions / US$ billions as published; converted to billions for cross-checks (1 trillion = 1,000 billions) and asserted verbatim at ingest. All US$ values use the CBK rate of Sh129.91 on 22 October 2026.
+
+Kenya's public debt, the total its national government owes at home and abroad, stood at a provisional Sh13.48 trillion (about US$104 billion) at the end of August 2026, in figures published on Friday, 23 October. The Central Bank of Kenya (CBK), the central bank, published the figure in its weekly bulletin of Friday, 23 October. The debt table credits the National Treasury, the finance ministry, together with the CBK, and the August figure is marked provisional.
+
+Domestic debt, owed mostly to Kenyan banks, pension funds and insurers, stood at Sh7.68 trillion (US$59.1 billion) at the end of August. That is 57.0% of the total.
+
+External debt, owed to foreign lenders and bondholders, was US$44.8 billion, or Sh5.80 trillion in the bulletin's own conversion. That is 43.0% of the total.
+
+The CBK table counts publicly guaranteed external debt, meaning loans to state bodies that the government has promised to back. All US$ values use the CBK rate of Sh129.91 on 22 October, so US$59.1 billion plus US$44.8 billion is US$103.9 billion. Total debt rose Sh246 billion (US$1.9 billion) in August alone, from Sh13.23 trillion at the end of July. That is a monthly increase of 1.9%.
