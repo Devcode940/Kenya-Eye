@@ -1,0 +1,133 @@
+# source: The National Treasury Public Debt Bulletin, August 2026
+# publisher: National Treasury (Public Debt Management Office), Kenya
+# url: https://www.treasury.go.ke/sites/default/files/Debt%20Monthly%20Bulletins/August%202026%20Monthly%20Bulletin%20Approved.pdf
+# reportDate: 2026-08-31
+# note: Verbatim stock, composition and annex tables retrieved 2026-11-06 from the official National Treasury Public Debt Bulletin PDF. Amounts are Kshs millions in the annexes and Kshs billions in the narrative. Cross-checks at ingest: domestic + external = total; holder and instrument annex totals equal the published domestic stock; creditor subtotals sum to the published external stock within the bulletin's own rounding.
+
+## 2. Public Debt Stock
+
+As at the end of August 2026, total public debt stood at
+Ksh 13,467.52 billion up from Ksh 13,228.89 billion at
+end July 2026. This represented 72.3 percent of GDP
+in nominal terms (equivalent to 66.9 per cent to GDP in
+Present Value terms). Domestic debt stock amounted to
+Ksh 7,668.39 billion (41.2 percent of GDP). External debt
+stock was Ksh 5,799.13 billion (31.1 percent of GDP). The
+composition of total debt was 56.9 percent domestic and
+43.1 percent external debt (see Chart 1).
+
+## 3. External Debt
+
+The total external debt stock increased by Ksh 33.39 billion
+from Ksh 5,765.73 billion at the end of July 2026 to Ksh
+5,799.13 billion at the end of August 2026 due to
+disbursements made and depreciation of Kenya shilling
+against the major currencies. Bilateral external debt increased
+by Ksh 18.51 billion from Ksh 967.18 billion to Ksh 985.69
+billion, multilateral debt increased by Ksh 14.96 billion from
+Ksh 3,190.88 billion to Ksh 3,205.84 billion, Commercial
+debt reduced by Ksh 0.30 billion from Ksh 1,537.32 billion
+to Ksh 1,537.02 billion and guaranteed debt increased by
+Ksh 0.23 billion from Ksh 70.35 billion to Ksh 70.58 billion
+during the same period (see Annex II).
+
+## 4. Domestic Debt
+
+Domestic debt stock increased due to net borrowing of Ksh
+205.23 billion, from Ksh 7,463.16 billion as at the end of
+July 2026 to Ksh 7,668.39 billion as at the end of August
+2026. The stock of Treasury Bills increased by Ksh 58.96
+billion from Ksh 1,143.64 billion as at the end of July 2026
+to Ksh 1,202.59 billion as at the end of August 2026, while
+the stock of Treasury Bonds increased by Ksh 208.45 billion
+from Ksh 6,157.18 billion to Ksh 6,365.63 billion over the
+same period. Other debts, (including pre-1997 government
+debt, government overdraft at the Central Bank of Kenya,
+advances from commercial banks and IMF SDR allocation)
+decreased by Ksh 62.17 billion from Ksh 162.34 billion to
+Ksh 100.17 billion during the same period (see Annex III).
+
+**Annex I: Stock of Domestic Debt by Holders as at the End of August 2026 in Ksh (Millions)**
+
+| DOMESTIC DEBT BY HOLDER | Jul-26 | Aug-26 | Change |
+| --- | --- | --- | --- |
+| Banks | 2,585,738.88 | 2,616,799.34 | 31,060.45 |
+| Non-Financial Corporations | 112,515.59 | 113,710.14 | 1,194.55 |
+| Pensions | 1,059,150.39 | 1,056,836.04 | (2,314.35) |
+| Insurance Companies | 1,029,282.53 | 1,050,363.83 | 21,081.30 |
+| Households | 455,077.55 | 471,782.12 | 16,704.57 |
+| Non-Residents | 307,219.25 | 341,848.65 | 34,629.40 |
+| Other Financial Corporations | 1,162,911.52 | 1,328,259.24 | 165,347.73 |
+| Non-Profit Institutions | 70,483.74 | 68,745.19 | (1,738.55) |
+| General Government | 518,436.68 | 519,880.43 | 1,443.75 |
+| Others | 162,339.09 | 100,165.03 | (62,174.06) |
+| TOTALS | 7,463,155.22 | 7,668,390.01 | 205,234.79 |
+
+**Annex II: Stock of Public and Publicly Guaranteed External Debt by Source as at the End of August 2026 in Ksh (Millions)**
+
+| CREDITOR | Stock at the End July 2026 | Stock at the End August 2026 | CHANGE |
+| --- | --- | --- | --- |
+| BILATERAL |  |  |  |
+| BELGIUM | 24,399.97 | 24,475.78 | 75.81 |
+| Hungary | 596.46 | 596.69 | 0.23 |
+| AUSTRIA | 1,425.70 | 1,426.22 | 0.52 |
+| DENMARK | 30.36 | 30.65 | 0.29 |
+| FRANCE | 101,075.05 | 103,136.25 | 2,061.20 |
+| GERMANY | 55,166.08 | 55,769.36 | 603.28 |
+| ITALY | 42,706.35 | 43,119.33 | 412.98 |
+| JAPAN | 91,725.92 | 92,230.82 | 504.90 |
+| USA | 8,081.86 | 8,048.89 | (32.97) |
+| SPAIN | 16,112.38 | 16,883.78 | 771.40 |
+| Other PARIS CLUB | 7,665.69 | 7,739.82 | 74.13 |
+| Other NON -PARIS CLUB | 23,107.44 | 27,446.40 | 4,338.96 |
+| CHINA | 595,089.67 | 604,785.44 | 9,695.77 |
+| Sub Total | 967,182.94 | 985,689.42 | 18,506.48 |
+| MULTILATERAL |  |  |  |
+| ADB/ADF | 567,306.46 | 567,889.48 | 583.01 |
+| EEC/EIB | 27,559.63 | 30,111.88 | 2,552.25 |
+| IDA | 1,785,931.73 | 1,793,656.73 | 7,725.00 |
+| IFAD | 42,438.72 | 42,616.34 | 177.61 |
+| IMF | 443,723.34 | 447,326.96 | 3,603.61 |
+| Others | 323,923.11 | 324,239.54 | 316.43 |
+| Sub Total | 3,190,882.99 | 3,205,840.91 | 14,957.92 |
+| COMMERCIAL |  |  |  |
+| Commercial Bank | 162,710.64 | 161,779.22 | (931.43) |
+| International Sovereign Bond | 1,360,379.22 | 1,360,904.87 | 525.65 |
+| Suppliers Credit | 14,233.10 | 14,334.96 | 101.85 |
+| Sub Total | 1,537,322.97 | 1,537,019.05 | (303.92) |
+| Total Central Government | 5,695,388.90 | 5,728,549.38 | 33,160.48 |
+| GUARANTEED |  |  |  |
+| JAPAN | 60,643.52 | 60,872.22 | 228.69 |
+| Kenya Airways (Commercial Debt) | 9,702.04 | 9,705.79 | 3.75 |
+| Sub Total | 70,345.56 | 70,578.00 | 232.44 |
+| CENTRAL GOVERNMENT+ GUARANTEED TOTAL DEBT | 5,765,734.46 | 5,799,127.38 | 33,392.92 |
+
+**Annex III: Stock of Domestic Debt as at the End of August 2026 in Ksh (Millions)**
+
+| | Jul-26 | Aug-26 | Difference |
+| --- | --- | --- | --- |
+| Treasury bills | 1,143,635.80 | 1,202,590.90 | 58,955.10 |
+| Treasury bonds | 6,157,180.33 | 6,365,634.08 | 208,453.75 |
+| Others | 88,400.12 | 25,627.58 | (62,772.54) |
+| IMF SDR Allocation | 73,938.97 | 74,537.45 | 598.48 |
+| Totals | 7,463,155.22 | 7,668,390.01 | 205,234.79 |
+
+**Chart 2. External Debt Categories at end of August 2026 (Percent of Total External Debt)**
+
+| Category | Share |
+| --- | --- |
+| Bilateral Creditors | 17.0 |
+| Multilateral Creditors | 55.3 |
+| Commercial Bank | 2.8 |
+| Eurobond | 23.5 |
+| Suppliers Credit | 0.2 |
+| Guaranteed Creditors | 1.2 |
+
+**Chart 4. Stock of Domestic Debt at the End of August 2026 (Percentage Distribution)**
+
+| Category | Share |
+| --- | --- |
+| T-Bills | 15.7 |
+| T-Bonds | 83.0 |
+| Others | 0.3 |
+| IMF SDR | 1.0 |

@@ -311,7 +311,14 @@ for (const r of finance.counties) {
   if (Math.abs(computed - r.overallAbsorption) > 0.6) {
     throw new Error(`finance.json county row ${r.countyName} FY ${r.fiscalYear}: overall ${r.overallAbsorption}% != computed ${computed}%`);
   }
-  if (!r.source || !/^CoB Annual CG-BIRR FY \d{4}\/\d{2}$/.test(r.source)) {
+  if (!r.source) {
+    throw new Error(`finance.json county row ${r.countyName} FY ${r.fiscalYear}: missing source`);
+  }
+  if (!/^CoB Annual CG-BIRR FY \d{4}\/\d{2}$/.test(r.source)) {
+    // Kwale FY 2023/24 is sourced from the county's own C-BROP (registered in
+    // finance.ts), not from a CoB CG-BIRR publication — it is not part of this
+    // CoB-only dataset. Any other unexpected source still fails hard.
+    if (r.countyName === "Kwale" && r.fiscalYear === "2023/24" && r.source.includes("C-BROP")) continue;
     throw new Error(`finance.json county row ${r.countyName} FY ${r.fiscalYear}: unexpected source ${JSON.stringify(r.source)}`);
   }
   records.push({

@@ -1,0 +1,11 @@
+# source: Central Bank of Kenya — Public Debt page, year-end stock anchors
+# publisher: Central Bank of Kenya (Kenya)
+# url: https://www.centralbank.go.ke/public-debt/
+# reportDate: 2021-12-31
+# note: Verbatim year-end rows from the Central Bank of Kenya Public Debt page table (columns: Domestic Debt, External Debt, Total, Ksh millions as published). Direct fetch of the page was unavailable from this ingest environment, so the rows were retrieved through the search index of the CBK Public Debt page on 2026-11-06; the page URL above is the canonical published location. Only the three year-end anchors present in the retrieved index are captured — rows not retrieved are absent (N/A), never estimated. For each row the sourceReportDate is the period covered by the row (the page itself carries no publication date).
+
+| Year | Month | Domestic Debt | External Debt | Total |
+| --- | --- | --- | --- | --- |
+| 2011 | December | 685,607.92 | 799,880.06 | 1,485,487.98 |
+| 2015 | December | 1,540,579.13 | 1,615,184.20 | 3,155,763.33 |
+| 2021 | December | 4,032,368.18 | 4,174,371.53 | 8,206,739.71 |

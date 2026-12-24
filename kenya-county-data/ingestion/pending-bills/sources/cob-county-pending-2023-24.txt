@@ -1,0 +1,7 @@
+# source: Controller of Budget county pending bills data for FY2023/24 and FY2022/23, as reported by Metropol Digital
+# publisher: Controller of Budget (Kenya), as reported
+# url: https://metropoltv.co.ke/expert-take-pending-bills-slowing-kenyas-economy/
+# reportDate: 2024-09-23
+# note: Verbatim from the cited Metropol Digital report of the Controller of Budget FY2023/24 budget implementation report (county pending bills). The CoB report itself was not retrievable from this environment at ingest. Amounts are Kshs billions as published; the published total (181.9) and its published components (179.9 executives + 2.11 assemblies) differ by rounding in the source — both are recorded as published, never reconciled.
+
+The devolved units have also shown their inability to control their consumption appetite leading to the pending bills raising from KSh. 160 billion in 2022/23 financial year to over Ksh.181.9 billion for the financial year 2023/24. The county executives arm lead with bills worth Ksh.179.9 billion not paid while the county assemblies owe Ksh.2.11 billion.

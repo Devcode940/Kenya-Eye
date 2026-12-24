@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { allRepresentatives, COUNTIES } from "../data/counties";
-import { CECM_META, CECM_RECORDS, type CecmRecord } from "../data/cecm";
+import { CECM_COVERAGE_GAPS, CECM_META, CECM_RECORDS, type CecmRecord } from "../data/cecm";
 import { useRouter } from "../lib/router";
 import { Avatar, Card, CoalitionBadge, DataGap, Empty, LayoutToggle } from "../components/ui";
 import { cn } from "../utils/cn";
@@ -271,6 +271,17 @@ export function RepsPage() {
         {filtered.length} {isCecms ? "sourced CECMs" : "representatives"} · page {page + 1} / {pages}
         {isCecms && ` · ${CECM_META.countiesCovered} of ${CECM_META.countiesTotal} counties covered · last updated ${CECM_META.lastUpdated}`}
       </p>
+      {isCecms && CECM_COVERAGE_GAPS.length > 0 && (
+        <div className="rounded-2xl border border-border bg-card p-4">
+          <p className="text-xs font-medium">
+            No retrieved official listing — {CECM_COVERAGE_GAPS.length} of {CECM_META.countiesTotal} counties
+          </p>
+          <p className="mt-1 text-xs text-muted-foreground">
+            {CECM_COVERAGE_GAPS.join(", ")} — these counties have no sourced official CECM roster yet (official
+            county listings or Kenya Gazette notices only), so no records are shown rather than placeholders.
+          </p>
+        </div>
+      )}
       {filtered.length === 0 ? (
         isCecms ? (
           <Empty

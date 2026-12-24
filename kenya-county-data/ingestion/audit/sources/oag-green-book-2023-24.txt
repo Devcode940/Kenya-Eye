@@ -1,0 +1,11 @@
+# source: Auditor-General's Report on the County Governments 2023-2024 (Green Book), Volume 1 - County Executives, foreword
+# publisher: Office of the Auditor-General (Kenya)
+# url: https://www.oagkenya.go.ke/wp-content/uploads/2025/02/GREEN-BOOK-EXECUTIVES-2024-FINAL-5.3.2025-SIGNED.pdf
+# reportDate: 2025-05-03
+# note: Verbatim foreword text retrieved2026-11-06 via the search index of the official Green Book PDF (direct fetch of oagkenya.go.ke was unavailable at ingest). Captures the FY2023/24 county executive and county assembly opinion aggregates; per-county opinions are held per entity where the published extract states them.
+
+The above notwithstanding, a number of County Governments have
+recorded significant progress and registered improved reports from Adverse to
+qualified opinions. However, none of the County Executives has recorded a clean
+opinion while the number of County Assemblies with clean opinions has increased
+from three (3) to eight (8) Counties.

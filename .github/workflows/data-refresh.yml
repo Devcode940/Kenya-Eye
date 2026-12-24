@@ -1,0 +1,75 @@
+name: Data refresh (opens a review PR)
+
+# Scheduled dataset refresh: runs every ingestion script (existing + new) through
+# scripts/refresh-data.mjs, gates on the core checks, and opens a pull request with
+# the regenerated datasets for human review. Nothing is auto-merged — merge only
+# after reviewing the dataset diff (and re-running CI if needed: PRs opened with
+# the default GITHUB_TOKEN do not trigger the CI workflow automatically).
+
+on:
+  schedule:
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  refresh:
+    name: Refresh datasets and open PR
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      # All generators + fail-hard structural validation (ingestion/validation/validate.mjs).
+      # A failing step aborts the job before any PR is opened.
+      - name: Refresh datasets (fail-hard validation)
+        run: npm run data:refresh
+
+      # Core checks gate the PR: a dataset that breaks lint, type-check or build
+      # never reaches review.
+      - name: Frontend lint
+        run: npm run lint
+      - name: Frontend type-check
+        run: npx tsc --noEmit
+      - name: Frontend build
+        run: npm run build
+      - name: API lint
+        run: npm run lint
+        working-directory: server
+      - name: API build
+        run: npm run build
+        working-directory: server
+      - name: API tests
+        run: npm test
+        working-directory: server
+
+      - name: Open pull request when datasets changed
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if git diff --quiet && git diff --cached --quiet; then
+            echo "No dataset changes — nothing to refresh."
+            exit 0
+          fi
+          STAMP="$(date -u +%Y-%m-%d)"
+          BRANCH="bot/data-refresh-$(date -u +%Y%m%d%H%M)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add -A
+          git commit -m "chore(data): scheduled dataset refresh ${STAMP}"
+          git push origin "$BRANCH"
+          gh pr create \
+            --title "chore(data): scheduled dataset refresh ${STAMP}" \
+            --body "Scheduled refresh of the official datasets via \`npm run data:refresh\` (all ingestion scripts + fail-hard structural validation), gated on frontend lint/type-check/build and API lint/build/tests in the refresh run.
+
+          Review the dataset diffs before merging. **This PR is never auto-merged.** Note: it was opened with the default GITHUB_TOKEN, so the CI workflow may not trigger automatically — checks already ran in the refresh run, or re-run CI manually." \
+            --base main \
+            || echo "PR for ${BRANCH} may already exist — check the branch."

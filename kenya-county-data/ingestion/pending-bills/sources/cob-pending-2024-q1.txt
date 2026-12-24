@@ -1,0 +1,7 @@
+# source: Controller of Budget pending bills stock at national and county level as at 30 September 2024, as reported by Bajeti Hub
+# publisher: Controller of Budget (Kenya), as reported
+# url: https://bajetihub.org/resources/less-than-half-eligible-addressing-kenyas-persistent-pending-bills-challenge/
+# reportDate: 2024-06-19
+# note: Verbatim from the cited Bajeti Hub resource citing the Office of the Controller of Budget (report page dated 19 June 2025; stock date 30 September 2024, i.e. Q1 of FY2024/25). Amounts are Kshs billions as published.
+
+According to the Office of the Controller of Budget, the current stock of pending bills at the National and County governments as of 30th September 2024 amounted to Kshs.528.36 billion and Kshs.194.01 billion respectively.
