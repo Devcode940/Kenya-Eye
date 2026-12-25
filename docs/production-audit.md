@@ -186,3 +186,43 @@ README "Production" covers bare-metal build/run (`start:prod`, serve `dist/` fro
 **Assumptions:** PGlite counts as "real Postgres semantics" but not as "Testcontainers-grade" — flagged honestly in #4. Probe rows left in dev.db are intentional realistic demo data. The audit did not hammer rate limits beyond one controlled window.
 
 **Bottom line:** the application is real end-to-end — real DB chain, real auth, real tests (30 green), real CI, real data, zero forbidden anti-patterns. What's missing is the *ops* layer: containers, graceful shutdown, metrics/JSON logs, lint, and deeper test types.
+
+
+---
+
+## 7. Security reassessment — 2026-12-25 (PR #23)
+
+**Scope:** static source review of the current `main` revision `4d80ae5931dfc945da5201f0f6210afd47c02992`, followed by a first remediation slice on `feature/kenya-eye-security-debt-ratings`. This addendum supersedes older configuration and migration observations above where they conflict. Production environment variables, Supabase bucket ACLs, and deployed database behavior still require operator verification.
+
+### Confirmed findings
+
+| ID | Severity | Area | Evidence / exploit path | Remediation state |
+|---|---|---|---|---|
+| WB-01 | High | Whistleblower tracking | Public status lookup previously required only a truncated 32-bit ticket reference and returned category, county and history. Guessing/enumeration could disclose report metadata. | Fixed on PR branch: 128-bit reference + independent 256-bit one-time secret; SHA-256 verifier only in DB; POST lookup; minimal status projection; legacy short tickets are not publicly trackable. |
+| CORS-01 | High | CORS | `app-factory.ts` previously reflected arbitrary origins when `KYG_CORS_ORIGIN` was absent or `true`. | Fixed on PR branch: production startup fails closed unless an exact allowlist or explicit `none` is configured; development uses explicit localhost origins. |
+| MEDIA-01 | High | Citizen media | Uploads previously allowed six in-memory files up to 25 MiB each; declared MIME was checked only by broad media kind; configured Supabase objects were exposed with public URLs. | Partially fixed on PR branch: 3 files, 8 MiB each, 16 MiB aggregate, strict declared/sniffed MIME equality, route throttling, server-side media proxy, published-post check. Operator must set the Supabase bucket to **private**; code cannot retroactively revoke already-public object URLs. |
+| INIT-01 | Medium | Vercel startup | A rejected cached initialization promise remained cached for the life of a warm lambda instance. | Fixed on PR branch: rejected promise is cleared and partially initialized Nest app is closed so later requests can retry. |
+| AUTH-01 | High | Admin JWT | Admin JWT verification previously relied on signature/secret and did not enforce algorithm, issuer, audience or role claim. | Fixed on PR branch: HS256 allowlist, fixed issuer/audience and explicit `role=admin`; login issues matching claims. |
+
+### Residual issues — not yet closed
+
+1. **Distributed abuse controls:** Nest throttling is process-local by default. Serverless instances do not share counters. Sensitive anonymous routes need a shared limiter (Redis or an atomic DB-backed implementation) and trustworthy client-IP derivation behind the deployment proxy.
+2. **Whistleblower status transition concurrency:** admin status updates still use read/append/write history. Concurrent triage updates can overwrite history. Replace with a transaction or append-only status-event table and atomic current-status update.
+3. **Media bucket ACL:** confirm the configured `voice-media` (or `KYG_STORAGE_BUCKET`) bucket is private in Supabase Storage. Review existing objects and revoke public access. The service-role key must remain server-only.
+4. **Authorization inventory:** complete a controller-by-controller route matrix and negative tests for every admin, citizen and internal route. In particular, review metrics exposure and any route relying on a caller-supplied identity or scope.
+5. **Serverless/database concurrency:** test cold-start races, duplicate migration attempts, initialization retry, SQLite/sql.js persistence behavior, concurrent writes and pool exhaustion against the actual deployment driver.
+6. **Dependency and secret scanning:** run root and server dependency audits plus repository history secret scanning; rotate any credential found in history, not merely remove it from the current tree.
+7. **Structured ratings and public debt UI:** remain separate feature work. Existing Citizen Voice `review` is a single-score post and is not the proposed multi-dimension moderated rating system.
+
+### Verification status
+
+- PR #23 CI is the executable gate for the current branch. Early attempts failed lint due to two unused imports; those imports were removed and a newer run was started. Do not treat the branch as verified until the newest CI run completes successfully.
+- No live Supabase ACL inspection or production serverless concurrency test was performed in this session.
+- No production secrets were printed or changed during this review.
+
+### Operator action required before production rollout
+
+- Set `KYG_CORS_ORIGIN` to exact deployed SPA origins, or `none` for same-origin deployment. Production startup now intentionally fails if this is unset or `true`.
+- Set the Supabase media bucket to private and audit previously uploaded objects/public URLs.
+- Deploy both SQLite and PostgreSQL migration `0014_whistleblower_tracking.sql` through the repository's normal migration path before deploying the updated API. Existing legacy tickets will remain admin-visible but cannot be publicly tracked without a newly issued credential.
+- Ensure the frontend and API are deployed together because whistleblower tracking changed from GET query parameters to POST credentials.
