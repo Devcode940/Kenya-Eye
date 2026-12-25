@@ -1,0 +1,3 @@
+# False positive: this historical line is a PEM serialization template for a
+# generated in-memory private key. It contains no private-key bytes or credential.
+d11c567b18ed3febc03f5ac0e5a21a73d723ee92:src/lib/crypto.ts:private-key:73
