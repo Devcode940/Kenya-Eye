@@ -395,7 +395,7 @@ export class CitizenVoiceController {
   @Post("posts")
   @HttpCode(201)
   @UseGuards(CitizenAuthGuard)
-  @Throttle({ default: { limit: 5, ttl: 60_000 } })
+  @Throttle({ default: { limit: 30, ttl: 60_000 } })
   @UseInterceptors(
     FilesInterceptor("media", MAX_FILES, {
       storage: memoryStorage(),
