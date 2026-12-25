@@ -10,7 +10,7 @@ import { CROSSCHECKS, CROSSCHECKS_META } from "../data/crosschecks";
 import { VERIFIED_SOURCES, VERIFIED_SOURCES_META } from "../data/verified-sources";
 import { GAZETTE_META, GAZETTE_NOTICES } from "../data/gazette";
 import { effectiveCountyFinance, saveWb, getCecmVerified, toggleCecm, upsertFinance, deleteFinance, type WbEnvelope } from "../data/store";
-import { adminToken, setAdminToken, ApiError, api, type AlertRow, type ApiPublicStats, type AssistantAnswer, type FeedbackRow, type WbRow } from "../lib/api";
+import { adminToken, setAdminToken, ApiError, api, type AlertRow, type ApiPublicStats, type AssistantAnswer, type FeedbackRow, type WbRow, type RatingSubmission } from "../lib/api";
 import { AnswerCard } from "../components/Assistant";
 import { decryptEnvelope, encryptReport, ensureAdminKeypair, exportPrivateKeyPem, hasPrivateKeyInMemory, importPrivateKeyFromText } from "../lib/crypto";
 import { formatKesMillions, formatPct } from "../lib/format";
@@ -416,7 +416,7 @@ export function AIPage() {
   );
 }
 
-type AdminTab = "resources" | "finance" | "cecm" | "wb" | "feedback";
+type AdminTab = "resources" | "finance" | "cecm" | "wb" | "feedback" | "ratings";
 
 export function AdminPage() {
   const [authed, setAuthed] = useState(() => !!adminToken());
@@ -428,6 +428,7 @@ export function AdminPage() {
   const [feedback, setFeedback] = useState<FeedbackRow[]>([]);
   const [wb, setWb] = useState<WbRow[]>([]);
   const [alerts, setAlerts] = useState<AlertRow[]>([]);
+  const [ratings, setRatings] = useState<RatingSubmission[]>([]);
   const [listErr, setListErr] = useState("");
   useEffect(() => {
     const bump = () => setTick((t) => t + 1);
@@ -454,11 +455,17 @@ export function AdminPage() {
     let cancelled = false;
     (async () => {
       try {
-        const [f, w, a] = await Promise.all([api.listFeedback(), api.listWhistleblower(), api.listAlerts()]);
+        const [f, w, a, r] = await Promise.all([
+          api.listFeedback(),
+          api.listWhistleblower(),
+          api.listAlerts(),
+          api.listRatingsForModeration("pending"),
+        ]);
         if (cancelled) return;
         setFeedback(f);
         setWb(w);
         setAlerts(a);
+        setRatings(r);
         setListErr("");
       } catch (e) {
         if (cancelled) return;
@@ -545,6 +552,15 @@ export function AdminPage() {
     }
   }
 
+  async function setRatingStatus(id: string, status: "published" | "rejected") {
+    try {
+      await api.moderateRating(id, status);
+      setRatings((rows) => rows.filter((row) => row.id !== id));
+    } catch (e) {
+      handleMutationError(e);
+    }
+  }
+
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
@@ -557,9 +573,9 @@ export function AdminPage() {
         Server lists (SQLite dev.db by default, Postgres with KYG_DB_DRIVER) · session token expires after 12h
       </p>
       <div className="flex flex-wrap gap-2">
-        {(["resources", "finance", "cecm", "wb", "feedback"] as AdminTab[]).map((t) => (
+        {(["resources", "finance", "cecm", "wb", "feedback", "ratings"] as AdminTab[]).map((t) => (
           <button key={t} onClick={() => setTab(t)} className={`rounded-full px-3 py-1 text-sm ${tab === t ? "bg-ke-green text-white" : "border border-border"}`}>
-            {t === "resources" ? "Oversight resources" : t === "finance" ? "Finance snapshots" : t === "cecm" ? "CECM verification" : t === "wb" ? "Whistleblower triage" : "Feedback triage"}
+            {t === "resources" ? "Oversight resources" : t === "finance" ? "Finance snapshots" : t === "cecm" ? "CECM verification" : t === "wb" ? "Whistleblower triage" : t === "ratings" ? "Ratings moderation" : "Feedback triage"}
           </button>
         ))}
       </div>
@@ -606,6 +622,37 @@ export function AdminPage() {
       )}
 
       {tab === "wb" && <WbAdmin envelopes={wb.map(toEnvelope)} onStatus={setWbStatus} />}
+
+      {tab === "ratings" && (
+        <Card className="p-5">
+          <SectionTitle title="Structured ratings moderation" action={<span className="text-xs text-muted-foreground">{ratings.length} pending</span>} />
+          {listErr && <p className="mb-2 text-sm text-rose-600">{listErr}</p>}
+          {ratings.length === 0 && !listErr && <p className="text-sm text-muted-foreground">No pending ratings.</p>}
+          <div className="space-y-3">
+            {ratings.map((rating) => (
+              <article key={rating.id} className="rounded-xl border border-border p-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p className="text-sm font-semibold">
+                    {rating.scope === "county" ? `County #${rating.countyCode}` : "National"} · {rating.period}
+                  </p>
+                  <span className="text-[10px] text-muted-foreground">{new Date(rating.createdAt).toLocaleString()}</span>
+                </div>
+                <div className="mt-2 grid grid-cols-2 gap-2 text-xs sm:grid-cols-4">
+                  <span>Budget transparency: <strong>{rating.scores.budgetTransparency}/5</strong></span>
+                  <span>Project delivery: <strong>{rating.scores.projectDelivery}/5</strong></span>
+                  <span>Service delivery: <strong>{rating.scores.serviceDelivery}/5</strong></span>
+                  <span>Responsiveness: <strong>{rating.scores.responsiveness}/5</strong></span>
+                </div>
+                {rating.review && <p className="mt-2 whitespace-pre-wrap text-sm">{rating.review}</p>}
+                <div className="mt-3 flex gap-2">
+                  <button onClick={() => void setRatingStatus(rating.id, "published")} className="rounded-full bg-emerald-700 px-3 py-1 text-xs text-white">Publish</button>
+                  <button onClick={() => void setRatingStatus(rating.id, "rejected")} className="rounded-full border border-rose-300 px-3 py-1 text-xs text-rose-700">Reject</button>
+                </div>
+              </article>
+            ))}
+          </div>
+        </Card>
+      )}
 
       {tab === "feedback" && (
         <>
