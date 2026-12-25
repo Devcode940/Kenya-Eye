@@ -17,7 +17,7 @@ import { DatabaseService } from "../src/database.service";
 describe("GET /api/representatives/:id/posts", () => {
   let app: INestApplication;
   let db: DatabaseService;
-  const representativeId = "gov-1-abdulswamad-shariff-nassir";
+  let representativeId: string;
   const originalFetch = global.fetch;
 
   beforeAll(async () => {
@@ -27,6 +27,11 @@ describe("GET /api/representatives/:id/posts", () => {
     app.useGlobalPipes(new ValidationPipe({ whitelist: true, transform: true }));
     await app.init();
     db = app.get(DatabaseService);
+    const [representative] = await db.query<{ id: string }>(
+      "SELECT id FROM representatives WHERE title LIKE 'Governor%' ORDER BY id LIMIT 1",
+    );
+    if (!representative?.id) throw new Error("E2E fixture requires at least one seeded Governor");
+    representativeId = representative.id;
   }, 120_000);
 
   afterEach(() => {
