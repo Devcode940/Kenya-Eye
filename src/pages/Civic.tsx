@@ -9,7 +9,7 @@ import { PENDING_BILLS_META, PENDING_BILLS_RECORDS } from "../data/pending-bills
 import { CROSSCHECKS, CROSSCHECKS_META } from "../data/crosschecks";
 import { VERIFIED_SOURCES, VERIFIED_SOURCES_META } from "../data/verified-sources";
 import { GAZETTE_META, GAZETTE_NOTICES } from "../data/gazette";
-import { effectiveCountyFinance, saveWb, getCecmVerified, toggleCecm, upsertFinance, deleteFinance, type WbEnvelope } from "../data/store";
+import { effectiveCountyFinance, getCecmVerified, toggleCecm, upsertFinance, deleteFinance, type WbEnvelope } from "../data/store";
 import { adminToken, setAdminToken, ApiError, api, type AlertRow, type ApiPublicStats, type AssistantAnswer, type FeedbackRow, type WbRow, type RatingSubmission } from "../lib/api";
 import { AnswerCard } from "../components/Assistant";
 import { decryptEnvelope, encryptReport, ensureAdminKeypair, exportPrivateKeyPem, hasPrivateKeyInMemory, importPrivateKeyFromText } from "../lib/crypto";
@@ -205,6 +205,7 @@ export function WhistleblowerPage() {
   const [form, setForm] = useState({ category: "Procurement", county: "Nairobi City", evidence: "" });
   const [pubInfo, setPubInfo] = useState<{ fingerprint: string } | null>(null);
   const [busy, setBusy] = useState(false);
+  const [submitError, setSubmitError] = useState("");
 
   useEffect(() => {
     ensureAdminKeypair().then((k) => setPubInfo({ fingerprint: k.fingerprint }));
@@ -212,34 +213,24 @@ export function WhistleblowerPage() {
 
   async function submit(e: FormEvent) {
     e.preventDefault();
+    if (busy || !form.evidence.trim()) return;
     setBusy(true);
+    setSubmitError("");
+    setTicket("");
+    setTrackingSecret("");
     try {
       const envelope = await encryptReport(JSON.stringify({ ...form, submittedAt: new Date().toISOString() }));
-      try {
-        const res = await api.submitWhistleblower({
-          ...envelope,
-          category: form.category,
-          county: form.county,
-        });
-        setTicket(res.ticket);
-        setTrackingSecret(res.trackingSecret);
-      } catch {
-        // API unreachable — keep the local-store fallback so a report is never lost.
-        const id = `WB-${crypto.randomUUID().slice(0, 8).toUpperCase()}`;
-        const env: WbEnvelope = {
-          id,
-          ...envelope,
-          category: form.category,
-          county: form.county,
-          status: "Queued",
-          at: Date.now(),
-          history: [{ status: "Queued", at: Date.now() }],
-        };
-        saveWb(env);
-        setTicket(id);
-        setTrackingSecret("");
-      }
+      const res = await api.submitWhistleblower({
+        ...envelope,
+        category: form.category,
+        county: form.county,
+      });
+      setTicket(res.ticket);
+      setTrackingSecret(res.trackingSecret);
       setForm({ ...form, evidence: "" });
+    } catch (error) {
+      // Never invent a local ticket or imply a report reached the server.
+      setSubmitError(error instanceof ApiError ? error.message : "The encrypted report could not be submitted. Please retry.");
     } finally {
       setBusy(false);
     }
@@ -313,6 +304,7 @@ export function WhistleblowerPage() {
               {busy ? "Encrypting…" : "Encrypt & submit"}
             </button>
           </form>
+          {submitError && <p role="alert" className="mt-3 text-sm text-rose-600">{submitError}</p>}
           {ticket && (
             <div className="mt-3 rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-200">
               <p>Ticket reference: <strong className="font-mono">{ticket}</strong></p>
