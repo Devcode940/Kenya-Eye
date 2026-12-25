@@ -52,8 +52,17 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Scan all repository refs and history
         run: |
+          set +e
           docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.30.1 \
-            git --redact --exit-code 1 --log-opts="--all" /repo
+            git --redact --exit-code 1 --report-format=json \
+            --report-path=/repo/gitleaks-full-history.json --log-opts="--all" /repo
+          scan_status=$?
+          if [ -f gitleaks-full-history.json ]; then
+            echo "Redacted Gitleaks finding metadata (secret values are never printed):"
+            jq -r '.[] | [.RuleID, .File, (.StartLine|tostring), .Commit, .Description] | @tsv' gitleaks-full-history.json
+            rm -f gitleaks-full-history.json
+          fi
+          exit "$scan_status"
 
   api:
     name: API (lint + build + tests + Postgres smoke)
