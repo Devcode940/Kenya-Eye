@@ -23,7 +23,7 @@ The existing source files do not yet support a claim that all Kenya's elected an
 - Only 42 MP records are attached, versus 290 National Assembly constituencies. All 42 attached MP biographies are missing.
 - Across the elected/other official records currently retained in the representatives dataset, 90 profiles still lack a biography. The current data has no curated X handles linked yet.
 - No MCA records are present. A complete MCA roster requires all county assembly ward representatives and authoritative ward mapping.
-- The official-source CECM ingestion contains 116 CECM records across 12 counties. The remaining 35 counties are explicitly recorded as coverage gaps. Do not backfill these with generic portfolios or invented officeholders.
+- The official-source CECM ingestion contains 156 CECM records across 16 counties. The remaining 31 counties are explicitly recorded as coverage gaps. Do not backfill these with generic portfolios or invented officeholders.
 - The older client-side county builder manufactured nine generic CECM rows per county, including “Not publicly verified” names. This implementation removes those fabricated rows and displays only names in the source-backed CECM roster. County pages show an explicit gap when no sourced roster exists.
 
 These are data-ingestion gaps, not a UI claim that the missing public offices do not exist.
