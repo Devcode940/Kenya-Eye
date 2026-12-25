@@ -95,6 +95,28 @@ export interface AlertInput {
   threshold: number;
 }
 
+/* Data assistant — grounded answers over the dashboard's own records */
+
+export interface AssistantSource {
+  label: string;
+  url?: string;
+  reportDate?: string;
+  lastUpdated?: string;
+}
+
+export interface AssistantAnswer {
+  intent: string;
+  scope: { county: string | null; level: "county" | "national" | "mixed" };
+  /** Short clarifying answer (one to three sentences). */
+  short: string;
+  /** Longer plain-language explanation of the same grounded facts. */
+  detailed: string;
+  points: string[];
+  sources: AssistantSource[];
+  gaps: string[];
+  generatedAt: string;
+}
+
 /* ---------------- admin rows (server shapes) ---------------- */
 
 export interface FeedbackRow {
@@ -282,6 +304,10 @@ export const api = {
       `/whistleblower/status?ticket=${encodeURIComponent(ticket)}`,
     ),
   subscribeAlert: (input: AlertInput) => req<{ ok: boolean }>("/alerts", { method: "POST", json: input }),
+
+  /* Data assistant — POST /api/assistant/ask (server-side grounded engine) */
+  askAssistant: (input: { question: string; county?: string }) =>
+    req<AssistantAnswer>("/assistant/ask", { method: "POST", json: input }),
 
   /* Citizen Voice — public posts, comments, chat */
   listVoicePosts: (params: VoiceFeedParams = {}) => {

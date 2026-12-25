@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { Bot, Download, KeyRound, Lock, Search, Send, ShieldCheck, Upload } from "lucide-react";
 import { COUNTIES, allRepresentatives, getCounty, searchAll } from "../data/counties";
-import { AUDIT_SUMMARY, COUNTY_PENDING_TOTALS, DEVOLUTION_HISTORY, HIGHLIGHTS_2425_9M, NATIONAL_FINANCE, SOURCES, getAggregateFrom } from "../data/finance";
+import { AUDIT_SUMMARY, COUNTY_PENDING_TOTALS, DEVOLUTION_HISTORY, HIGHLIGHTS_2425_9M, SOURCES, getAggregateFrom } from "../data/finance";
 import { TENDER_ANOMALIES, TENDER_ANOMALIES_META, TENDER_ANOMALY_STATUS_LABELS, TENDER_ANOMALY_TYPE_LABELS, type TenderAnomalyType, type TenderAnomalyStatus } from "../data/tender-anomalies";
 import { PUBLIC_DEBT_META, PUBLIC_DEBT_RECORDS } from "../data/public-debt";
 import { AUDIT_OPINIONS_META, AUDIT_OPINIONS_RECORDS } from "../data/audit-opinions";
@@ -10,7 +10,8 @@ import { CROSSCHECKS, CROSSCHECKS_META } from "../data/crosschecks";
 import { VERIFIED_SOURCES, VERIFIED_SOURCES_META } from "../data/verified-sources";
 import { GAZETTE_META, GAZETTE_NOTICES } from "../data/gazette";
 import { effectiveCountyFinance, getWb, saveWb, getCecmVerified, toggleCecm, upsertFinance, deleteFinance, type WbEnvelope } from "../data/store";
-import { adminToken, setAdminToken, ApiError, api, type AlertRow, type ApiPublicStats, type FeedbackRow, type WbRow } from "../lib/api";
+import { adminToken, setAdminToken, ApiError, api, type AlertRow, type ApiPublicStats, type AssistantAnswer, type FeedbackRow, type WbRow } from "../lib/api";
+import { AnswerCard } from "../components/Assistant";
 import { decryptEnvelope, encryptReport, ensureAdminKeypair, exportPrivateKeyPem, hasPrivateKeyInMemory, importPrivateKeyFromText } from "../lib/crypto";
 import { formatKesMillions, formatPct } from "../lib/format";
 import { useRouter } from "../lib/router";
@@ -330,45 +331,37 @@ export function WhistleblowerPage() {
   );
 }
 
-function aiAnswer(q: string): string {
-  const s = q.toLowerCase();
-  const eff = effectiveCountyFinance();
-  const agg = getAggregateFrom(eff);
-  const unmod = eff.filter((c) => c.auditOpinion === "Unmodified");
-  if (s.includes("clean") || (s.includes("best") && s.includes("audit")) || s.includes("unmodified"))
-    return `In the FY 2023/24 extract, ${unmod.length} counties carry an Unmodified (clean) audit opinion: ${unmod.map((c) => c.countyName).join(", ") || "none"}. Note: OAG's Green Book FY 2023/24 records that no county executive received a clean opinion nationwide — the clean opinions in our extract reflect the published county-level figures we hold. Source: OAG Green Book Vol 1 FY 2023/24; CoB CG-BIRR FY 2023/24.`;
-  if (s.includes("worst") || s.includes("bottom") || s.includes("adverse") || s.includes("lowest"))
-    return `Lowest CoG compliance in the FY 2023/24 extract: ${agg.bottomPerformers.map((c) => `${c.countyName} (${c.complianceScore}, ${c.auditOpinion})`).join("; ")}. CoB 9M FY 2024/25 lowest overall absorption: ${HIGHLIGHTS_2425_9M.lowestOverall.map(([n, v]) => `${n} ${v}%`).join(", ")}. These are published scores, not accusations.`;
-  if (s.includes("pending"))
-    return `CoB's latest report puts outstanding county trade payables at ${formatKesMillions(COUNTY_PENDING_TOTALS.totalTradePayables)}, with Nairobi City at ${formatKesMillions(COUNTY_PENDING_TOTALS.nairobiShare)} (~50%). In the FY 2023/24 county extract, sampled pending bills total ${formatKesMillions(agg.totalPendingBills)}. National government pending bills FY 2023/24: ${formatKesMillions(NATIONAL_FINANCE.find((n) => n.fiscalYear === "2023/24")!.pendingBills)}. Source: CoB CG-BIRR; OAG.`;
-  if (s.includes("debt"))
-    return `National public debt FY 2023/24 snapshot: ${formatKesMillions(NATIONAL_FINANCE.find((n) => n.fiscalYear === "2023/24")!.totalDebt)}. Source: National Treasury / OAG.`;
-  if (s.includes("absorption") && (s.includes("average") || s.includes("overall") || s.includes("national")))
-    return `County governments spent ${formatKesMillions(NATIONAL_FINANCE[0].actualExpenditure)} of ${formatKesMillions(NATIONAL_FINANCE[0].approvedBudget)} approved in FY 2024/25 (78% overall; development 54.21%). FY 2023/24 extract average overall absorption across the ${agg.count} counties we hold: ${agg.avgOverallAbsorption.toFixed(1)}%. Source: CoB CG-BIRR.`;
-  if (s.includes("senator") && s.includes("how many")) return "47 senators, one per county, elected 9 August 2022 (IEBC).";
-  if (s.includes("governor") && s.includes("how many")) return "47 county governors for the 2022–2027 term (IEBC).";
-  if (s.includes("uda") && s.includes("governor"))
-    return `${COUNTIES.filter((c) => c.governor.party === "UDA").length} of 47 governors were elected on UDA tickets in 2022. Source: IEBC 2022 results.`;
-  const countyHit = COUNTIES.find((c) => s.includes(c.name.toLowerCase().replace(" city", "")));
-  if (countyHit) {
-    const f = eff.find((x) => x.countyName === countyHit.name);
-    return `${countyHit.name} County (code ${countyHit.code}, ${countyHit.region}): Governor ${countyHit.governor.name} (${countyHit.governor.party}), Senator ${countyHit.senator?.name ?? "N/A"} (${countyHit.senator?.party ?? "—"}), Woman Rep ${countyHit.womanRep?.name ?? "N/A"}. Population ${countyHit.population.toLocaleString()} (KNBS 2019). ${f ? `FY ${f.fiscalYear}: absorption ${formatPct(f.overallAbsorption)}, development ${formatPct(f.developmentAbsorption)}, audit ${f.auditOpinion}, CoG ${f.complianceScore}, pending bills ${formatKesMillions(f.pendingBills)}.` : "No FY 2023/24 finance extract held — N/A rather than estimated."}`;
-  }
-  if (s.includes("compare") && countyHit === undefined) return "Ask me about any county by name (e.g. “compare Nakuru vs Nyeri” style queries), or open the Compare page for radar charts.";
-  return `I answer from the OAG / CoB / KNBS / IEBC records attached to this dashboard and never invent figures. Try: “Which counties have unmodified audits?”, “Nairobi absorption”, “pending bills”, “debt”, “UDA governors”, or any county name.`;
-}
+type ChatMsg =
+  | { role: "user"; text: string }
+  | { role: "ai"; text: string }
+  | { role: "ai"; answer: AssistantAnswer };
 
 export function AIPage() {
   const [q, setQ] = useState("");
-  const [chat, setChat] = useState<{ role: "user" | "ai"; text: string }[]>([
-    { role: "ai", text: "Ask about county finance, audit opinions, governors, senators, women reps, pending bills or debt. Answers cite the attached OAG / CoB / KNBS / IEBC records." },
+  const [busy, setBusy] = useState(false);
+  const [chat, setChat] = useState<ChatMsg[]>([
+    {
+      role: "ai",
+      text: "Ask about budget absorption, pending bills, audit opinions, Auditor-General findings, tender anomalies, CECMs or representatives. Answers are composed server-side from this dashboard's published records, cite their sources, and state missing data instead of guessing.",
+    },
   ]);
 
-  function send(e: FormEvent) {
+  async function send(e: FormEvent) {
     e.preventDefault();
-    if (!q.trim()) return;
-    setChat((c) => [...c, { role: "user", text: q }, { role: "ai", text: aiAnswer(q) }]);
+    const question = q.trim();
+    if (!question || busy) return;
+    setBusy(true);
+    setChat((c) => [...c, { role: "user", text: question }]);
     setQ("");
+    try {
+      const answer = await api.askAssistant({ question });
+      setChat((c) => [...c, { role: "ai", answer }]);
+    } catch (err) {
+      const msg = err instanceof ApiError ? err.message : "The assistant could not be reached.";
+      setChat((c) => [...c, { role: "ai", text: msg }]);
+    } finally {
+      setBusy(false);
+    }
   }
 
   return (
@@ -377,18 +370,38 @@ export function AIPage() {
         <Bot className="h-6 w-6 text-ke-green" />
         <h1 className="font-display text-3xl">AI assistant</h1>
       </div>
-      <p className="text-sm text-muted-foreground">Data-grounded assistant over the full 47-county dataset. The production Kenya GovDash adds Mistral AI when an API key is configured; this build answers strictly from attached published records.</p>
-      <Card className="flex h-[480px] flex-col p-4">
+      <p className="text-sm text-muted-foreground">
+        Data-grounded assistant over the dashboard's records — figures come from the attached OAG / CoB / KNBS / IEBC
+        datasets, every official metric cites its source, and absent records are stated as gaps rather than estimated.
+      </p>
+      <Card className="flex h-[520px] flex-col p-4">
         <div className="flex-1 space-y-3 overflow-y-auto pr-1">
-          {chat.map((m, i) => (
-            <div key={i} className={`max-w-[90%] whitespace-pre-line rounded-2xl px-3 py-2 text-sm ${m.role === "ai" ? "bg-muted" : "ml-auto bg-ke-green text-white"}`}>
-              {m.text}
-            </div>
-          ))}
+          {chat.map((m, i) =>
+            m.role === "user" ? (
+              <div key={i} className="ml-auto max-w-[90%] whitespace-pre-line rounded-2xl bg-ke-green px-3 py-2 text-sm text-white">
+                {m.text}
+              </div>
+            ) : "answer" in m ? (
+              <AnswerCard key={i} answer={m.answer} />
+            ) : (
+              <div key={i} className="max-w-[90%] whitespace-pre-line rounded-2xl bg-muted px-3 py-2 text-sm">
+                {m.text}
+              </div>
+            ),
+          )}
+          {busy && <p className="text-xs text-muted-foreground">Checking the dashboard records…</p>}
         </div>
         <form onSubmit={send} className="mt-3 flex gap-2">
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Which county has the best audit opinion?" className="h-11 flex-1 rounded-full border border-border bg-background px-4 text-sm" />
-          <button className="h-11 rounded-full bg-ke-green px-4 text-white">Send</button>
+          <input
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            placeholder="Ask about any metric, county or report…"
+            maxLength={600}
+            className="h-11 flex-1 rounded-full border border-border bg-background px-4 text-sm"
+          />
+          <button disabled={busy || !q.trim()} className="h-11 rounded-full bg-ke-green px-4 text-white disabled:opacity-50">
+            Send
+          </button>
         </form>
       </Card>
     </div>

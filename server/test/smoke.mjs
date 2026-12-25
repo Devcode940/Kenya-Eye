@@ -442,6 +442,74 @@ try {
     check("audit-findings unknown level → []", Array.isArray(afBad) && afBad.length === 0);
   }
 
+  // --- Data assistant: grounded answers, cited sources, explicit gaps ---
+  {
+    const dataDir = join(here, "..", "..", "kenya-county-data", "data");
+    const absorption = JSON.parse(readFileSync(join(dataDir, "absorption", "absorption.json"), "utf8"));
+    const pending = JSON.parse(readFileSync(join(dataDir, "pending-bills", "pending-bills.json"), "utf8"));
+    const master = JSON.parse(readFileSync(join(dataDir, "counties", "county_master.json"), "utf8"));
+    const absCounty = absorption.records.find((r) => r.level === "county" && r.entity);
+    const noPendingCounty = master.counties
+      .map((c) => c.name)
+      .find((n) => !pending.records.some((r) => r.level === "county" && r.entity === n));
+    const ask = async (body) => {
+      const res = await fetch(`${BASE}/assistant/ask`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      return { status: res.status, body: await res.json() };
+    };
+
+    const aAbs = await ask({ question: `What does budget absorption mean for ${absCounty.entity}?` });
+    check(
+      "assistant: absorption answer carries the published figure and its source",
+      aAbs.status === 201 &&
+        aAbs.body.intent === "absorption" &&
+        typeof aAbs.body.short === "string" &&
+        aAbs.body.short.includes(absCounty.entity) &&
+        aAbs.body.short.includes(absCounty.overallAbsorption.toFixed(1)) &&
+        Array.isArray(aAbs.body.sources) &&
+        aAbs.body.sources.some((s) => s.url === absCounty.sourceUrl),
+    );
+
+    const aFind = await ask({ question: "What do the Auditor-General findings say nationally?" });
+    check(
+      "assistant: national findings answer quotes dataset summaries with sources",
+      aFind.status === 201 &&
+        aFind.body.intent === "audit-findings" &&
+        aFind.body.sources.length > 0 &&
+        aFind.body.sources.every((s) => s.url.startsWith("https://")) &&
+        aFind.body.detailed.length > 0,
+    );
+
+    const aGap = await ask({ question: `What are the pending bills for ${noPendingCounty}?`, county: noPendingCounty });
+    check(
+      "assistant: missing record stated as an explicit gap, never estimated",
+      aGap.status === 201 &&
+        Array.isArray(aGap.body.gaps) &&
+        aGap.body.gaps.length > 0 &&
+        /not available|not estimated|No pending-bills record/.test(aGap.body.gaps.join(" ")),
+    );
+
+    const aFallback = await ask({ question: "What will the weather be in Mombasa next week?" });
+    check(
+      "assistant: out-of-scope question refused with a stated limitation",
+      aFallback.status === 201 &&
+        aFallback.body.intent === "fallback" &&
+        Array.isArray(aFallback.body.sources) &&
+        aFallback.body.sources.length === 0 &&
+        aFallback.body.gaps.length > 0,
+    );
+
+    const aBad = await fetch(`${BASE}/assistant/ask`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: "{}",
+    });
+    check("assistant: empty question rejected with 400", aBad.status === 400);
+  }
+
   // --- Citizen Voice (public UGC): multipart post + feed + comments + chat + media ---
   {
     const png = Buffer.from(
