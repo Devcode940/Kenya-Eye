@@ -11,6 +11,7 @@ import { Card, Empty } from "../components/ui";
 import { useAuth } from "../lib/auth";
 import {
   ContributionForm,
+  RatingsSection,
   kindChipClass,
   kindLabel,
   loadVoiceName,
@@ -218,6 +219,8 @@ export function VoicePage() {
           empty until real citizens contribute.
         </p>
       </div>
+
+      <RatingsSection scope="national" title="National government ratings" />
 
       <div className="flex flex-wrap gap-2" aria-label="Citizen Voice sections">
         {([
