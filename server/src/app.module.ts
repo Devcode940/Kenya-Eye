@@ -35,9 +35,8 @@ import { AssistantController } from "./assistant.controller";
 @Module({
   imports: [
     JwtModule.register({ signOptions: { expiresIn: "12h" } }),
-    // Generous global ceiling; sensitive write/auth routes tighten it via @Throttle.
-    // Note: req.ip is 127.0.0.1 behind the Vite dev proxy — use a real reverse proxy (or
-    // app.set('trust proxy', 1)) in production for accurate per-client buckets.
+    // Generous global ceiling; sensitive routes tighten it via @Throttle.
+    // app-factory configures Express trust proxy hops from KYG_TRUST_PROXY_HOPS.
     ThrottlerModule.forRoot([{ ttl: 60_000, limit: 300 }]),
   ],
   controllers: [
