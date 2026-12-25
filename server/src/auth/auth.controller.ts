@@ -18,7 +18,6 @@ export class AuthController {
   @Post("admin-login")
   @Throttle({ default: { limit: 5, ttl: 60_000 } })
   @HttpCode(200)
-  @Throttle({ default: { limit: 10, ttl: 60_000 } }) // brute-force protection
   adminLogin(@Body() dto: AdminLoginDto) {
     const stored = process.env.ADMIN_PASSWORD_HASH;
     const secret = process.env.JWT_SECRET;
