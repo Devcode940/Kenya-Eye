@@ -59,7 +59,7 @@ jobs:
           scan_status=$?
           if [ -f gitleaks-full-history.json ]; then
             echo "Redacted Gitleaks finding metadata (secret values are never printed):"
-            jq -r '.[] | [.RuleID, .File, (.StartLine|tostring), .Commit, .Description] | @tsv' gitleaks-full-history.json
+            jq -r '.[] | [.RuleID, .File, (.StartLine|tostring), .Commit, .Description, .Fingerprint] | @tsv' gitleaks-full-history.json
             rm -f gitleaks-full-history.json
           fi
           exit "$scan_status"
