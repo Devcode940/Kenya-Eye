@@ -198,7 +198,9 @@ export function FeedbackPage() {
 
 export function WhistleblowerPage() {
   const [ticket, setTicket] = useState("");
+  const [trackingSecret, setTrackingSecret] = useState("");
   const [trackInput, setTrackInput] = useState("");
+  const [trackSecretInput, setTrackSecretInput] = useState("");
   const [trackResult, setTrackResult] = useState("");
   const [form, setForm] = useState({ category: "Procurement", county: "Nairobi City", evidence: "" });
   const [pubInfo, setPubInfo] = useState<{ fingerprint: string } | null>(null);
@@ -220,6 +222,7 @@ export function WhistleblowerPage() {
           county: form.county,
         });
         setTicket(res.ticket);
+        setTrackingSecret(res.trackingSecret);
       } catch {
         // API unreachable — keep the local-store fallback so a report is never lost.
         const id = `WB-${crypto.randomUUID().slice(0, 8).toUpperCase()}`;
@@ -234,6 +237,7 @@ export function WhistleblowerPage() {
         };
         saveWb(env);
         setTicket(id);
+        setTrackingSecret("");
       }
       setForm({ ...form, evidence: "" });
     } finally {
@@ -243,18 +247,17 @@ export function WhistleblowerPage() {
 
   async function track() {
     const ticket = trackInput.trim().toUpperCase();
-    if (!ticket) return;
+    const secret = trackSecretInput.trim();
+    if (!ticket || !secret) {
+      setTrackResult("Enter both the ticket reference and its tracking secret.");
+      return;
+    }
     try {
-      const hit = await api.wbStatus(ticket);
-      setTrackResult(`${hit.id} · ${hit.category} · ${hit.county_name ?? "—"} · status: ${hit.status}`);
+      const hit = await api.wbStatus(ticket, secret);
+      setTrackResult(`${hit.id} · status: ${hit.status} · submitted: ${new Date(hit.createdAt).toLocaleString()}`);
     } catch (e) {
       const a = e as ApiError;
-      if (a.status === 404) {
-        const local = getWb().find((s) => s.id === ticket);
-        setTrackResult(local ? `${local.id} · ${local.category} · ${local.county} · status: ${local.status}` : "No ticket found.");
-      } else {
-        setTrackResult(a.message);
-      }
+      setTrackResult(a.status === 404 ? "Ticket not found or tracking credentials are invalid." : a.message);
     }
   }
 
@@ -311,18 +314,23 @@ export function WhistleblowerPage() {
             </button>
           </form>
           {ticket && (
-            <p className="mt-3 rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-200">
-              Ticket <strong>{ticket}</strong> — save this ID to track status.
-            </p>
+            <div className="mt-3 rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-200">
+              <p>Ticket reference: <strong className="font-mono">{ticket}</strong></p>
+              {trackingSecret ? (
+                <p className="mt-1 break-all">One-time tracking secret: <strong className="font-mono">{trackingSecret}</strong></p>
+              ) : (
+                <p className="mt-1">This report was saved only in this browser because the API was unavailable. Server tracking credentials were not issued.</p>
+              )}
+              <p className="mt-2 font-semibold">Save both values securely. The secret cannot be recovered later.</p>
+            </div>
           )}
         </Card>
         <Card className="p-5">
           <SectionTitle title="Track a ticket" />
-          <div className="flex gap-2">
-            <input value={trackInput} onChange={(e) => setTrackInput(e.target.value)} placeholder="WB-XXXXXXXX" className="h-10 flex-1 rounded-xl border border-border bg-background px-3" />
-            <button onClick={track} className="h-10 rounded-xl border border-border px-4">
-              Track
-            </button>
+          <div className="grid gap-2">
+            <input value={trackInput} onChange={(e) => setTrackInput(e.target.value)} placeholder="Ticket reference" autoComplete="off" className="h-10 w-full rounded-xl border border-border bg-background px-3" />
+            <input value={trackSecretInput} onChange={(e) => setTrackSecretInput(e.target.value)} placeholder="Tracking secret" autoComplete="off" type="password" className="h-10 w-full rounded-xl border border-border bg-background px-3" />
+            <button onClick={track} className="h-10 rounded-xl border border-border px-4">Track securely</button>
           </div>
           {trackResult && <p className="mt-3 text-sm">{trackResult}</p>}
         </Card>
