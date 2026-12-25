@@ -6,7 +6,7 @@ CREATE TABLE rating_submissions (
   target_key TEXT NOT NULL,
   scope TEXT NOT NULL CHECK (scope IN ('national','county')),
   county_code INTEGER REFERENCES counties(code),
-  period TEXT NOT NULL CHECK (period SIMILAR TO '[0-9]{4}-Q[1-4]'),
+  period TEXT NOT NULL CHECK (length(period) = 7 AND substring(period from 1 for 4) ~ '^[0-9]{4}' AND substring(period from 5 for 3) IN ('-Q1','-Q2','-Q3','-Q4')),
   budget_transparency INTEGER NOT NULL CHECK (budget_transparency BETWEEN 1 AND 5),
   project_delivery INTEGER NOT NULL CHECK (project_delivery BETWEEN 1 AND 5),
   service_delivery INTEGER NOT NULL CHECK (service_delivery BETWEEN 1 AND 5),
