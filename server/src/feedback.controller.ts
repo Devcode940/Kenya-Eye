@@ -2,6 +2,7 @@ import { Body, Controller, Get, HttpCode, NotFoundException, Param, Patch, Post,
 import { IsIn, IsInt, IsNotEmpty, IsOptional, IsString, Max, MaxLength, Min } from "class-validator";
 import { Type } from "class-transformer";
 import { randomUUID } from "node:crypto";
+import { Throttle } from "@nestjs/throttler";
 import { DatabaseService } from "./database.service";
 import { AdminAuthGuard } from "./auth/admin-auth.guard";
 
@@ -83,6 +84,7 @@ export class FeedbackController {
   }
 
   /** Public — anyone may file feedback. */
+  @Throttle({ default: { limit: 20, ttl: 60_000 } })
   @Post()
   @HttpCode(201)
   async create(@Body() dto: CreateFeedbackDto) {
