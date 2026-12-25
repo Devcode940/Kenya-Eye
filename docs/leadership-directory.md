@@ -20,7 +20,8 @@ The existing source files do not yet support a claim that all Kenya's elected an
 - 47 governor records exist; 41 do not yet have a sourced biography.
 - 47 senator records exist; the current biographies mostly state election/office facts rather than personal career biographies.
 - 47 Woman Representative records exist; the current biographies mostly state election/office facts rather than personal career biographies.
-- Only 42 MP records are attached, versus 290 National Assembly constituencies. The attached MP biographies are missing.
+- Only 42 MP records are attached, versus 290 National Assembly constituencies. All 42 attached MP biographies are missing.
+- Across the elected/other official records currently retained in the representatives dataset, 90 profiles still lack a biography. The current data has no curated X handles linked yet.
 - No MCA records are present. A complete MCA roster requires all county assembly ward representatives and authoritative ward mapping.
 - The official-source CECM ingestion contains 116 CECM records across 12 counties. The remaining 35 counties are explicitly recorded as coverage gaps. Do not backfill these with generic portfolios or invented officeholders.
 - The older client-side county builder manufactured nine generic CECM rows per county, including “Not publicly verified” names. This implementation removes those fabricated rows and displays only names in the source-backed CECM roster. County pages show an explicit gap when no sourced roster exists.
@@ -73,7 +74,7 @@ The current data does not justify presenting the MP or MCA directories as comple
 
 Set `X_BEARER_TOKEN` in the API/serverless environment. It must never be prefixed with `VITE_`, committed to the repository, or returned to a browser. A developer app with read access to public users/posts is required. X uses pay-per-usage pricing; monitor the developer console and usage before enabling broad polling.
 
-A profile is considered linked only after an editor verifies that the account is genuinely controlled by, or officially represents, that public officeholder. Never infer handles by name search alone. Store only the verified handle in the representative's `twitter` field. Profiles with no verified handle show “No verified X account linked”; the app must not search and attribute posts based on a matching display name.
+A profile is considered linked only after an editor verifies that the account is genuinely controlled by, or officially represents, that public officeholder. The current dataset has no curated X handles linked yet, so the new feed panel will show an unlinked state until this verification work is completed. Never infer handles by name search alone. Store only the verified handle in the representative's `twitter` field. Profiles with no verified handle show “No verified X account linked”; the app must not search and attribute posts based on a matching display name.
 
 ### Operational limits
 
