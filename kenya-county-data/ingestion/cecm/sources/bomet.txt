@@ -1,0 +1,25 @@
+# source: County Executive Committee Members (official county website)
+# publisher: Bomet County Government
+# url: https://bomet.go.ke/county-executive-committee-members
+# reportDate: 2026-12-25
+# note: Verbatim names and portfolio descriptions retrieved 2026-12-25 (page undated). Governor and Deputy Governor excluded.
+Hon. Justus Maina
+CECM Administration, Public Service & Special Programs
+Hon. Ambrose Koech
+CECM Agriculture, Livestock, Fisheries & Cooperatives
+Hon. Patrick Maritim
+CECM Education, Youth, Sports & Vocational Training
+Hon. CPA Bernard Kibet Cheruiyot
+CECM Finance, Economic Planning & ICT
+Hon. Cecilia Mutai
+CECM Gender, Culture & Social Services
+Hon. Rosa Chepngetich
+CECM Lands, Housing & Urban Planning
+Hon. Dr. Joseph Sitonik
+CECM Medical & Health Services
+Hon. Agnes Chepkorir Ngeno
+CECM Roads, Public Works & Transport
+Hon. Josephine Chepkoech
+CECM Trade, Energy, Tourism, Investment & Industry
+Hon. Joseph Kirui
+CECM Water, Sanitation, Environment, Natural Resources & Climate Change
