@@ -9,7 +9,7 @@ import { useAssistant } from "../components/Assistant";
 import { CitizenSection, RatingsSection } from "../components/Contribution";
 import { repImage } from "../data/rep-images";
 import { Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { DOMAIN_LABELS, getDomain, domainMeta, type DomainKey } from "../data/domains";
 import { BUDGET_ABSORPTION, BUDGET_ABSORPTION_META } from "../data/absorption";
 import { AUDIT_OPINIONS_RECORDS, AUDIT_OPINIONS_META } from "../data/audit-opinions";
@@ -564,6 +564,82 @@ export function CountyPage({ code }: { code: string }) {
   );
 }
 
+type OfficialXPost = {
+  id: string;
+  text: string;
+  createdAt: string | null;
+  url: string;
+  likes: number;
+  reposts: number;
+  replies: number;
+};
+
+type OfficialXFeed = {
+  status: "ok" | "unlinked" | "disabled";
+  username?: string;
+  posts: OfficialXPost[];
+  fetchedAt?: string;
+};
+
+function OfficialXFeedPanel({ representativeId }: { representativeId: string }) {
+  const [feed, setFeed] = useState<OfficialXFeed | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const abort = new AbortController();
+    setLoading(true);
+    setError(null);
+    fetch(`/api/representatives/${encodeURIComponent(representativeId)}/posts`, { signal: abort.signal })
+      .then(async (response) => {
+        const payload = await response.json().catch(() => null);
+        if (!response.ok) throw new Error(typeof payload?.message === "string" ? payload.message : "Could not load X posts.");
+        return payload as OfficialXFeed;
+      })
+      .then((payload) => {
+        if (!abort.signal.aborted) setFeed(payload);
+      })
+      .catch((reason: unknown) => {
+        if (!abort.signal.aborted) setError(reason instanceof Error ? reason.message : "Could not load X posts.");
+      })
+      .finally(() => {
+        if (!abort.signal.aborted) setLoading(false);
+      });
+    return () => abort.abort();
+  }, [representativeId]);
+
+  return (
+    <Card className="p-5">
+      <SectionTitle kicker="Official social updates" title="Posts on X" />
+      {loading ? (
+        <p className="text-sm text-muted-foreground" aria-live="polite">Loading public posts…</p>
+      ) : error ? (
+        <DataGap note={error} />
+      ) : feed?.status === "disabled" ? (
+        <DataGap note="X API integration is not configured on the server. The X Bearer Token must be added as a server-only secret." />
+      ) : feed?.status === "unlinked" ? (
+        <DataGap note="No verified X account is linked to this official yet. We will not guess accounts from similar names." />
+      ) : feed?.posts.length ? (
+        <div className="space-y-3">
+          {feed.posts.map((post) => (
+            <article key={post.id} className="rounded-xl border border-border p-3">
+              <p className="whitespace-pre-wrap break-words text-sm leading-relaxed">{post.text}</p>
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-muted-foreground">
+                <span>{post.createdAt ? new Date(post.createdAt).toLocaleString() : "Date not supplied by X"}</span>
+                <span>{post.likes.toLocaleString()} likes · {post.reposts.toLocaleString()} reposts · {post.replies.toLocaleString()} replies</span>
+                <a href={post.url} target="_blank" rel="noopener noreferrer" className="text-ke-green underline">View on X</a>
+              </div>
+            </article>
+          ))}
+          <p className="text-[10px] text-muted-foreground">Public posts retrieved through X API v2 · cached briefly · {feed.username ? `@${feed.username}` : ""}</p>
+        </div>
+      ) : (
+        <p className="text-sm text-muted-foreground">No recent public posts were returned by X for this linked account.</p>
+      )}
+    </Card>
+  );
+}
+
 export function RepPage({ id }: { id: string }) {
   const { navigate } = useRouter();
   const person = getPerson(id);
@@ -625,6 +701,8 @@ export function RepPage({ id }: { id: string }) {
           <Contact icon={<Globe className="h-4 w-4" />} label="Website" value={person.website} />
         </div>
       </Card>
+
+      <OfficialXFeedPanel representativeId={person.id} />
 
       <div className="grid gap-4 lg:grid-cols-3">
         <Card className="p-5 lg:col-span-2">
