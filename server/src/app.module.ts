@@ -23,6 +23,7 @@ import { CecmController } from "./cecm.controller";
 import { CitizenVoiceController } from "./citizen-voice.controller";
 import { SourcesController } from "./sources.controller";
 import { PublicDebtController } from "./public-debt.controller";
+import { RatingsController } from "./ratings.controller";
 import { AuditOpinionsController } from "./audit-opinions.controller";
 import { PendingBillsController } from "./pending-bills.controller";
 import { AuditFindingsController } from "./audit-findings.controller";
@@ -59,6 +60,7 @@ import { AssistantController } from "./assistant.controller";
     CitizenVoiceController,
     SourcesController,
     PublicDebtController,
+    RatingsController,
     AuditOpinionsController,
     PendingBillsController,
     AuditFindingsController,
