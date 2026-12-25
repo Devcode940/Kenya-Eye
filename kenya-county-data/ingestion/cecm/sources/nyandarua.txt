@@ -1,0 +1,25 @@
+# source: County Executive Committee Members (official county website)
+# publisher: Nyandarua County Government
+# url: https://www.nyandarua.go.ke/?page_id=9971
+# reportDate: 2026-12-25
+# note: Verbatim names and portfolio descriptions retrieved 2026-12-25 (page undated). Governor, Deputy Governor, County Secretary and County Attorney excluded.
+Hon. Francis Miring'u
+CECM – Agriculture, Livestock, and Fisheries
+Hon. Mary Wanjiku Kamande
+CECM – Finance, Economic Planning, ICT & ICT
+Hon. (Dr.) Juliana Syoweu Tsinanga
+CECM – Health Services
+Hon. Cecilia Wangari Kirira
+CECM – Lands, physical planning Housing and Urban development
+Hon. Agnes Wamahiga Njunji
+CECM – Education, Children, Gender Affairs, Culture and Social Services
+Hon. John Ndung'u Muiru
+CECM -Public Works Roads Transport, Housing and Energy
+Hon. Mungai Kiongo
+CECM – Youth Affairs, Sports, and Innovation
+Hon. Samuel Wachira Mugo
+CECM – Water, Environment, Climate Change and Natural Resources
+Hon. Hon. (Dr) Simon Kanying
+CECM – Trade, industrialization and resource mobilization
+Hon. Stephen Kinyanjui
+CECM – Public Service, Administration, and Devolution
