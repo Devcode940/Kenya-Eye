@@ -322,7 +322,13 @@ describe("Citizen Voice (posts + media + comments + chat + moderation)", () => {
 
     // Unique index protects against duplicate submissions even if requests race.
     await cit("/api/ratings").send(input).expect(409);
-    await cit("/api/ratings").send({ ...input, budgetTransparency: 6, period: "2026-Q3" }).expect(400);
+    const raceInput = { ...input, period: "2026-Q3" };
+    const race = await Promise.all([
+      cit("/api/ratings").send(raceInput),
+      cit("/api/ratings").send(raceInput),
+    ]);
+    expect(race.map((response) => response.status).sort()).toEqual([201, 409]);
+    await cit("/api/ratings").send({ ...input, budgetTransparency: 6, period: "2026-Q2" }).expect(400);
 
     const login = await request(app.getHttpServer())
       .post("/api/auth/admin-login")
