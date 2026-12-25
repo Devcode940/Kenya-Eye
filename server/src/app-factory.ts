@@ -60,6 +60,18 @@ export async function createNestApp(): Promise<NestExpressApplication> {
         })();
 
   const app = await NestFactory.create<NestExpressApplication>(AppModule, { cors, logger: new JsonLogger() });
+  // Nest throttling uses Express req.ip. Trust only the configured number of
+  // reverse-proxy hops so Vercel/ingress client IPs are used without blindly
+  // trusting arbitrary X-Forwarded-For chains.
+  const proxyHopsRaw = process.env.KYG_TRUST_PROXY_HOPS;
+  const proxyHops = proxyHopsRaw == null || proxyHopsRaw.trim() === ""
+    ? (production ? 1 : 0)
+    : Number(proxyHopsRaw);
+  if (!Number.isInteger(proxyHops) || proxyHops < 0 || proxyHops > 5) {
+    throw new Error("KYG_TRUST_PROXY_HOPS must be an integer between 0 and 5");
+  }
+  app.set("trust proxy", proxyHops);
+
   // Security headers with helmet's default CSP on API responses (the SPA is
   // served separately — its own headers belong to the static host). JSON
   // responses are unaffected; any HTML error page gets the strict default.
