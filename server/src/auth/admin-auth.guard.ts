@@ -24,7 +24,14 @@ export class AdminAuthGuard implements CanActivate {
     const token = header.startsWith("Bearer ") ? header.slice("Bearer ".length).trim() : "";
     if (!token) throw new UnauthorizedException("admin bearer token required");
     try {
-      req.admin = this.jwt.verify(token, { secret });
+      const payload = this.jwt.verify<{ role?: unknown }>(token, {
+        secret,
+        algorithms: ["HS256"],
+        issuer: "kenya-eye-admin",
+        audience: "kenya-eye-api",
+      });
+      if (payload?.role !== "admin") throw new Error("admin role claim missing");
+      req.admin = payload;
       return true;
     } catch {
       throw new UnauthorizedException("invalid or expired admin token");
