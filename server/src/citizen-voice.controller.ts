@@ -16,13 +16,15 @@ import {
   UseInterceptors,
 } from "@nestjs/common";
 import { FilesInterceptor } from "@nestjs/platform-express";
+import { Throttle } from "@nestjs/throttler";
 import { memoryStorage } from "multer";
 import { IsIn, IsInt, IsNotEmpty, IsOptional, IsString, Max, MaxLength, Min } from "class-validator";
 import { Type } from "class-transformer";
 import { randomUUID } from "node:crypto";
+import { Readable } from "node:stream";
 import { existsSync, mkdirSync, unlinkSync, writeFileSync } from "node:fs";
 import { basename, join } from "node:path";
-import type { Response } from "express";
+import type { Request, Response } from "express";
 import { DatabaseService } from "./database.service";
 import { AdminAuthGuard } from "./auth/admin-auth.guard";
 import { CitizenAuthGuard, type CitizenRequest } from "./auth/citizen-auth.guard";
@@ -47,15 +49,16 @@ import { CitizenAuthGuard, type CitizenRequest } from "./auth/citizen-auth.guard
  * real submission.
  */
 
-const MAX_FILES = 6;
-const MAX_FILE_BYTES = 25 * 1024 * 1024; // 25 MB per file
+const MAX_FILES = 3;
+const MAX_FILE_BYTES = 8 * 1024 * 1024; // 8 MiB per file
+const MAX_TOTAL_BYTES = 16 * 1024 * 1024; // hard aggregate cap per request
 const UPLOAD_DIR = process.env.KYG_UPLOAD_DIR ?? join(__dirname, "..", "uploads", "voice");
 const MEDIA_NAME_RE = /^[\w-]+\.(jpg|jpeg|png|webp|mp4|webm)$/;
 const STORAGE_BUCKET = process.env.KYG_STORAGE_BUCKET?.trim() || "voice-media";
 
-/** Supabase Storage settings — when both env vars are present, uploads are
- * additionally pushed to the public voice-media bucket and presentedMedia
- * serves them from there (lambda disks are ephemeral; storage is canonical). */
+/** Supabase Storage settings — service-role credentials remain server-only.
+ * The configured bucket must be PRIVATE; public reads are proxied through the
+ * API only after checking that the owning post is published. */
 function storageConfig(): { url: string; key: string; bucket: string } | null {
   const url = process.env.SUPABASE_URL?.trim().replace(/\/$/, "");
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
@@ -215,13 +218,11 @@ const POST_SELECT = `
     LEFT JOIN counties c ON c.code = p.county_code`;
 
 function presentMedia(m: MediaRow) {
-  const storage = storageConfig();
+  // Never expose a public Supabase object URL or service-role credential.
   return {
     id: m.id,
     kind: m.kind,
-    url: storage
-      ? `${storage.url}/storage/v1/object/public/${storage.bucket}/${m.file_name}`
-      : `/api/voice/media/${m.file_name}`,
+    url: `/api/voice/media/${encodeURIComponent(m.file_name)}`,
     mime: m.mime,
     bytes: m.bytes,
   };
@@ -394,10 +395,11 @@ export class CitizenVoiceController {
   @Post("posts")
   @HttpCode(201)
   @UseGuards(CitizenAuthGuard)
+  @Throttle({ default: { limit: 5, ttl: 60_000 } })
   @UseInterceptors(
     FilesInterceptor("media", MAX_FILES, {
       storage: memoryStorage(),
-      limits: { fileSize: MAX_FILE_BYTES, files: MAX_FILES },
+      limits: { fileSize: MAX_FILE_BYTES, files: MAX_FILES, fields: 12, parts: 16 },
     }),
   )
   async createPost(@Body() dto: CreatePostDto, @Req() req: CitizenRequest, @UploadedFiles() files?: Express.Multer.File[]) {
@@ -425,6 +427,10 @@ export class CitizenVoiceController {
       throw new BadRequestException("ratings apply to reviews only");
     }
     if (uploaded.length > MAX_FILES) throw new BadRequestException(`at most ${MAX_FILES} media files per post`);
+    const aggregateBytes = uploaded.reduce((sum, file) => sum + (Buffer.isBuffer(file.buffer) ? file.buffer.length : 0), 0);
+    if (aggregateBytes > MAX_TOTAL_BYTES) {
+      throw new BadRequestException(`combined media size must not exceed ${MAX_TOTAL_BYTES / (1024 * 1024)} MiB`);
+    }
 
     // Validate every file by its bytes before writing anything to disk.
     const planned: { file: Express.Multer.File; sniff: Sniffed; fileName: string }[] = [];
@@ -433,8 +439,8 @@ export class CitizenVoiceController {
       const sniff = sniffMedia(file.buffer);
       if (!sniff) throw new BadRequestException("unsupported media — accepted: JPEG, PNG, WebP images; MP4, WebM videos");
       const declared = (file.mimetype ?? "").toLowerCase();
-      if (declared && !declared.startsWith(sniff.kind)) {
-        throw new BadRequestException(`media type mismatch: file declared ${declared} but content is ${sniff.mime}`);
+      if (declared !== sniff.mime) {
+        throw new BadRequestException(`media type mismatch: file declared ${declared || "missing"} but content is ${sniff.mime}`);
       }
       planned.push({ file, sniff, fileName: `${randomUUID()}.${sniff.ext}` });
     }
@@ -582,18 +588,56 @@ export class CitizenVoiceController {
    * upload directory — no client-controlled paths. Express handles Range for
    * video scrubbing. */
   @Get("media/:file")
-  serveMedia(@Param("file") file: string, @Res() res: Response) {
+  async serveMedia(@Param("file") file: string, @Req() req: Request, @Res() res: Response) {
     const name = basename(file ?? "");
     if (!MEDIA_NAME_RE.test(name)) throw new NotFoundException("media not found");
+
+    // A UUID is not an authorization check. Only serve files attached to a
+    // currently published post; hidden/orphaned uploads remain inaccessible.
+    const media = await this.db.queryOne<{ mime: string }>(
+      `SELECT m.mime
+         FROM citizen_post_media m
+         JOIN citizen_posts p ON p.id = m.post_id
+        WHERE m.file_name = $1 AND p.status = 'published'
+        LIMIT 1`,
+      [name],
+    );
+    if (!media) throw new NotFoundException("media not found");
+
+    res.setHeader("Cache-Control", "public, max-age=300");
+    res.setHeader("X-Content-Type-Options", "nosniff");
+
+    const storage = storageConfig();
+    if (storage) {
+      // Private-bucket proxy: the service-role key never leaves the server.
+      const headers: Record<string, string> = {
+        Authorization: `Bearer ${storage.key}`,
+        apikey: storage.key,
+      };
+      const range = req.headers.range;
+      if (typeof range === "string" && /^bytes=\d*-\d*(,\d*-\d*)*$/.test(range)) {
+        headers.Range = range;
+      }
+      const upstream = await fetch(
+        `${storage.url}/storage/v1/object/${storage.bucket}/${encodeURIComponent(name)}`,
+        { headers, signal: AbortSignal.timeout(15_000) },
+      );
+      if (!upstream.ok || !upstream.body) throw new NotFoundException("media not found");
+      res.status(upstream.status);
+      res.setHeader("Content-Type", media.mime);
+      for (const header of ["content-length", "content-range", "accept-ranges"]) {
+        const value = upstream.headers.get(header);
+        if (value) res.setHeader(header, value);
+      }
+      Readable.fromWeb(upstream.body as import("node:stream/web").ReadableStream<Uint8Array>).pipe(res);
+      return;
+    }
+
+    // Local disk fallback for non-serverless deployments without Supabase.
     const path = join(UPLOAD_DIR, name);
     if (!existsSync(path)) throw new NotFoundException("media not found");
-    res.setHeader("Cache-Control", "public, max-age=604800, immutable");
-    // Manual @Res (no passthrough): we own the response end-to-end so Nest
-    // never races sendFile's async write with an auto-sent empty body.
     res.sendFile(path, (err) => {
-      if (err && !res.headersSent) {
-        res.status(404).json({ message: "media not found" });
-      }
+      if (err && !res.headersSent) res.status(404).json({ message: "media not found" });
     });
   }
 
