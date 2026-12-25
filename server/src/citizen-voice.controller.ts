@@ -9,6 +9,7 @@ import {
   Patch,
   Post,
   Query,
+  Req,
   Res,
   UploadedFiles,
   UseGuards,
@@ -24,6 +25,7 @@ import { basename, join } from "node:path";
 import type { Response } from "express";
 import { DatabaseService } from "./database.service";
 import { AdminAuthGuard } from "./auth/admin-auth.guard";
+import { CitizenAuthGuard, type CitizenRequest } from "./auth/citizen-auth.guard";
 
 /**
  * Citizen Voice — public, citizen-authored content:
@@ -49,6 +51,30 @@ const MAX_FILES = 6;
 const MAX_FILE_BYTES = 25 * 1024 * 1024; // 25 MB per file
 const UPLOAD_DIR = process.env.KYG_UPLOAD_DIR ?? join(__dirname, "..", "uploads", "voice");
 const MEDIA_NAME_RE = /^[\w-]+\.(jpg|jpeg|png|webp|mp4|webm)$/;
+const STORAGE_BUCKET = process.env.KYG_STORAGE_BUCKET?.trim() || "voice-media";
+
+/** Supabase Storage settings — when both env vars are present, uploads are
+ * additionally pushed to the public voice-media bucket and presentedMedia
+ * serves them from there (lambda disks are ephemeral; storage is canonical). */
+function storageConfig(): { url: string; key: string; bucket: string } | null {
+  const url = process.env.SUPABASE_URL?.trim().replace(/\/$/, "");
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
+  if (!url || !key) return null;
+  return { url, key, bucket: STORAGE_BUCKET };
+}
+
+/** Best-effort removal of objects already pushed to storage (rollback path). */
+async function storageDelete(cfg: { url: string; key: string; bucket: string }, fileName: string): Promise<void> {
+  try {
+    await fetch(`${cfg.url}/storage/v1/object/${cfg.bucket}/${fileName}`, {
+      method: "DELETE",
+      headers: { Authorization: `Bearer ${cfg.key}`, apikey: cfg.key },
+      signal: AbortSignal.timeout(10_000),
+    });
+  } catch {
+    /* best effort */
+  }
+}
 
 /* ----------------------------- validation ----------------------------- */
 
@@ -189,10 +215,13 @@ const POST_SELECT = `
     LEFT JOIN counties c ON c.code = p.county_code`;
 
 function presentMedia(m: MediaRow) {
+  const storage = storageConfig();
   return {
     id: m.id,
     kind: m.kind,
-    url: `/api/voice/media/${m.file_name}`,
+    url: storage
+      ? `${storage.url}/storage/v1/object/public/${storage.bucket}/${m.file_name}`
+      : `/api/voice/media/${m.file_name}`,
     mime: m.mime,
     bytes: m.bytes,
   };
@@ -364,13 +393,16 @@ export class CitizenVoiceController {
    * 6 files under `media`. Service proofs must include at least one file. */
   @Post("posts")
   @HttpCode(201)
+  @UseGuards(CitizenAuthGuard)
   @UseInterceptors(
     FilesInterceptor("media", MAX_FILES, {
       storage: memoryStorage(),
       limits: { fileSize: MAX_FILE_BYTES, files: MAX_FILES },
     }),
   )
-  async createPost(@Body() dto: CreatePostDto, @UploadedFiles() files?: Express.Multer.File[]) {
+  async createPost(@Body() dto: CreatePostDto, @Req() req: CitizenRequest, @UploadedFiles() files?: Express.Multer.File[]) {
+    // Attribution always comes from the verified account, never the client field.
+    const author = req.citizen?.name || "Anonymous";
     // Express models req.files loosely (object keyed by field, array, or
     // absent) — narrow to a real array before any use so no code path can treat
     // a string or map as the file list.
@@ -410,15 +442,37 @@ export class CitizenVoiceController {
     const id = randomUUID();
     const now = new Date().toISOString();
     const written: string[] = [];
+    const storage = storageConfig();
+    const stored: string[] = [];
     try {
       mkdirSync(UPLOAD_DIR, { recursive: true });
       for (const p of planned) {
         writeFileSync(join(UPLOAD_DIR, p.fileName), p.file.buffer);
         written.push(p.fileName);
       }
+      // Push uploads to Supabase Storage when configured (canonical location
+      // for ephemeral serverless disks). Failure rolls the whole post back —
+      // a published post must never carry media that cannot be served.
+      if (storage) {
+        for (const p of planned) {
+          const put = await fetch(`${storage.url}/storage/v1/object/${storage.bucket}/${p.fileName}`, {
+            method: "PUT",
+            headers: {
+              Authorization: `Bearer ${storage.key}`,
+              apikey: storage.key,
+              "Content-Type": p.sniff.mime,
+              "x-upsert": "false",
+            },
+            body: p.file.buffer,
+            signal: AbortSignal.timeout(20_000),
+          });
+          if (!put.ok) throw new Error(`storage upload failed (${put.status})`);
+          stored.push(p.fileName);
+        }
+      }
       await this.db.execute(
         "INSERT INTO citizen_posts (id, kind, scope, county_code, title, body, author, status, created_at, rating) VALUES ($1,$2,$3,$4,$5,$6,$7,'published',$8,$9)",
-        [id, dto.kind, dto.scope, countyCode, dto.title.trim(), dto.body.trim(), dto.author?.trim() || "Anonymous", now, dto.rating ?? null],
+        [id, dto.kind, dto.scope, countyCode, dto.title.trim(), dto.body.trim(), author, now, dto.rating ?? null],
       );
       for (const p of planned) {
         await this.db.execute(
@@ -434,6 +488,9 @@ export class CitizenVoiceController {
         } catch {
           /* already gone */
         }
+      }
+      if (storage) {
+        for (const name of stored) await storageDelete(storage, name);
       }
       try {
         await this.db.execute("DELETE FROM citizen_post_media WHERE post_id = $1", [id]);
@@ -453,7 +510,9 @@ export class CitizenVoiceController {
 
   @Post("posts/:id/comments")
   @HttpCode(201)
-  async createComment(@Param("id") postId: string, @Body() dto: CreateCommentDto) {
+  @UseGuards(CitizenAuthGuard)
+  async createComment(@Param("id") postId: string, @Body() dto: CreateCommentDto, @Req() req: CitizenRequest) {
+    const author = req.citizen?.name || "Anonymous";
     const post = await this.db.queryOne<{ id: string }>(
       "SELECT id FROM citizen_posts WHERE id = $1 AND status = 'published'",
       [postId],
@@ -474,7 +533,7 @@ export class CitizenVoiceController {
     const now = new Date().toISOString();
     await this.db.execute(
       "INSERT INTO citizen_comments (id, post_id, parent_id, author, body, status, created_at) VALUES ($1,$2,$3,$4,$5,'published',$6)",
-      [id, postId, dto.parentId ?? null, dto.author?.trim() || "Anonymous", dto.body.trim(), now],
+      [id, postId, dto.parentId ?? null, author, dto.body.trim(), now],
     );
     const row = await this.db.queryOne<CommentRow>("SELECT * FROM citizen_comments WHERE id = $1", [id]);
     return presentComment(row!);
@@ -502,13 +561,15 @@ export class CitizenVoiceController {
 
   @Post("chat")
   @HttpCode(201)
-  async sendChat(@Body() dto: CreateChatDto) {
+  @UseGuards(CitizenAuthGuard)
+  async sendChat(@Body() dto: CreateChatDto, @Req() req: CitizenRequest) {
+    const author = req.citizen?.name || "Anonymous";
     await this.assertChannel(dto.channel);
     const id = randomUUID();
     const now = new Date().toISOString();
     await this.db.execute(
       "INSERT INTO citizen_chat_messages (id, channel, author, body, status, created_at) VALUES ($1,$2,$3,$4,'published',$5)",
-      [id, dto.channel, dto.author?.trim() || "Anonymous", dto.body.trim(), now],
+      [id, dto.channel, author, dto.body.trim(), now],
     );
     const row = await this.db.queryOne<ChatRow>("SELECT * FROM citizen_chat_messages WHERE id = $1", [id]);
     return presentChat(row!);

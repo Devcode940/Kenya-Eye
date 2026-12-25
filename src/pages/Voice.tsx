@@ -8,6 +8,7 @@ import {
   type VoicePostDetail,
 } from "../lib/api";
 import { Card, Empty } from "../components/ui";
+import { useAuth } from "../lib/auth";
 import {
   ContributionForm,
   kindChipClass,
@@ -29,6 +30,7 @@ const loadName = loadVoiceName;
 const saveName = saveVoiceName;
 
 export function VoicePage() {
+  const { user, demoMode, signIn, error: authError } = useAuth();
   const [tab, setTab] = useState<Tab>("feed");
 
   // Feed filters (shared by the Feed and Complaints tabs; Complaints forces kind).
@@ -369,6 +371,19 @@ export function VoicePage() {
                     ))}
                   </div>
                 ))}
+                {!user && !demoMode ? (
+                  <div className="flex flex-wrap items-center gap-2 rounded-xl border border-dashed border-border px-3 py-2.5 text-xs text-muted-foreground">
+                    <span>Sign in with Google to join the discussion.</span>
+                    <button
+                      type="button"
+                      onClick={() => void signIn()}
+                      className="rounded-full bg-ke-black px-3 py-1.5 text-xs text-white dark:bg-primary dark:text-primary-foreground"
+                    >
+                      Sign in
+                    </button>
+                    {authError && <span className="text-rose-600">{authError}</span>}
+                  </div>
+                ) : (
                 <form onSubmit={submitComment} className="space-y-2">
                   {replyTo && (
                     <p className="text-xs text-muted-foreground">
@@ -379,6 +394,11 @@ export function VoicePage() {
                     </p>
                   )}
                   <div className="flex gap-2">
+                    {user ? (
+                      <span className="flex h-9 w-32 items-center truncate rounded-xl border border-border bg-muted px-3 text-xs text-muted-foreground">
+                        as <strong className="ml-1 truncate text-foreground">{user.displayName}</strong>
+                      </span>
+                    ) : (
                     <input
                       value={author}
                       onChange={(e) => setAuthor(e.target.value)}
@@ -386,6 +406,7 @@ export function VoicePage() {
                       placeholder="Name (optional)"
                       className="h-9 w-32 rounded-xl border border-border bg-background px-3 text-sm"
                     />
+                    )}
                     <input
                       value={commentDraft}
                       onChange={(e) => setCommentDraft(e.target.value)}
@@ -402,6 +423,7 @@ export function VoicePage() {
                   </div>
                   {commentErr && <p className="text-sm text-rose-600">{commentErr}</p>}
                 </form>
+                )}
               </div>
             )}
           </Card>
@@ -445,7 +467,25 @@ export function VoicePage() {
             ))}
           </div>
           {chatErr && <p className="text-sm text-rose-600">{chatErr}</p>}
+          {!user && !demoMode ? (
+            <div className="flex flex-wrap items-center gap-2 rounded-xl border border-dashed border-border px-4 py-3 text-xs text-muted-foreground">
+              <span>Sign in with Google to send messages.</span>
+              <button
+                type="button"
+                onClick={() => void signIn()}
+                className="rounded-full bg-ke-black px-3 py-1.5 text-xs text-white dark:bg-primary dark:text-primary-foreground"
+              >
+                Sign in
+              </button>
+              {authError && <span className="text-rose-600">{authError}</span>}
+            </div>
+          ) : (
           <form onSubmit={submitChat} className="flex flex-wrap gap-2">
+            {user ? (
+              <span className="flex h-10 w-40 items-center truncate rounded-full border border-border bg-muted px-4 text-xs text-muted-foreground">
+                as <strong className="ml-1 truncate text-foreground">{user.displayName}</strong>
+              </span>
+            ) : (
             <input
               value={chatName}
               onChange={(e) => setChatName(e.target.value)}
@@ -453,6 +493,7 @@ export function VoicePage() {
               placeholder="Your name (optional)"
               className="h-10 w-40 rounded-full border border-border bg-background px-4 text-sm"
             />
+            )}
             <input
               value={chatDraft}
               onChange={(e) => setChatDraft(e.target.value)}
@@ -467,9 +508,10 @@ export function VoicePage() {
               <Send className="h-4 w-4" /> Send
             </button>
           </form>
+          )}
           <p className="text-xs text-muted-foreground">
-            Messages refresh every few seconds. Display names are optional and unverified — keep it civil; admins can
-            hide posts, comments and messages.
+            Messages refresh every few seconds and post from your signed-in account — keep it civil; admins can hide
+            posts, comments and messages.
           </p>
         </Card>
       )}

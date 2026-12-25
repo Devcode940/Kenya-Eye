@@ -66,11 +66,51 @@ Sign in from the Admin console in the UI (or `POST /api/auth/admin-login`). Toke
 Rate limits: 300 req/min global, 10/min on the login route, 20/min on public form submissions.
 Public, non-PII aggregates for the UI live at `GET /api/public-stats` (counts only).
 
+### Citizen authentication (Google sign-in)
+
+Citizen writes — creating posts, comments and chat messages — require a signed-in
+Google account (Supabase Auth). The API verifies each Bearer token against
+`SUPABASE_URL/auth/v1/user` and attributes the entry to the verified account
+name; a client-supplied `author` is ignored. Unauthenticated writes return 401,
+and missing `SUPABASE_URL`/`SUPABASE_ANON_KEY` fails closed with 503 (same
+pattern as the admin API). Viewing everything stays public.
+
+Enable the Google provider in Supabase → Authentication → Providers → Google
+(client ID + secret from Google Cloud Console). The frontend reads
+`VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY`; without them it runs in demo
+mode (browsing works, contribution forms stay open for local development).
+
 ### Environment
 
-See `.env.example` — Firebase keys for the frontend, and `PORT`, `KYG_DB_DRIVER`, `KYG_DB_FILE`,
-`KYG_DATABASE_URL`, `ADMIN_PASSWORD_HASH`, `JWT_SECRET` for the API. Root `.env` is loaded
+See `.env.example` — Supabase keys for the frontend (`VITE_SUPABASE_*`) and
+server (`SUPABASE_*`, plus optional `GEMINI_API_KEY` for the assistant's Gemini
+layer), and `PORT`, `KYG_DB_DRIVER`, `KYG_DB_FILE`, `KYG_DATABASE_URL`,
+`ADMIN_PASSWORD_HASH`, `JWT_SECRET` for the API. Root `.env` is loaded
 automatically on boot (gitignored).
+
+### Deployment (Vercel)
+
+The repo deploys as one Vercel project: the static SPA (`dist/`, hash router —
+no fallback rewrites needed) plus two serverless functions under `api/`
+(`api/index.js`, `api/[...slug].js`) that share a single Nest app per lambda
+instance (`server/src/vercel.ts` → `app-factory.ts`; migrations + seeder run
+once per cold start). Build command:
+
+```bash
+npm ci && npm run build && npm --prefix server ci && npm --prefix server run build
+```
+
+Notes: Vercel caps request bodies at **4.5 MB**, so proof uploads in production
+must stay under that (the in-app limit of 25 MB per file applies to self-hosted
+deployments). `export const maxDuration = 60` gives first-boot migrations and
+Gemini calls headroom.
+
+Runtime env (project settings): `KYG_DB_DRIVER=pg` + `KYG_DATABASE_URL`
+(Supabase session pooler), `SUPABASE_URL`, `SUPABASE_ANON_KEY`,
+`SUPABASE_SERVICE_ROLE_KEY` (voice-media Storage bucket), `JWT_SECRET`,
+`KYG_UPLOAD_DIR=/tmp/voice-media`, optional `GEMINI_API_KEY`. The voice
+uploads go to Supabase Storage (bucket `voice-media`) so nothing depends on
+ephemeral lambda disks.
 
 ### Hardening already in place
 
@@ -208,10 +248,14 @@ dataset: **nothing is seeded and nothing is invented** — tables start empty an
 every row comes from a real submission.
 
 - `POST /api/voice/posts` (multipart: `kind`, `scope`, `county`/`countyCode`,
-  `title`, `body`, `author?`, up to 6 `media` files) — service proofs require at
-  least one file; files are validated by **magic bytes** (JPEG/PNG/WebP, MP4/WebM),
-  stored under `server/uploads/voice/` (gitignored) with a generated UUID name,
-  and served back via `GET /api/voice/media/:file` with Range support for video.
+  `title`, `body`, `rating?` for reviews, up to 6 `media` files) — **requires a
+  signed-in Google session** (Bearer token; the author comes from the account,
+  not the request); service proofs require at least one file; files are validated
+  by **magic bytes** (JPEG/PNG/WebP, MP4/WebM), stored under
+  `server/uploads/voice/` (gitignored) with a generated UUID name — and pushed
+  to the Supabase Storage `voice-media` bucket when configured — then served
+  back via `GET /api/voice/media/:file` (or the public Storage URL) with Range
+  support for video.
 - `GET /api/voice/posts?kind=&scope=&county=&q=` · `GET /api/voice/posts/:id` ·
   `POST /api/voice/posts/:id/comments` (one reply level).
 - `GET/POST /api/voice/chat?channel=` — REST polling (no WebSocket dependency;

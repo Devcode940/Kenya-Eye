@@ -6,6 +6,8 @@
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { createServer, type Server } from "node:http";
+import type { AddressInfo } from "node:net";
 
 const tmp = mkdtempSync(join(tmpdir(), "kyg-assistant-"));
 process.env.KYG_DB_DRIVER = "sqlite";
@@ -79,8 +81,23 @@ describe("assistant planner (pure)", () => {
 
 describe("POST /api/assistant/ask (grounded answers)", () => {
   let app: INestApplication;
+  let authMock: Server;
 
   beforeAll(async () => {
+    // Local Supabase Auth stand-in for the citizen posts this suite creates.
+    authMock = createServer((req, res) => {
+      if (req.url === "/auth/v1/user" && req.headers.authorization === "Bearer good-token") {
+        res.setHeader("Content-Type", "application/json");
+        res.end(JSON.stringify({ id: "user-1", email: "amina@example.com", user_metadata: { full_name: "Amina Wanjiku" } }));
+        return;
+      }
+      res.statusCode = 401;
+      res.end("{}");
+    });
+    await new Promise<void>((resolve) => authMock.listen(0, "127.0.0.1", resolve));
+    process.env.SUPABASE_URL = `http://127.0.0.1:${(authMock.address() as AddressInfo).port}`;
+    process.env.SUPABASE_ANON_KEY = "test-anon-key";
+
     const moduleRef = await Test.createTestingModule({ imports: [AppModule] }).compile();
     app = moduleRef.createNestApplication();
     app.setGlobalPrefix("api");
@@ -90,6 +107,7 @@ describe("POST /api/assistant/ask (grounded answers)", () => {
 
   afterAll(async () => {
     await app?.close();
+    await new Promise<void>((resolve) => authMock.close(() => resolve()));
     rmSync(tmp, { recursive: true, force: true });
   });
 
@@ -193,6 +211,7 @@ describe("POST /api/assistant/ask (grounded answers)", () => {
     // The contribution is a real POST — the suite never seeds citizen content.
     const post = await request(app.getHttpServer())
       .post("/api/voice/posts")
+      .set("Authorization", "Bearer good-token")
       .field("kind", "review")
       .field("scope", "county")
       .field("county", "Nakuru")
@@ -218,6 +237,7 @@ describe("POST /api/assistant/ask (grounded answers)", () => {
   it("keeps national citizen questions on national submissions only", async () => {
     const post = await request(app.getHttpServer())
       .post("/api/voice/posts")
+      .set("Authorization", "Bearer good-token")
       .field("kind", "complaint")
       .field("scope", "national")
       .field("title", "Depot signage missing")
@@ -231,5 +251,44 @@ describe("POST /api/assistant/ask (grounded answers)", () => {
     const text = `${res.body.short} ${res.body.detailed}`;
     expect(text).toContain("Depot signage missing");
     expect(text).not.toContain("Nakuru market stalls"); // county posts stay out of the national scope
+  });
+
+  it("runs the optional Gemini layer when configured and falls back on invented numbers", async () => {
+    // Local Gemini stand-in (no egress to Google in this sandbox).
+    let mockText = JSON.stringify({
+      short: "Nakuru absorbed 90.9 percent of its approved budget.",
+      detailed: "According to the Controller of Budget, Nakuru spent 90.9 percent of its approved budget in FY2023/24.",
+    });
+    const gmock = createServer((req, res) => {
+      let raw = "";
+      req.on("data", (c) => (raw += c));
+      req.on("end", () => {
+        res.setHeader("Content-Type", "application/json");
+        res.end(
+          JSON.stringify({ candidates: [{ content: { parts: [{ text: mockText }] } }] }),
+        );
+      });
+    });
+    await new Promise<void>((resolve) => gmock.listen(0, "127.0.0.1", resolve));
+    process.env.GEMINI_API_KEY = "test-key";
+    process.env.GEMINI_BASE_URL = `http://127.0.0.1:${(gmock.address() as AddressInfo).port}`;
+    try {
+      const rich = await ask({ question: "What does budget absorption mean for Nakuru?", county: "Nakuru" });
+      expect(rich.status).toBe(201);
+      expect(rich.body.engine).toBe("gemini");
+      expect(rich.body.short).toContain("90.9 percent");
+      expect(rich.body.sources.length).toBeGreaterThan(0); // sources stay engine-owned
+
+      // A number absent from the engine text must discard the rewrite.
+      mockText = JSON.stringify({ short: "Nakuru hit 73.2 percent.", detailed: "Absorption reached 73.2 percent." });
+      const plain = await ask({ question: "What does budget absorption mean for Nakuru?", county: "Nakuru" });
+      expect(plain.status).toBe(201);
+      expect(plain.body.engine).toBe("deterministic");
+      expect(plain.body.short).not.toContain("73.2");
+    } finally {
+      delete process.env.GEMINI_API_KEY;
+      delete process.env.GEMINI_BASE_URL;
+      await new Promise<void>((resolve) => gmock.close(() => resolve()));
+    }
   });
 });
