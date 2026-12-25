@@ -6,7 +6,7 @@ import { useLanguage } from "../lib/i18n";
 import { useRouter } from "../lib/router";
 import { AuditBadge, Avatar, Badge, Card, CoalitionBadge, DataGap, PersonRow, ScoreRing, SectionTitle, StatCard } from "../components/ui";
 import { useAssistant } from "../components/Assistant";
-import { CitizenSection } from "../components/Contribution";
+import { CitizenSection, RatingsSection } from "../components/Contribution";
 import { repImage } from "../data/rep-images";
 import { Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { type ReactNode } from "react";
@@ -544,6 +544,8 @@ export function CountyPage({ code }: { code: string }) {
           </div>
         </Card>
       </div>
+
+      <RatingsSection scope="county" countyCode={county.code} countyName={county.name} title={`Citizen ratings — ${county.name}`} />
 
       <CountyVoice countyName={county.name} />
 
