@@ -215,7 +215,7 @@ export function accessLogMetricsMiddleware(req: Request, res: Response, next: Ne
   next();
 }
 
-/** GET /api/metrics handler — Prometheus text exposition, optional Bearer gate. */
+/** GET /api/metrics handler — Prometheus text exposition; token required in production. */
 export function metricsHandler(req: Request, res: Response): void {
   const token = process.env.KYG_METRICS_TOKEN?.trim();
   if (!token && process.env.NODE_ENV === "production") {
