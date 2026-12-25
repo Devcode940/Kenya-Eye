@@ -583,14 +583,15 @@ type OfficialXFeed = {
 };
 
 function OfficialXFeedPanel({ representativeId }: { representativeId: string }) {
-  const [feed, setFeed] = useState<OfficialXFeed | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [result, setResult] = useState<{
+    representativeId: string;
+    feed: OfficialXFeed | null;
+    error: string | null;
+    loading: boolean;
+  }>({ representativeId, feed: null, error: null, loading: true });
 
   useEffect(() => {
     const abort = new AbortController();
-    setLoading(true);
-    setError(null);
     fetch(`/api/representatives/${encodeURIComponent(representativeId)}/posts`, { signal: abort.signal })
       .then(async (response) => {
         const payload = await response.json().catch(() => null);
@@ -598,16 +599,25 @@ function OfficialXFeedPanel({ representativeId }: { representativeId: string }) 
         return payload as OfficialXFeed;
       })
       .then((payload) => {
-        if (!abort.signal.aborted) setFeed(payload);
+        if (!abort.signal.aborted) setResult({ representativeId, feed: payload, error: null, loading: false });
       })
       .catch((reason: unknown) => {
-        if (!abort.signal.aborted) setError(reason instanceof Error ? reason.message : "Could not load X posts.");
-      })
-      .finally(() => {
-        if (!abort.signal.aborted) setLoading(false);
+        if (!abort.signal.aborted) {
+          setResult({
+            representativeId,
+            feed: null,
+            error: reason instanceof Error ? reason.message : "Could not load X posts.",
+            loading: false,
+          });
+        }
       });
     return () => abort.abort();
   }, [representativeId]);
+
+  const current = result.representativeId === representativeId;
+  const feed = current ? result.feed : null;
+  const error = current ? result.error : null;
+  const loading = !current || result.loading;
 
   return (
     <Card className="p-5">
