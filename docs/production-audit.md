@@ -226,3 +226,35 @@ README "Production" covers bare-metal build/run (`start:prod`, serve `dist/` fro
 - Set the Supabase media bucket to private and audit previously uploaded objects/public URLs.
 - Deploy both SQLite and PostgreSQL migration `0014_whistleblower_tracking.sql` through the repository's normal migration path before deploying the updated API. Existing legacy tickets will remain admin-visible but cannot be publicly tracked without a newly issued credential.
 - Ensure the frontend and API are deployed together because whistleblower tracking changed from GET query parameters to POST credentials.
+
+
+## 8. Public Debt and structured Ratings — implementation slice on PR #23
+
+### Public Debt UI
+
+- County pages show county-specific exposure only if an official county-scoped record exists. The current source dataset contains national debt records, not verified county borrowing exposures, so the county view explicitly shows an unavailable-data notice.
+- County pages show national domestic/external stock and the published guaranteed-debt subtotal only as national context. It is explicitly labelled as not belonging to the county.
+- National Finance view shows latest published national stock, domestic/external split, guarantees separately and external creditor group subtotals, with source bulletin, report date and source link.
+- No borrowing/repayment flows or county guarantees are calculated where the source dataset does not publish them.
+
+### Structured Ratings API and UI
+
+- New `rating_submissions` table in migration `0015_structured_ratings.sql` for both SQLite and PostgreSQL.
+- Four required dimensions: budget transparency, project delivery, service delivery and responsiveness; each constrained to integer 1–5 in DTO validation and database checks.
+- One submission per verified Supabase account, target and calendar quarter. The unique key uses non-null `target_key` (`national` or `county:<code>`) plus an HMAC-SHA256 reviewer pseudonym and period; raw Supabase user IDs are not stored.
+- New submissions default to `pending`. Public reviews and aggregates include only `published` rows. Admin moderation queue can publish or reject a pending entry.
+- County page and National Citizen Voice page show separate four-dimension aggregates and allow signed-in citizens to submit. Existing Citizen Voice single-score review posts remain unchanged and separate.
+- Current first slice accepts text reviews only. Optional media attachments, moderator identity/audit-event history, and editing/re-submission flows remain follow-up work; do not advertise them as implemented.
+- Server must be configured with `KYG_RATING_HASH_SECRET` (random value, at least 32 bytes) before rating submissions can be accepted. The sample environment file documents this.
+
+### Request protection update
+
+- Express `trust proxy` is configured using `KYG_TRUST_PROXY_HOPS` (production default 1) so throttling uses the expected client IP behind a trusted ingress. Set the hop count to match the real deployment topology.
+- Public feedback and alert-subscription submissions now have per-route throttles; whistleblower submission/status, citizen media and ratings writes are also throttled.
+- These Nest throttles remain in-process and therefore are not a distributed/serverless-wide quota. A shared Redis or atomic database limiter is still required for a hard global abuse budget.
+
+### Verification notes
+
+- Frontend lint, type-check and build passed on the earlier security/media slice. Later commits adding ratings, debt UI, metrics hardening and migrations are under CI verification; check the latest PR run before merging.
+- PostgreSQL smoke initially exposed a malformed quarter CHECK expression in the first 0015 migration draft. The PostgreSQL migration was corrected to use a full-string `SIMILAR TO` constraint; the latest run must confirm it.
+- Ratings e2e coverage exercises pending visibility, admin moderation, aggregate publication and duplicate rejection. A successful latest CI run is required before merge.
