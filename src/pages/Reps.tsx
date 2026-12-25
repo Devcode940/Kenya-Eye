@@ -7,10 +7,10 @@ import { cn } from "../utils/cn";
 import { repImage } from "../data/rep-images";
 import type { Coalition, Level } from "../lib/types";
 
-type Category = "All" | "MPs" | "Governors" | "MCAs" | "Women's Reps" | "CECMs";
+type Category = "All" | "Governors" | "Senators" | "MPs" | "Women's Reps" | "MCAs" | "CECMs";
 type LayoutMode = "list" | "grid";
 
-const CATEGORIES: readonly Category[] = ["All", "MPs", "Governors", "MCAs", "Women's Reps", "CECMs"];
+const CATEGORIES: readonly Category[] = ["All", "Governors", "Senators", "MPs", "Women's Reps", "MCAs", "CECMs"];
 
 // Grid is the alternative layout — list is the default; the choice persists.
 const STORAGE_KEY = "kyg-layout-reps";
@@ -37,6 +37,8 @@ function inCategory(title: string, category: Category): boolean {
       return title.startsWith("MP");
     case "Governors":
       return title.startsWith("Governor");
+    case "Senators":
+      return title.startsWith("Senator");
     case "MCAs":
       return title.startsWith("MCA") || title.includes("Member of County Assembly");
     case "Women's Reps":
@@ -165,7 +167,8 @@ export function RepsPage() {
   const governors = all.filter((p) => p.title.startsWith("Governor")).length;
   const senators = all.filter((p) => p.title.startsWith("Senator")).length;
   const wrs = all.filter((p) => p.title.startsWith("Woman")).length;
-  const mps = all.filter((p) => p.level === "Constituency").length;
+  const mps = all.filter((p) => p.title.startsWith("MP")).length;
+  const mcas = all.filter((p) => p.title.startsWith("MCA") || p.title.includes("Member of County Assembly")).length;
 
   return (
     <div className="space-y-6">
@@ -193,12 +196,13 @@ export function RepsPage() {
           </button>
         ))}
       </div>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
         {[
           ["Governors", governors],
           ["Senators", senators],
           ["Women Reps", wrs],
-          ["MPs (attached)", mps],
+          ["MPs (attached / 290)", mps],
+          ["MCAs (records)", mcas],
           ["CECMs (sourced)", CECM_RECORDS.length],
         ].map(([l, v]) => (
           <Card key={String(l)} className="p-3 text-center">
