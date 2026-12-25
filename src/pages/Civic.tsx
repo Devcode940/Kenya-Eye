@@ -308,11 +308,7 @@ export function WhistleblowerPage() {
           {ticket && (
             <div className="mt-3 rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-200">
               <p>Ticket reference: <strong className="font-mono">{ticket}</strong></p>
-              {trackingSecret ? (
-                <p className="mt-1 break-all">One-time tracking secret: <strong className="font-mono">{trackingSecret}</strong></p>
-              ) : (
-                <p className="mt-1">This report was saved only in this browser because the API was unavailable. Server tracking credentials were not issued.</p>
-              )}
+              <p className="mt-1 break-all">One-time tracking secret: <strong className="font-mono">{trackingSecret}</strong></p>
               <p className="mt-2 font-semibold">Save both values securely. The secret cannot be recovered later.</p>
             </div>
           )}
