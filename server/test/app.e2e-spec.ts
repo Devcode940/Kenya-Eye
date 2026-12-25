@@ -202,7 +202,7 @@ describe("Kenya GovDash API (e2e, throwaway SQLite)", () => {
     expect(elected.body.some((row: { full_name: string }) => /Not publicly verified/i.test(row.full_name))).toBe(false);
 
     const cecms = await request(app.getHttpServer()).get("/api/cecm").expect(200);
-    expect(cecms.body).toHaveLength(116);
+    expect(cecms.body).toHaveLength(156);
     expect(cecms.body.every((row: { source_url: string; name: string }) => /^https:\/\//.test(row.source_url) && !/Not publicly verified/i.test(row.name))).toBe(true);
   });
 
