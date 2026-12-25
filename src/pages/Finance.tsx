@@ -27,6 +27,56 @@ import { formatKesMillions, formatPct, auditBg } from "../lib/format";
 import { useRouter } from "../lib/router";
 import { AuditBadge, Card, DataGap, SectionTitle, StatCard } from "../components/ui";
 import type { AuditOpinion } from "../lib/types";
+import { PUBLIC_DEBT_META, PUBLIC_DEBT_RECORDS } from "../data/public-debt";
+
+function NationalPublicDebt() {
+  const latestDate = PUBLIC_DEBT_RECORDS.filter((r) => r.kind === "stock").map((r) => r.asOf).sort().at(-1);
+  const latestStock = latestDate ? PUBLIC_DEBT_RECORDS.filter((r) => r.kind === "stock" && r.asOf === latestDate) : [];
+  const total = latestStock.find((r) => r.label === "Total public debt");
+  const domestic = latestStock.find((r) => r.label === "Domestic debt");
+  const external = latestStock.find((r) => r.label === "External debt");
+  const guaranteed = PUBLIC_DEBT_RECORDS.find((r) => r.kind === "creditor" && r.group === "guaranteed" && r.label === "Guaranteed debt (subtotal)" && r.asOf === latestDate);
+  const creditorRows = PUBLIC_DEBT_RECORDS
+    .filter((r) => r.kind === "creditor" && ["bilateral", "multilateral", "commercial"].includes(r.group ?? "") && r.asOf === latestDate)
+    .sort((a, b) => b.amountB - a.amountB);
+
+  return (
+    <section>
+      <SectionTitle
+        kicker="National Treasury · PDMO · CBK"
+        title="Public debt & borrowing"
+        action={<span className="text-xs text-muted-foreground">dataset updated {PUBLIC_DEBT_META.lastUpdated}</span>}
+      />
+      <Card className="space-y-4 p-5">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <StatCard label="Total public debt" value={total ? `KSh ${total.amountB.toLocaleString("en-KE", { maximumFractionDigits: 2 })}B` : "N/A"} hint={latestDate ? `Stock as of ${latestDate}` : "No stock date"} />
+          <StatCard label="Domestic debt" value={domestic ? `KSh ${domestic.amountB.toLocaleString("en-KE", { maximumFractionDigits: 2 })}B` : "N/A"} hint={domestic?.sharePct != null ? `${domestic.sharePct}% of total` : "Share not published"} />
+          <StatCard label="External debt" value={external ? `KSh ${external.amountB.toLocaleString("en-KE", { maximumFractionDigits: 2 })}B` : "N/A"} hint={external?.sharePct != null ? `${external.sharePct}% of total` : "Share not published"} />
+          <StatCard label="Government guarantees" value={guaranteed ? `KSh ${guaranteed.amountB.toLocaleString("en-KE", { maximumFractionDigits: 2 })}B` : "N/A"} hint="Published guarantee subtotal; separate from central-government stock" />
+        </div>
+        <div>
+          <p className="mb-2 text-sm font-semibold">External creditor groups</p>
+          {creditorRows.length ? (
+            <div className="space-y-2">
+              {creditorRows.map((r) => (
+                <div key={r.id} className="flex items-center justify-between gap-3 rounded-lg border border-border p-3 text-sm">
+                  <span>{r.label}</span>
+                  <span className="font-semibold">KSh {r.amountB.toLocaleString("en-KE", { maximumFractionDigits: 2 })}B</span>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <DataGap note="No published creditor breakdown for the latest stock date." />
+          )}
+        </div>
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3 text-xs text-muted-foreground">
+          <span>{PUBLIC_DEBT_META.source} · report date {PUBLIC_DEBT_META.reportDate} · amounts in KSh billions</span>
+          <a href={PUBLIC_DEBT_META.sourceUrl} target="_blank" rel="noreferrer" className="text-ke-green underline">Open official bulletin</a>
+        </div>
+      </Card>
+    </section>
+  );
+}
 
 export function FinancePage() {
   const { navigate } = useRouter();
@@ -127,6 +177,7 @@ export function FinancePage() {
 
   return (
     <div className="space-y-6">
+      <NationalPublicDebt />
       <div>
         <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-ke-red">Controller of Budget · OAG · CoG</p>
         <h1 className="font-display text-3xl sm:text-4xl">Finance & Audit Dashboard</h1>

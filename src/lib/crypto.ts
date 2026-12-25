@@ -70,7 +70,7 @@ export async function exportPrivateKeyPem(): Promise<string> {
   if (!memoryPrivateKey) throw new Error("Private key is not in memory. Import your downloaded key file first.");
   const pkcs8 = await crypto.subtle.exportKey("pkcs8", memoryPrivateKey);
   const b64 = bytesToB64(new Uint8Array(pkcs8)).replace(/.{64}/g, "$&\n");
-  return `-----BEGIN PRIVATE KEY-----\n${b64}\n-----END PRIVATE KEY-----\n`;
+  return `-----BEGIN PRIVATE KEY-----\n${b64}\n-----END PRIVATE KEY-----\n`; // gitleaks:allow — PEM serialization template only; no key material is embedded.
 }
 
 export async function importPrivateKeyFromText(text: string): Promise<CryptoKey> {

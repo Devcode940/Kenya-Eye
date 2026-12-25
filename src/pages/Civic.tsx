@@ -9,8 +9,8 @@ import { PENDING_BILLS_META, PENDING_BILLS_RECORDS } from "../data/pending-bills
 import { CROSSCHECKS, CROSSCHECKS_META } from "../data/crosschecks";
 import { VERIFIED_SOURCES, VERIFIED_SOURCES_META } from "../data/verified-sources";
 import { GAZETTE_META, GAZETTE_NOTICES } from "../data/gazette";
-import { effectiveCountyFinance, getWb, saveWb, getCecmVerified, toggleCecm, upsertFinance, deleteFinance, type WbEnvelope } from "../data/store";
-import { adminToken, setAdminToken, ApiError, api, type AlertRow, type ApiPublicStats, type AssistantAnswer, type FeedbackRow, type WbRow } from "../lib/api";
+import { effectiveCountyFinance, getCecmVerified, toggleCecm, upsertFinance, deleteFinance, type WbEnvelope } from "../data/store";
+import { adminToken, setAdminToken, ApiError, api, type AlertRow, type ApiPublicStats, type AssistantAnswer, type FeedbackRow, type WbRow, type RatingSubmission } from "../lib/api";
 import { AnswerCard } from "../components/Assistant";
 import { decryptEnvelope, encryptReport, ensureAdminKeypair, exportPrivateKeyPem, hasPrivateKeyInMemory, importPrivateKeyFromText } from "../lib/crypto";
 import { formatKesMillions, formatPct } from "../lib/format";
@@ -198,11 +198,14 @@ export function FeedbackPage() {
 
 export function WhistleblowerPage() {
   const [ticket, setTicket] = useState("");
+  const [trackingSecret, setTrackingSecret] = useState("");
   const [trackInput, setTrackInput] = useState("");
+  const [trackSecretInput, setTrackSecretInput] = useState("");
   const [trackResult, setTrackResult] = useState("");
   const [form, setForm] = useState({ category: "Procurement", county: "Nairobi City", evidence: "" });
   const [pubInfo, setPubInfo] = useState<{ fingerprint: string } | null>(null);
   const [busy, setBusy] = useState(false);
+  const [submitError, setSubmitError] = useState("");
 
   useEffect(() => {
     ensureAdminKeypair().then((k) => setPubInfo({ fingerprint: k.fingerprint }));
@@ -210,32 +213,24 @@ export function WhistleblowerPage() {
 
   async function submit(e: FormEvent) {
     e.preventDefault();
+    if (busy || !form.evidence.trim()) return;
     setBusy(true);
+    setSubmitError("");
+    setTicket("");
+    setTrackingSecret("");
     try {
       const envelope = await encryptReport(JSON.stringify({ ...form, submittedAt: new Date().toISOString() }));
-      try {
-        const res = await api.submitWhistleblower({
-          ...envelope,
-          category: form.category,
-          county: form.county,
-        });
-        setTicket(res.ticket);
-      } catch {
-        // API unreachable — keep the local-store fallback so a report is never lost.
-        const id = `WB-${crypto.randomUUID().slice(0, 8).toUpperCase()}`;
-        const env: WbEnvelope = {
-          id,
-          ...envelope,
-          category: form.category,
-          county: form.county,
-          status: "Queued",
-          at: Date.now(),
-          history: [{ status: "Queued", at: Date.now() }],
-        };
-        saveWb(env);
-        setTicket(id);
-      }
+      const res = await api.submitWhistleblower({
+        ...envelope,
+        category: form.category,
+        county: form.county,
+      });
+      setTicket(res.ticket);
+      setTrackingSecret(res.trackingSecret);
       setForm({ ...form, evidence: "" });
+    } catch (error) {
+      // Never invent a local ticket or imply a report reached the server.
+      setSubmitError(error instanceof ApiError ? error.message : "The encrypted report could not be submitted. Please retry.");
     } finally {
       setBusy(false);
     }
@@ -243,18 +238,17 @@ export function WhistleblowerPage() {
 
   async function track() {
     const ticket = trackInput.trim().toUpperCase();
-    if (!ticket) return;
+    const secret = trackSecretInput.trim();
+    if (!ticket || !secret) {
+      setTrackResult("Enter both the ticket reference and its tracking secret.");
+      return;
+    }
     try {
-      const hit = await api.wbStatus(ticket);
-      setTrackResult(`${hit.id} · ${hit.category} · ${hit.county_name ?? "—"} · status: ${hit.status}`);
+      const hit = await api.wbStatus(ticket, secret);
+      setTrackResult(`${hit.id} · status: ${hit.status} · submitted: ${new Date(hit.createdAt).toLocaleString()}`);
     } catch (e) {
       const a = e as ApiError;
-      if (a.status === 404) {
-        const local = getWb().find((s) => s.id === ticket);
-        setTrackResult(local ? `${local.id} · ${local.category} · ${local.county} · status: ${local.status}` : "No ticket found.");
-      } else {
-        setTrackResult(a.message);
-      }
+      setTrackResult(a.status === 404 ? "Ticket not found or tracking credentials are invalid." : a.message);
     }
   }
 
@@ -310,19 +304,21 @@ export function WhistleblowerPage() {
               {busy ? "Encrypting…" : "Encrypt & submit"}
             </button>
           </form>
+          {submitError && <p role="alert" className="mt-3 text-sm text-rose-600">{submitError}</p>}
           {ticket && (
-            <p className="mt-3 rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-200">
-              Ticket <strong>{ticket}</strong> — save this ID to track status.
-            </p>
+            <div className="mt-3 rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-200">
+              <p>Ticket reference: <strong className="font-mono">{ticket}</strong></p>
+              <p className="mt-1 break-all">One-time tracking secret: <strong className="font-mono">{trackingSecret}</strong></p>
+              <p className="mt-2 font-semibold">Save both values securely. The secret cannot be recovered later.</p>
+            </div>
           )}
         </Card>
         <Card className="p-5">
           <SectionTitle title="Track a ticket" />
-          <div className="flex gap-2">
-            <input value={trackInput} onChange={(e) => setTrackInput(e.target.value)} placeholder="WB-XXXXXXXX" className="h-10 flex-1 rounded-xl border border-border bg-background px-3" />
-            <button onClick={track} className="h-10 rounded-xl border border-border px-4">
-              Track
-            </button>
+          <div className="grid gap-2">
+            <input value={trackInput} onChange={(e) => setTrackInput(e.target.value)} placeholder="Ticket reference" autoComplete="off" className="h-10 w-full rounded-xl border border-border bg-background px-3" />
+            <input value={trackSecretInput} onChange={(e) => setTrackSecretInput(e.target.value)} placeholder="Tracking secret" autoComplete="off" type="password" className="h-10 w-full rounded-xl border border-border bg-background px-3" />
+            <button onClick={track} className="h-10 rounded-xl border border-border px-4">Track securely</button>
           </div>
           {trackResult && <p className="mt-3 text-sm">{trackResult}</p>}
         </Card>
@@ -408,7 +404,7 @@ export function AIPage() {
   );
 }
 
-type AdminTab = "resources" | "finance" | "cecm" | "wb" | "feedback";
+type AdminTab = "resources" | "finance" | "cecm" | "wb" | "feedback" | "ratings";
 
 export function AdminPage() {
   const [authed, setAuthed] = useState(() => !!adminToken());
@@ -420,6 +416,7 @@ export function AdminPage() {
   const [feedback, setFeedback] = useState<FeedbackRow[]>([]);
   const [wb, setWb] = useState<WbRow[]>([]);
   const [alerts, setAlerts] = useState<AlertRow[]>([]);
+  const [ratings, setRatings] = useState<RatingSubmission[]>([]);
   const [listErr, setListErr] = useState("");
   useEffect(() => {
     const bump = () => setTick((t) => t + 1);
@@ -446,11 +443,17 @@ export function AdminPage() {
     let cancelled = false;
     (async () => {
       try {
-        const [f, w, a] = await Promise.all([api.listFeedback(), api.listWhistleblower(), api.listAlerts()]);
+        const [f, w, a, r] = await Promise.all([
+          api.listFeedback(),
+          api.listWhistleblower(),
+          api.listAlerts(),
+          api.listRatingsForModeration("pending"),
+        ]);
         if (cancelled) return;
         setFeedback(f);
         setWb(w);
         setAlerts(a);
+        setRatings(r);
         setListErr("");
       } catch (e) {
         if (cancelled) return;
@@ -537,6 +540,15 @@ export function AdminPage() {
     }
   }
 
+  async function setRatingStatus(id: string, status: "published" | "rejected") {
+    try {
+      await api.moderateRating(id, status);
+      setRatings((rows) => rows.filter((row) => row.id !== id));
+    } catch (e) {
+      handleMutationError(e);
+    }
+  }
+
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
@@ -549,9 +561,9 @@ export function AdminPage() {
         Server lists (SQLite dev.db by default, Postgres with KYG_DB_DRIVER) · session token expires after 12h
       </p>
       <div className="flex flex-wrap gap-2">
-        {(["resources", "finance", "cecm", "wb", "feedback"] as AdminTab[]).map((t) => (
+        {(["resources", "finance", "cecm", "wb", "feedback", "ratings"] as AdminTab[]).map((t) => (
           <button key={t} onClick={() => setTab(t)} className={`rounded-full px-3 py-1 text-sm ${tab === t ? "bg-ke-green text-white" : "border border-border"}`}>
-            {t === "resources" ? "Oversight resources" : t === "finance" ? "Finance snapshots" : t === "cecm" ? "CECM verification" : t === "wb" ? "Whistleblower triage" : "Feedback triage"}
+            {t === "resources" ? "Oversight resources" : t === "finance" ? "Finance snapshots" : t === "cecm" ? "CECM verification" : t === "wb" ? "Whistleblower triage" : t === "ratings" ? "Ratings moderation" : "Feedback triage"}
           </button>
         ))}
       </div>
@@ -598,6 +610,37 @@ export function AdminPage() {
       )}
 
       {tab === "wb" && <WbAdmin envelopes={wb.map(toEnvelope)} onStatus={setWbStatus} />}
+
+      {tab === "ratings" && (
+        <Card className="p-5">
+          <SectionTitle title="Structured ratings moderation" action={<span className="text-xs text-muted-foreground">{ratings.length} pending</span>} />
+          {listErr && <p className="mb-2 text-sm text-rose-600">{listErr}</p>}
+          {ratings.length === 0 && !listErr && <p className="text-sm text-muted-foreground">No pending ratings.</p>}
+          <div className="space-y-3">
+            {ratings.map((rating) => (
+              <article key={rating.id} className="rounded-xl border border-border p-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p className="text-sm font-semibold">
+                    {rating.scope === "county" ? `County #${rating.countyCode}` : "National"} · {rating.period}
+                  </p>
+                  <span className="text-[10px] text-muted-foreground">{new Date(rating.createdAt).toLocaleString()}</span>
+                </div>
+                <div className="mt-2 grid grid-cols-2 gap-2 text-xs sm:grid-cols-4">
+                  <span>Budget transparency: <strong>{rating.scores.budgetTransparency}/5</strong></span>
+                  <span>Project delivery: <strong>{rating.scores.projectDelivery}/5</strong></span>
+                  <span>Service delivery: <strong>{rating.scores.serviceDelivery}/5</strong></span>
+                  <span>Responsiveness: <strong>{rating.scores.responsiveness}/5</strong></span>
+                </div>
+                {rating.review && <p className="mt-2 whitespace-pre-wrap text-sm">{rating.review}</p>}
+                <div className="mt-3 flex gap-2">
+                  <button onClick={() => void setRatingStatus(rating.id, "published")} className="rounded-full bg-emerald-700 px-3 py-1 text-xs text-white">Publish</button>
+                  <button onClick={() => void setRatingStatus(rating.id, "rejected")} className="rounded-full border border-rose-300 px-3 py-1 text-xs text-rose-700">Reject</button>
+                </div>
+              </article>
+            ))}
+          </div>
+        </Card>
+      )}
 
       {tab === "feedback" && (
         <>
