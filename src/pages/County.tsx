@@ -9,13 +9,14 @@ import { useAssistant } from "../components/Assistant";
 import { CitizenSection, RatingsSection } from "../components/Contribution";
 import { repImage } from "../data/rep-images";
 import { Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { DOMAIN_LABELS, getDomain, domainMeta, type DomainKey } from "../data/domains";
 import { BUDGET_ABSORPTION, BUDGET_ABSORPTION_META } from "../data/absorption";
 import { AUDIT_OPINIONS_RECORDS, AUDIT_OPINIONS_META } from "../data/audit-opinions";
 import { AUDIT_FINDINGS, AUDIT_FINDINGS_META, type AuditFindingRecord } from "../data/audit-findings";
 import { PENDING_BILLS_RECORDS, PENDING_BILLS_META } from "../data/pending-bills";
 import { PUBLIC_DEBT_META, PUBLIC_DEBT_RECORDS } from "../data/public-debt";
+import { CECM_COVERAGE_GAPS, CECM_META } from "../data/cecm";
 import { TENDER_ANOMALIES, TENDER_ANOMALIES_META, TENDER_ANOMALY_STATUS_LABELS, TENDER_ANOMALY_TYPE_LABELS } from "../data/tender-anomalies";
 
 function DomainPanel({ countyName, domainKey }: { countyName: string; domainKey: DomainKey }) {
@@ -530,7 +531,7 @@ export function CountyPage({ code }: { code: string }) {
           <SectionTitle kicker="County executive" title={`CECMs (${county.cecms.filter((c) => c.verified).length} verified / ${county.cecms.length})`} />
           <div className="max-h-[420px] overflow-y-auto">
             {county.cecms.length === 0 ? (
-              <DataGap note={`No CECM records attached for ${county.name} yet — N/A, not estimated.`} />
+              <DataGap note={CECM_COVERAGE_GAPS.includes(county.name) ? `No official CECM roster has been retrieved and verified for ${county.name}. ${CECM_META.countiesCovered} of ${CECM_META.countiesTotal} county rosters are currently sourced. Names are not guessed.` : `No CECM records are published in the current official roster for ${county.name}.`} />
             ) : (
               county.cecms.map((c) => (
                 <PersonRow
@@ -561,6 +562,92 @@ export function CountyPage({ code }: { code: string }) {
         </div>
       </Card>
     </div>
+  );
+}
+
+type OfficialXPost = {
+  id: string;
+  text: string;
+  createdAt: string | null;
+  url: string;
+  likes: number;
+  reposts: number;
+  replies: number;
+};
+
+type OfficialXFeed = {
+  status: "ok" | "unlinked" | "disabled";
+  username?: string;
+  posts: OfficialXPost[];
+  fetchedAt?: string;
+};
+
+function OfficialXFeedPanel({ representativeId }: { representativeId: string }) {
+  const [result, setResult] = useState<{
+    representativeId: string;
+    feed: OfficialXFeed | null;
+    error: string | null;
+    loading: boolean;
+  }>({ representativeId, feed: null, error: null, loading: true });
+
+  useEffect(() => {
+    const abort = new AbortController();
+    fetch(`/api/representatives/${encodeURIComponent(representativeId)}/posts`, { signal: abort.signal })
+      .then(async (response) => {
+        const payload = await response.json().catch(() => null);
+        if (!response.ok) throw new Error(typeof payload?.message === "string" ? payload.message : "Could not load X posts.");
+        return payload as OfficialXFeed;
+      })
+      .then((payload) => {
+        if (!abort.signal.aborted) setResult({ representativeId, feed: payload, error: null, loading: false });
+      })
+      .catch((reason: unknown) => {
+        if (!abort.signal.aborted) {
+          setResult({
+            representativeId,
+            feed: null,
+            error: reason instanceof Error ? reason.message : "Could not load X posts.",
+            loading: false,
+          });
+        }
+      });
+    return () => abort.abort();
+  }, [representativeId]);
+
+  const current = result.representativeId === representativeId;
+  const feed = current ? result.feed : null;
+  const error = current ? result.error : null;
+  const loading = !current || result.loading;
+
+  return (
+    <Card className="p-5">
+      <SectionTitle kicker="Official social updates" title="Posts on X" />
+      {loading ? (
+        <p className="text-sm text-muted-foreground" aria-live="polite">Loading public posts…</p>
+      ) : error ? (
+        <DataGap note={error} />
+      ) : feed?.status === "disabled" ? (
+        <DataGap note="X API integration is not configured on the server. The X Bearer Token must be added as a server-only secret." />
+      ) : feed?.status === "unlinked" ? (
+        <DataGap note="No verified X account is linked to this official yet. We will not guess accounts from similar names." />
+      ) : feed && Array.isArray(feed.posts) && feed.posts.length > 0 ? (
+        <div className="space-y-3">
+          {feed.posts.map((post) => (
+            <article key={post.id} className="rounded-xl border border-border p-3">
+              <p className="whitespace-pre-wrap break-words text-sm leading-relaxed">{post.text}</p>
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-muted-foreground">
+                <span>{post.createdAt ? new Date(post.createdAt).toLocaleString() : "Date not supplied by X"}</span>
+                <span>{post.likes.toLocaleString()} likes · {post.reposts.toLocaleString()} reposts · {post.replies.toLocaleString()} replies</span>
+                <a href={post.url} target="_blank" rel="noopener noreferrer" className="text-ke-green underline">View on X</a>
+              </div>
+            </article>
+          ))}
+          <p className="text-[10px] text-muted-foreground">Public posts retrieved through X API v2 · cached briefly · {feed.username ? `@${feed.username}` : ""}</p>
+        </div>
+      ) : (
+        <p className="text-sm text-muted-foreground">No recent public posts were returned by X for this linked account.</p>
+      )}
+    </Card>
   );
 }
 
@@ -625,6 +712,8 @@ export function RepPage({ id }: { id: string }) {
           <Contact icon={<Globe className="h-4 w-4" />} label="Website" value={person.website} />
         </div>
       </Card>
+
+      <OfficialXFeedPanel representativeId={person.id} />
 
       <div className="grid gap-4 lg:grid-cols-3">
         <Card className="p-5 lg:col-span-2">
