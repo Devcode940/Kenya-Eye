@@ -1,4 +1,5 @@
 import type { Coalition, County, Level, Person, Region } from "../lib/types";
+import { slugify } from "../lib/format";
 import { CECM_RECORDS } from "./cecm";
 
 function person(
