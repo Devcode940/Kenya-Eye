@@ -308,11 +308,12 @@ export const api = {
   submitFeedback: (input: FeedbackInput) =>
     req<{ id: string; status: string }>("/feedback", { method: "POST", json: input }),
   submitWhistleblower: (input: WbInput) =>
-    req<{ ticket: string }>("/whistleblower", { method: "POST", json: input }),
-  wbStatus: (ticket: string) =>
-    req<{ id: string; status: string; category: string; county_name?: string | null; history: { status: string; at: string }[] }>(
-      `/whistleblower/status?ticket=${encodeURIComponent(ticket)}`,
-    ),
+    req<{ ticket: string; trackingSecret: string }>("/whistleblower", { method: "POST", json: input }),
+  wbStatus: (ticket: string, trackingSecret: string) =>
+    req<{ id: string; status: string; createdAt: string }>("/whistleblower/status", {
+      method: "POST",
+      json: { ticket, trackingSecret },
+    }),
   subscribeAlert: (input: AlertInput) => req<{ ok: boolean }>("/alerts", { method: "POST", json: input }),
 
   /* Data assistant — POST /api/assistant/ask (server-side grounded engine) */
