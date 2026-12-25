@@ -258,3 +258,14 @@ README "Production" covers bare-metal build/run (`start:prod`, serve `dist/` fro
 - Frontend lint, type-check and build passed on the earlier security/media slice. Later commits adding ratings, debt UI, metrics hardening and migrations are under CI verification; check the latest PR run before merging.
 - PostgreSQL smoke initially exposed a malformed quarter CHECK expression in the first 0015 migration draft. The PostgreSQL migration was corrected to use a full-string `SIMILAR TO` constraint; the latest run must confirm it.
 - Ratings e2e coverage exercises pending visibility, admin moderation, aggregate publication and duplicate rejection. A successful latest CI run is required before merge.
+
+
+## 9. Dependency and secret scan results — 2026-12-25
+
+- Frontend `npm audit`: **0 vulnerabilities** after updating the locked transitive `es-toolkit` version from 1.52.0 to 1.54.0.
+- API `npm audit`: **0 high/critical**, with three moderate findings for `@nestjs/core` and related Nest packages, all associated with GHSA-36xv-jgw5-4q75 / CVE-2026-35515. The advisory concerns unsanitized SSE `message.type` and `message.id` fields and is patched in Nest 11.1.18. Current API route inventory contains no SSE controller or `SseStream` usage, so the vulnerable path is not currently exposed by this application. The project remains on Nest 10; a major Nest 11 upgrade is deferred to a dedicated compatibility change rather than forced into this security/product PR. Reassess before adding SSE functionality.
+- Gitleaks PR commit-range scan: **no leaks found**.
+- Initial full branch-history scan reported two findings: a Supabase `anon` public client JWT in `.env.example` and a PEM serialization template in `src/lib/crypto.ts`. The JWT payload was verified to have role `anon`, not `service_role`; it has been replaced with a placeholder. The PEM line only formats a generated in-memory key and contains no key material; it is annotated and its historical fingerprint is documented in `.gitleaksignore`.
+- A new full-history scan after the false-positive cleanup is required to close the secret-scan gate. Do not mark the scan clean until that run succeeds.
+
+Advisory reference: https://github.com/advisories/GHSA-36xv-jgw5-4q75
