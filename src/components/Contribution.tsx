@@ -9,6 +9,7 @@ import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNod
 import { MessageSquare, Send, X } from "lucide-react";
 import { COUNTIES } from "../data/counties";
 import { api, ApiError, type VoicePost } from "../lib/api";
+import { useAuth } from "../lib/auth";
 import { Card, DataGap, SectionTitle } from "./ui";
 import { cn } from "../utils/cn";
 
@@ -148,6 +149,7 @@ export function ContributionForm({
   onPosted,
   note,
 }: ContributionFormProps) {
+  const { user, demoMode, signIn, error: authError } = useAuth();
   const [kind, setKind] = useState<ComposeKind>(defaultKind);
   const [scope, setScope] = useState<"national" | "county">(scopeProp);
   const [county, setCounty] = useState(countyProp ?? defaultCounty);
@@ -233,6 +235,34 @@ export function ContributionForm({
     }
   };
 
+  // Sign-in required to contribute (server enforces this too — see
+  // CitizenAuthGuard). Demo mode (no Supabase env) keeps the form open for
+  // local development.
+  if (!user && !demoMode) {
+    return (
+      <Card className="p-5">
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-ke-red">Citizen contribution</p>
+            <p className="text-sm font-medium">Sign in with Google to contribute</p>
+          </div>
+          <span className="rounded-full bg-muted px-2 py-0.5 text-[10px] text-muted-foreground">verified account · attributed</span>
+        </div>
+        <p className="text-xs text-muted-foreground">
+          Reviews, ratings, service-delivery proofs, complaints, comments and chat are posted from your Google account so
+          every contribution is traceable and moderatable. Browsing the dashboard stays open to everyone.
+        </p>
+        <button
+          onClick={() => void signIn()}
+          className="mt-3 inline-flex h-10 items-center gap-2 rounded-xl bg-ke-black px-4 text-sm text-white dark:bg-primary dark:text-primary-foreground"
+        >
+          Sign in with Google
+        </button>
+        {authError && <p className="mt-2 text-sm text-rose-600">{authError}</p>}
+      </Card>
+    );
+  }
+
   return (
     <Card className="p-5">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
@@ -317,13 +347,20 @@ export function ContributionForm({
           className="rounded-xl border border-border bg-background px-3 py-2"
         />
         <div className="grid gap-3 sm:grid-cols-2">
-          <input
-            value={author}
-            onChange={(e) => setAuthor(e.target.value)}
-            maxLength={60}
-            placeholder="Display name (optional)"
-            className="h-10 rounded-xl border border-border bg-background px-3"
-          />
+          {user ? (
+            <p className="flex h-10 min-w-0 items-center gap-1.5 rounded-xl border border-border bg-muted px-3 text-xs text-muted-foreground">
+              Posting as
+              <strong className="min-w-0 truncate font-medium text-foreground">{user.displayName}</strong>
+            </p>
+          ) : (
+            <input
+              value={author}
+              onChange={(e) => setAuthor(e.target.value)}
+              maxLength={60}
+              placeholder="Display name (optional)"
+              className="h-10 rounded-xl border border-border bg-background px-3"
+            />
+          )}
           <label className="flex h-10 cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-border bg-background px-3 text-sm text-muted-foreground hover:bg-muted">
             <input ref={fileInputRef} type="file" multiple accept={VOICE_ACCEPT} onChange={selectFiles} className="hidden" />
             Add photos or videos ({files.length}/{VOICE_MAX_FILES})

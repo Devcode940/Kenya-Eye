@@ -22,6 +22,14 @@ export function setAdminToken(token: string | null): void {
   }
 }
 
+import { citizenToken } from "./supabase";
+
+/** Bearer for API calls: the admin console token when present, otherwise the
+ * citizen's Supabase session (citizen writes require it server-side). */
+async function bearerHeader(): Promise<string | null> {
+  return adminToken() ?? (await citizenToken());
+}
+
 export class ApiError extends Error {
   /** HTTP status when the server responded; undefined when unreachable. */
   status?: number;
@@ -34,7 +42,7 @@ export class ApiError extends Error {
 
 async function req<T>(path: string, init?: { method?: string; json?: unknown }): Promise<T> {
   const headers: Record<string, string> = {};
-  const token = adminToken();
+  const token = await bearerHeader();
   if (token) headers.Authorization = `Bearer ${token}`;
   let body: string | undefined;
   if (init?.json !== undefined) {
@@ -239,7 +247,7 @@ export interface VoiceFeedParams {
  * the boundary); admin bearer attached when present, same as req(). */
 async function upload<T>(path: string, fd: FormData): Promise<T> {
   const headers: Record<string, string> = {};
-  const token = adminToken();
+  const token = await bearerHeader();
   if (token) headers.Authorization = `Bearer ${token}`;
   let res: Response;
   try {

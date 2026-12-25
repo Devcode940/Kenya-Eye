@@ -5,6 +5,8 @@
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { createServer, type Server } from "node:http";
+import type { AddressInfo } from "node:net";
 
 const tmp = mkdtempSync(join(tmpdir(), "kyg-voice-"));
 process.env.KYG_DB_DRIVER = "sqlite";
@@ -49,8 +51,27 @@ interface PostListItem {
 
 describe("Citizen Voice (posts + media + comments + chat + moderation)", () => {
   let app: INestApplication;
+  let authMock: Server;
+
+  /** Authenticated POST as the verified Supabase account. */
+  const cit = (url: string) => request(app.getHttpServer()).post(url).set("Authorization", "Bearer good-token");
 
   beforeAll(async () => {
+    // Local Supabase Auth stand-in (sandbox has no egress to supabase.co):
+    // /auth/v1/user answers the verified account for good-token only.
+    authMock = createServer((req, res) => {
+      if (req.url === "/auth/v1/user" && req.headers.authorization === "Bearer good-token") {
+        res.setHeader("Content-Type", "application/json");
+        res.end(JSON.stringify({ id: "user-1", email: "amina@example.com", user_metadata: { full_name: "Amina Wanjiku" } }));
+        return;
+      }
+      res.statusCode = 401;
+      res.end("{}");
+    });
+    await new Promise<void>((resolve) => authMock.listen(0, "127.0.0.1", resolve));
+    process.env.SUPABASE_URL = `http://127.0.0.1:${(authMock.address() as AddressInfo).port}`;
+    process.env.SUPABASE_ANON_KEY = "test-anon-key";
+
     process.env.ADMIN_PASSWORD_HASH = hashPassword(ADMIN_PASSWORD, Buffer.alloc(16, 7));
     const moduleRef = await Test.createTestingModule({ imports: [AppModule] }).compile();
     app = moduleRef.createNestApplication();
@@ -61,6 +82,7 @@ describe("Citizen Voice (posts + media + comments + chat + moderation)", () => {
 
   afterAll(async () => {
     await app?.close();
+    await new Promise<void>((resolve) => authMock.close(() => resolve()));
     rmSync(tmp, { recursive: true, force: true });
   });
 
@@ -69,16 +91,14 @@ describe("Citizen Voice (posts + media + comments + chat + moderation)", () => {
   let complaintId = "";
 
   it("rejects a service proof without media and rejects non-media bytes", async () => {
-    const noMedia = await request(app.getHttpServer())
-      .post("/api/voice/posts")
+    const noMedia = await cit("/api/voice/posts")
       .field("kind", "service_proof")
       .field("scope", "national")
       .field("title", "Clinic re-opened")
       .field("body", "The clinic opened again this week.");
     expect(noMedia.status).toBe(400);
 
-    const notMedia = await request(app.getHttpServer())
-      .post("/api/voice/posts")
+    const notMedia = await cit("/api/voice/posts")
       .field("kind", "service_proof")
       .field("scope", "national")
       .field("title", "Sneaky")
@@ -88,9 +108,36 @@ describe("Citizen Voice (posts + media + comments + chat + moderation)", () => {
     expect(String(notMedia.body.message)).toMatch(/unsupported media/i);
   });
 
+  it("requires a verified Supabase session for every citizen write", async () => {
+    const base = ["/api/voice/posts", "complaint", "national", "No token", "Should be rejected before anything else."];
+    const anon = await request(app.getHttpServer())
+      .post(base[0])
+      .field("kind", base[1])
+      .field("scope", base[2])
+      .field("title", base[3])
+      .field("body", base[4]);
+    expect(anon.status).toBe(401);
+
+    const badToken = await request(app.getHttpServer())
+      .post(base[0])
+      .set("Authorization", "Bearer expired-token")
+      .field("kind", base[1])
+      .field("scope", base[2])
+      .field("title", base[3])
+      .field("body", base[4]);
+    expect(badToken.status).toBe(401);
+
+    const anonComment = await request(app.getHttpServer())
+      .post(`/api/voice/posts/no-such-post/comments`)
+      .send({ body: "no session" });
+    expect(anonComment.status).toBe(401);
+
+    const anonChat = await request(app.getHttpServer()).post("/api/voice/chat").send({ channel: "national", body: "no session" });
+    expect(anonChat.status).toBe(401);
+  });
+
   it("enforces review ratings: reviews require 1–5 stars, other kinds reject them", async () => {
-    const noRating = await request(app.getHttpServer())
-      .post("/api/voice/posts")
+    const noRating = await cit("/api/voice/posts")
       .field("kind", "review")
       .field("scope", "national")
       .field("title", "Market well run")
@@ -98,8 +145,7 @@ describe("Citizen Voice (posts + media + comments + chat + moderation)", () => {
     expect(noRating.status).toBe(400);
     expect(String(noRating.body.message)).toMatch(/rating/i);
 
-    const outOfRange = await request(app.getHttpServer())
-      .post("/api/voice/posts")
+    const outOfRange = await cit("/api/voice/posts")
       .field("kind", "review")
       .field("scope", "national")
       .field("rating", "6")
@@ -107,8 +153,7 @@ describe("Citizen Voice (posts + media + comments + chat + moderation)", () => {
       .field("body", "Attempting to rate outside the 1 to 5 range.");
     expect(outOfRange.status).toBe(400);
 
-    const proofWithRating = await request(app.getHttpServer())
-      .post("/api/voice/posts")
+    const proofWithRating = await cit("/api/voice/posts")
       .field("kind", "complaint")
       .field("scope", "national")
       .field("rating", "3")
@@ -117,8 +162,7 @@ describe("Citizen Voice (posts + media + comments + chat + moderation)", () => {
     expect(proofWithRating.status).toBe(400);
     expect(String(proofWithRating.body.message)).toMatch(/reviews only/i);
 
-    const res = await request(app.getHttpServer())
-      .post("/api/voice/posts")
+    const res = await cit("/api/voice/posts")
       .field("kind", "review")
       .field("scope", "county")
       .field("county", "Nakuru")
@@ -144,8 +188,7 @@ describe("Citizen Voice (posts + media + comments + chat + moderation)", () => {
   });
 
   it("creates a county-scoped proof with image + video and serves feed, detail and media", async () => {
-    const res = await request(app.getHttpServer())
-      .post("/api/voice/posts")
+    const res = await cit("/api/voice/posts")
       .field("kind", "service_proof")
       .field("scope", "county")
       .field("countyCode", "32")
@@ -159,7 +202,7 @@ describe("Citizen Voice (posts + media + comments + chat + moderation)", () => {
     expect(res.body.scope).toBe("county");
     expect(res.body.countyCode).toBe(32);
     expect(res.body.countyName).toBe("Nakuru");
-    expect(res.body.author).toBe("Amina");
+    expect(res.body.author).toBe("Amina Wanjiku"); // verified account name — client field ignored
     expect(res.body.media).toHaveLength(2);
     expect(res.body.media.map((m: { kind: string }) => m.kind).sort()).toEqual(["image", "video"]);
     proofId = res.body.id;
@@ -196,8 +239,7 @@ describe("Citizen Voice (posts + media + comments + chat + moderation)", () => {
   });
 
   it("files a national complaint and threads one level of comments", async () => {
-    const res = await request(app.getHttpServer())
-      .post("/api/voice/posts")
+    const res = await cit("/api/voice/posts")
       .field("kind", "complaint")
       .field("scope", "national")
       .field("title", "KEBS levy delay")
@@ -208,18 +250,15 @@ describe("Citizen Voice (posts + media + comments + chat + moderation)", () => {
     expect(res.body.countyCode).toBeNull();
     expect(res.body.media).toEqual([]);
 
-    const comment = await request(app.getHttpServer())
-      .post(`/api/voice/posts/${complaintId}/comments`)
+    const comment = await cit(`/api/voice/posts/${complaintId}/comments`)
       .send({ author: "Otieno", body: "Same experience in my ward." });
     expect(comment.status).toBe(201);
 
-    const reply = await request(app.getHttpServer())
-      .post(`/api/voice/posts/${complaintId}/comments`)
+    const reply = await cit(`/api/voice/posts/${complaintId}/comments`)
       .send({ author: "Amina", body: "Adding photos to my own post about this.", parentId: comment.body.id });
     expect(reply.status).toBe(201);
 
-    const badParent = await request(app.getHttpServer())
-      .post(`/api/voice/posts/${complaintId}/comments`)
+    const badParent = await cit(`/api/voice/posts/${complaintId}/comments`)
       .send({ body: "orphan", parentId: "no-such-comment" });
     expect(badParent.status).toBe(400);
 
@@ -234,9 +273,9 @@ describe("Citizen Voice (posts + media + comments + chat + moderation)", () => {
   });
 
   it("chat: national + county channels round-trip, invalid channels are rejected", async () => {
-    const a = await request(app.getHttpServer()).post("/api/voice/chat").send({ channel: "national", author: "Ke", body: "Anyone at the Huduma centre?" });
+    const a = await cit("/api/voice/chat").send({ channel: "national", author: "Ke", body: "Anyone at the Huduma centre?" });
     expect(a.status).toBe(201);
-    const b = await request(app.getHttpServer()).post("/api/voice/chat").send({ channel: "county:32", author: "Amina", body: "Nakuru water meeting at 3pm." });
+    const b = await cit("/api/voice/chat").send({ channel: "county:32", author: "Amina", body: "Nakuru water meeting at 3pm." });
     expect(b.status).toBe(201);
 
     const national = await request(app.getHttpServer()).get("/api/voice/chat?channel=national");
@@ -249,7 +288,7 @@ describe("Citizen Voice (posts + media + comments + chat + moderation)", () => {
     expect(county.status).toBe(200);
     expect(county.body.some((m: { body: string }) => m.body.includes("Nakuru water meeting"))).toBe(true);
 
-    const badChannel = await request(app.getHttpServer()).post("/api/voice/chat").send({ channel: "ward:9", body: "hi" });
+    const badChannel = await cit("/api/voice/chat").send({ channel: "ward:9", body: "hi" });
     expect(badChannel.status).toBe(400);
     const badCounty = await request(app.getHttpServer()).get("/api/voice/chat?channel=county:99");
     expect(badCounty.status).toBe(400);

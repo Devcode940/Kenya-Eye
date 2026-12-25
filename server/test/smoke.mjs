@@ -8,6 +8,7 @@ import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { randomBytes, scryptSync } from "node:crypto";
+import { createServer } from "node:http";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const serverDir = join(here, "..");
@@ -20,6 +21,22 @@ const hash = scryptSync(ADMIN_PASSWORD, salt, 32);
 const adminHash = `scrypt:${salt.toString("hex")}:${hash.toString("hex")}`;
 
 const tmp = mkdtempSync(join(tmpdir(), "kyg-pglite-smoke-"));
+
+// Local Supabase Auth stand-in: the compiled server verifies citizen writes
+// against /auth/v1/user; only good-token resolves to a verified account.
+const authMock = createServer((req, res) => {
+  if (req.url === "/auth/v1/user" && req.headers.authorization === "Bearer good-token") {
+    res.setHeader("Content-Type", "application/json");
+    res.end(JSON.stringify({ id: "user-1", email: "smoke@example.com", user_metadata: { full_name: "SmokeBot Citizen" } }));
+    return;
+  }
+  res.statusCode = 401;
+  res.end("{}");
+});
+await new Promise((resolve) => authMock.listen(0, "127.0.0.1", resolve));
+const authPort = authMock.address().port;
+const CITIZEN = { Authorization: "Bearer good-token" };
+
 const child = spawn("node", [join(serverDir, "dist", "main.js")], {
   env: {
     ...process.env,
@@ -29,6 +46,8 @@ const child = spawn("node", [join(serverDir, "dist", "main.js")], {
     ADMIN_PASSWORD_HASH: adminHash,
     JWT_SECRET: "smoke-test-secret",
     NODE_ENV: "test",
+    SUPABASE_URL: `http://127.0.0.1:${authPort}`,
+    SUPABASE_ANON_KEY: "smoke-anon-key",
   },
   stdio: ["ignore", "pipe", "pipe"],
 });
@@ -534,12 +553,20 @@ try {
     fd.set("body", "Automated smoke fixture — proves the UGC pipeline end to end.");
     fd.set("author", "SmokeBot");
     fd.append("media", new Blob([png], { type: "image/png" }), "proof.png");
-    const created = await fetch(`${BASE}/voice/posts`, { method: "POST", body: fd });
+    const created = await fetch(`${BASE}/voice/posts`, { method: "POST", headers: CITIZEN, body: fd });
     const createdBody = await created.json();
     check(
       "voice proof post with media → 201",
       created.status === 201 && Array.isArray(createdBody.media) && createdBody.media.length === 1,
     );
+
+    const anonFd = new FormData();
+    anonFd.set("kind", "complaint");
+    anonFd.set("scope", "national");
+    anonFd.set("title", "No session");
+    anonFd.set("body", "Must be rejected without a verified sign-in.");
+    const anonPost = await fetch(`${BASE}/voice/posts`, { method: "POST", body: anonFd });
+    check("voice write without a sign-in session → 401", anonPost.status === 401);
 
     const feed = await fetch(`${BASE}/voice/posts?kind=service_proof&county=Nakuru`);
     const feedBody = await feed.json();
@@ -556,12 +583,13 @@ try {
     rfd.set("title", "Smoke review of the clinic");
     rfd.set("body", "Automated review fixture with a five-star rating.");
     rfd.set("author", "SmokeBot");
-    const review = await fetch(`${BASE}/voice/posts`, { method: "POST", body: rfd });
+    const review = await fetch(`${BASE}/voice/posts`, { method: "POST", headers: CITIZEN, body: rfd });
     const reviewBody = await review.json();
     check(
       "voice review carries a 1–5 rating → 201",
       review.status === 201 && reviewBody.kind === "review" && reviewBody.rating === 5,
     );
+    check("voice author comes from the verified account", reviewBody.author === "SmokeBot Citizen");
 
     const rFeedRes = await fetch(`${BASE}/voice/posts?kind=review&county=Nakuru`);
     const rFeed = await rFeedRes.json();
@@ -576,7 +604,7 @@ try {
     badRfd.set("rating", "3");
     badRfd.set("title", "Rating on a complaint");
     badRfd.set("body", "Ratings belong on reviews only.");
-    const badRating = await fetch(`${BASE}/voice/posts`, { method: "POST", body: badRfd });
+    const badRating = await fetch(`${BASE}/voice/posts`, { method: "POST", headers: CITIZEN, body: badRfd });
     check("voice: ratings apply to reviews only → 400", badRating.status === 400);
 
     const citRes = await fetch(`${BASE}/assistant/ask`, {
@@ -600,7 +628,7 @@ try {
 
     const comment = await fetch(`${BASE}/voice/posts/${createdBody.id}/comments`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", ...CITIZEN },
       body: JSON.stringify({ author: "SmokeBot", body: "Comment fixture." }),
     });
     check("voice comment → 201", comment.status === 201);
@@ -613,7 +641,7 @@ try {
 
     const chatPost = await fetch(`${BASE}/voice/chat`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", ...CITIZEN },
       body: JSON.stringify({ channel: "national", author: "SmokeBot", body: "Chat fixture." }),
     });
     const chatList = await (await fetch(`${BASE}/voice/chat?channel=national`)).json();
@@ -642,6 +670,7 @@ try {
   results.push(["uncaught exception", false]);
 } finally {
   child.kill("SIGTERM");
+  await new Promise((resolve) => authMock.close(resolve));
   rmSync(tmp, { recursive: true, force: true });
 }
 

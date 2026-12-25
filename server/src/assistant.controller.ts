@@ -2,6 +2,7 @@ import { Body, Controller, HttpException, HttpStatus, Post } from "@nestjs/commo
 import { Throttle } from "@nestjs/throttler";
 import { IsNotEmpty, IsOptional, IsString, MaxLength, MinLength } from "class-validator";
 import { DatabaseService } from "./database.service";
+import { enrichWithGemini, geminiConfig } from "./assistant/gemini";
 import {
   answer,
   EMPTY_DATA,
@@ -155,9 +156,29 @@ export class AssistantController {
     }
 
     const result = answer(plan, data);
+    result.engine = "deterministic";
+
+    // Optional Gemini layer: rewrite only short/detailed, only from the
+    // engine's own text, numeric-tripwire-checked (see assistant/gemini.ts).
+    // Fallback/capabilities answers carry no dataset facts — never rewrite.
+    const gemini = geminiConfig();
+    if (gemini && plan.intent !== "fallback" && plan.intent !== "capabilities") {
+      const rich = await enrichWithGemini(gemini, {
+        question: dto.question,
+        intent: plan.intent,
+        scope: scopeCounty ?? (plan.counties.length > 1 ? "mixed" : "national"),
+        engine: result,
+      });
+      if (rich) {
+        result.short = rich.short;
+        result.detailed = rich.detailed;
+        result.engine = "gemini";
+      }
+    }
 
     // Hard invariant: an answer that states money or percentage figures must
-    // cite at least one source — enforced as a server-side tripwire.
+    // cite at least one source — enforced as a server-side tripwire on the
+    // final text (Gemini output included).
     const figureText = `${result.short} ${result.detailed} ${result.points.join(" ")}`;
     if (result.sources.length === 0 && /Kshs?|\d+\.\d+%|\d+%/.test(figureText)) {
       throw new HttpException("assistant answer would state figures without a source", HttpStatus.INTERNAL_SERVER_ERROR);

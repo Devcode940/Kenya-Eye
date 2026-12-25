@@ -169,7 +169,7 @@ export function Layout({ children }: { children: ReactNode }) {
               <button
                 onClick={signIn}
                 className="flex items-center gap-1.5 rounded-full bg-ke-black px-3 py-1.5 text-xs text-white dark:bg-primary dark:text-primary-foreground"
-                title={demoMode ? "Demo mode — set VITE_FIREBASE_* env vars to enable Google sign-in (see .env.example). " + (authError || "") : "Sign in with Google"}
+                title={demoMode ? "Demo mode — set VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY to enable Google sign-in (see .env.example). " + (authError || "") : "Sign in with Google — required to post contributions"}
               >
                 <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 fill-current"><path d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.9h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.4z"/><path d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z"/><path d="M6.4 13.9a6 6 0 0 1 0-3.8V7.5H3.1a10 10 0 0 0 0 9l3.3-2.6z"/><path d="M12 6c1.5 0 2.8.5 3.8 1.5L18.7 4A10 10 0 0 0 3.1 7.5l3.3 2.6C7.2 7.8 9.4 6 12 6z"/></svg>
                 <span className="hidden sm:inline">{demoMode ? "Sign in (demo)" : "Google"}</span>

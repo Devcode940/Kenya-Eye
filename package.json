@@ -27,8 +27,8 @@
     "sources:pdfs": "node scripts/download-sources.mjs"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.121.0",
     "clsx": "2.1.1",
-    "firebase": "^13.2.0",
     "lucide-react": "^1.50.0",
     "react": "19.2.6",
     "react-dom": "19.2.6",
