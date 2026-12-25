@@ -24,6 +24,33 @@ jobs:
       - run: npx tsc --noEmit
       - run: npm run build
 
+  security:
+    name: Dependency and secret scanning
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Audit frontend dependencies
+        run: |
+          npm ci
+          npm audit --audit-level=high
+      - name: Audit API dependencies
+        working-directory: server
+        run: |
+          npm ci
+          npm audit --audit-level=high
+      - name: Scan repository history for secrets
+        uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
   api:
     name: API (lint + build + tests + Postgres smoke)
     runs-on: ubuntu-latest
