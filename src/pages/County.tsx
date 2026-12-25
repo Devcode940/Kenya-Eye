@@ -620,7 +620,7 @@ function OfficialXFeedPanel({ representativeId }: { representativeId: string }) 
         <DataGap note="X API integration is not configured on the server. The X Bearer Token must be added as a server-only secret." />
       ) : feed?.status === "unlinked" ? (
         <DataGap note="No verified X account is linked to this official yet. We will not guess accounts from similar names." />
-      ) : Array.isArray(feed?.posts) && feed.posts.length > 0 ? (
+      ) : feed && Array.isArray(feed.posts) && feed.posts.length > 0 ? (
         <div className="space-y-3">
           {feed.posts.map((post) => (
             <article key={post.id} className="rounded-xl border border-border p-3">
