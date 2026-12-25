@@ -95,8 +95,8 @@ describe("GET /api/representatives/:id/posts", () => {
       replies: 2,
     });
     expect(fetchMock).toHaveBeenCalledTimes(2);
-    expect(fetchMock.mock.calls[0][0]).toContain("api.x.com/2/users/by/username/kenya_official_test");
-    expect(fetchMock.mock.calls[1][0]).toContain("api.x.com/2/users/123456789/tweets");
+    expect(String(fetchMock.mock.calls[0][0])).toContain("api.x.com/2/users/by/username/kenya_official_test");
+    expect(String(fetchMock.mock.calls[1][0])).toContain("api.x.com/2/users/123456789/tweets");
     const headers = fetchMock.mock.calls[0][1]?.headers as Record<string, string>;
     expect(headers.Authorization).toBe("Bearer test-only-bearer-token");
   });
