@@ -1,17 +1,5 @@
 import type { Coalition, County, Level, Person, Region } from "../lib/types";
-import { slugify } from "../lib/format";
-
-const PORTFOLIOS = [
-  "Finance & Economic Planning",
-  "Health Services",
-  "Education, Vocational Training, Youth & Sports",
-  "Agriculture, Livestock & Fisheries",
-  "Roads, Public Works, Transport & Energy",
-  "Water, Environment & Natural Resources",
-  "Lands, Physical Planning & Urban Development",
-  "Trade, Industry, Tourism & Cooperatives",
-  "Public Service, Administration & Devolution",
-];
+import { CECM_RECORDS } from "./cecm";
 
 function person(
   id: string,
@@ -45,25 +33,34 @@ function person(
   };
 }
 
-function makeCecms(
-  countyName: string,
-  code: number,
-  named: Record<string, string> = {},
-): Person[] {
-  return PORTFOLIOS.map((title) => {
-    const known = named[title];
-    return person(
-      `cecm-${code}-${slugify(title)}`,
-      known ?? "Not publicly verified",
-      `CECM — ${title}`,
-      "",
-      "Other",
-      "County",
-      `${countyName} County`,
-      code,
-      { verified: Boolean(known), bio: known ? null : "CECM name not published in a citable county gazette / county website snapshot used by GovDash." },
+/**
+ * Only publish CECMs transcribed from an official county roster or Gazette.
+ * Never manufacture nine generic portfolio holders for every county: county
+ * structures differ and vacancies/reassignments are not interchangeable.
+ */
+function makeCecms(countyName: string, code: number): Person[] {
+  return CECM_RECORDS
+    .filter((record) => record.county === countyName)
+    .map((record) =>
+      person(
+        record.id,
+        record.name,
+        `CECM — ${record.portfolio}`,
+        "",
+        "Other",
+        "County",
+        `${countyName} County`,
+        code,
+        {
+          termStart: record.appointmentDate ?? "N/A",
+          termEnd: "N/A",
+          bio: null,
+          bioSource: `${record.source}; roster last updated ${record.lastUpdated}`,
+          website: record.sourceUrl,
+          verified: true,
+        },
+      ),
     );
-  });
 }
 
 // ===== IEBC 2022 general election — all 47 senators =====
@@ -262,7 +259,7 @@ function buildCounty(s: Seed): County {
     mps: (s.mps ?? []).map(([name, consti, party, coal]) =>
       person(`mp-${s.code}-${slugify(consti)}`, name, `MP, ${consti}`, party, coal, "Constituency", consti, s.code),
     ),
-    cecms: makeCecms(s.name, s.code, s.cecms),
+    cecms: makeCecms(s.name, s.code),
   };
   if (s.dg) {
     county.deputyGovernor = person(`dg-${s.code}`, s.dg[0], `Deputy Governor, ${s.name} County`, s.dg[1], s.dg[2], "County", `${s.name} County`, s.code);
