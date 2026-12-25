@@ -15,6 +15,8 @@ import {
   type PendingRow,
   type RepRow,
   type TenderRow,
+  type VoicePostRow,
+  type VoiceScopeData,
 } from "./assistant/answer-engine";
 
 /**
@@ -131,6 +133,10 @@ export class AssistantController {
       data.cecms = await this.cecmsByCounties(counties);
     }
 
+    if (plan.intent === "citizen-feedback" && !plan.invalidCounty) {
+      data.voice = await this.voiceScope(counties.length > 0 ? counties[0] : null);
+    }
+
     if (plan.intent === "representatives" && counties.length > 0) {
       const codeRows = await this.db.query<{ code: number }>(
         `SELECT code FROM counties WHERE name IN (${counties.map((_, i) => `$${i + 1}`).join(", ")})`,
@@ -235,5 +241,62 @@ export class AssistantController {
         ORDER BY portfolio`,
       names,
     );
+  }
+
+  /** Published Citizen Voice rows for one county (or the national scope). */
+  private async voiceScope(county: string | null): Promise<VoiceScopeData> {
+    let scopeCond: string;
+    let scopeParams: (string | number)[];
+    if (county) {
+      const codeRow = await this.db.queryOne<{ code: number }>("SELECT code FROM counties WHERE name = $1", [county]);
+      if (!codeRow) return { posts: [], total: 0, mediaImages: 0, mediaVideos: 0, commentTotal: 0 };
+      scopeCond = "p.county_code = $1";
+      scopeParams = [codeRow.code];
+    } else {
+      scopeCond = "p.county_code IS NULL";
+      scopeParams = [];
+    }
+
+    const posts = await this.db.query<VoicePostRow>(
+      `SELECT p.id, p.kind, c.name AS county_name, p.title, p.body, p.author, p.created_at, p.rating,
+              (SELECT COUNT(*) FROM citizen_comments cc WHERE cc.post_id = p.id AND cc.status = 'published') AS comment_count
+         FROM citizen_posts p
+         LEFT JOIN counties c ON c.code = p.county_code
+        WHERE p.status = 'published' AND ${scopeCond}
+        ORDER BY p.created_at DESC, p.id DESC
+        LIMIT 50`,
+      scopeParams,
+    );
+    const totalRow = await this.db.queryOne<{ n: number }>(
+      `SELECT COUNT(*) AS n FROM citizen_posts p WHERE p.status = 'published' AND ${scopeCond}`,
+      scopeParams,
+    );
+    const mediaRows = await this.db.query<{ kind: string; n: number }>(
+      `SELECT m.kind, COUNT(*) AS n
+         FROM citizen_post_media m
+         JOIN citizen_posts p ON p.id = m.post_id
+        WHERE p.status = 'published' AND ${scopeCond}
+        GROUP BY m.kind`,
+      scopeParams,
+    );
+    const commentRow = await this.db.queryOne<{ n: number }>(
+      `SELECT COUNT(*) AS n
+         FROM citizen_comments cc
+         JOIN citizen_posts p ON p.id = cc.post_id
+        WHERE cc.status = 'published' AND p.status = 'published' AND ${scopeCond}`,
+      scopeParams,
+    );
+
+    const media = { mediaImages: 0, mediaVideos: 0 };
+    for (const m of mediaRows) {
+      if (m.kind === "image") media.mediaImages = Number(m.n);
+      else if (m.kind === "video") media.mediaVideos = Number(m.n);
+    }
+    return {
+      posts,
+      total: Number(totalRow?.n ?? 0),
+      commentTotal: Number(commentRow?.n ?? 0),
+      ...media,
+    };
   }
 }

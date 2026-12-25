@@ -6,6 +6,7 @@ import { formatKesMillions, formatPopulation, coalitionColor } from "../lib/form
 import { useLanguage } from "../lib/i18n";
 import { useRouter } from "../lib/router";
 import { AuditBadge, Avatar, Badge, Card, CoalitionBadge, ScoreRing, SectionTitle, StatCard } from "../components/ui";
+import { CitizenSection } from "../components/Contribution";
 import { repImage } from "../data/rep-images";
 import type { Coalition, Region } from "../lib/types";
 
@@ -189,12 +190,14 @@ export function HomePage() {
         </div>
       </section>
 
+      <CitizenSection scope="national" title="Citizen contributions — National" />
+
       <section className="grid gap-4 lg:grid-cols-2">
         <Card className="overflow-hidden">
           <img src="https://images.pexels.com/photos/15496542/pexels-photo-15496542.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200" alt="Nairobi skyline" className="h-44 w-full object-cover" />
           <div className="p-5">
             <SectionTitle kicker="Citizen tools" title="Report, ask, compare" />
-            <p className="text-sm text-muted-foreground">Submit public feedback, file an encrypted whistleblower envelope, or ask the rule-based AI assistant about county finance.</p>
+            <p className="text-sm text-muted-foreground">Submit public feedback, file an encrypted whistleblower envelope, or ask the data-grounded AI assistant about the records on this dashboard.</p>
             <div className="mt-4 flex flex-wrap gap-2">
               <button onClick={() => navigate("feedback")} className="rounded-full bg-ke-green px-4 py-2 text-sm text-white">
                 Feedback portal

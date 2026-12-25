@@ -184,13 +184,15 @@ export interface VoiceMedia {
 
 export interface VoicePost {
   id: string;
-  kind: "service_proof" | "complaint";
+  kind: "service_proof" | "complaint" | "review";
   scope: "national" | "county";
   countyCode: number | null;
   countyName: string | null;
   title: string;
   body: string;
   author: string;
+  /** 1–5 stars on reviews; null for proofs and complaints. */
+  rating: number | null;
   createdAt: string;
   commentCount: number;
   media: VoiceMedia[];
@@ -225,7 +227,7 @@ export interface VoiceChatMessage {
 }
 
 export interface VoiceFeedParams {
-  kind?: "service_proof" | "complaint";
+  kind?: "service_proof" | "complaint" | "review";
   scope?: "national" | "county";
   county?: string;
   q?: string;

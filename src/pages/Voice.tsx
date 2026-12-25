@@ -8,73 +8,25 @@ import {
   type VoicePostDetail,
 } from "../lib/api";
 import { Card, Empty } from "../components/ui";
+import {
+  ContributionForm,
+  kindChipClass,
+  kindLabel,
+  loadVoiceName,
+  saveVoiceName,
+  StarRating,
+  VoiceMedia,
+  voiceWhen as when,
+} from "../components/Contribution";
 import { cn } from "../utils/cn";
-import { MessageSquare, Megaphone, Send, X } from "lucide-react";
+import { MessageSquare, Megaphone, Send } from "lucide-react";
 
 type Tab = "feed" | "complaints" | "chat";
-type KindFilter = "all" | "service_proof" | "complaint";
+type KindFilter = "all" | "service_proof" | "complaint" | "review";
 type ScopeFilter = "all" | "national" | "county";
 
-const NAME_KEY = "kgd-voice-name";
-const MAX_FILES = 6;
-const MAX_FILE_BYTES = 25 * 1024 * 1024;
-const ACCEPT = "image/jpeg,image/png,image/webp,video/mp4,video/webm";
-const ACCEPT_LABEL = "JPEG/PNG/WebP images · MP4/WebM videos";
-
-function loadName(): string {
-  try {
-    return localStorage.getItem(NAME_KEY) ?? "";
-  } catch {
-    return "";
-  }
-}
-
-function saveName(name: string): void {
-  try {
-    localStorage.setItem(NAME_KEY, name);
-  } catch {
-    /* storage unavailable */
-  }
-}
-
-function when(iso: string): string {
-  try {
-    return new Date(iso).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
-  } catch {
-    return iso;
-  }
-}
-
-function kindLabel(kind: VoicePost["kind"]): string {
-  return kind === "service_proof" ? "Service proof" : "Complaint";
-}
-
-function Media({ post }: { post: VoicePost }) {
-  if (post.media.length === 0) return null;
-  return (
-    <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-      {post.media.map((m) =>
-        m.kind === "image" ? (
-          <img
-            key={m.id}
-            src={m.url}
-            alt={`Photo attached to ${post.title}`}
-            loading="lazy"
-            className="max-h-64 w-full rounded-xl border border-border object-cover"
-          />
-        ) : (
-          <video
-            key={m.id}
-            src={m.url}
-            controls
-            preload="metadata"
-            className="max-h-64 w-full rounded-xl border border-border bg-black"
-          />
-        ),
-      )}
-    </div>
-  );
-}
+const loadName = loadVoiceName;
+const saveName = saveVoiceName;
 
 export function VoicePage() {
   const [tab, setTab] = useState<Tab>("feed");
@@ -92,16 +44,7 @@ export function VoicePage() {
 
   // Compose
   const [composeOpen, setComposeOpen] = useState(false);
-  const [kind, setKind] = useState<"service_proof" | "complaint">("service_proof");
-  const [scope, setScope] = useState<"national" | "county">("national");
-  const [county, setCounty] = useState("Nairobi City");
-  const [title, setTitle] = useState("");
-  const [body, setBody] = useState("");
   const [author, setAuthor] = useState(loadName());
-  const [files, setFiles] = useState<File[]>([]);
-  const [busy, setBusy] = useState(false);
-  const [composeErr, setComposeErr] = useState("");
-  const [receipt, setReceipt] = useState<string | null>(null);
 
   // Detail + comments
   const [openPost, setOpenPost] = useState<string | null>(null);
@@ -194,57 +137,6 @@ export function VoicePage() {
     }
   };
 
-  const selectFiles = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const picked = Array.from(e.target.files ?? []);
-    setComposeErr("");
-    if (picked.length + files.length > MAX_FILES) {
-      setComposeErr(`At most ${MAX_FILES} media files per post.`);
-      return;
-    }
-    for (const f of picked) {
-      if (f.size > MAX_FILE_BYTES) {
-        setComposeErr(`"${f.name}" is larger than 25 MB.`);
-        return;
-      }
-      if (!ACCEPT.split(",").includes(f.type)) {
-        setComposeErr(`"${f.name}" is not an accepted type — ${ACCEPT_LABEL}.`);
-        return;
-      }
-    }
-    setFiles((prev) => [...prev, ...picked]);
-    e.target.value = "";
-  };
-
-  const submitPost = async (e: FormEvent) => {
-    e.preventDefault();
-    setBusy(true);
-    setComposeErr("");
-    setReceipt(null);
-    try {
-      const fd = new FormData();
-      fd.set("kind", kind);
-      fd.set("scope", scope);
-      if (scope === "county") fd.set("county", county);
-      fd.set("title", title.trim());
-      fd.set("body", body.trim());
-      const name = author.trim();
-      if (name) fd.set("author", name);
-      for (const f of files) fd.append("media", f);
-      const post = await api.createVoicePost(fd);
-      if (name) saveName(name);
-      setReceipt(post.id);
-      setTitle("");
-      setBody("");
-      setFiles([]);
-      setComposeOpen(false);
-      await loadFeed();
-    } catch (err) {
-      setComposeErr(err instanceof ApiError ? err.message : "Could not publish the post.");
-    } finally {
-      setBusy(false);
-    }
-  };
-
   const submitComment = async (e: FormEvent) => {
     e.preventDefault();
     if (!openPost || !commentDraft.trim()) return;
@@ -292,6 +184,7 @@ export function VoicePage() {
   const showScopeChips = true;
   const kindChips: Array<{ id: KindFilter; label: string }> = [
     { id: "all", label: "All" },
+    { id: "review", label: "Reviews" },
     { id: "service_proof", label: "Proofs" },
     { id: "complaint", label: "Complaints" },
   ];
@@ -338,14 +231,12 @@ export function VoicePage() {
 
       {tab !== "chat" && (
         <div className="flex flex-wrap items-center gap-2">
-          {!receipt && (
-            <button
-              onClick={() => setComposeOpen((v) => !v)}
-              className="inline-flex h-10 items-center gap-2 rounded-full bg-ke-green px-4 text-sm font-medium text-white dark:border-primary dark:bg-primary dark:text-primary-foreground"
-            >
-              <Send className="h-4 w-4" /> {composeOpen ? "Close" : "New post"}
-            </button>
-          )}
+          <button
+            onClick={() => setComposeOpen((v) => !v)}
+            className="inline-flex h-10 items-center gap-2 rounded-full bg-ke-green px-4 text-sm font-medium text-white dark:border-primary dark:bg-primary dark:text-primary-foreground"
+          >
+            <Send className="h-4 w-4" /> {composeOpen ? "Close" : "New post"}
+          </button>
           <form onSubmit={searchSubmit} className="flex min-w-[200px] flex-1 gap-2">
             <input
               value={qInput}
@@ -359,109 +250,13 @@ export function VoicePage() {
       )}
 
       {tab !== "chat" && composeOpen && (
-        <Card className="p-5">
-          <form onSubmit={submitPost} className="grid gap-3">
-            <div className="flex flex-wrap gap-2">
-              {([
-                ["service_proof", "Service proof"],
-                ["complaint", "Complaint"],
-              ] as Array<["service_proof" | "complaint", string]>).map(([id, label]) => (
-                <button key={id} type="button" aria-pressed={kind === id} onClick={() => setKind(id)} className={chip(kind === id)}>
-                  {label}
-                </button>
-              ))}
-              <span className="mx-1 hidden w-px bg-border sm:block" />
-              {([
-                ["national", "National"],
-                ["county", "County"],
-              ] as Array<["national" | "county", string]>).map(([id, label]) => (
-                <button key={id} type="button" aria-pressed={scope === id} onClick={() => setScope(id)} className={chip(scope === id)}>
-                  {label}
-                </button>
-              ))}
-              {scope === "county" && (
-                <select
-                  value={county}
-                  onChange={(e) => setCounty(e.target.value)}
-                  className="h-9 rounded-full border border-border bg-card px-3 text-sm"
-                >
-                  {COUNTIES.map((c) => (
-                    <option key={c.code}>{c.name}</option>
-                  ))}
-                </select>
-              )}
-            </div>
-            <input
-              required
-              maxLength={140}
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              placeholder="Title — what happened, where"
-              className="h-10 rounded-xl border border-border bg-background px-3"
-            />
-            <textarea
-              required
-              maxLength={4000}
-              rows={4}
-              value={body}
-              onChange={(e) => setBody(e.target.value)}
-              placeholder={kind === "service_proof" ? "Describe the service delivery you witnessed…" : "Describe your complaint…"}
-              className="rounded-xl border border-border bg-background px-3 py-2"
-            />
-            <div className="grid gap-3 sm:grid-cols-2">
-              <input
-                value={author}
-                onChange={(e) => setAuthor(e.target.value)}
-                maxLength={60}
-                placeholder="Display name (optional)"
-                className="h-10 rounded-xl border border-border bg-background px-3"
-              />
-              <label className="flex h-10 cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-border bg-background px-3 text-sm text-muted-foreground hover:bg-muted">
-                <input type="file" multiple accept={ACCEPT} onChange={selectFiles} className="hidden" />
-                Add photos or videos ({files.length}/{MAX_FILES})
-              </label>
-            </div>
-            <p className="text-xs text-muted-foreground">
-              {ACCEPT_LABEL} · max {MAX_FILES} files, 25 MB each · service proofs need at least one file.
-            </p>
-            {files.length > 0 && (
-              <ul className="grid gap-1">
-                {files.map((f, i) => (
-                  <li key={`${f.name}-${i}`} className="flex items-center gap-2 rounded-lg border border-border px-3 py-1.5 text-xs">
-                    <span className="min-w-0 flex-1 truncate">{f.name}</span>
-                    <span className="text-muted-foreground">{(f.size / (1024 * 1024)).toFixed(1)} MB</span>
-                    <button
-                      type="button"
-                      aria-label={`Remove ${f.name}`}
-                      onClick={() => setFiles((prev) => prev.filter((_, j) => j !== i))}
-                      className="rounded p-0.5 hover:bg-muted"
-                    >
-                      <X className="h-3.5 w-3.5" />
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            )}
-            {composeErr && <p className="text-sm text-rose-600">{composeErr}</p>}
-            <div className="flex gap-2">
-              <button
-                disabled={busy}
-                className="inline-flex h-10 items-center gap-2 rounded-xl bg-ke-green px-4 text-sm font-medium text-white disabled:opacity-50 dark:bg-primary dark:text-primary-foreground"
-              >
-                <Send className="h-4 w-4" /> {busy ? "Publishing…" : "Publish"}
-              </button>
-              <button type="button" onClick={() => setComposeOpen(false)} className="h-10 rounded-xl border border-border px-4 text-sm">
-                Cancel
-              </button>
-            </div>
-          </form>
-        </Card>
-      )}
-
-      {tab !== "chat" && receipt && (
-        <div className="rounded-xl bg-emerald-50 p-4 text-sm text-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-200">
-          Published — your post is live in the feed. Reference: <strong className="font-mono">{receipt}</strong>
-        </div>
+        <ContributionForm
+          scope="national"
+          allowScopeToggle
+          onPosted={() => {
+            void loadFeed();
+          }}
+        />
       )}
 
       {tab !== "chat" && (
@@ -504,7 +299,7 @@ export function VoicePage() {
       {tab !== "chat" && feedLoaded && posts.length === 0 && !feedErr && (
         <Empty
           title="No posts yet"
-          body="Be the first to share proof of service delivery or raise a complaint — for your county or nationally. Nothing here is ever invented; posts appear only when citizens publish them."
+          body="Be the first to post a review with a rating, share proof of service delivery with photos or video, or raise a complaint — for your county or nationally. Nothing here is ever invented; posts appear only when citizens publish them."
         />
       )}
 
@@ -515,7 +310,7 @@ export function VoicePage() {
               <span
                 className={cn(
                   "rounded-full px-2 py-0.5 font-medium",
-                  p.kind === "service_proof" ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-200" : "bg-rose-100 text-rose-800 dark:bg-rose-950/50 dark:text-rose-200",
+                  kindChipClass(p.kind),
                 )}
               >
                 {kindLabel(p.kind)}
@@ -527,12 +322,13 @@ export function VoicePage() {
               <span className="text-muted-foreground">{p.author}</span>
               <span className="text-muted-foreground">·</span>
               <span className="text-muted-foreground">{when(p.createdAt)}</span>
+              {p.rating != null && <StarRating value={p.rating} />}
             </div>
             <div>
               <h2 className="font-display text-lg leading-snug">{p.title}</h2>
               <p className="mt-1 whitespace-pre-wrap text-sm text-muted-foreground">{p.body}</p>
             </div>
-            <Media post={p} />
+            <VoiceMedia post={p} />
             <div className="flex items-center gap-3">
               <button
                 onClick={() => void openDetail(p.id)}

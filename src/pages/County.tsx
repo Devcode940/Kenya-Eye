@@ -1,4 +1,4 @@
-import { Mail, Phone, Globe, ArrowLeft, MapPin, AtSign, MessageSquare, Bot } from "lucide-react";
+import { Mail, Phone, Globe, ArrowLeft, MapPin, AtSign, Bot } from "lucide-react";
 import { COUNTIES, getCounty, flattenCounty, getPerson } from "../data/counties";
 import { getCountyFinance, getCountyTimeSeries } from "../data/finance";
 import { formatKesMillions, formatPct, formatPopulation } from "../lib/format";
@@ -6,17 +6,16 @@ import { useLanguage } from "../lib/i18n";
 import { useRouter } from "../lib/router";
 import { AuditBadge, Avatar, Badge, Card, CoalitionBadge, DataGap, PersonRow, ScoreRing, SectionTitle, StatCard } from "../components/ui";
 import { useAssistant } from "../components/Assistant";
+import { CitizenSection } from "../components/Contribution";
 import { repImage } from "../data/rep-images";
 import { Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { useCallback, useEffect, useState, type ReactNode } from "react";
+import { type ReactNode } from "react";
 import { DOMAIN_LABELS, getDomain, domainMeta, type DomainKey } from "../data/domains";
 import { BUDGET_ABSORPTION, BUDGET_ABSORPTION_META } from "../data/absorption";
 import { AUDIT_OPINIONS_RECORDS, AUDIT_OPINIONS_META } from "../data/audit-opinions";
 import { AUDIT_FINDINGS, AUDIT_FINDINGS_META, type AuditFindingRecord } from "../data/audit-findings";
 import { PENDING_BILLS_RECORDS, PENDING_BILLS_META } from "../data/pending-bills";
 import { TENDER_ANOMALIES, TENDER_ANOMALIES_META, TENDER_ANOMALY_STATUS_LABELS, TENDER_ANOMALY_TYPE_LABELS } from "../data/tender-anomalies";
-import { api, ApiError, type VoicePost } from "../lib/api";
-import { cn } from "../utils/cn";
 
 function DomainPanel({ countyName, domainKey }: { countyName: string; domainKey: DomainKey }) {
   const data = getDomain<Record<string, unknown>>(domainKey, countyName);
@@ -292,13 +291,6 @@ function CountyOversight({ countyName }: { countyName: string }) {
   );
 }
 
-function voiceWhen(iso: string): string {
-  try {
-    return new Date(iso).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
-  } catch {
-    return iso;
-  }
-}
 
 /**
  * Citizen Voice scoped to this county: fetched from the public API with the
@@ -306,71 +298,7 @@ function voiceWhen(iso: string): string {
  * are explicit gaps — no sample or illustrative posts are ever rendered.
  */
 function CountyVoice({ countyName }: { countyName: string }) {
-  const { navigate } = useRouter();
-  const [posts, setPosts] = useState<VoicePost[] | null>(null);
-  const [err, setErr] = useState("");
-  // Promise-chain style (setState only inside .then/.catch) — same idiom as VoicePage.
-  const load = useCallback(() => {
-    return api
-      .listVoicePosts({ county: countyName, limit: 10 })
-      .then((res) => {
-        setPosts(res.items);
-        setErr("");
-      })
-      .catch((e: unknown) => {
-        setPosts([]);
-        setErr(e instanceof ApiError ? e.message : "Could not load citizen posts.");
-      });
-  }, [countyName]);
-  useEffect(() => {
-    void load();
-  }, [load]);
-
-  return (
-    <Card className="p-5">
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <SectionTitle kicker="Citizen Voice" title={`Posts about ${countyName}`} />
-        <button onClick={() => navigate("voice")} className="text-xs text-ke-green underline">
-          Open Citizen Voice
-        </button>
-      </div>
-      {posts === null && <p className="text-xs text-muted-foreground">Loading…</p>}
-      {posts !== null && err && <p className="text-sm text-rose-600">{err}</p>}
-      {posts !== null && !err && posts.length === 0 && (
-        <DataGap note={`No citizen posts yet for ${countyName}. Posts appear only when citizens publish them — nothing here is ever invented.`} />
-      )}
-      {posts !== null && !err && posts.length > 0 && (
-        <div className="space-y-2">
-          {posts.map((p) => (
-            <div key={p.id} className="rounded-xl border border-border bg-card p-3">
-              <div className="flex flex-wrap items-center gap-2 text-xs">
-                <span
-                  className={cn(
-                    "rounded-full px-2 py-0.5 font-medium",
-                    p.kind === "service_proof"
-                      ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-200"
-                      : "bg-rose-100 text-rose-800 dark:bg-rose-950/50 dark:text-rose-200",
-                  )}
-                >
-                  {p.kind === "service_proof" ? "Service proof" : "Complaint"}
-                </span>
-                <span className="rounded-full bg-muted px-2 py-0.5 text-muted-foreground">{p.countyName ?? "National"}</span>
-                <span className="text-muted-foreground">· {p.author}</span>
-                <span className="text-muted-foreground">· {voiceWhen(p.createdAt)}</span>
-              </div>
-              <p className="mt-1.5 text-sm font-medium">{p.title}</p>
-              <p className="mt-1 whitespace-pre-wrap text-xs text-muted-foreground">{p.body}</p>
-              <p className="mt-1.5 flex items-center gap-1 text-[10px] text-muted-foreground">
-                <MessageSquare className="h-3 w-3" />
-                {p.commentCount} comment{p.commentCount === 1 ? "" : "s"}
-                {p.media.length > 0 ? ` · ${p.media.length} media attachment${p.media.length === 1 ? "" : "s"}` : ""} · citizen-published
-              </p>
-            </div>
-          ))}
-        </div>
-      )}
-    </Card>
-  );
+  return <CitizenSection scope="county" county={countyName} title={`Citizen contributions — ${countyName}`} />;
 }
 
 export function CountyPage({ code }: { code: string }) {
