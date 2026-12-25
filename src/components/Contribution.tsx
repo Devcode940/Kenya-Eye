@@ -14,8 +14,9 @@ import { Card, DataGap, SectionTitle } from "./ui";
 import { cn } from "../utils/cn";
 
 export const VOICE_NAME_KEY = "kgd-voice-name";
-export const VOICE_MAX_FILES = 6;
-export const VOICE_MAX_FILE_BYTES = 25 * 1024 * 1024;
+export const VOICE_MAX_FILES = 3;
+export const VOICE_MAX_FILE_BYTES = 8 * 1024 * 1024;
+export const VOICE_MAX_TOTAL_BYTES = 16 * 1024 * 1024;
 export const VOICE_ACCEPT = "image/jpeg,image/png,image/webp,video/mp4,video/webm";
 export const VOICE_ACCEPT_LABEL = "JPEG/PNG/WebP images · MP4/WebM videos";
 
@@ -178,9 +179,14 @@ export function ContributionForm({
       setErr(`At most ${VOICE_MAX_FILES} media files per post.`);
       return;
     }
+    const totalBytes = [...files, ...picked].reduce((sum, file) => sum + file.size, 0);
+    if (totalBytes > VOICE_MAX_TOTAL_BYTES) {
+      setErr("Combined media size must not exceed 16 MiB.");
+      return;
+    }
     for (const f of picked) {
       if (f.size > VOICE_MAX_FILE_BYTES) {
-        setErr(`"${f.name}" is larger than 25 MB.`);
+        setErr(`"${f.name}" is larger than 8 MiB.`);
         return;
       }
       if (!VOICE_ACCEPT.split(",").includes(f.type)) {
