@@ -4,9 +4,9 @@ import { metricsHandler } from "./observability";
 
 /**
  * Prometheus scrape endpoint → GET /api/metrics.
- * Public by default (scrape from the private network); set KYG_METRICS_TOKEN
- * to require `Authorization: Bearer <token>`. Probes are excluded from the
- * access log and HTTP counters inside the middleware.
+ * Development may scrape without a token. Production fails closed unless
+ * KYG_METRICS_TOKEN is configured; comparisons are constant-time. Probes are
+ * excluded from the access log and HTTP counters inside the middleware.
  */
 @Controller("metrics")
 export class MetricsController {
