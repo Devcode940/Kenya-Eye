@@ -46,10 +46,14 @@ jobs:
         run: |
           npm ci
           npm audit --audit-level=high
-      - name: Scan repository history for secrets
+      - name: Scan PR commit range for secrets
         uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Scan all repository refs and history
+        run: |
+          docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.24.3 \
+            git --redact --exit-code 1 --log-opts="--all" /repo
 
   api:
     name: API (lint + build + tests + Postgres smoke)
