@@ -8,7 +8,14 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { MessageSquare, Send, X } from "lucide-react";
 import { COUNTIES } from "../data/counties";
-import { api, ApiError, type VoicePost } from "../lib/api";
+import {
+  api,
+  ApiError,
+  type RatingDimension,
+  type RatingScores,
+  type RatingSubmission,
+  type VoicePost,
+} from "../lib/api";
 import { useAuth } from "../lib/auth";
 import { Card, DataGap, SectionTitle } from "./ui";
 import { cn } from "../utils/cn";
@@ -512,6 +519,200 @@ export function CitizenSection({
           </div>
         )}
       </div>
+    </section>
+  );
+}
+
+const RATING_DIMENSIONS: { key: RatingDimension; label: string; description: string }[] = [
+  { key: "budgetTransparency", label: "Budget transparency", description: "How clearly budgets and spending are disclosed." },
+  { key: "projectDelivery", label: "Project delivery", description: "Whether public projects are completed and usable." },
+  { key: "serviceDelivery", label: "Service delivery", description: "Access, quality and reliability of public services." },
+  { key: "responsiveness", label: "Responsiveness", description: "How public offices respond to citizen concerns." },
+];
+
+function currentRatingPeriod(): string {
+  const now = new Date();
+  return `${now.getUTCFullYear()}-Q${Math.floor(now.getUTCMonth() / 3) + 1}`;
+}
+
+/** Structured citizen ratings are moderated and remain separate from Citizen Voice posts. */
+export function RatingsSection({
+  scope,
+  countyCode,
+  countyName,
+  title = "Citizen performance ratings",
+}: {
+  scope: "national" | "county";
+  countyCode?: number;
+  countyName?: string;
+  title?: string;
+}) {
+  const { user, demoMode, signIn } = useAuth();
+  const [period] = useState(currentRatingPeriod);
+  const [aggregate, setAggregate] = useState<Awaited<ReturnType<typeof api.ratingAggregate>> | null>(null);
+  const [reviews, setReviews] = useState<RatingSubmission[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [message, setMessage] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [review, setReview] = useState("");
+  const [scores, setScores] = useState<RatingScores>({
+    budgetTransparency: 3,
+    projectDelivery: 3,
+    serviceDelivery: 3,
+    responsiveness: 3,
+  });
+
+  const load = useCallback(() => {
+    return Promise.all([
+      api.ratingAggregate(scope, countyCode, period),
+      api.ratingReviews(scope, countyCode, period),
+    ])
+      .then(([summary, entries]) => {
+        setAggregate(summary);
+        setReviews(entries);
+        setError("");
+        setLoading(false);
+      })
+      .catch((e: unknown) => {
+        setError(e instanceof ApiError ? e.message : "Could not load citizen ratings.");
+        setLoading(false);
+      });
+  }, [scope, countyCode, period]);
+
+  useEffect(() => {
+    void load();
+  }, [load]);
+
+  const submit = async (event: FormEvent) => {
+    event.preventDefault();
+    if (!user) {
+      await signIn();
+      return;
+    }
+    if (demoMode || (scope === "county" && countyCode == null)) {
+      setMessage("Ratings require a signed-in account and a valid county selection.");
+      return;
+    }
+    setBusy(true);
+    setMessage("");
+    try {
+      await api.submitRating({
+        scope,
+        ...(scope === "county" ? { countyCode } : {}),
+        period,
+        scores,
+        review: review.trim() || undefined,
+      });
+      setReview("");
+      setMessage("Your rating was received and is pending moderation. It will count only after publication.");
+      await load();
+    } catch (e) {
+      setMessage(e instanceof ApiError ? e.message : "Could not submit your rating.");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const scopeLabel = scope === "county" ? `${countyName ?? "County"} County` : "National government";
+
+  return (
+    <section>
+      <SectionTitle
+        kicker="Structured citizen ratings · moderated"
+        title={title}
+        action={<span className="text-xs text-muted-foreground">{period} · {aggregate?.totalReviews ?? 0} published ratings</span>}
+      />
+      <Card className="space-y-4 p-5">
+        <p className="text-xs text-muted-foreground">
+          Citizens rate {scopeLabel} across four separate dimensions. Each verified account may submit once per target per calendar quarter. New ratings remain pending until an administrator approves them; only published ratings affect averages.
+        </p>
+        {loading ? (
+          <p className="text-sm text-muted-foreground">Loading published ratings…</p>
+        ) : error ? (
+          <p className="text-sm text-rose-600">{error}</p>
+        ) : (
+          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+            {RATING_DIMENSIONS.map((dimension) => {
+              const metric = aggregate?.dimensions[dimension.key];
+              return (
+                <div key={dimension.key} className="rounded-xl border border-border p-3">
+                  <p className="text-sm font-semibold">{dimension.label}</p>
+                  <p className="mt-1 font-display text-2xl">{metric?.average == null ? "N/A" : `${metric.average}/5`}</p>
+                  <p className="text-[11px] text-muted-foreground">{metric?.count ?? 0} published ratings</p>
+                  <p className="mt-2 text-[10px] text-muted-foreground">{dimension.description}</p>
+                </div>
+              );
+            })}
+          </div>
+        )}
+        <form onSubmit={submit} className="space-y-3 rounded-xl border border-border p-4">
+          <div>
+            <p className="text-sm font-semibold">Submit your quarterly rating</p>
+            <p className="text-[11px] text-muted-foreground">Choose a score from 1 (poor) to 5 (excellent) for each dimension.</p>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {RATING_DIMENSIONS.map((dimension) => (
+              <label key={dimension.key} className="grid gap-1 text-sm">
+                <span>{dimension.label}</span>
+                <select
+                  value={scores[dimension.key]}
+                  onChange={(event) => setScores((current) => ({
+                    ...current,
+                    [dimension.key]: Number(event.target.value) as 1 | 2 | 3 | 4 | 5,
+                  }))}
+                  className="h-10 rounded-lg border border-border bg-background px-3"
+                  aria-label={dimension.label}
+                >
+                  {[1, 2, 3, 4, 5].map((score) => <option key={score} value={score}>{score} / 5</option>)}
+                </select>
+              </label>
+            ))}
+          </div>
+          <label className="grid gap-1 text-sm">
+            <span>Written review (optional)</span>
+            <textarea
+              value={review}
+              onChange={(event) => setReview(event.target.value.slice(0, 2000))}
+              rows={3}
+              maxLength={2000}
+              placeholder="Describe your experience. Avoid personal data or unsupported allegations."
+              className="rounded-lg border border-border bg-background p-3"
+            />
+            <span className="text-right text-[10px] text-muted-foreground">{review.length}/2000</span>
+          </label>
+          {message && <p role="status" className="text-sm text-muted-foreground">{message}</p>}
+          {!user ? (
+            <button type="button" onClick={() => void signIn()} className="rounded-xl bg-ke-green px-4 py-2 text-sm font-medium text-white">
+              Sign in to submit a rating
+            </button>
+          ) : (
+            <button type="submit" disabled={busy || demoMode} className="rounded-xl bg-ke-green px-4 py-2 text-sm font-medium text-white disabled:opacity-50">
+              {busy ? "Submitting…" : "Submit for moderation"}
+            </button>
+          )}
+        </form>
+        <div>
+          <p className="mb-2 text-sm font-semibold">Published citizen reviews</p>
+          {reviews.length === 0 ? (
+            <DataGap note="No ratings have been published for this target and quarter. Pending and rejected submissions are not shown." />
+          ) : (
+            <div className="space-y-2">
+              {reviews.slice(0, 10).map((entry) => (
+                <article key={entry.id} className="rounded-xl border border-border p-3">
+                  <p className="text-[10px] text-muted-foreground">{entry.period} · published citizen review</p>
+                  <div className="mt-2 grid grid-cols-2 gap-2 text-xs sm:grid-cols-4">
+                    {RATING_DIMENSIONS.map((dimension) => (
+                      <p key={dimension.key}><span className="text-muted-foreground">{dimension.label}: </span><strong>{entry.scores[dimension.key]}/5</strong></p>
+                    ))}
+                  </div>
+                  {entry.review && <p className="mt-2 whitespace-pre-wrap text-sm">{entry.review}</p>}
+                </article>
+              ))}
+            </div>
+          )}
+        </div>
+      </Card>
     </section>
   );
 }
