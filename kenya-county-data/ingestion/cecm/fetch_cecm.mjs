@@ -20,7 +20,7 @@ const OUT_TS = path.join(REPO, "src", "data", "cecm.ts");
 
 // Snapshot date of this build; deterministic so regenerating without source
 // changes yields byte-identical output.
-const LAST_UPDATED = "2026-11-06";
+const LAST_UPDATED = "2026-12-25";
 
 /**
  * One spec per county extract. Records mirror the county's published roster
@@ -214,6 +214,70 @@ const SPECS = [
       { name: "Mohamed Osman Ali", portfolio: "CECM - Tourism, Culture & Trade" },
       { name: "Emmily Achieng", portfolio: "CECM - Climate Change, Energy & Natural Resources" },
       { name: "Kibibi Abdallah", portfolio: "CECM - Environment, Waste Management and Energy" },
+    ],
+  },
+  {
+    file: "baringo.txt",
+    county: "Baringo",
+    records: [
+      { name: "Richard Naaman Tamar", portfolio: "CECM Department of Youth, Sports, Gender and Cultural Services" },
+      { name: "Arch. Reuben Cheruiyot Rutto", portfolio: "CECM Department of Water, Irrigation, Environment, Natural Resources and Climate Change" },
+      { name: "Peninah Jepkorir Bartuin", portfolio: "CECM Department of Education, Vocational Training and Library Services" },
+      { name: "Maurine Karelo Limashep", portfolio: "CECM Department of Devolution, Public Service, Administration and e-Government" },
+      { name: "Eng. Lekonaya K. Kibwalei", portfolio: "CECM Department of Lands, Housing and Urban Development" },
+      { name: "Rev. Symon Kiuta Lonyayo, PHD", portfolio: "CECM Department of Transport, Roads, Infrastructure and Public Works" },
+      { name: "Dr. Solomon Kibet Sirma", portfolio: "CECM Health Services" },
+      { name: "Risper K. Chepkonga", portfolio: "CECM Agriculture Livestock and Fisheries" },
+      { name: "Wilson Cheserek Ruto", portfolio: "CECM: Finance and Economic Planning" },
+      { name: "Zachary Kipsang Kiprotich-Kobetbet", portfolio: "CECM Industry, Commerce, Tourism, Enterprise and Cooperative Development" },
+    ],
+  },
+  {
+    file: "bomet.txt",
+    county: "Bomet",
+    records: [
+      { name: "Hon. Justus Maina", portfolio: "CECM Administration, Public Service & Special Programs" },
+      { name: "Hon. Ambrose Koech", portfolio: "CECM Agriculture, Livestock, Fisheries & Cooperatives" },
+      { name: "Hon. Patrick Maritim", portfolio: "CECM Education, Youth, Sports & Vocational Training" },
+      { name: "Hon. CPA Bernard Kibet Cheruiyot", portfolio: "CECM Finance, Economic Planning & ICT" },
+      { name: "Hon. Cecilia Mutai", portfolio: "CECM Gender, Culture & Social Services" },
+      { name: "Hon. Rosa Chepngetich", portfolio: "CECM Lands, Housing & Urban Planning" },
+      { name: "Hon. Dr. Joseph Sitonik", portfolio: "CECM Medical & Health Services" },
+      { name: "Hon. Agnes Chepkorir Ngeno", portfolio: "CECM Roads, Public Works & Transport" },
+      { name: "Hon. Josephine Chepkoech", portfolio: "CECM Trade, Energy, Tourism, Investment & Industry" },
+      { name: "Hon. Joseph Kirui", portfolio: "CECM Water, Sanitation, Environment, Natural Resources & Climate Change" },
+    ],
+  },
+  {
+    file: "kisii.txt",
+    county: "Kisii",
+    records: [
+      { name: "Mr. Richard Machuka Atandi", portfolio: "CECM - Finance, Economic Planning and ICT Services" },
+      { name: "Mr. Cyrus Masenge Nyabicha", portfolio: "CECM - Water, Environment, Natural Resources, Energy and Climate Change" },
+      { name: "Dr. Timothy Arege", portfolio: "CECM – Infrastructure, Energy and Public Works" },
+      { name: "Dr. Margaret Kemunto Obaga", portfolio: "CECM – Youth, Sports, Culture, Arts & Social Services" },
+      { name: "Mr Elijah Okemwa Obwori", portfolio: "CECM - Agriculture, Livestock, Fisheries, Cooperative Development and Irrigation" },
+      { name: "Grace Kerubo Nyarango", portfolio: "CECM - Lands, Physical Planning, Housing and Urban Development" },
+      { name: "Mrs. Leah Bwari Ogega", portfolio: "CECM - Trade, Tourism, Industry and Marketing" },
+      { name: "Mr. Ronald Gideon Nyakweba", portfolio: "CECM - Medical Services, Public Health and Sanitation" },
+      { name: "Mr. Daniel Ondabu Nyakundi", portfolio: "CECM - Public Service, County Administration and Participatory Development, Office of the Governor" },
+      { name: "Mr. Erick Ongeri Miyienda", portfolio: "CECM - Education, Technical Training and Innovation" },
+    ],
+  },
+  {
+    file: "nyandarua.txt",
+    county: "Nyandarua",
+    records: [
+      { name: "Hon. Francis Miring'u", portfolio: "CECM – Agriculture, Livestock, and Fisheries" },
+      { name: "Hon. Mary Wanjiku Kamande", portfolio: "CECM – Finance, Economic Planning, ICT & ICT" },
+      { name: "Hon. (Dr.) Juliana Syoweu Tsinanga", portfolio: "CECM – Health Services" },
+      { name: "Hon. Cecilia Wangari Kirira", portfolio: "CECM – Lands, physical planning Housing and Urban development" },
+      { name: "Hon. Agnes Wamahiga Njunji", portfolio: "CECM – Education, Children, Gender Affairs, Culture and Social Services" },
+      { name: "Hon. John Ndung'u Muiru", portfolio: "CECM -Public Works Roads Transport, Housing and Energy" },
+      { name: "Hon. Mungai Kiongo", portfolio: "CECM – Youth Affairs, Sports, and Innovation" },
+      { name: "Hon. Samuel Wachira Mugo", portfolio: "CECM – Water, Environment, Climate Change and Natural Resources" },
+      { name: "Hon. Hon. (Dr) Simon Kanying", portfolio: "CECM – Trade, industrialization and resource mobilization" },
+      { name: "Hon. Stephen Kinyanjui", portfolio: "CECM – Public Service, Administration, and Devolution" },
     ],
   },
 ];
