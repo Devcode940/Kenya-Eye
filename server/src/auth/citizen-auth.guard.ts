@@ -39,10 +39,13 @@ function supabaseConfig(): { url: string; anon: string } | null {
 }
 
 function bearerOf(req: Request): string | null {
-  const header = req.headers.authorization;
-  if (!header) return null;
-  const m = /^Bearer\s+(.+)$/i.exec(header);
-  return m ? m[1].trim() : null;
+  // Plain string slicing instead of a regex: CodeQL flags the equivalent
+  // /^Bearer\s+(.+)$/i as a potential ReDoS on adversarial headers, and the
+  // slice form is unambiguous about the single-space separator.
+  const header = req.headers.authorization?.trim();
+  if (!header || header.length < 8) return null;
+  if (header.slice(0, 7).toLowerCase() !== "bearer ") return null;
+  return header.slice(7).trim() || null;
 }
 
 /** Verify a Supabase access token; returns the account or null when invalid. */

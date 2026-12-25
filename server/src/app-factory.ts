@@ -28,9 +28,10 @@ export async function createNestApp(): Promise<NestExpressApplication> {
           };
 
   const app = await NestFactory.create<NestExpressApplication>(AppModule, { cors, logger: new JsonLogger() });
-  // Security headers; CSP is disabled because the frontend is served separately
-  // by the static host/dev server (enable a strict CSP there, not on the API).
-  app.use(helmet({ contentSecurityPolicy: false }));
+  // Security headers with helmet's default CSP on API responses (the SPA is
+  // served separately — its own headers belong to the static host). JSON
+  // responses are unaffected; any HTML error page gets the strict default.
+  app.use(helmet());
   app.setGlobalPrefix("api");
   app.useGlobalPipes(
     new ValidationPipe({
