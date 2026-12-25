@@ -9,6 +9,7 @@ import { CountiesController } from "./counties.controller";
 import { FinanceController } from "./finance.controller";
 import { ReportsController } from "./reports.controller";
 import { RepresentativesController } from "./representatives.controller";
+import { XPostsController } from "./x-posts.controller";
 import { SearchController } from "./search.controller";
 import { FeedbackController } from "./feedback.controller";
 import { WhistleblowerController } from "./whistleblower.controller";
@@ -45,6 +46,7 @@ import { AssistantController } from "./assistant.controller";
     FinanceController,
     ReportsController,
     RepresentativesController,
+    XPostsController,
     SearchController,
     FeedbackController,
     WhistleblowerController,
