@@ -15,6 +15,7 @@ import { BUDGET_ABSORPTION, BUDGET_ABSORPTION_META } from "../data/absorption";
 import { AUDIT_OPINIONS_RECORDS, AUDIT_OPINIONS_META } from "../data/audit-opinions";
 import { AUDIT_FINDINGS, AUDIT_FINDINGS_META, type AuditFindingRecord } from "../data/audit-findings";
 import { PENDING_BILLS_RECORDS, PENDING_BILLS_META } from "../data/pending-bills";
+import { PUBLIC_DEBT_META, PUBLIC_DEBT_RECORDS } from "../data/public-debt";
 import { TENDER_ANOMALIES, TENDER_ANOMALIES_META, TENDER_ANOMALY_STATUS_LABELS, TENDER_ANOMALY_TYPE_LABELS } from "../data/tender-anomalies";
 
 function DomainPanel({ countyName, domainKey }: { countyName: string; domainKey: DomainKey }) {
@@ -293,6 +294,70 @@ function CountyOversight({ countyName }: { countyName: string }) {
 
 
 /**
+ * County-facing debt context. National Treasury stock is shown only as
+ * national context; it is never presented as the county's own debt.
+ * County exposure is rendered only if a county-scoped official record exists.
+ */
+function CountyPublicDebt({ countyName, countyCode }: { countyName: string; countyCode: number }) {
+  const latestDate = PUBLIC_DEBT_RECORDS.filter((r) => r.kind === "stock")
+    .map((r) => r.asOf)
+    .sort()
+    .at(-1);
+  const latestStock = latestDate
+    ? PUBLIC_DEBT_RECORDS.filter((r) => r.kind === "stock" && r.asOf === latestDate)
+    : [];
+  const nationalTotal = latestStock.find((r) => r.label === "Total public debt");
+  const domestic = latestStock.find((r) => r.label === "Domestic debt");
+  const external = latestStock.find((r) => r.label === "External debt");
+  const guarantees = PUBLIC_DEBT_RECORDS.find(
+    (r) => r.kind === "creditor" && r.group === "guaranteed" && r.label === "Guaranteed debt (subtotal)" && r.asOf === latestDate,
+  );
+  const countyExposure = PUBLIC_DEBT_RECORDS.filter(
+    (r) => (r as { scope?: string; countyCode?: number | null }).scope === "county" &&
+      (r as { countyCode?: number | null }).countyCode === countyCode,
+  );
+
+  return (
+    <section>
+      <SectionTitle
+        kicker="Public Debt Management Office"
+        title={`Public debt context — ${countyName}`}
+        action={<span className="text-xs text-muted-foreground">dataset updated {PUBLIC_DEBT_META.lastUpdated}</span>}
+      />
+      <Card className="space-y-4 p-5">
+        <div className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-950 dark:bg-amber-950/30 dark:text-amber-100">
+          National public-debt figures below describe the national government. They are not attributed to {countyName} County.
+        </div>
+        {countyExposure.length > 0 ? (
+          <div className="grid gap-3 sm:grid-cols-2">
+            {countyExposure.map((r) => (
+              <StatCard key={r.id} label={r.label ?? "County exposure"} value={`KSh ${r.amountB.toLocaleString("en-KE", { maximumFractionDigits: 2 })}B`} hint={`As of ${r.asOf} · ${r.source}`} />
+            ))}
+          </div>
+        ) : (
+          <DataGap note={`No county-specific debt stock or borrowing exposure for ${countyName} is published in the current official dataset. County exposure is unavailable — it is not inferred from the national debt total.`} />
+        )}
+        <div>
+          <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            National context · {latestDate ?? "date unavailable"}
+          </p>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <StatCard label="Total public debt" value={nationalTotal ? `KSh ${nationalTotal.amountB.toLocaleString("en-KE", { maximumFractionDigits: 2 })}B` : "N/A"} hint="National stock" />
+            <StatCard label="Domestic debt" value={domestic ? `KSh ${domestic.amountB.toLocaleString("en-KE", { maximumFractionDigits: 2 })}B` : "N/A"} hint={domestic?.sharePct != null ? `${domestic.sharePct}% of total` : "Share not published"} />
+            <StatCard label="External debt" value={external ? `KSh ${external.amountB.toLocaleString("en-KE", { maximumFractionDigits: 2 })}B` : "N/A"} hint={external?.sharePct != null ? `${external.sharePct}% of total` : "Share not published"} />
+            <StatCard label="Government guarantees" value={guarantees ? `KSh ${guarantees.amountB.toLocaleString("en-KE", { maximumFractionDigits: 2 })}B` : "N/A"} hint="Published guaranteed-debt subtotal; shown separately" />
+          </div>
+        </div>
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3 text-xs text-muted-foreground">
+          <span>{PUBLIC_DEBT_META.source} · report date {PUBLIC_DEBT_META.reportDate}</span>
+          <a href={PUBLIC_DEBT_META.sourceUrl} target="_blank" rel="noreferrer" className="text-ke-green underline">Open official bulletin</a>
+        </div>
+      </Card>
+    </section>
+  );
+}
+
+/**
  * Citizen Voice scoped to this county: fetched from the public API with the
  * county filter (same loading idiom as the Voice page). Empty and error states
  * are explicit gaps — no sample or illustrative posts are ever rendered.
@@ -373,6 +438,8 @@ export function CountyPage({ code }: { code: string }) {
       <CountyAuditSummary countyName={county.name} />
 
       <CountyOversight countyName={county.name} />
+
+      <CountyPublicDebt countyName={county.name} countyCode={county.code} />
 
       <div className="grid gap-4 lg:grid-cols-3">
         <Card className="p-5 lg:col-span-2">
