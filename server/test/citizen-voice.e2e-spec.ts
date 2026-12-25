@@ -88,6 +88,61 @@ describe("Citizen Voice (posts + media + comments + chat + moderation)", () => {
     expect(String(notMedia.body.message)).toMatch(/unsupported media/i);
   });
 
+  it("enforces review ratings: reviews require 1–5 stars, other kinds reject them", async () => {
+    const noRating = await request(app.getHttpServer())
+      .post("/api/voice/posts")
+      .field("kind", "review")
+      .field("scope", "national")
+      .field("title", "Market well run")
+      .field("body", "The county market was clean and stalls were affordable this week.");
+    expect(noRating.status).toBe(400);
+    expect(String(noRating.body.message)).toMatch(/rating/i);
+
+    const outOfRange = await request(app.getHttpServer())
+      .post("/api/voice/posts")
+      .field("kind", "review")
+      .field("scope", "national")
+      .field("rating", "6")
+      .field("title", "Too many stars")
+      .field("body", "Attempting to rate outside the 1 to 5 range.");
+    expect(outOfRange.status).toBe(400);
+
+    const proofWithRating = await request(app.getHttpServer())
+      .post("/api/voice/posts")
+      .field("kind", "complaint")
+      .field("scope", "national")
+      .field("rating", "3")
+      .field("title", "Rating on a complaint")
+      .field("body", "Ratings belong on reviews only.");
+    expect(proofWithRating.status).toBe(400);
+    expect(String(proofWithRating.body.message)).toMatch(/reviews only/i);
+
+    const res = await request(app.getHttpServer())
+      .post("/api/voice/posts")
+      .field("kind", "review")
+      .field("scope", "county")
+      .field("county", "Nakuru")
+      .field("rating", "4")
+      .field("title", "Nakuru market review")
+      .field("body", "Well organised market with fair stall fees this week.")
+      .field("author", "Wanjiku");
+    expect(res.status).toBe(201);
+    expect(res.body.kind).toBe("review");
+    expect(res.body.rating).toBe(4);
+    expect(res.body.countyName).toBe("Nakuru");
+
+    const feed = await request(app.getHttpServer()).get("/api/voice/posts?kind=review&county=Nakuru");
+    expect(feed.status).toBe(200);
+    const hit = feed.body.items.find((p: { id: string }) => p.id === res.body.id);
+    expect(hit).toBeDefined();
+    expect(hit.rating).toBe(4);
+
+    // Proofs and complaints in the same feed keep rating null.
+    const detail = await request(app.getHttpServer()).get(`/api/voice/posts/${res.body.id}`);
+    expect(detail.status).toBe(200);
+    expect(detail.body.rating).toBe(4);
+  });
+
   it("creates a county-scoped proof with image + video and serves feed, detail and media", async () => {
     const res = await request(app.getHttpServer())
       .post("/api/voice/posts")

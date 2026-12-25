@@ -178,4 +178,58 @@ describe("POST /api/assistant/ask (grounded answers)", () => {
     expect(res.body.sources).toHaveLength(0);
     expect(res.body.points.length).toBeGreaterThan(3);
   });
+
+  it("reports an empty citizen scope as an explicit gap instead of inventing content", async () => {
+    const res = await ask({ question: "What are citizens saying about Nakuru?", county: "Nakuru" });
+    expect(res.status).toBe(201);
+    expect(res.body.intent).toBe("citizen-feedback");
+    expect(res.body.gaps.join(" ")).toMatch(/no published citizen submissions/i);
+    // No quoted excerpts or invented entries in the answer payload.
+    expect(JSON.stringify(res.body)).not.toContain("\u201c");
+    expect(res.body.sources).toHaveLength(0);
+  });
+
+  it("summarises real citizen submissions for a county submitted through the public API", async () => {
+    // The contribution is a real POST — the suite never seeds citizen content.
+    const post = await request(app.getHttpServer())
+      .post("/api/voice/posts")
+      .field("kind", "review")
+      .field("scope", "county")
+      .field("county", "Nakuru")
+      .field("rating", "4")
+      .field("title", "Nakuru market stalls")
+      .field("body", "The market was clean this week and stall fees were fair.")
+      .field("author", "Wanjiku");
+    expect(post.status).toBe(201);
+
+    const res = await ask({ question: "What are citizens saying about Nakuru?", county: "Nakuru" });
+    expect(res.status).toBe(201);
+    expect(res.body.intent).toBe("citizen-feedback");
+    expect(res.body.gaps).toHaveLength(0);
+    const text = `${res.body.short} ${res.body.detailed} ${res.body.points.join(" ")}`;
+    expect(text).toContain("Nakuru market stalls");
+    expect(text).toContain("The market was clean this week");
+    expect(text).toContain("1 review");
+    expect(text).toMatch(/4\.0 out of 5/);
+    expect(text).toMatch(/not official/i);
+    expect(res.body.sources).toHaveLength(0); // citizen content only — no official dataset cited
+  });
+
+  it("keeps national citizen questions on national submissions only", async () => {
+    const post = await request(app.getHttpServer())
+      .post("/api/voice/posts")
+      .field("kind", "complaint")
+      .field("scope", "national")
+      .field("title", "Depot signage missing")
+      .field("body", "The national service depot has no public signage.")
+      .field("author", "Otieno");
+    expect(post.status).toBe(201);
+
+    const res = await ask({ question: "What are citizens saying nationally?" });
+    expect(res.status).toBe(201);
+    expect(res.body.intent).toBe("citizen-feedback");
+    const text = `${res.body.short} ${res.body.detailed}`;
+    expect(text).toContain("Depot signage missing");
+    expect(text).not.toContain("Nakuru market stalls"); // county posts stay out of the national scope
+  });
 });

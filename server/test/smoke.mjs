@@ -502,6 +502,16 @@ try {
         aFallback.body.gaps.length > 0,
     );
 
+    const aCitEmpty = await ask({ question: "What are citizens saying about Nakuru?" });
+    check(
+      "assistant: empty citizen scope → explicit gap, nothing invented",
+      aCitEmpty.status === 201 &&
+        aCitEmpty.body.intent === "citizen-feedback" &&
+        aCitEmpty.body.gaps.length > 0 &&
+        /no published citizen submissions/i.test(aCitEmpty.body.gaps.join(" ")) &&
+        aCitEmpty.body.sources.length === 0,
+    );
+
     const aBad = await fetch(`${BASE}/assistant/ask`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -536,6 +546,56 @@ try {
     check(
       "voice feed serves the post with attribution",
       feed.status === 200 && Array.isArray(feedBody.items) && feedBody.items.some((p) => p.id === createdBody.id),
+    );
+
+    const rfd = new FormData();
+    rfd.set("kind", "review");
+    rfd.set("scope", "county");
+    rfd.set("countyCode", "32");
+    rfd.set("rating", "5");
+    rfd.set("title", "Smoke review of the clinic");
+    rfd.set("body", "Automated review fixture with a five-star rating.");
+    rfd.set("author", "SmokeBot");
+    const review = await fetch(`${BASE}/voice/posts`, { method: "POST", body: rfd });
+    const reviewBody = await review.json();
+    check(
+      "voice review carries a 1–5 rating → 201",
+      review.status === 201 && reviewBody.kind === "review" && reviewBody.rating === 5,
+    );
+
+    const rFeedRes = await fetch(`${BASE}/voice/posts?kind=review&county=Nakuru`);
+    const rFeed = await rFeedRes.json();
+    check(
+      "review filter serves only the rated review",
+      rFeedRes.status === 200 && rFeed.items.length === 1 && rFeed.items[0].rating === 5 && rFeed.items[0].id === reviewBody.id,
+    );
+
+    const badRfd = new FormData();
+    badRfd.set("kind", "complaint");
+    badRfd.set("scope", "national");
+    badRfd.set("rating", "3");
+    badRfd.set("title", "Rating on a complaint");
+    badRfd.set("body", "Ratings belong on reviews only.");
+    const badRating = await fetch(`${BASE}/voice/posts`, { method: "POST", body: badRfd });
+    check("voice: ratings apply to reviews only → 400", badRating.status === 400);
+
+    const citRes = await fetch(`${BASE}/assistant/ask`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question: "What are citizens saying about Nakuru?" }),
+    });
+    const citBody = await citRes.json();
+    const citText = `${citBody.short} ${citBody.detailed} ${(citBody.points ?? []).join(" ")}`;
+    check(
+      "assistant summarises the real submissions with counts and rating",
+      citRes.status === 201 &&
+        citBody.intent === "citizen-feedback" &&
+        citBody.gaps.length === 0 &&
+        citText.includes("Smoke review of the clinic") &&
+        citText.includes("Automated review fixture") &&
+        citText.includes("1 review") &&
+        /5\.0 out of 5/.test(citText) &&
+        citBody.sources.length === 0,
     );
 
     const comment = await fetch(`${BASE}/voice/posts/${createdBody.id}/comments`, {

@@ -28,8 +28,9 @@ import { AdminAuthGuard } from "./auth/admin-auth.guard";
 /**
  * Citizen Voice — public, citizen-authored content:
  *
- *   • Posts: service-delivery proofs (must carry image/video media) and
- *     complaints, scoped to a county or national, with threaded comments.
+ *   • Posts: service-delivery proofs (must carry image/video media),
+ *     complaints, and reviews (must carry a 1–5 rating), scoped to a county
+ *     or national, with threaded comments.
  *   • Chat: persisted channels — `national` and `county:<code>` — polled by
  *     the client (REST keeps this deployable behind any HTTP proxy; no
  *     WebSocket upgrade required).
@@ -52,8 +53,16 @@ const MEDIA_NAME_RE = /^[\w-]+\.(jpg|jpeg|png|webp|mp4|webm)$/;
 /* ----------------------------- validation ----------------------------- */
 
 export class CreatePostDto {
-  @IsIn(["service_proof", "complaint"])
-  kind!: "service_proof" | "complaint";
+  @IsIn(["service_proof", "complaint", "review"])
+  kind!: "service_proof" | "complaint" | "review";
+
+  /** 1–5 stars — required for reviews, rejected for other kinds (checked in the handler). */
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  @Max(5)
+  rating?: number;
 
   @IsIn(["national", "county"])
   scope!: "national" | "county";
@@ -141,6 +150,7 @@ interface PostRow {
   status: string;
   created_at: string;
   comment_count: number;
+  rating: number | null;
 }
 
 interface MediaRow {
@@ -173,7 +183,7 @@ interface ChatRow {
 
 const POST_SELECT = `
   SELECT p.id, p.kind, p.scope, p.county_code, c.name AS county_name, p.title, p.body,
-         p.author, p.status, p.created_at,
+         p.author, p.status, p.created_at, p.rating,
          (SELECT COUNT(*) FROM citizen_comments cc WHERE cc.post_id = p.id AND cc.status = 'published') AS comment_count
     FROM citizen_posts p
     LEFT JOIN counties c ON c.code = p.county_code`;
@@ -198,6 +208,7 @@ function presentPost(p: PostRow, media: MediaRow[]) {
     title: p.title,
     body: p.body,
     author: p.author,
+    rating: p.rating ?? null,
     createdAt: p.created_at,
     commentCount: Number(p.comment_count ?? 0),
     media: media.map(presentMedia),
@@ -280,8 +291,8 @@ export class CitizenVoiceController {
     const where: string[] = ["p.status = 'published'"];
     const params: (string | number)[] = [];
 
-    if (kind !== undefined && kind !== "" && kind !== "service_proof" && kind !== "complaint") return emptyPage();
-    if (kind === "service_proof" || kind === "complaint") {
+    if (kind !== undefined && kind !== "" && kind !== "service_proof" && kind !== "complaint" && kind !== "review") return emptyPage();
+    if (kind === "service_proof" || kind === "complaint" || kind === "review") {
       params.push(kind);
       where.push(`p.kind = $${params.length}`);
     }
@@ -375,6 +386,12 @@ export class CitizenVoiceController {
     if (dto.kind === "service_proof" && uploaded.length === 0) {
       throw new BadRequestException("a service proof must include at least one image or video");
     }
+    if (dto.kind === "review" && dto.rating == null) {
+      throw new BadRequestException("a review must include a rating of 1 to 5");
+    }
+    if (dto.kind !== "review" && dto.rating != null) {
+      throw new BadRequestException("ratings apply to reviews only");
+    }
     if (uploaded.length > MAX_FILES) throw new BadRequestException(`at most ${MAX_FILES} media files per post`);
 
     // Validate every file by its bytes before writing anything to disk.
@@ -400,8 +417,8 @@ export class CitizenVoiceController {
         written.push(p.fileName);
       }
       await this.db.execute(
-        "INSERT INTO citizen_posts (id, kind, scope, county_code, title, body, author, status, created_at) VALUES ($1,$2,$3,$4,$5,$6,$7,'published',$8)",
-        [id, dto.kind, dto.scope, countyCode, dto.title.trim(), dto.body.trim(), dto.author?.trim() || "Anonymous", now],
+        "INSERT INTO citizen_posts (id, kind, scope, county_code, title, body, author, status, created_at, rating) VALUES ($1,$2,$3,$4,$5,$6,$7,'published',$8,$9)",
+        [id, dto.kind, dto.scope, countyCode, dto.title.trim(), dto.body.trim(), dto.author?.trim() || "Anonymous", now, dto.rating ?? null],
       );
       for (const p of planned) {
         await this.db.execute(
@@ -535,7 +552,7 @@ export class CitizenVoiceController {
       params.push(status);
       where.push(`p.status = $${params.length}`);
     }
-    if (kind === "service_proof" || kind === "complaint") {
+    if (kind === "service_proof" || kind === "complaint" || kind === "review") {
       params.push(kind);
       where.push(`p.kind = $${params.length}`);
     }

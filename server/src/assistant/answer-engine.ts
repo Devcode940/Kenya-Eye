@@ -13,6 +13,7 @@
 export type AssistantIntent =
   | "capabilities"
   | "compare"
+  | "citizen-feedback"
   | "absorption"
   | "pending-bills"
   | "audit-opinions"
@@ -147,6 +148,29 @@ export interface RepRow {
   verified: number;
 }
 
+/** Published citizen submissions for the requested scope (Voice tables). */
+export interface VoicePostRow {
+  id: string;
+  kind: string;
+  county_name: string | null;
+  title: string;
+  body: string;
+  author: string;
+  created_at: string;
+  rating: number | null;
+  comment_count: number;
+}
+
+export interface VoiceScopeData {
+  /** Newest-first published posts for the scope (capped by the controller). */
+  posts: VoicePostRow[];
+  /** Total published posts in the scope (may exceed posts.length). */
+  total: number;
+  mediaImages: number;
+  mediaVideos: number;
+  commentTotal: number;
+}
+
 export interface AssistantData {
   absorption: { county: AbsRow[]; national: AbsRow[] };
   pending: { county: PendingRow[]; national: PendingRow[] };
@@ -157,6 +181,7 @@ export interface AssistantData {
   tenderTotal: number;
   cecms: CecmRow[];
   reps: RepRow[];
+  voice: VoiceScopeData;
 }
 
 export const EMPTY_DATA: AssistantData = {
@@ -168,6 +193,7 @@ export const EMPTY_DATA: AssistantData = {
   tenderTotal: 0,
   cecms: [],
   reps: [],
+  voice: { posts: [], total: 0, mediaImages: 0, mediaVideos: 0, commentTotal: 0 },
 };
 
 /* ------------------------------ plain wording ----------------------------- */
@@ -222,6 +248,7 @@ const REP_ROLE_MEANING: Array<{ test: RegExp; meaning: string }> = [
 ];
 
 const CAPABILITY_POINTS = [
+  "Citizen feedback — counts, review ratings, complaint/proof breakdowns and real excerpts from published submissions for a county or nationally",
   "Budget absorption — what the rate means and the published county or national figures",
   "Pending bills — published outstanding amounts and what they represent",
   "Auditor-General findings — per-county summaries and verbatim key issues, plus national report-level findings",
@@ -285,6 +312,9 @@ export function matchCounties(question: string, allNames: string[]): string[] {
 
 const HELP_RE = /\bwhat can you\b|\bhelp\b|\bhow (do|does) (you|this)\b|\bwhat questions\b|\bcapabilit/;
 const COMPARE_RE = /\bcompare\b|\bvs\b|\bversus\b|difference between|\bhigher than\b|\blower than\b|\bbetter than\b|against the national/;
+/** Strong citizen-content signals — checked before the official-metric topics. */
+const CITIZEN_RE =
+  /\bfeedback\b|\breviews?\b|\bratings?\b|\bcomplaints?\b|\bsubmissions?\b|\bservice[- ]delivery proofs?\b|\bcitizens?\b|\bresidents?\b|\bwhat (do|did|would) (people|users|residents|citizens) (say|think|feel|said)\b|\bpeople (say|think|complain|posted)\b/;
 const MEANING_RE = /\bwhat does\b|\bwhat do\b|\bmeaning\b|\bmeans\b|\bwhat is (a|an|the)\b|\bexplain the\b|\bhow does\b.*\bwork\b|\bdefine\b|\bstand for\b/;
 
 const TOPIC_RES: Array<{ intent: AssistantIntent; re: RegExp }> = [
@@ -316,6 +346,8 @@ export function planRequest(
     intent = "compare";
     if (mentioned.length >= 2) sides.push(mentioned[0], mentioned[1]);
     else sides.push(mentioned[0], "national");
+  } else if (CITIZEN_RE.test(q)) {
+    intent = "citizen-feedback";
   } else {
     for (const { intent: t, re } of TOPIC_RES) {
       if (re.test(q)) {
@@ -393,6 +425,93 @@ function answerShell(
 }
 
 /* ------------------------- per-intent composers --------------------------- */
+
+const CITIZEN_KIND_LABEL: Record<string, string> = {
+  review: "review",
+  service_proof: "service proof",
+  complaint: "complaint",
+};
+
+function citizenScopeLabel(plan: PlanRequest): string {
+  return plan.counties[0] ? `for ${plan.counties[0]}` : "at the national level";
+}
+
+function composeCitizen(plan: PlanRequest, data: AssistantData): AssistantAnswer {
+  const parts = { short: [] as string[], detailed: [] as string[], points: [] as string[], sources: [] as SourceRef[], gaps: [] as string[] };
+  const scope = citizenScopeLabel(plan);
+  const voice = data.voice;
+
+  if (plan.invalidCounty) {
+    parts.short.push("That county name is not part of this dashboard's dataset, so no citizen submissions can be shown for it.");
+    return answerShell(plan, "county", parts);
+  }
+
+  if (voice.posts.length === 0 && voice.total === 0) {
+    parts.short.push(
+      `There are no published citizen submissions ${scope} yet — nothing to summarise. Contributions appear only when residents publish them; nothing here is ever invented.`,
+    );
+    parts.detailed.push(
+      `The Citizen Voice tables for ${plan.counties[0] ?? "the national scope"} hold no published submissions, so there are no reviews, ratings, complaints, proofs or comments to interpret. Once residents contribute through the forms on this page, their real submissions will appear here and in this summary.`,
+    );
+    parts.points.push(
+      "Citizens can contribute reviews with a 1–5 star rating, comments, service-delivery proofs with photos or videos, and complaints.",
+      "Every entry must be a real user submission — the tables start empty and are never seeded.",
+    );
+    parts.gaps.push(`No published citizen submissions ${scope} — nothing to summarise, nothing estimated.`);
+    return answerShell(plan, plan.counties[0] ? "county" : "national", parts);
+  }
+
+  const posts = voice.posts;
+  const byKind = { review: 0, service_proof: 0, complaint: 0, other: 0 };
+  for (const p of posts) {
+    if (p.kind === "review" || p.kind === "service_proof" || p.kind === "complaint") byKind[p.kind] += 1;
+    else byKind.other += 1;
+  }
+  const rated = posts.filter((p) => p.rating != null);
+  const avg = rated.length > 0 ? rated.reduce((s, p) => s + (p.rating ?? 0), 0) / rated.length : null;
+  const dist = [5, 4, 3, 2, 1].map((star) => ({ star, n: rated.filter((p) => p.rating === star).length }));
+
+  parts.short.push(
+    `Across ${voice.total} published citizen submission${voice.total === 1 ? "" : "s"} ${scope}: ` +
+      [
+        byKind.review ? `${byKind.review} review${byKind.review === 1 ? "" : "s"}${avg != null ? ` averaging ${avg.toFixed(1)} out of 5` : ""}` : null,
+        byKind.complaint ? `${byKind.complaint} complaint${byKind.complaint === 1 ? "" : "s"}` : null,
+        byKind.service_proof ? `${byKind.service_proof} service proof${byKind.service_proof === 1 ? "" : "s"}` : null,
+        voice.commentTotal ? `${voice.commentTotal} comment${voice.commentTotal === 1 ? "" : "s"}` : null,
+      ]
+        .filter(Boolean)
+        .join(", ") +
+      (posts[0]
+        ? `. Most recent: “${posts[0].title}” (${CITIZEN_KIND_LABEL[posts[0].kind] ?? posts[0].kind}${posts[0].rating != null ? `, ${posts[0].rating}★` : ""} by ${posts[0].author}).`
+        : "."),
+  );
+
+  const excerpts = posts.filter((p) => p.body.trim().length > 0).slice(0, 2);
+  parts.detailed.push(
+    `Here is what real citizens have published ${scope}, straight from the Citizen Voice records: ` +
+      `${byKind.review} review${byKind.review === 1 ? "" : "s"}${avg != null ? ` (average ${avg.toFixed(1)} out of 5 from ${rated.length} rating${rated.length === 1 ? "" : "s"})` : ""}, ` +
+      `${byKind.complaint} complaint${byKind.complaint === 1 ? "" : "s"}, ${byKind.service_proof} service-delivery proof${byKind.service_proof === 1 ? "" : "s"}, ${voice.commentTotal} comment${voice.commentTotal === 1 ? "" : "s"}` +
+      (voice.mediaImages + voice.mediaVideos > 0 ? `, with ${voice.mediaImages} image${voice.mediaImages === 1 ? "" : "s"} and ${voice.mediaVideos} video${voice.mediaVideos === 1 ? "" : "s"} attached` : "") +
+      `. ` +
+      excerpts.map((p) => `“${p.body.trim().slice(0, 140)}${p.body.trim().length > 140 ? "…" : ""}” — ${p.author}`).join(" ") +
+      ` Interpret these as opinions and first-hand accounts from users of this dashboard: ratings reflect only the people who chose to post (not a scientific sample) and are not official performance measures — official metrics are shown separately with their cited sources.`,
+  );
+
+  parts.points.push(
+    `Published submissions in scope: ${voice.total} (newest ${posts.length} shown here).`,
+    byKind.review ? `Reviews: ${byKind.review}${avg != null ? ` · average ${avg.toFixed(1)} out of 5 (${rated.length} rated)` : ""}` : "",
+    byKind.service_proof ? `Service-delivery proofs: ${byKind.service_proof}` : "",
+    byKind.complaint ? `Complaints: ${byKind.complaint}` : "",
+    avg != null ? `Rating spread: ${dist.filter((d) => d.n > 0).map((d) => `${d.star}★ ${d.n}`).join(" · ")}` : "",
+    voice.commentTotal ? `Comments on these posts: ${voice.commentTotal}` : "",
+    voice.mediaImages + voice.mediaVideos > 0 ? `Media attached: ${voice.mediaImages} image(s), ${voice.mediaVideos} video(s).` : "",
+    ...posts.slice(0, 3).map((p) => `Recent — “${p.title}” (${CITIZEN_KIND_LABEL[p.kind] ?? p.kind}${p.rating != null ? `, ${p.rating}★` : ""}, ${p.author}, ${p.created_at.slice(0, 10)}).`),
+    "Citizen submissions are user-generated and unverified — opinions and first-hand accounts, not official measurements or audited figures.",
+    "Counts and excerpts above come only from published Citizen Voice records for this scope; hidden or absent posts are not shown.",
+  );
+
+  return answerShell(plan, plan.counties[0] ? "county" : "national", parts);
+}
 
 function composeAbsorption(plan: PlanRequest, data: AssistantData): AssistantAnswer {
   const county = plan.counties[0] ?? null;
@@ -895,6 +1014,8 @@ export function answer(plan: PlanRequest, data: AssistantData): AssistantAnswer 
       return composeCapabilities(plan);
     case "compare":
       return composeCompare(plan, data);
+    case "citizen-feedback":
+      return composeCitizen(plan, data);
     case "absorption":
       return composeAbsorption(plan, data);
     case "pending-bills":
