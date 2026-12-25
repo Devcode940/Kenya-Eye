@@ -203,7 +203,7 @@ describe("Kenya GovDash API (e2e, throwaway SQLite)", () => {
 
     const cecms = await request(app.getHttpServer()).get("/api/cecm").expect(200);
     expect(cecms.body).toHaveLength(116);
-    expect(cecms.body.every((row: { source_url: string; name: string }) => /^https:\/\//.test(row.sourceUrl) && !/Not publicly verified/i.test(row.name))).toBe(true);
+    expect(cecms.body.every((row: { source_url: string; name: string }) => /^https:\/\//.test(row.source_url) && !/Not publicly verified/i.test(row.name))).toBe(true);
   });
 
   it("GET /api/public-stats → public, non-PII counts", async () => {
