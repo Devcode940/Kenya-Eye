@@ -373,7 +373,16 @@ export const api = {
   }) =>
     req<{ id: string; scope: RatingScope; countyCode: number | null; period: string; status: "pending" }>(
       "/ratings",
-      { method: "POST", json: input },
+      {
+        method: "POST",
+        json: {
+          scope: input.scope,
+          countyCode: input.countyCode,
+          period: input.period,
+          ...input.scores,
+          review: input.review,
+        },
+      },
     ),
   listRatingsForModeration: (status = "pending") =>
     req<RatingSubmission[]>(`/ratings/admin?status=${encodeURIComponent(status)}`),
