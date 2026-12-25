@@ -29,7 +29,16 @@ export class AuthController {
     if (!verifyPassword(dto.password, stored)) {
       throw new UnauthorizedException("invalid password");
     }
-    const token = this.jwt.sign({ role: "admin" }, { secret, expiresIn: "12h" });
+    const token = this.jwt.sign(
+      { role: "admin" },
+      {
+        secret,
+        algorithm: "HS256",
+        issuer: "kenya-eye-admin",
+        audience: "kenya-eye-api",
+        expiresIn: "12h",
+      },
+    );
     return { token, expiresIn: "12h" };
   }
 }
