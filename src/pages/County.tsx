@@ -1,10 +1,11 @@
-import { Mail, Phone, Globe, ArrowLeft, MapPin, AtSign, MessageSquare } from "lucide-react";
+import { Mail, Phone, Globe, ArrowLeft, MapPin, AtSign, MessageSquare, Bot } from "lucide-react";
 import { COUNTIES, getCounty, flattenCounty, getPerson } from "../data/counties";
 import { getCountyFinance, getCountyTimeSeries } from "../data/finance";
 import { formatKesMillions, formatPct, formatPopulation } from "../lib/format";
 import { useLanguage } from "../lib/i18n";
 import { useRouter } from "../lib/router";
 import { AuditBadge, Avatar, Badge, Card, CoalitionBadge, DataGap, PersonRow, ScoreRing, SectionTitle, StatCard } from "../components/ui";
+import { useAssistant } from "../components/Assistant";
 import { repImage } from "../data/rep-images";
 import { Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { useCallback, useEffect, useState, type ReactNode } from "react";
@@ -375,6 +376,7 @@ function CountyVoice({ countyName }: { countyName: string }) {
 export function CountyPage({ code }: { code: string }) {
   const { countyName } = useLanguage();
   const { navigate } = useRouter();
+  const { openPanel: openAssistant } = useAssistant();
   const county = getCounty(Number(code));
   if (!county) {
     return (
@@ -397,7 +399,15 @@ export function CountyPage({ code }: { code: string }) {
         <button onClick={() => navigate("counties")} className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
           <ArrowLeft className="h-4 w-4" /> All counties
         </button>
-        <label className="flex items-center gap-2 text-sm text-muted-foreground">
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={openAssistant}
+            className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground"
+          >
+            <Bot className="h-4 w-4" /> Ask AI about this county
+          </button>
+          <label className="flex items-center gap-2 text-sm text-muted-foreground">
           County
           <select
             value={code}
@@ -411,7 +421,8 @@ export function CountyPage({ code }: { code: string }) {
               </option>
             ))}
           </select>
-        </label>
+          </label>
+        </div>
       </div>
       <div className="relative overflow-hidden rounded-3xl border border-border">
         <img src="/images/county-assembly.jpg" alt="" className="h-48 w-full object-cover sm:h-56" />

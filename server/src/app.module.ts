@@ -29,6 +29,7 @@ import { AuditFindingsController } from "./audit-findings.controller";
 import { VerifiedSourcesController } from "./verified-sources.controller";
 import { CrossChecksController } from "./crosschecks.controller";
 import { GazetteNoticesController } from "./gazette.controller";
+import { AssistantController } from "./assistant.controller";
 
 @Module({
   imports: [
@@ -64,6 +65,7 @@ import { GazetteNoticesController } from "./gazette.controller";
     VerifiedSourcesController,
     CrossChecksController,
     GazetteNoticesController,
+    AssistantController,
   ],
   providers: [DatabaseService, { provide: APP_GUARD, useClass: ThrottlerGuard }],
 })

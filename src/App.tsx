@@ -3,6 +3,7 @@ import { LanguageProvider } from "./lib/i18n";
 import { RouterProvider, useRouter } from "./lib/router";
 import { ThemeProvider } from "./lib/theme";
 import { Layout } from "./components/Layout";
+import { AssistantProvider } from "./components/Assistant";
 import { HomePage } from "./pages/Home";
 import { CountiesPage } from "./pages/Counties";
 import { CountyPage, RepPage } from "./pages/County";
@@ -58,9 +59,11 @@ export default function App() {
       <AuthProvider>
         <LanguageProvider>
           <RouterProvider>
-            <Layout>
-              <Screen />
-            </Layout>
+            <AssistantProvider>
+              <Layout>
+                <Screen />
+              </Layout>
+            </AssistantProvider>
           </RouterProvider>
         </LanguageProvider>
       </AuthProvider>
