@@ -72,6 +72,11 @@ describe("GET /api/representatives/:id/posts", () => {
 
   it("looks up the curated X user and returns a bounded, canonical public feed", async () => {
     await db.execute("UPDATE representatives SET twitter = $1 WHERE id = $2", ["@kenya_official_test", representativeId]);
+    const [linked] = await db.query<{ twitter: string | null }>(
+      "SELECT twitter FROM representatives WHERE id = $1",
+      [representativeId],
+    );
+    expect(linked?.twitter).toBe("@kenya_official_test");
     const fetchMock = jest.fn()
       .mockResolvedValueOnce(new Response(JSON.stringify({ data: { id: "123456789", username: "kenya_official_test" } }), { status: 200 }))
       .mockResolvedValueOnce(new Response(JSON.stringify({
