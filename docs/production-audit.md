@@ -269,3 +269,16 @@ README "Production" covers bare-metal build/run (`start:prod`, serve `dist/` fro
 - Full-history Gitleaks 8.30.1 scan: **no leaks found** after documenting the two historical false positives in `.gitleaksignore`. The PR commit-range scan also reports no leaks. The sample environment file now contains only a placeholder for the public Supabase anon key.
 
 Advisory reference: https://github.com/advisories/GHSA-36xv-jgw5-4q75
+
+
+## 10. Final CI verification
+
+Latest branch head `fe42368c0409aa31f13a6c1b1f94bcdaaaa2f4a3` completed all required checks successfully on 2026-12-25:
+
+- Frontend lint, TypeScript check and production build.
+- API lint, production build, E2E tests (including rating uniqueness/moderation and Vercel initialization retry) and PostgreSQL/PGlite migration smoke.
+- Frontend and API dependency audit gates.
+- Gitleaks PR-range scan and full branch-history scan.
+- CodeQL analysis for JavaScript/TypeScript and GitHub Actions.
+
+The API dependency audit still reports three moderate Nest SSE advisory findings. They are recorded as a deferred major-version upgrade because the current API has no SSE controller or `SseStream` usage. Do not add SSE functionality until the Nest dependency upgrade is completed.
