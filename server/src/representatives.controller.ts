@@ -15,6 +15,8 @@ export class RepresentativesController {
       where.push(`(full_name LIKE $1 OR title LIKE $2 OR party LIKE $3 OR jurisdiction LIKE $4)`);
     }
     if (type === "senators") where.push("title LIKE 'Senator%'");
+    if (type === "mps") where.push("title LIKE 'MP%'");
+    if (type === "mcas") where.push("(title LIKE 'MCA%' OR title LIKE '%Member of County Assembly%')");
     if (type === "governors") where.push("title LIKE 'Governor%'");
     if (type === "women-reps") where.push("title LIKE 'Woman%'");
     return this.db.query(
