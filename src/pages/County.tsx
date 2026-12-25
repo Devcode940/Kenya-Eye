@@ -16,6 +16,7 @@ import { AUDIT_OPINIONS_RECORDS, AUDIT_OPINIONS_META } from "../data/audit-opini
 import { AUDIT_FINDINGS, AUDIT_FINDINGS_META, type AuditFindingRecord } from "../data/audit-findings";
 import { PENDING_BILLS_RECORDS, PENDING_BILLS_META } from "../data/pending-bills";
 import { PUBLIC_DEBT_META, PUBLIC_DEBT_RECORDS } from "../data/public-debt";
+import { CECM_COVERAGE_GAPS, CECM_META } from "../data/cecm";
 import { TENDER_ANOMALIES, TENDER_ANOMALIES_META, TENDER_ANOMALY_STATUS_LABELS, TENDER_ANOMALY_TYPE_LABELS } from "../data/tender-anomalies";
 
 function DomainPanel({ countyName, domainKey }: { countyName: string; domainKey: DomainKey }) {
@@ -530,7 +531,7 @@ export function CountyPage({ code }: { code: string }) {
           <SectionTitle kicker="County executive" title={`CECMs (${county.cecms.filter((c) => c.verified).length} verified / ${county.cecms.length})`} />
           <div className="max-h-[420px] overflow-y-auto">
             {county.cecms.length === 0 ? (
-              <DataGap note={`No CECM records attached for ${county.name} yet — N/A, not estimated.`} />
+              <DataGap note={CECM_COVERAGE_GAPS.includes(county.name) ? `No official CECM roster has been retrieved and verified for ${county.name}. ${CECM_META.countiesCovered} of ${CECM_META.countiesTotal} county rosters are currently sourced. Names are not guessed.` : `No CECM records are published in the current official roster for ${county.name}.`} />
             ) : (
               county.cecms.map((c) => (
                 <PersonRow
