@@ -96,6 +96,10 @@ export class XPostsController {
 
     const active = inFlight.get(cacheKey);
     if (active) return active;
+    // Bound concurrent upstream work across distinct accounts in warm instances.
+    if (inFlight.size >= 100) {
+      throw new ServiceUnavailableException("X feed capacity is temporarily busy");
+    }
 
     const task = this.fetchFeed(username, token)
       .then((value) => {
