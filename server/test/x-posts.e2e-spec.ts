@@ -71,14 +71,14 @@ describe("GET /api/representatives/:id/posts", () => {
   });
 
   it("looks up the curated X user and returns a bounded, canonical public feed", async () => {
-    await db.execute("UPDATE representatives SET twitter = $1 WHERE id = $2", ["@kenya_official_test", representativeId]);
+    await db.execute("UPDATE representatives SET twitter = $1 WHERE id = $2", ["@kenya_test_123", representativeId]);
     const [linked] = await db.query<{ twitter: string | null }>(
       "SELECT twitter FROM representatives WHERE id = $1",
       [representativeId],
     );
-    expect(linked?.twitter).toBe("@kenya_official_test");
+    expect(linked?.twitter).toBe("@kenya_test_123");
     const fetchMock = jest.fn()
-      .mockResolvedValueOnce(new Response(JSON.stringify({ data: { id: "123456789", username: "kenya_official_test" } }), { status: 200 }))
+      .mockResolvedValueOnce(new Response(JSON.stringify({ data: { id: "123456789", username: "kenya_test_123" } }), { status: 200 }))
       .mockResolvedValueOnce(new Response(JSON.stringify({
         data: [{
           id: "1999999999999999999",
@@ -94,18 +94,18 @@ describe("GET /api/representatives/:id/posts", () => {
       .expect(200);
 
     expect(response.body.status).toBe("ok");
-    expect(response.body.username).toBe("kenya_official_test");
+    expect(response.body.username).toBe("kenya_test_123");
     expect(response.body.posts).toHaveLength(1);
     expect(response.body.posts[0]).toMatchObject({
       id: "1999999999999999999",
       text: "Public county update",
-      url: "https://x.com/kenya_official_test/status/1999999999999999999",
+      url: "https://x.com/kenya_test_123/status/1999999999999999999",
       likes: 12,
       reposts: 3,
       replies: 2,
     });
     expect(fetchMock).toHaveBeenCalledTimes(2);
-    expect(String(fetchMock.mock.calls[0][0])).toContain("api.x.com/2/users/by/username/kenya_official_test");
+    expect(String(fetchMock.mock.calls[0][0])).toContain("api.x.com/2/users/by/username/kenya_test_123");
     expect(String(fetchMock.mock.calls[1][0])).toContain("api.x.com/2/users/123456789/tweets");
     const headers = fetchMock.mock.calls[0][1]?.headers as Record<string, string>;
     expect(headers.Authorization).toBe("Bearer test-only-bearer-token");
