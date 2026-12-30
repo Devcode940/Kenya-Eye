@@ -403,13 +403,17 @@ portrait looks wrong for someone, replace the file named after their id and open
 | Route | Description |
 | --- | --- |
 | `GET /health` | service + DB status, engine dialect, county count |
-| `GET /counties` · `GET /counties/:code` | list / one county (+ representatives) |
+| `GET /counties?limit=&offset=&countyCode=` · `GET /counties/:code?limit=&offset=` | list / one county (+ current representatives) |
 | `GET /counties/:code/:domain` | per-county domain rows (health, finance, projects, …) |
 | `GET /finance?county=&fy=&format=csv` | national + county finance snapshots, CSV export |
 | `GET /devolution` · `GET /reports` | devolution history & FY report portal index |
-| `GET /representatives?q=&type=` | roster search (senators / governors / women-reps) |
-| `GET /search?q=` | counties + people + finance |
+| `GET /representatives?q=&type=&countyCode=&limit=&offset=` | current roster search (senators / governors / women-reps) |
+| `GET /historical-officeholders?q=&level=&countyCode=&limit=&offset=` | separate former-officeholder read model |
+| `GET /search?q=&countyCode=&limit=&offset=` | current counties + people + finance |
 | `GET /hansard?q=&page=&size=` | Senate Hansard search via DSpace proxy (8 s timeout, graceful 502) |
+| `GET /cbk/feed?category=&limit=` | Official CBK posts, queried one category at a time with per-category empty/error results |
+| `GET /cbk/exchange-rates` | CBK daily KES exchange-rate table via the same fixed-origin, 8 s timeout proxy |
+| `GET /govdash/activity?limit=` | Public Kenya GovDash dashboard feeds, with an explicitly marked public-commit fallback (never private/admin activity) |
 | `GET /budget-absorption?level=&fy=&period=&county=` | CoB BIRR budget absorption (national + county, all published periods) |
 | `GET /tender-anomalies?type=&status=&q=&entity=` | Tender anomalies / procurement red flags (OAG, EACC/ODPP, PPARB, PPRA citations) |
 | `GET /cecm?county=&q=` | Sourced CECM roster — County Executive Committee Members from official county listings |
@@ -427,6 +431,14 @@ portrait looks wrong for someone, replace the file named after their id and open
 | `POST /supporter/paystack/initialize` · `POST /supporter/paystack/verify` | authenticated Paystack card/Google Pay checkout and server-side verification |
 | `POST /supporter/paystack/webhook` | signed Paystack events; activation still requires transaction verification |
 | `GET /supporter/admin` | owner-only fund balances and active subscriptions |
+
+The current representative/county list routes accept `limit` (1–500), `offset` (0–100000), and
+`countyCode` (1–47; a county name is also accepted as `county`). Search text is limited to 200
+characters. `/representatives` and `/counties` retain their array responses and return
+`X-Total-Count`, `X-Limit`, and `X-Offset` headers. `/search` retains its `counties`, `people`, and
+`finance` arrays and adds per-group totals under `pagination`. `/historical-officeholders` returns
+`{ items, total, limit, offset }`; it never feeds the current roster, search people, or representative
+statistics.
 
 See [Supporter subscriptions](docs/supporter-subscriptions.md) for M-Pesa and Paystack plan prices, entitlement limits, configuration, and payment-state rules.
 

@@ -272,6 +272,62 @@ export interface HansardSearchResponse {
   source: string;
 }
 
+/* ---------------- CBK and Kenya GovDash public activity ---------------- */
+
+export interface CbkFeedItem {
+  id: number;
+  title: string;
+  excerpt: string;
+  /** WordPress date_gmt, retained as supplied by CBK. */
+  publishedAt: string | null;
+  url: string;
+  categoryIds: number[];
+}
+
+export interface CbkCategoryFeed {
+  slug: string;
+  id: number;
+  name: string;
+  status: "ok" | "empty" | "error";
+  items: CbkFeedItem[];
+  error?: string;
+}
+
+export interface CbkFeedResponse {
+  source: string;
+  fetchedAt: string;
+  categories: CbkCategoryFeed[];
+}
+
+export interface CbkExchangeRate {
+  date: string;
+  currency: string;
+  code: string;
+  rate: number;
+}
+
+export interface CbkExchangeRatesResponse {
+  sourceUrl: string;
+  fetchedAt: string;
+  rates: CbkExchangeRate[];
+}
+
+export interface GovDashActivityItem {
+  id: string;
+  title: string;
+  publishedAt: string | null;
+  url: string;
+  kind: "dashboard-feed" | "commit";
+}
+
+export interface GovDashActivityResponse {
+  source: string;
+  fetchedAt: string;
+  mode: "dashboard" | "commit-fallback";
+  status?: string;
+  items: GovDashActivityItem[];
+}
+
 /* ---------------- Structured Ratings & Reviews (moderated UGC) ---------------- */
 
 export const REVIEW_DIMENSIONS = [
@@ -487,6 +543,16 @@ export const api = {
   /** Senate Hansard search via the server-side DSpace proxy (GET /api/hansard). */
   hansardSearch: (q: string, page = 0) =>
     req<HansardSearchResponse>(`/hansard?q=${encodeURIComponent(q)}&page=${page}`),
+
+  /** Official CBK public posts, fetched one category at a time by the API. */
+  cbkFeed: (category?: string, limit = 3) => {
+    const qs = new URLSearchParams({ limit: String(limit) });
+    if (category) qs.set("category", category);
+    return req<CbkFeedResponse>(`/cbk/feed?${qs.toString()}`);
+  },
+  cbkExchangeRates: () => req<CbkExchangeRatesResponse>("/cbk/exchange-rates"),
+  /** Public Kenya GovDash dashboard feeds, with an explicitly marked commit fallback. */
+  govDashActivity: (limit = 5) => req<GovDashActivityResponse>(`/govdash/activity?limit=${limit}`),
 
   /** Admin sign-in → 12h JWT (stored via setAdminToken). Rate-limited 10/min. */
   loginAdmin: async (password: string) => {

@@ -1,16 +1,42 @@
 import { useMemo, useState } from "react";
 import { MapPin, Users, Landmark, Scale, ArrowRight, Filter } from "lucide-react";
-import { COUNTIES, NATIONAL, REGIONS } from "../data/counties";
+import { COUNTIES, NATIONAL, PREVIOUS_DEPUTIES, PREVIOUS_PRESIDENTS, REGIONS } from "../data/counties";
 import { getAggregate, COUNTY_FINANCE } from "../data/finance";
-import { formatKesMillions, formatPopulation, coalitionColor } from "../lib/format";
+import { formatKesMillions, formatPopulation, coalitionColor, formatTermYears } from "../lib/format";
 import { useLanguage } from "../lib/i18n";
 import { useRouter } from "../lib/router";
-import { AuditBadge, Avatar, Badge, Card, CoalitionBadge, ScoreRing, SectionTitle, StatCard } from "../components/ui";
+import { AuditBadge, Avatar, Badge, Card, OfficeholderBadge, PersonRow, ScoreRing, SectionTitle, StatCard } from "../components/ui";
 import { CitizenSection } from "../components/Contribution";
 import { PublicDebtSection } from "../components/PublicDebt";
 import { RatingsSection } from "../components/Ratings";
+import { NationalUpdates } from "../components/NationalUpdates";
 import { repImage } from "../data/rep-images";
-import type { Coalition, Region } from "../lib/types";
+import type { Coalition, Person, Region } from "../lib/types";
+
+const COUNTY_PREVIEW_COUNT = 12;
+
+function HistoryRow({ person, onClick }: { person: Person; onClick: () => void }) {
+  return (
+    <div className="overflow-hidden rounded-xl border border-border/70">
+      <PersonRow person={person} onClick={onClick} />
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/60 px-3 py-2 text-xs">
+        <span className="text-muted-foreground">
+          Former · {formatTermYears(person.termStart, person.termEnd)}
+        </span>
+        {person.sourceUrl && (
+          <a
+            href={person.sourceUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="font-medium text-ke-green underline focus:outline-none focus:ring-2 focus:ring-ke-green"
+          >
+            View source
+          </a>
+        )}
+      </div>
+    </div>
+  );
+}
 
 export function HomePage() {
   const { t, countyName } = useLanguage();
@@ -18,6 +44,7 @@ export function HomePage() {
   const [q, setQ] = useState("");
   const [region, setRegion] = useState<Region | "All">("All");
   const [coalition, setCoalition] = useState<Coalition | "All">("All");
+  const [showAllCounties, setShowAllCounties] = useState(false);
   const agg = getAggregate();
 
   const filtered = useMemo(() => {
@@ -32,19 +59,21 @@ export function HomePage() {
     });
   }, [q, region, coalition]);
 
+  const visibleCounties = showAllCounties ? filtered : filtered.slice(0, COUNTY_PREVIEW_COUNT);
+
   const kk = COUNTIES.filter((c) => c.governor.coalition === "Kenya Kwanza").length;
   const az = COUNTIES.filter((c) => c.governor.coalition === "Azimio").length;
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-10 sm:space-y-12">
       <section className="relative overflow-hidden rounded-3xl border border-border">
         <img src="/images/hero.jpg" alt="Parliament of Kenya" className="h-[340px] w-full object-cover sm:h-[400px]" />
         <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/55 to-black/20" />
         <div className="absolute inset-0 flex flex-col justify-end p-6 sm:p-10">
           <div className="flag-stripe mb-4 h-1 w-28 rounded-full" />
           <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-ke-gold">{t("app.badge")}</p>
-          <h1 className="mt-2 max-w-3xl font-display text-3xl font-semibold leading-tight text-white sm:text-5xl">{t("app.title")}</h1>
-          <p className="mt-3 max-w-2xl text-sm text-white/80 sm:text-base">{t("app.subtitle")}</p>
+          <h1 className="mt-2 max-w-3xl font-display text-4xl font-semibold leading-tight text-white sm:text-6xl">{t("app.title")}</h1>
+          <p className="mt-4 max-w-2xl text-base text-white/80 sm:text-lg">{t("app.subtitle")}</p>
           <div className="mt-5 flex flex-wrap gap-2">
             <button onClick={() => navigate("finance")} className="rounded-full bg-ke-green px-4 py-2 text-sm font-medium text-white">
               Finance & Audit
@@ -59,32 +88,34 @@ export function HomePage() {
         </div>
       </section>
 
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard label="Counties" value="47" hint="Devolved units · CoK 2010" icon={<MapPin className="h-5 w-5" />} tone="green" />
         <StatCard label="Population (2019)" value={formatPopulation(COUNTIES.reduce((s, c) => s + c.population, 0))} hint="KNBS Census" icon={<Users className="h-5 w-5" />} />
         <StatCard label="National absorption FY23/24" value={`${agg.avgOverallAbsorption.toFixed(1)}%`} hint="County average · CoB" icon={<Landmark className="h-5 w-5" />} tone="gold" />
         <StatCard label="Pending bills (sample)" value={formatKesMillions(agg.totalPendingBills)} hint={`${agg.count} counties with published CoB data`} icon={<Scale className="h-5 w-5" />} tone="red" />
       </div>
 
+      <NationalUpdates />
+
       <div className="grid gap-4 lg:grid-cols-3">
-        <Card className="p-5 lg:col-span-2">
-          <SectionTitle kicker="National executive" title="Republic of Kenya · 2022–2027" />
+        <Card className="p-5 sm:p-6 lg:col-span-2">
+          <SectionTitle kicker="National executive · current" title="Republic of Kenya · 2022–2027" />
           <div className="grid gap-3 sm:grid-cols-2">
             {NATIONAL.map((p) => (
-              <button key={p.id} onClick={() => navigate("rep", { id: p.id })} className="flex items-center gap-3 rounded-2xl border border-border p-3 text-left hover:bg-muted/50">
-                <Avatar name={p.name} src={p.image ?? repImage(p.id)} />
-                <div>
-                  <p className="font-medium">{p.name}</p>
-                  <p className="text-xs text-muted-foreground">{p.title}</p>
-                  <div className="mt-1">
-                    <CoalitionBadge coalition={p.coalition} />
+              <button key={p.id} onClick={() => navigate("rep", { id: p.id })} className="flex h-full flex-col items-start gap-4 rounded-2xl border border-border p-4 text-left transition hover:bg-muted/50">
+                <Avatar name={p.name} size="xl" src={p.image ?? repImage(p.id)} />
+                <div className="min-w-0">
+                  <p className="font-display text-lg font-semibold">{p.name}</p>
+                  <p className="mt-1 text-sm text-muted-foreground">{p.title}</p>
+                  <div className="mt-3">
+                    <OfficeholderBadge person={p} />
                   </div>
                 </div>
               </button>
             ))}
           </div>
         </Card>
-        <Card className="p-5">
+        <Card className="p-5 sm:p-6">
           <SectionTitle kicker="Politics" title="Governor coalitions" />
           <div className="space-y-3">
             <div>
@@ -119,33 +150,74 @@ export function HomePage() {
         </Card>
       </div>
 
+      <section className="space-y-4">
+        <SectionTitle kicker="National history" title="Previous Presidents & Deputy Presidents" />
+        <Card className="p-5 sm:p-6">
+          <h3 className="mb-4 font-display text-xl font-semibold">Previous Presidents</h3>
+          <div className="grid gap-2 sm:grid-cols-2">
+            {PREVIOUS_PRESIDENTS.map((p) => (
+              <HistoryRow key={p.id} person={p} onClick={() => navigate("rep", { id: p.id })} />
+            ))}
+          </div>
+          <h3 className="mb-4 mt-7 font-display text-xl font-semibold">Previous Deputy Presidents</h3>
+          <div className="grid gap-2 md:grid-cols-2 xl:grid-cols-3">
+            {PREVIOUS_DEPUTIES.map((p) => (
+              <HistoryRow key={p.id} person={p} onClick={() => navigate("rep", { id: p.id })} />
+            ))}
+          </div>
+          <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
+            Historical terms are shown as year ranges where day-level dates are not consistently verified. These records are separate from the current executive above.
+          </p>
+        </Card>
+      </section>
+
       <section>
         <SectionTitle
           kicker="Devolution"
           title="All 47 counties"
           action={
             <span className="text-xs text-muted-foreground">
-              {filtered.length} shown · KNBS 2019
+              {visibleCounties.length} of {filtered.length} shown · KNBS 2019
             </span>
           }
         />
-        <div className="mb-4 flex flex-wrap items-center gap-2">
+        <div className="mb-5 flex flex-wrap items-center gap-3">
           <div className="relative min-w-[200px] flex-1">
-            <Filter className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
+            <Filter className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
             <input
               value={q}
-              onChange={(e) => setQ(e.target.value)}
+              onChange={(e) => {
+                setQ(e.target.value);
+                setShowAllCounties(false);
+              }}
               placeholder="Filter by county or governor"
-              className="h-9 w-full rounded-full border border-border bg-card pl-9 pr-3 text-sm outline-none"
+              aria-label="Filter counties or governor"
+              className="h-10 w-full rounded-full border border-border bg-card pl-9 pr-3 text-sm outline-none focus:ring-2 focus:ring-ke-green"
             />
           </div>
-          <select value={region} onChange={(e) => setRegion(e.target.value as Region | "All")} className="h-9 rounded-full border border-border bg-card px-3 text-sm">
+          <select
+            value={region}
+            onChange={(e) => {
+              setRegion(e.target.value as Region | "All");
+              setShowAllCounties(false);
+            }}
+            aria-label="Filter by region"
+            className="h-10 rounded-full border border-border bg-card px-3 text-sm outline-none focus:ring-2 focus:ring-ke-green"
+          >
             <option value="All">All regions</option>
             {REGIONS.map((r) => (
               <option key={r}>{r}</option>
             ))}
           </select>
-          <select value={coalition} onChange={(e) => setCoalition(e.target.value as Coalition | "All")} className="h-9 rounded-full border border-border bg-card px-3 text-sm">
+          <select
+            value={coalition}
+            onChange={(e) => {
+              setCoalition(e.target.value as Coalition | "All");
+              setShowAllCounties(false);
+            }}
+            aria-label="Filter by coalition"
+            className="h-10 rounded-full border border-border bg-card px-3 text-sm outline-none focus:ring-2 focus:ring-ke-green"
+          >
             <option value="All">All coalitions</option>
             <option>Kenya Kwanza</option>
             <option>Azimio</option>
@@ -153,17 +225,17 @@ export function HomePage() {
             <option>Other</option>
           </select>
         </div>
-        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-          {filtered.map((c) => {
+        <div id="county-grid" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          {visibleCounties.map((c) => {
             const fin = COUNTY_FINANCE.find((f) => f.countyName === c.name);
             return (
-              <Card key={c.code} className="p-4" onClick={() => navigate("county", { code: String(c.code) })}>
+              <Card key={c.code} className="p-5" onClick={() => navigate("county", { code: String(c.code) })}>
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
                       County {String(c.code).padStart(3, "0")} · {c.region}
                     </p>
-                    <h3 className="font-display text-xl">{countyName(c.name)}</h3>
+                    <h3 className="font-display text-2xl font-semibold">{countyName(c.name)}</h3>
                     <p className="mt-1 text-sm text-muted-foreground">{c.governor.name}</p>
                     <div className="mt-2 flex flex-wrap gap-1">
                       <Badge className={coalitionColor(c.governor.coalition)}>{c.governor.party || c.governor.coalition}</Badge>
@@ -172,7 +244,7 @@ export function HomePage() {
                   </div>
                   <ScoreRing score={fin?.complianceScore ?? null} size={64} label="CoG" />
                 </div>
-                <div className="mt-3 grid grid-cols-3 gap-2 border-t border-border pt-3 text-xs">
+                <div className="mt-4 grid grid-cols-3 gap-2 border-t border-border pt-4 text-xs">
                   <div>
                     <p className="text-muted-foreground">Population</p>
                     <p className="font-medium">{formatPopulation(c.population)}</p>
@@ -190,6 +262,19 @@ export function HomePage() {
             );
           })}
         </div>
+        {filtered.length > COUNTY_PREVIEW_COUNT && (
+          <div className="mt-5 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setShowAllCounties((value) => !value)}
+              aria-expanded={showAllCounties}
+              aria-controls="county-grid"
+              className="rounded-full border border-border px-4 py-2 text-sm font-medium transition hover:bg-muted focus:outline-none focus:ring-2 focus:ring-ke-green"
+            >
+              {showAllCounties ? "Show fewer counties" : `Show all ${filtered.length} counties`}
+            </button>
+          </div>
+        )}
       </section>
 
       <PublicDebtSection view="national" />

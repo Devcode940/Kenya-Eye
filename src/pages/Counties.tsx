@@ -1,31 +1,109 @@
 import { useMemo, useState } from "react";
-import { ChevronRight, Filter, MapPin } from "lucide-react";
+import { ChevronDown, ChevronRight, Filter, ListTree, MapPin } from "lucide-react";
 import { COUNTIES, REGIONS } from "../data/counties";
 import { COUNTY_FINANCE } from "../data/finance";
 import { coalitionColor, formatPopulation } from "../lib/format";
 import { useLanguage } from "../lib/i18n";
 import { useRouter } from "../lib/router";
 import { AuditBadge, Badge, Card, LayoutToggle, ScoreRing, SectionTitle } from "../components/ui";
-import type { Coalition, Region } from "../lib/types";
+import { CountyTree } from "../components/CountyTree";
+import type { Coalition, County, Region } from "../lib/types";
 
-type LayoutMode = "list" | "grid";
+type LayoutMode = "list" | "grid" | "hierarchy" | "tree";
 
-// Grid is the alternative layout — list is the default; the choice persists.
+// List is the default; grid, region hierarchy and county trees are alternatives.
 const STORAGE_KEY = "kyg-layout-counties";
 
 function initialMode(): LayoutMode {
   try {
     const stored = localStorage.getItem(STORAGE_KEY);
-    if (stored === "list" || stored === "grid") return stored;
+    if (stored === "list" || stored === "grid" || stored === "hierarchy" || stored === "tree") return stored;
   } catch {
     // storage unavailable (private mode) — fall back to the default
   }
   return "list";
 }
 
+function CountyHierarchy({
+  counties,
+  countyName,
+  onOpen,
+}: {
+  counties: County[];
+  countyName: (name: string) => string;
+  onOpen: (code: number) => void;
+}) {
+  const groups = REGIONS.map((region) => ({
+    region,
+    counties: counties.filter((county) => county.region === region),
+  })).filter((group) => group.counties.length > 0);
+
+  return (
+    <div className="overflow-hidden rounded-2xl border border-border bg-card">
+      <div className="flex items-center gap-3 border-b border-border bg-muted/40 px-4 py-3">
+        <ListTree className="h-5 w-5 text-ke-green" aria-hidden />
+        <div>
+          <p className="font-display text-lg font-semibold">Kenya</p>
+          <p className="text-xs text-muted-foreground">
+            {counties.length} counties · region → county hierarchy
+          </p>
+        </div>
+      </div>
+      <div className="space-y-3 p-3 sm:p-4">
+        {groups.map((group) => (
+          <details key={group.region} open className="group rounded-xl border border-border bg-card/60">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-3 py-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-ke-green">
+              <span className="flex min-w-0 items-center gap-2">
+                <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden />
+                <span>
+                  <span className="block font-medium">{group.region}</span>
+                  <span className="block text-xs text-muted-foreground">
+                    {group.counties.length} {group.counties.length === 1 ? "county" : "counties"}
+                  </span>
+                </span>
+              </span>
+              <span className="text-[10px] uppercase tracking-wider text-muted-foreground">Region</span>
+            </summary>
+            <div className="ml-3 border-l border-border pl-3 sm:ml-5 sm:pl-4">
+              {group.counties.map((county) => {
+                const fin = COUNTY_FINANCE.find((f) => f.countyName === county.name);
+                return (
+                  <button
+                    key={county.code}
+                    type="button"
+                    onClick={() => onOpen(county.code)}
+                    className="flex w-full items-start gap-3 border-t border-border/70 px-2 py-3 text-left first:border-t-0 hover:bg-muted/50"
+                  >
+                    <span className="w-8 shrink-0 pt-0.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                      {String(county.code).padStart(3, "0")}
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate font-medium">{countyName(county.name)}</span>
+                      <span className="block truncate text-xs text-muted-foreground">
+                        {county.governor.name} · {formatPopulation(county.population)}
+                      </span>
+                    </span>
+                    <span className="flex flex-wrap justify-end gap-1">
+                      <Badge className={coalitionColor(county.governor.coalition)}>
+                        {county.governor.party || county.governor.coalition}
+                      </Badge>
+                      {fin && <AuditBadge opinion={fin.auditOpinion} />}
+                    </span>
+                    <ChevronRight className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
+                  </button>
+                );
+              })}
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 /**
  * All 47 counties (CoK 2010 Sch. 4) with region/governor/coalition filters and a
- * list ⇄ grid layout toggle. Every figure comes from the county master
+ * list ⇄ grid ⇄ hierarchy ⇄ tree layout toggle. Every figure comes from the county master
  * (IEBC 2022 leadership, KNBS 2019 population) and finance.json — N/A where
  * unpublished. This is the bottom-nav "47 Counties" destination.
  */
@@ -102,11 +180,37 @@ export function CountiesPage() {
           <option>Independent</option>
           <option>Other</option>
         </select>
-        <LayoutToggle mode={mode} onChange={setLayout} />
+        <LayoutToggle
+          mode={mode}
+          onChange={setLayout}
+          onHierarchyChange={() => setLayout("hierarchy")}
+          onTreeChange={() => setLayout("tree")}
+        />
       </div>
 
       {filtered.length === 0 ? (
         <p className="text-sm text-muted-foreground">No counties match the current filters.</p>
+      ) : mode === "tree" ? (
+        <div className="grid items-start gap-4 xl:grid-cols-2">
+          {filtered.map((county) => (
+            <CountyTree
+              key={county.code}
+              county={county}
+              countyName={countyName}
+              finance={COUNTY_FINANCE.find((fin) => fin.countyName === county.name)}
+              defaultExpanded={false}
+              onCitizenInteraction={() =>
+                navigate("county", { code: String(county.code) }, { section: "citizen" })
+              }
+            />
+          ))}
+        </div>
+      ) : mode === "hierarchy" ? (
+        <CountyHierarchy
+          counties={filtered}
+          countyName={countyName}
+          onOpen={(code) => navigate("county", { code: String(code) })}
+        />
       ) : mode === "list" ? (
         <div className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card">
           {filtered.map((c) => {

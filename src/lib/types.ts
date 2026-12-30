@@ -20,6 +20,7 @@ export interface Person {
   level: Level;
   jurisdiction: string;
   countyCode?: number;
+  /** ISO dates for current records; historical year-only terms use YYYY. */
   termStart: string;
   termEnd: string;
   bio?: string | null;
@@ -29,8 +30,12 @@ export interface Person {
   twitter?: string | null;
   website?: string | null;
   verified?: boolean;
+  /** True for a past office term, rather than a sitting representative. */
+  isFormer?: boolean;
   /** Portrait path (e.g. /reps/gov-1-....jpg) when a photo is available. */
   image?: string | null;
+  /** Optional URL for the source supporting the biography and term dates. */
+  sourceUrl?: string | null;
 }
 
 export interface County {
