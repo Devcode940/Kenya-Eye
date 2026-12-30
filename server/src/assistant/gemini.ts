@@ -1,3 +1,4 @@
+import { readJsonBounded } from "../http/bounded-json";
 // Optional Gemini enrichment for assistant answers.
 //
 // The deterministic engine (answer-engine.ts) remains the single source of
@@ -122,7 +123,7 @@ export async function enrichWithGemini(cfg: GeminiConfig, input: GeminiEnrichInp
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });
     if (!res.ok) return null;
-    const body = (await res.json()) as {
+    const body = (await readJsonBounded(res, 1024 * 1024)) as {
       candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
     };
     const raw = (body.candidates ?? [])
