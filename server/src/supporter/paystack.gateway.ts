@@ -1,3 +1,4 @@
+import { readJsonBounded } from "../http/bounded-json";
 import { BadGatewayException, Injectable, ServiceUnavailableException } from "@nestjs/common";
 import { createHmac, timingSafeEqual } from "node:crypto";
 
@@ -212,7 +213,7 @@ export class PaystackGateway {
     } catch {
       throw new BadGatewayException("Paystack is unavailable; no payment was confirmed.");
     }
-    const body: unknown = await response.json().catch(() => null);
+    const body: unknown = await readJsonBounded(response, 512 * 1024).catch(() => null);
     return { status: response.status, body };
   }
 }
