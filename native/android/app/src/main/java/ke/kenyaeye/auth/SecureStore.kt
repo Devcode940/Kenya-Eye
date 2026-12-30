@@ -21,7 +21,7 @@ class SecureStore(context: Context) {
     private val ivSize = 12
 
     private fun key(): SecretKey {
-        if (keyStore.containsAlias(keyAlias)) return keyStore.getKey(keyAlias) as SecretKey
+        if (keyStore.containsAlias(keyAlias)) return keyStore.getKey(keyAlias, null) as SecretKey
         val generator = KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, "AndroidKeyStore")
         val specification = KeyGenParameterSpec.Builder(
             keyAlias,

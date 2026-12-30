@@ -88,6 +88,16 @@ class MainActivity : Activity() {
         }
     }
 
+    /** Variant for blocks whose last expression may be null (e.g. a Pair with an optional member). */
+    private fun <A, B> fetchPair(
+        title: String,
+        subtitle: String? = null,
+        block: () -> Pair<A, B?>,
+        render: (A, B?) -> Unit,
+    ) {
+        fetch(title, subtitle, block) { (first, second) -> render(first, second) }
+    }
+
     private fun action(title: String, block: () -> String, render: (String) -> Unit) {
         ui.begin(title)
         ui.progress("Working…")
@@ -275,7 +285,7 @@ class MainActivity : Activity() {
         fetch("Write a review", "Authenticated · starts pending moderation") {
             if (countiesCache.length() == 0) countiesCache = api.getArray("/counties")
             countiesCache
-        } {
+        } { _ ->
             renderReviewForm()
         }
     }
