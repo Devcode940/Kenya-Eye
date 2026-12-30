@@ -15,6 +15,9 @@ import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
 import java.net.URLEncoder
+import java.nio.file.AtomicMoveNotSupportedException
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
 
 /** A local media file ready to be streamed as a multipart form field. */
 data class MediaUpload(val file: File, val mimeType: String)
@@ -37,7 +40,7 @@ class ApiClient(context: Context, private val secureStore: SecureStore) {
             ?.trim()?.trimEnd('/')?.ifEmpty { BuildConfig.API_BASE_URL.trimEnd('/') }
             ?: BuildConfig.API_BASE_URL.trimEnd('/')
         set(value) {
-            preferences.edit().putString("api_base_url", value.trim().trimEnd('/')).apply()
+            preferences.edit().putString("api_base_url", validateBaseUrl(value)).apply()
         }
 
     var firebaseApiKey: String
@@ -170,6 +173,7 @@ class ApiClient(context: Context, private val secureStore: SecureStore) {
     fun downloadToFile(url: String, destination: File, auth: Auth = Auth.NONE) {
         val token = requiredToken(auth)
         val connection = open(resolveMediaUrl(url, auth), "GET")
+        var temporary: File? = null
         try {
             if (token != null) connection.setRequestProperty("Authorization", "Bearer $token")
             val status = connection.responseCode
@@ -177,14 +181,45 @@ class ApiClient(context: Context, private val secureStore: SecureStore) {
                 val bytes = readBytes(connection.errorStream)
                 throw ApiException(errorMessage(bytes, status), status)
             }
-            connection.inputStream.use { input ->
-                destination.outputStream().use { output -> input.copyTo(output) }
+            if (connection.contentLengthLong > MAX_FILE_MEDIA_BYTES) {
+                throw ApiException("Media file exceeds the permitted download size")
             }
+            val parent = destination.absoluteFile.parentFile
+                ?: throw ApiException("Invalid media destination")
+            if (!parent.exists() && !parent.mkdirs()) {
+                throw ApiException("Could not create media cache directory")
+            }
+            temporary = File.createTempFile("kenya-eye-", ".part", parent)
+            connection.inputStream.use { input ->
+                temporary.outputStream().use { output ->
+                    val buffer = ByteArray(16 * 1024)
+                    var total = 0L
+                    while (true) {
+                        val count = input.read(buffer)
+                        if (count < 0) break
+                        total += count
+                        if (total > MAX_FILE_MEDIA_BYTES) {
+                            throw ApiException("Media file exceeds the permitted download size")
+                        }
+                        output.write(buffer, 0, count)
+                    }
+                }
+            }
+            try {
+                Files.move(
+                    temporary.toPath(), destination.toPath(),
+                    StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE,
+                )
+            } catch (_: AtomicMoveNotSupportedException) {
+                Files.move(temporary.toPath(), destination.toPath(), StandardCopyOption.REPLACE_EXISTING)
+            }
+            temporary = null
         } catch (error: ApiException) {
             throw error
         } catch (_: Exception) {
             throw ApiException("Could not download media. Check your connection.")
         } finally {
+            temporary?.delete()
             connection.disconnect()
         }
     }
@@ -276,6 +311,18 @@ class ApiClient(context: Context, private val secureStore: SecureStore) {
         return baseUrl + path + if (suffix.isEmpty()) "" else "?$suffix"
     }
 
+    private fun validateBaseUrl(value: String): String {
+        require(value.isNotBlank() && value.length <= 2_048) { "Invalid API base URL" }
+        val parsed = URL(value.trim().trimEnd('/'))
+        val localHttp = BuildConfig.DEBUG && parsed.protocol == "http:" &&
+            parsed.host.lowercase() in setOf("localhost", "127.0.0.1")
+        require(parsed.protocol == "https:" || localHttp) { "API URL must use HTTPS" }
+        require(parsed.userInfo == null && parsed.query == null && parsed.ref == null) {
+            "API URL must not contain credentials, query parameters or fragments"
+        }
+        return parsed.toString().trimEnd('/')
+    }
+
     private fun resolveMediaUrl(raw: String, auth: Auth): String {
         require(raw.isNotBlank() && raw.length <= 4_096) { "Invalid media URL" }
         val normalized = baseUrl
@@ -352,6 +399,7 @@ class ApiClient(context: Context, private val secureStore: SecureStore) {
 
     private companion object {
         const val MAX_RESPONSE_BYTES = 2L * 1024 * 1024
+        const val MAX_FILE_MEDIA_BYTES = 512L * 1024 * 1024
     }
 
     private fun encode(value: String): String = URLEncoder.encode(value, "UTF-8").replace("+", "%20")
