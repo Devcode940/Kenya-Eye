@@ -140,10 +140,10 @@ export function SupporterPage() {
   const entitlement = status?.entitlement;
   const active = entitlement?.active === true;
   const userId = user?.id;
-  const privateReviews = historyState?.userId === userId ? historyState.reviews : [];
-  const privateRatings = historyState?.userId === userId ? historyState.ratings : [];
+  const privateReviews = historyState && historyState.userId === userId ? historyState.reviews : [];
+  const privateRatings = historyState && historyState.userId === userId ? historyState.ratings : [];
   const historyLoaded = historyState?.userId === userId;
-  const visibleHistoryError = historyError?.userId === userId ? historyError.message : "";
+  const visibleHistoryError = historyError && historyError.userId === userId ? historyError.message : "";
 
   useEffect(() => {
     if (!active || !userId) return;
