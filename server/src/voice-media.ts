@@ -2,8 +2,24 @@ import { join } from "node:path";
 
 /** Shared validation and storage rules for Citizen Voice and structured reviews. */
 export const MAX_FILES = 3;
-export const MAX_FILE_BYTES = 8 * 1024 * 1024; // 8 MiB per file
-export const MAX_TOTAL_BYTES = 16 * 1024 * 1024; // hard aggregate cap per request
+export const MAX_FILE_BYTES = 8 * 1024 * 1024; // 8 MiB per file (free tier)
+export const MAX_TOTAL_BYTES = 16 * 1024 * 1024; // hard aggregate cap per request (free tier)
+export const SUPPORTER_MAX_FILES = 6;
+export const SUPPORTER_MAX_FILE_BYTES = 20 * 1024 * 1024; // 20 MiB per file
+export const SUPPORTER_MAX_TOTAL_BYTES = 60 * 1024 * 1024; // hard aggregate cap per request
+
+export interface MediaLimits {
+  files: number;
+  fileBytes: number;
+  totalBytes: number;
+}
+
+/** Entitlement is resolved by SupporterAuthGuard before this interceptor runs. */
+export function mediaLimits(supporter: boolean): MediaLimits {
+  return supporter
+    ? { files: SUPPORTER_MAX_FILES, fileBytes: SUPPORTER_MAX_FILE_BYTES, totalBytes: SUPPORTER_MAX_TOTAL_BYTES }
+    : { files: MAX_FILES, fileBytes: MAX_FILE_BYTES, totalBytes: MAX_TOTAL_BYTES };
+}
 export const UPLOAD_DIR = process.env.KYG_UPLOAD_DIR ?? join(__dirname, "..", "uploads", "voice");
 export const MEDIA_NAME_RE = /^[\w-]+\.(jpg|jpeg|png|webp|mp4|webm)$/;
 const STORAGE_BUCKET = process.env.KYG_STORAGE_BUCKET?.trim() || "voice-media";

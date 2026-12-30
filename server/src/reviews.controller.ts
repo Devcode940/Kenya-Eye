@@ -15,8 +15,6 @@ import {
   UseGuards,
   UseInterceptors,
 } from "@nestjs/common";
-import { FilesInterceptor } from "@nestjs/platform-express";
-import { memoryStorage } from "multer";
 import { IsIn, IsInt, IsNotEmpty, IsOptional, IsString, Max, MaxLength, Min } from "class-validator";
 import { Type } from "class-transformer";
 import { randomUUID } from "node:crypto";
@@ -25,12 +23,12 @@ import { basename, join } from "node:path";
 import type { Request, Response } from "express";
 import { DatabaseService } from "./database.service";
 import { AdminAuthGuard } from "./auth/admin-auth.guard";
-import { CitizenAuthGuard, type CitizenRequest } from "./auth/citizen-auth.guard";
+import { CitizenAuthGuard } from "./auth/citizen-auth.guard";
+import { SupporterAuthGuard, SupporterOnlyGuard, type SupporterRequest } from "./supporter/supporter-auth.guard";
+import { SupporterMediaInterceptor } from "./supporter/supporter-media.interceptor";
 import {
-  MAX_FILES,
-  MAX_FILE_BYTES,
-  MAX_TOTAL_BYTES,
   MEDIA_NAME_RE,
+  mediaLimits,
   UPLOAD_DIR,
   presentMedia,
   sniffMedia,
@@ -129,6 +127,7 @@ interface ReviewRow {
   updated_at: string;
   moderated_at: string | null;
   moderated_by: string | null;
+  citizen_id: string | null;
 }
 
 interface RatingRow {
@@ -152,18 +151,20 @@ interface AggregateRow {
   average: number | string | null;
 }
 
-function presentReviewMedia(media: ReviewMediaRow, admin = false) {
+function presentReviewMedia(media: ReviewMediaRow, admin = false, owner = false) {
   return {
     ...presentMedia(media),
     // Review media is status-checked by the app, including when Supabase Storage
     // is configured; a hidden review's object URL must not become public by association.
-    url: `/api/reviews${admin ? "/admin" : ""}/media/${media.file_name}`,
+    url: owner
+      ? `/api/reviews/mine/media/${media.file_name}`
+      : `/api/reviews${admin ? "/admin" : ""}/media/${media.file_name}`,
   };
 }
 
 const REVIEW_SELECT = `
   SELECT r.id, r.scope, r.county_code, c.name AS county_name, r.title, r.body,
-         r.author, r.status, r.created_at, r.updated_at, r.moderated_at, r.moderated_by
+         r.author, r.status, r.created_at, r.updated_at, r.moderated_at, r.moderated_by, r.citizen_id
     FROM service_reviews r
     LEFT JOIN counties c ON c.code = r.county_code`;
 
@@ -206,7 +207,7 @@ function presentRatings(rows: RatingRow[]) {
   };
 }
 
-function presentReview(row: ReviewRow, ratingRows: RatingRow[], media: ReviewMediaRow[], admin = false) {
+function presentReview(row: ReviewRow, ratingRows: RatingRow[], media: ReviewMediaRow[], admin = false, owner = false) {
   return {
     id: row.id,
     scope: row.scope,
@@ -219,7 +220,7 @@ function presentReview(row: ReviewRow, ratingRows: RatingRow[], media: ReviewMed
     createdAt: row.created_at,
     updatedAt: row.updated_at,
     ...presentRatings(ratingRows),
-    media: media.map((item) => presentReviewMedia(item, admin)),
+    media: media.map((item) => presentReviewMedia(item, admin, owner)),
   };
 }
 
@@ -246,6 +247,14 @@ export class ReviewsController {
   @UseGuards(AdminAuthGuard)
   async serveAdminMedia(@Param("file") file: string, @Req() req: Request, @Res() res: Response) {
     return this.serveMedia(file, req, res, false);
+  }
+
+  /** Supporters can preview their own pending/hidden review media privately. */
+  @Get("mine/media/:file")
+  @UseGuards(CitizenAuthGuard, SupporterAuthGuard, SupporterOnlyGuard)
+  async serveOwnMedia(@Param("file") file: string, @Req() req: SupporterRequest, @Res() res: Response) {
+    if (!req.citizen?.id) throw new BadRequestException("verified citizen identity is required");
+    return this.serveMedia(file, req, res, false, req.citizen.id);
   }
 
   @Get("aggregate")
@@ -342,18 +351,15 @@ export class ReviewsController {
   /** Authenticated multipart creation. Every review starts pending moderation. */
   @Post()
   @HttpCode(201)
-  @UseGuards(CitizenAuthGuard)
-  @UseInterceptors(
-    FilesInterceptor("media", MAX_FILES, {
-      storage: memoryStorage(),
-      limits: { fileSize: MAX_FILE_BYTES, files: MAX_FILES, fields: 12, parts: 16 },
-    }),
-  )
+  @UseGuards(CitizenAuthGuard, SupporterAuthGuard)
+  @UseInterceptors(SupporterMediaInterceptor)
   async createReview(
     @Body() dto: CreateReviewDto,
-    @Req() req: CitizenRequest,
+    @Req() req: SupporterRequest,
     @UploadedFiles() files?: Express.Multer.File[],
   ) {
+    const citizenId = req.citizen?.id;
+    if (!citizenId) throw new BadRequestException("verified citizen identity is required");
     const title = dto.title.trim();
     const body = dto.body.trim();
     if (!title || !body) throw new BadRequestException("review title and written review are required");
@@ -372,10 +378,11 @@ export class ReviewsController {
     }
 
     const uploaded: Express.Multer.File[] = Array.isArray(files) ? files : [];
-    if (uploaded.length > MAX_FILES) throw new BadRequestException(`at most ${MAX_FILES} media files per review`);
+    const limits = mediaLimits(req.supporter?.active === true);
+    if (uploaded.length > limits.files) throw new BadRequestException(`at most ${limits.files} media files per review`);
     const aggregateBytes = uploaded.reduce((sum, file) => sum + (Buffer.isBuffer(file.buffer) ? file.buffer.length : 0), 0);
-    if (aggregateBytes > MAX_TOTAL_BYTES) {
-      throw new BadRequestException(`combined media size must not exceed ${MAX_TOTAL_BYTES / (1024 * 1024)} MiB`);
+    if (aggregateBytes > limits.totalBytes) {
+      throw new BadRequestException(`combined media size must not exceed ${limits.totalBytes / (1024 * 1024)} MiB`);
     }
     const planned: { file: Express.Multer.File; sniff: Sniffed; fileName: string }[] = [];
     for (const file of uploaded) {
@@ -422,9 +429,9 @@ export class ReviewsController {
       }
       await this.db.execute(
         `INSERT INTO service_reviews
-          (id, scope, county_code, title, body, author, status, created_at, updated_at)
-         VALUES ($1,$2,$3,$4,$5,$6,'pending',$7,$8)`,
-        [id, dto.scope, countyCode, title, body, author, now, now],
+          (id, scope, county_code, title, body, author, citizen_id, status, created_at, updated_at)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,'pending',$8,$9)`,
+        [id, dto.scope, countyCode, title, body, author, citizenId, now, now],
       );
       for (const entry of scores) {
         await this.db.execute(
@@ -460,8 +467,20 @@ export class ReviewsController {
 
     const row = await this.db.queryOne<ReviewRow>(`${REVIEW_SELECT} WHERE r.id = $1`, [id]);
     if (!row) throw new Error("review was created but could not be read back");
-    const [presented] = await this.presentRows([row]);
+    const [presented] = await this.presentRows([row], false, req.supporter?.active === true);
     return presented;
+  }
+
+  /** Supporter-only private history; moderation state is never auto-published. */
+  @Get("mine")
+  @UseGuards(CitizenAuthGuard, SupporterAuthGuard, SupporterOnlyGuard)
+  async myReviews(@Req() req: SupporterRequest) {
+    if (!req.citizen?.id) throw new BadRequestException("verified citizen identity is required");
+    const rows = await this.db.query<ReviewRow>(
+      `${REVIEW_SELECT} WHERE r.citizen_id = $1 ORDER BY r.created_at DESC, r.id DESC LIMIT 100`,
+      [req.citizen.id],
+    );
+    return this.presentRows(rows, false, true);
   }
 
   @Get()
@@ -520,17 +539,20 @@ export class ReviewsController {
     return presented;
   }
 
-  private async serveMedia(file: string, req: Request, res: Response, publishedOnly: boolean) {
+  private async serveMedia(file: string, req: Request, res: Response, publishedOnly: boolean, ownerCitizenId?: string) {
     const name = basename(file ?? "");
     if (!MEDIA_NAME_RE.test(name)) throw new NotFoundException("media not found");
-    const row = await this.db.queryOne<{ status: string }>(
-      `SELECT r.status
+    const row = await this.db.queryOne<{ status: string; citizen_id: string | null }>(
+      `SELECT r.status, r.citizen_id
          FROM service_review_media m
          JOIN service_reviews r ON r.id = m.review_id
         WHERE m.file_name = $1`,
       [name],
     );
-    if (!row || (publishedOnly && row.status !== "published")) throw new NotFoundException("media not found");
+    if (!row || (publishedOnly && row.status !== "published") ||
+        (ownerCitizenId != null && row.citizen_id !== ownerCitizenId)) {
+      throw new NotFoundException("media not found");
+    }
     const cacheControl = publishedOnly ? "public, max-age=604800, immutable" : "private, no-store";
     const path = join(UPLOAD_DIR, name);
     if (existsSync(path)) {
@@ -564,7 +586,7 @@ export class ReviewsController {
     res.send(Buffer.from(await upstream.arrayBuffer()));
   }
 
-  private async presentRows(rows: ReviewRow[], admin = false) {
+  private async presentRows(rows: ReviewRow[], admin = false, owner = false) {
     if (rows.length === 0) return [];
     const ids = rows.map((r) => r.id);
     const placeholders = ids.map((_, i) => `$${i + 1}`).join(",");
@@ -584,6 +606,7 @@ export class ReviewsController {
         ratingRows.filter((r) => r.review_id === row.id),
         mediaRows.filter((m) => m.review_id === row.id),
         admin && row.status !== "published",
+        owner,
       ),
     );
   }

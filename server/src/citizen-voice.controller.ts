@@ -15,9 +15,7 @@ import {
   UseGuards,
   UseInterceptors,
 } from "@nestjs/common";
-import { FilesInterceptor } from "@nestjs/platform-express";
 import { Throttle } from "@nestjs/throttler";
-import { memoryStorage } from "multer";
 import { IsIn, IsInt, IsNotEmpty, IsOptional, IsString, Max, MaxLength, Min } from "class-validator";
 import { Type } from "class-transformer";
 import { randomUUID } from "node:crypto";
@@ -28,11 +26,11 @@ import type { Request, Response } from "express";
 import { DatabaseService } from "./database.service";
 import { AdminAuthGuard } from "./auth/admin-auth.guard";
 import { CitizenAuthGuard, type CitizenRequest } from "./auth/citizen-auth.guard";
+import { SupporterAuthGuard, type SupporterRequest } from "./supporter/supporter-auth.guard";
+import { SupporterMediaInterceptor } from "./supporter/supporter-media.interceptor";
 import {
-  MAX_FILES,
-  MAX_FILE_BYTES,
-  MAX_TOTAL_BYTES,
   MEDIA_NAME_RE,
+  mediaLimits,
   UPLOAD_DIR,
   presentMedia,
   sniffMedia,
@@ -340,15 +338,10 @@ export class CitizenVoiceController {
    * 3 files under `media`. Service proofs must include at least one file. */
   @Post("posts")
   @HttpCode(201)
-  @UseGuards(CitizenAuthGuard)
+  @UseGuards(CitizenAuthGuard, SupporterAuthGuard)
   @Throttle({ default: { limit: 30, ttl: 60_000 } })
-  @UseInterceptors(
-    FilesInterceptor("media", MAX_FILES, {
-      storage: memoryStorage(),
-      limits: { fileSize: MAX_FILE_BYTES, files: MAX_FILES, fields: 12, parts: 16 },
-    }),
-  )
-  async createPost(@Body() dto: CreatePostDto, @Req() req: CitizenRequest, @UploadedFiles() files?: Express.Multer.File[]) {
+  @UseInterceptors(SupporterMediaInterceptor)
+  async createPost(@Body() dto: CreatePostDto, @Req() req: SupporterRequest, @UploadedFiles() files?: Express.Multer.File[]) {
     // Attribution always comes from the verified account, never the client field.
     const author = req.citizen?.name || "Anonymous";
     // Express models req.files loosely (object keyed by field, array, or
@@ -372,10 +365,11 @@ export class CitizenVoiceController {
     if (dto.kind !== "review" && dto.rating != null) {
       throw new BadRequestException("ratings apply to reviews only");
     }
-    if (uploaded.length > MAX_FILES) throw new BadRequestException(`at most ${MAX_FILES} media files per post`);
+    const limits = mediaLimits(req.supporter?.active === true);
+    if (uploaded.length > limits.files) throw new BadRequestException(`at most ${limits.files} media files per post`);
     const aggregateBytes = uploaded.reduce((sum, file) => sum + (Buffer.isBuffer(file.buffer) ? file.buffer.length : 0), 0);
-    if (aggregateBytes > MAX_TOTAL_BYTES) {
-      throw new BadRequestException(`combined media size must not exceed ${MAX_TOTAL_BYTES / (1024 * 1024)} MiB`);
+    if (aggregateBytes > limits.totalBytes) {
+      throw new BadRequestException(`combined media size must not exceed ${limits.totalBytes / (1024 * 1024)} MiB`);
     }
 
     // Validate every file by its bytes before writing anything to disk.

@@ -25,6 +25,7 @@ import {
   Siren,
   ScrollText,
   Star,
+  HeartHandshake,
 } from "lucide-react";
 import { useAuth } from "../lib/auth";
 import { useLanguage } from "../lib/i18n";
@@ -56,6 +57,7 @@ const NAV: { id: string; labelKey: string; page: PageId; params?: Record<string,
   { id: "datasets", labelKey: "County Datasets", page: "oversight", params: { section: "datasets" }, icon: ScrollText, section: "Law" },
   { id: "archive", labelKey: "Past FY Reports", page: "oversight", params: { section: "archive" }, icon: ScrollText, section: "Law" },
   { id: "ratings", labelKey: "nav.ratings", page: "ratings", icon: Star, section: "Citizen Tools" },
+  { id: "supporter", labelKey: "Supporter", page: "supporter", icon: HeartHandshake, section: "Citizen Tools" },
   { id: "voice", labelKey: "nav.voice", page: "voice", icon: Megaphone, section: "Citizen Tools" },
   { id: "feedback", labelKey: "nav.feedback", page: "feedback", icon: MessageSquare, section: "Citizen Tools" },
   { id: "whistleblower", labelKey: "nav.whistleblower", page: "whistleblower", icon: ShieldAlert, section: "Citizen Tools" },

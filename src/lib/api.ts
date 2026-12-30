@@ -40,9 +40,11 @@ export class ApiError extends Error {
   }
 }
 
-async function req<T>(path: string, init?: { method?: string; json?: unknown }): Promise<T> {
+async function req<T>(path: string, init?: { method?: string; json?: unknown; citizen?: boolean }): Promise<T> {
   const headers: Record<string, string> = {};
-  const token = await bearerHeader();
+  // Supporter status/initiation must always use the signed-in citizen identity,
+  // even when an admin token is also present in this tab.
+  const token = init?.citizen ? await citizenToken() : await bearerHeader();
   if (token) headers.Authorization = `Bearer ${token}`;
   let body: string | undefined;
   if (init?.json !== undefined) {
@@ -123,6 +125,71 @@ export interface AssistantAnswer {
   sources: AssistantSource[];
   gaps: string[];
   generatedAt: string;
+}
+
+/* ---------------- M-Pesa Supporter subscriptions ---------------- */
+
+export type SupporterPlanId = "three_month" | "one_year";
+export type SupporterPaymentStatus = "pending" | "active" | "failed" | "expired" | "cancelled";
+
+export interface SupporterMoney {
+  currency: "KES";
+  minor: number;
+  kes: number;
+  formatted: string;
+}
+
+export interface SupporterEntitlement {
+  active: boolean;
+  plan: SupporterPlanId | null;
+  subscriptionId: string | null;
+  confirmedAt: string | null;
+  expiresAt: string | null;
+}
+
+export interface SupporterSubscription {
+  id: string;
+  plan: SupporterPlanId;
+  status: SupporterPaymentStatus;
+  planAmount: SupporterMoney;
+  amountPaid: SupporterMoney | null;
+  serviceFund?: SupporterMoney | null;
+  ownerProfit?: SupporterMoney | null;
+  gatewayReference: string | null;
+  mpesaReceiptNumber: string | null;
+  initiatedAt: string;
+  confirmedAt: string | null;
+  expiresAt: string | null;
+  gatewayTransactionAt: string | null;
+  failureReason: string | null;
+}
+
+export interface SupporterStatusResponse {
+  entitlement: SupporterEntitlement;
+  subscriptions: SupporterSubscription[];
+}
+
+export interface SupporterOwnerOverview {
+  serviceFundBalance: SupporterMoney;
+  ownerProfitBalance: SupporterMoney;
+  serviceFundBalanceKes: number;
+  ownerProfitBalanceKes: number;
+  activeSubscriptions: {
+    count: number;
+    items: Array<SupporterSubscription & { citizenId: string }>;
+  };
+}
+
+export interface SupporterInitiation {
+  id: string;
+  plan: SupporterPlanId;
+  status: SupporterPaymentStatus;
+  planAmount: SupporterMoney;
+  gatewayReference: string | null;
+  checkoutRequestId: string | null;
+  merchantRequestId: string | null;
+  initiatedAt: string;
+  message: string;
 }
 
 /* ---------------- admin rows (server shapes) ---------------- */
@@ -328,10 +395,11 @@ export interface VoiceFeedParams {
 }
 
 /** Multipart upload: FormData body — no Content-Type header (the browser sets
- * the boundary); admin bearer attached when present, same as req(). */
-async function upload<T>(path: string, fd: FormData): Promise<T> {
+ * the boundary). Citizen contribution routes prefer the verified citizen token
+ * when a tab also contains an admin token. */
+async function upload<T>(path: string, fd: FormData, citizen = false): Promise<T> {
   const headers: Record<string, string> = {};
-  const token = await bearerHeader();
+  const token = citizen ? (await citizenToken()) ?? (await bearerHeader()) : await bearerHeader();
   if (token) headers.Authorization = `Bearer ${token}`;
   let res: Response;
   try {
@@ -377,8 +445,8 @@ export const api = {
   /** Fetch a protected media blob with the current admin/citizen bearer token.
    * Used by the admin moderation preview, where plain img/video tags cannot
    * attach Authorization headers. Object URLs are owned and revoked by the caller. */
-  fetchMedia: async (url: string): Promise<Blob> => {
-    const token = await bearerHeader();
+  fetchMedia: async (url: string, options?: { citizen?: boolean }): Promise<Blob> => {
+    const token = options?.citizen ? await citizenToken() : await bearerHeader();
     const headers: Record<string, string> = {};
     if (token) headers.Authorization = `Bearer ${token}`;
     let res: Response;
@@ -417,6 +485,12 @@ export const api = {
     }),
   subscribeAlert: (input: AlertInput) => req<{ ok: boolean }>("/alerts", { method: "POST", json: input }),
 
+  /* M-Pesa Supporter — citizen identity is explicit; never use admin credentials. */
+  supporterStatus: () => req<SupporterStatusResponse>("/supporter/status", { citizen: true }),
+  initiateSupporter: (input: { plan: SupporterPlanId; phoneNumber: string }) =>
+    req<SupporterInitiation>("/supporter/stk-push", { method: "POST", json: input, citizen: true }),
+  supporterOwnerOverview: () => req<SupporterOwnerOverview>("/supporter/admin"),
+
   /* Data assistant — POST /api/assistant/ask (server-side grounded engine) */
   askAssistant: (input: { question: string; county?: string }) =>
     req<AssistantAnswer>("/assistant/ask", { method: "POST", json: input }),
@@ -440,7 +514,8 @@ export const api = {
     return req<ServiceReviewFeed>(`/reviews${suffix ? `?${suffix}` : ""}`);
   },
   getReview: (id: string) => req<ServiceReview>(`/reviews/${encodeURIComponent(id)}`),
-  createReview: (fd: FormData) => upload<ServiceReview>("/reviews", fd),
+  createReview: (fd: FormData) => upload<ServiceReview>("/reviews", fd, true),
+  myReviews: () => req<ServiceReview[]>("/reviews/mine", { citizen: true }),
   listAdminReviews: (status?: ReviewStatus) =>
     req<ServiceReview[]>(`/reviews/admin/reviews${status ? `?status=${encodeURIComponent(status)}` : ""}`),
   setReviewStatus: (id: string, status: ReviewStatus) =>
@@ -462,6 +537,7 @@ export const api = {
     if (period) qs.set("period", period);
     return req<RatingSubmission[]>(`/ratings/reviews?${qs.toString()}`);
   },
+  myRatings: () => req<RatingSubmission[]>("/ratings/mine", { citizen: true }),
   submitRating: (input: {
     scope: RatingScope;
     countyCode?: number;
@@ -503,7 +579,7 @@ export const api = {
     return req<VoiceFeed>(`/voice/posts${suffix ? `?${suffix}` : ""}`);
   },
   getVoicePost: (id: string) => req<VoicePostDetail>(`/voice/posts/${encodeURIComponent(id)}`),
-  createVoicePost: (fd: FormData) => upload<VoicePost>("/voice/posts", fd),
+  createVoicePost: (fd: FormData) => upload<VoicePost>("/voice/posts", fd, true),
   createVoiceComment: (postId: string, input: { author?: string; body: string; parentId?: string }) =>
     req<VoiceComment>(`/voice/posts/${encodeURIComponent(postId)}/comments`, { method: "POST", json: input }),
   listVoiceChat: (channel: string, limit = 50) =>

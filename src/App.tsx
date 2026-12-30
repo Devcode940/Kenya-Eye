@@ -13,6 +13,7 @@ import { SenatePage } from "./pages/Senate";
 import { AdminPage, AIPage, FeedbackPage, OversightPage, SearchPage, StatsPage, WhistleblowerPage } from "./pages/Civic";
 import { VoicePage } from "./pages/Voice";
 import { RatingsPage } from "./pages/Ratings";
+import { SupporterPage } from "./pages/Supporter";
 
 function Screen() {
   const { route } = useRouter();
@@ -43,6 +44,8 @@ function Screen() {
       return <VoicePage />;
     case "ratings":
       return <RatingsPage />;
+    case "supporter":
+      return <SupporterPage />;
     case "whistleblower":
       return <WhistleblowerPage />;
     case "ai":

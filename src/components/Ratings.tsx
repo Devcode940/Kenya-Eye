@@ -11,6 +11,7 @@ import {
 } from "../lib/api";
 import { useAuth } from "../lib/auth";
 import { useRouter } from "../lib/router";
+import { useSupporterMediaLimits } from "../lib/supporter";
 import { cn } from "../utils/cn";
 import { Card, DataGap, SectionTitle } from "./ui";
 import {
@@ -20,8 +21,6 @@ import {
   VoiceMedia,
   VOICE_ACCEPT,
   VOICE_ACCEPT_LABEL,
-  VOICE_MAX_FILE_BYTES,
-  VOICE_MAX_FILES,
   voiceWhen,
 } from "./Contribution";
 
@@ -58,6 +57,7 @@ export function ReviewForm({ scope: scopeProp, county: countyProp, allowScopeTog
   const [err, setErr] = useState("");
   const [receipt, setReceipt] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const mediaLimits = useSupporterMediaLimits();
 
   const chip = (active: boolean) =>
     cn(
@@ -70,19 +70,24 @@ export function ReviewForm({ scope: scopeProp, county: countyProp, allowScopeTog
   const selectFiles = (event: React.ChangeEvent<HTMLInputElement>) => {
     const picked = Array.from(event.target.files ?? []);
     setErr("");
-    if (picked.length + files.length > VOICE_MAX_FILES) {
-      setErr(`At most ${VOICE_MAX_FILES} media files per review.`);
+    if (picked.length + files.length > mediaLimits.files) {
+      setErr(`At most ${mediaLimits.files} media files per review.`);
       return;
     }
     for (const file of picked) {
-      if (file.size > VOICE_MAX_FILE_BYTES) {
-        setErr(`"${file.name}" is larger than 8 MiB.`);
+      if (file.size > mediaLimits.fileBytes) {
+        setErr(`"${file.name}" is larger than ${mediaLimits.fileBytes / (1024 * 1024)} MiB.`);
         return;
       }
       if (!VOICE_ACCEPT.split(",").includes(file.type)) {
         setErr(`"${file.name}" is not an accepted type — ${VOICE_ACCEPT_LABEL}.`);
         return;
       }
+    }
+    const totalBytes = [...files, ...picked].reduce((sum, file) => sum + file.size, 0);
+    if (totalBytes > mediaLimits.totalBytes) {
+      setErr(`Combined media size must not exceed ${mediaLimits.totalBytes / (1024 * 1024)} MiB.`);
+      return;
     }
     setFiles((previous) => [...previous, ...picked]);
     event.target.value = "";
@@ -259,11 +264,11 @@ export function ReviewForm({ scope: scopeProp, county: countyProp, allowScopeTog
           )}
           <label className="flex h-10 cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-border bg-background px-3 text-sm text-muted-foreground hover:bg-muted">
             <input ref={fileInputRef} type="file" multiple accept={VOICE_ACCEPT} onChange={selectFiles} className="hidden" />
-            Add optional photos or videos ({files.length}/{VOICE_MAX_FILES})
+            Add optional photos or videos ({files.length}/{mediaLimits.files})
           </label>
         </div>
         <p className="text-xs text-muted-foreground">
-          {VOICE_ACCEPT_LABEL} · max {VOICE_MAX_FILES} files, 8 MiB each. Media is optional for written reviews.
+          {VOICE_ACCEPT_LABEL} · max {mediaLimits.files} files, {mediaLimits.fileBytes / (1024 * 1024)} MiB each · {mediaLimits.totalBytes / (1024 * 1024)} MiB total. Media is optional for written reviews.
         </p>
         {files.length > 0 && (
           <ul className="grid gap-1">
