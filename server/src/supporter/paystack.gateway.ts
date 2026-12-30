@@ -109,8 +109,7 @@ export function verifyLegacyPaystackSignature(rawBody: Buffer, header: string | 
   return safeEqualHex(expected, header.trim());
 }
 
-/** Server-only Paystack transport. Public keys are returned; secret keys never are. */
-@Injectable()
+/** Validate the browser checkout destination returned by Paystack. */
 function validateCheckoutUrl(value: string): string | null {
   try {
     const url = new URL(value);
@@ -131,6 +130,8 @@ function validateCheckoutUrl(value: string): string | null {
   }
 }
 
+/** Server-only Paystack transport. Public keys are returned; secret keys never are. */
+@Injectable()
 export class PaystackGateway {
   config(): PaystackConfig {
     const secretKey = requiredEnv("PAYSTACK_SECRET_KEY");
