@@ -12,6 +12,7 @@ import { GAZETTE_META, GAZETTE_NOTICES } from "../data/gazette";
 import { effectiveCountyFinance, getWb, saveWb, getCecmVerified, toggleCecm, upsertFinance, deleteFinance, type WbEnvelope } from "../data/store";
 import { adminToken, setAdminToken, ApiError, api, type AlertRow, type ApiPublicStats, type AssistantAnswer, type FeedbackRow, type WbRow } from "../lib/api";
 import { AnswerCard } from "../components/Assistant";
+import { ReviewModeration } from "../components/ReviewModeration";
 import { decryptEnvelope, encryptReport, ensureAdminKeypair, exportPrivateKeyPem, hasPrivateKeyInMemory, importPrivateKeyFromText } from "../lib/crypto";
 import { formatKesMillions, formatPct } from "../lib/format";
 import { useRouter } from "../lib/router";
@@ -408,7 +409,7 @@ export function AIPage() {
   );
 }
 
-type AdminTab = "resources" | "finance" | "cecm" | "wb" | "feedback";
+type AdminTab = "resources" | "finance" | "cecm" | "wb" | "feedback" | "reviews";
 
 export function AdminPage() {
   const [authed, setAuthed] = useState(() => !!adminToken());
@@ -549,9 +550,9 @@ export function AdminPage() {
         Server lists (SQLite dev.db by default, Postgres with KYG_DB_DRIVER) · session token expires after 12h
       </p>
       <div className="flex flex-wrap gap-2">
-        {(["resources", "finance", "cecm", "wb", "feedback"] as AdminTab[]).map((t) => (
+        {(["resources", "finance", "cecm", "wb", "feedback", "reviews"] as AdminTab[]).map((t) => (
           <button key={t} onClick={() => setTab(t)} className={`rounded-full px-3 py-1 text-sm ${tab === t ? "bg-ke-green text-white" : "border border-border"}`}>
-            {t === "resources" ? "Oversight resources" : t === "finance" ? "Finance snapshots" : t === "cecm" ? "CECM verification" : t === "wb" ? "Whistleblower triage" : "Feedback triage"}
+            {t === "resources" ? "Oversight resources" : t === "finance" ? "Finance snapshots" : t === "cecm" ? "CECM verification" : t === "wb" ? "Whistleblower triage" : t === "feedback" ? "Feedback triage" : "Reviews moderation"}
           </button>
         ))}
       </div>
@@ -642,6 +643,8 @@ export function AdminPage() {
           </Card>
         </>
       )}
+
+      {tab === "reviews" && <ReviewModeration />}
     </div>
   );
 }

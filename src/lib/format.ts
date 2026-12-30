@@ -7,6 +7,13 @@ export function formatKesMillions(value: number | null | undefined): string {
   return `Kshs ${Math.round(value).toLocaleString()}M`;
 }
 
+/** Public-debt records are published in Ksh billions; do not route them through
+ * the millions formatter, which would change the unit and obscure provenance. */
+export function formatKesBillions(value: number | null | undefined): string {
+  if (value === null || value === undefined) return "N/A";
+  return `Kshs ${value.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}B`;
+}
+
 export function formatPopulation(value: number | null | undefined): string {
   if (value === null || value === undefined) return "N/A";
   if (value >= 1_000_000) {

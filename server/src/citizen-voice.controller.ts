@@ -26,6 +26,17 @@ import type { Response } from "express";
 import { DatabaseService } from "./database.service";
 import { AdminAuthGuard } from "./auth/admin-auth.guard";
 import { CitizenAuthGuard, type CitizenRequest } from "./auth/citizen-auth.guard";
+import {
+  MAX_FILES,
+  MAX_FILE_BYTES,
+  MEDIA_NAME_RE,
+  UPLOAD_DIR,
+  presentMedia,
+  sniffMedia,
+  storageConfig,
+  storageDelete,
+  type Sniffed,
+} from "./voice-media";
 
 /**
  * Citizen Voice — public, citizen-authored content:
@@ -46,35 +57,6 @@ import { CitizenAuthGuard, type CitizenRequest } from "./auth/citizen-auth.guard
  * There is no seed data: tables start empty and every row originates from a
  * real submission.
  */
-
-const MAX_FILES = 6;
-const MAX_FILE_BYTES = 25 * 1024 * 1024; // 25 MB per file
-const UPLOAD_DIR = process.env.KYG_UPLOAD_DIR ?? join(__dirname, "..", "uploads", "voice");
-const MEDIA_NAME_RE = /^[\w-]+\.(jpg|jpeg|png|webp|mp4|webm)$/;
-const STORAGE_BUCKET = process.env.KYG_STORAGE_BUCKET?.trim() || "voice-media";
-
-/** Supabase Storage settings — when both env vars are present, uploads are
- * additionally pushed to the public voice-media bucket and presentedMedia
- * serves them from there (lambda disks are ephemeral; storage is canonical). */
-function storageConfig(): { url: string; key: string; bucket: string } | null {
-  const url = process.env.SUPABASE_URL?.trim().replace(/\/$/, "");
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
-  if (!url || !key) return null;
-  return { url, key, bucket: STORAGE_BUCKET };
-}
-
-/** Best-effort removal of objects already pushed to storage (rollback path). */
-async function storageDelete(cfg: { url: string; key: string; bucket: string }, fileName: string): Promise<void> {
-  try {
-    await fetch(`${cfg.url}/storage/v1/object/${cfg.bucket}/${fileName}`, {
-      method: "DELETE",
-      headers: { Authorization: `Bearer ${cfg.key}`, apikey: cfg.key },
-      signal: AbortSignal.timeout(10_000),
-    });
-  } catch {
-    /* best effort */
-  }
-}
 
 /* ----------------------------- validation ----------------------------- */
 
@@ -214,19 +196,6 @@ const POST_SELECT = `
     FROM citizen_posts p
     LEFT JOIN counties c ON c.code = p.county_code`;
 
-function presentMedia(m: MediaRow) {
-  const storage = storageConfig();
-  return {
-    id: m.id,
-    kind: m.kind,
-    url: storage
-      ? `${storage.url}/storage/v1/object/public/${storage.bucket}/${m.file_name}`
-      : `/api/voice/media/${m.file_name}`,
-    mime: m.mime,
-    bytes: m.bytes,
-  };
-}
-
 function presentPost(p: PostRow, media: MediaRow[]) {
   return {
     id: p.id,
@@ -260,34 +229,6 @@ function presentChat(m: ChatRow) {
 
 /* ----------------------------- media sniffing ---------------------------- */
 
-interface Sniffed {
-  kind: "image" | "video";
-  mime: string;
-  ext: string;
-}
-
-/** Magic-byte sniff of the formats we accept. The client-declared MIME is
- * never trusted on its own — the stored extension and content type come from
- * what the bytes actually are. */
-function sniffMedia(buf: Buffer): Sniffed | null {
-  if (buf.length >= 3 && buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff) {
-    return { kind: "image", mime: "image/jpeg", ext: "jpg" };
-  }
-  if (buf.length >= 8 && buf.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))) {
-    return { kind: "image", mime: "image/png", ext: "png" };
-  }
-  if (buf.length >= 12 && buf.toString("ascii", 0, 4) === "RIFF" && buf.toString("ascii", 8, 12) === "WEBP") {
-    return { kind: "image", mime: "image/webp", ext: "webp" };
-  }
-  if (buf.length >= 12 && buf.toString("ascii", 4, 8) === "ftyp") {
-    return { kind: "video", mime: "video/mp4", ext: "mp4" };
-  }
-  if (buf.length >= 4 && buf[0] === 0x1a && buf[1] === 0x45 && buf[2] === 0xdf && buf[3] === 0xa3) {
-    return { kind: "video", mime: "video/webm", ext: "webm" };
-  }
-  return null;
-}
-
 const CHANNEL_NATIONAL = "national";
 const CHANNEL_COUNTY_RE = /^county:(\d{1,2})$/;
 
@@ -319,6 +260,9 @@ export class CitizenVoiceController {
   ) {
     const where: string[] = ["p.status = 'published'"];
     const params: (string | number)[] = [];
+    // Legacy single-rating reviews remain readable through an explicit kind=review
+    // request, but are not mixed into the free-form Citizen Voice feed.
+    if (kind === undefined || kind === "") where.push("p.kind IN ('service_proof','complaint')");
 
     if (kind !== undefined && kind !== "" && kind !== "service_proof" && kind !== "complaint" && kind !== "review") return emptyPage();
     if (kind === "service_proof" || kind === "complaint" || kind === "review") {

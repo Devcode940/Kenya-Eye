@@ -1,0 +1,326 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		AB0000000000000000000001 /* KenyaEyeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000001 /* KenyaEyeApp.swift */; };
+		AB0000000000000000000002 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000002 /* ContentView.swift */; };
+		AB0000000000000000000003 /* JSON.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000003 /* JSON.swift */; };
+		AB0000000000000000000004 /* KeychainStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000004 /* KeychainStore.swift */; };
+		AB0000000000000000000005 /* ApiClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000005 /* ApiClient.swift */; };
+		AB0000000000000000000006 /* Media.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000006 /* Media.swift */; };
+		AB0000000000000000000007 /* OversightScreens.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000007 /* OversightScreens.swift */; };
+		AB0000000000000000000008 /* ReviewsScreens.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000008 /* ReviewsScreens.swift */; };
+		AB0000000000000000000009 /* VoiceScreens.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000009 /* VoiceScreens.swift */; };
+		AB000000000000000000000A /* AdminAccountScreens.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000000A /* AdminAccountScreens.swift */; };
+		AB000000000000000000000B /* FirebaseConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000000D /* FirebaseConfiguration.swift */; };
+		AB000000000000000000000C /* FirebaseCitizenAuth.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000000E /* FirebaseCitizenAuth.swift */; };
+		BC0000000000000000000001 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = BB0000000000000000000001 /* FirebaseAuth */; };
+		BC0000000000000000000002 /* GoogleSignIn in Frameworks */ = {isa = PBXBuildFile; productRef = BB0000000000000000000002 /* GoogleSignIn */; };
+		BC0000000000000000000003 /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = BB0000000000000000000003 /* FirebaseCore */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		AA0000000000000000000001 /* KenyaEyeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KenyaEyeApp.swift; sourceTree = "<group>"; };
+		AA0000000000000000000002 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		AA0000000000000000000003 /* JSON.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JSON.swift; sourceTree = "<group>"; };
+		AA0000000000000000000004 /* KeychainStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainStore.swift; sourceTree = "<group>"; };
+		AA0000000000000000000005 /* ApiClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApiClient.swift; sourceTree = "<group>"; };
+		AA0000000000000000000006 /* Media.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Media.swift; sourceTree = "<group>"; };
+		AA0000000000000000000007 /* OversightScreens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OversightScreens.swift; sourceTree = "<group>"; };
+		AA0000000000000000000008 /* ReviewsScreens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewsScreens.swift; sourceTree = "<group>"; };
+		AA0000000000000000000009 /* VoiceScreens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceScreens.swift; sourceTree = "<group>"; };
+		AA000000000000000000000A /* AdminAccountScreens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdminAccountScreens.swift; sourceTree = "<group>"; };
+		AA000000000000000000000B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		AA000000000000000000000C /* KenyaEye.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; path = KenyaEye.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA000000000000000000000D /* FirebaseConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirebaseConfiguration.swift; sourceTree = "<group>"; };
+		AA000000000000000000000E /* FirebaseCitizenAuth.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirebaseCitizenAuth.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		AD0000000000000000000002 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BC0000000000000000000001 /* FirebaseAuth in Frameworks */,
+				BC0000000000000000000002 /* GoogleSignIn in Frameworks */,
+				BC0000000000000000000003 /* FirebaseCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		AC0000000000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				AC0000000000000000000002 /* KenyaEye */,
+				AC0000000000000000000003 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		AC0000000000000000000002 /* KenyaEye */ = {
+			isa = PBXGroup;
+			children = (
+				AA0000000000000000000001 /* KenyaEyeApp.swift */,
+				AA0000000000000000000002 /* ContentView.swift */,
+				AA0000000000000000000003 /* JSON.swift */,
+				AA0000000000000000000004 /* KeychainStore.swift */,
+				AA0000000000000000000005 /* ApiClient.swift */,
+				AA0000000000000000000006 /* Media.swift */,
+				AA0000000000000000000007 /* OversightScreens.swift */,
+				AA0000000000000000000008 /* ReviewsScreens.swift */,
+				AA0000000000000000000009 /* VoiceScreens.swift */,
+				AA000000000000000000000A /* AdminAccountScreens.swift */,
+				AA000000000000000000000D /* FirebaseConfiguration.swift */,
+				AA000000000000000000000E /* FirebaseCitizenAuth.swift */,
+				AA000000000000000000000B /* Info.plist */,
+			);
+			path = KenyaEye;
+			sourceTree = "<group>";
+		};
+		AC0000000000000000000003 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				AA000000000000000000000C /* KenyaEye.app */,
+				BB0000000000000000000001 /* FirebaseAuth */,
+				BB0000000000000000000002 /* GoogleSignIn */,
+				BB0000000000000000000003 /* FirebaseCore */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		AE0000000000000000000001 /* KenyaEye */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B0000000000000000000002 /* Build configuration list for PBXNativeTarget "KenyaEye" */;
+			buildPhases = (
+				AD0000000000000000000001 /* Sources */,
+				AD0000000000000000000002 /* Frameworks */,
+				AD0000000000000000000003 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = KenyaEye;
+			productName = KenyaEye;
+			productReference = AA000000000000000000000C /* KenyaEye.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		AF0000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					AE0000000000000000000001 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+				};
+			};
+			buildConfigurationList = B0000000000000000000001 /* Build configuration list for PBXProject "KenyaEye" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = AC0000000000000000000001;
+			productRefGroup = AC0000000000000000000003 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				AE0000000000000000000001 /* KenyaEye */,
+			);
+			packageReferences = (
+				BA0000000000000000000001 /* XCRemoteSwiftPackageReference "FirebaseSwiftSDK" */,
+				BA0000000000000000000002 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		AD0000000000000000000003 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		AD0000000000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AB0000000000000000000001 /* KenyaEyeApp.swift in Sources */,
+				AB0000000000000000000002 /* ContentView.swift in Sources */,
+				AB0000000000000000000003 /* JSON.swift in Sources */,
+				AB0000000000000000000004 /* KeychainStore.swift in Sources */,
+				AB0000000000000000000005 /* ApiClient.swift in Sources */,
+				AB0000000000000000000006 /* Media.swift in Sources */,
+				AB0000000000000000000007 /* OversightScreens.swift in Sources */,
+				AB0000000000000000000008 /* ReviewsScreens.swift in Sources */,
+				AB0000000000000000000009 /* VoiceScreens.swift in Sources */,
+				AB000000000000000000000A /* AdminAccountScreens.swift in Sources */,
+				AB000000000000000000000B /* FirebaseConfiguration.swift in Sources */,
+				AB000000000000000000000C /* FirebaseCitizenAuth.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		C0000000000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		C0000000000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		C0000000000000000000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				FIREBASE_REVERSED_CLIENT_ID = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = KenyaEye/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = ke.kenyaeye;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		C0000000000000000000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				FIREBASE_REVERSED_CLIENT_ID = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = KenyaEye/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = ke.kenyaeye;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		B0000000000000000000001 /* Build configuration list for PBXProject "KenyaEye" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C0000000000000000000001 /* Debug */,
+				C0000000000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B0000000000000000000002 /* Build configuration list for PBXNativeTarget "KenyaEye" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C0000000000000000000003 /* Debug */,
+				C0000000000000000000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+/* Begin XCRemoteSwiftPackageReference section */
+		BA0000000000000000000001 /* XCRemoteSwiftPackageReference "FirebaseSwiftSDK" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 11.0.0;
+			};
+		};
+		BA0000000000000000000002 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/google/GoogleSignIn-iOS.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 7.1.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		BB0000000000000000000001 /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = BA0000000000000000000001 /* XCRemoteSwiftPackageReference "FirebaseSwiftSDK" */;
+			productName = FirebaseAuth;
+		};
+		BB0000000000000000000002 /* GoogleSignIn */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = BA0000000000000000000002 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */;
+			productName = GoogleSignIn;
+		};
+		BB0000000000000000000003 /* FirebaseCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = BA0000000000000000000001 /* XCRemoteSwiftPackageReference "FirebaseSwiftSDK" */;
+			productName = FirebaseCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = AF0000000000000000000001 /* Project object */;
+}

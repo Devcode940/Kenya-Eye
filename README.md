@@ -7,6 +7,15 @@ representatives and pending bills — non-partisan, source-cited, and transparen
 **Stack:** React 19 + Vite + Tailwind v4 frontend (`src/`) · NestJS API (`server/`) · structured
 JSON dataset (`kenya-county-data/data/`) mirrored into the database on first run.
 
+## Native applications
+
+Separate fully native clients are available in [`native/`](native/README.md):
+
+- `native/android/` — Kotlin + Android platform UI
+- `native/ios/` — Swift + SwiftUI
+
+Both reuse the existing Kenya-Eye API and data for county oversight, public debt, structured ratings/reviews, Citizen Voice, authenticated submissions, media, and admin moderation. They are not React Native, Flutter, or WebView wrappers. Native citizens use Firebase Google sign-in; see the native README for Android Studio/Xcode setup, Firebase configuration, local API addresses, and the separate admin flow.
+
 The API has a driver-abstracted database layer (`KYG_DB_DRIVER`, see below): SQLite (sql.js WASM,
 zero-config) for local dev, **embedded PostgreSQL (PGlite)** for Postgres-compatible dev/test,
 and **real PostgreSQL** (`pg` driver) for production. All queries use portable `$1..$n` placeholders.
@@ -68,25 +77,32 @@ Public, non-PII aggregates for the UI live at `GET /api/public-stats` (counts on
 
 ### Citizen authentication (Google sign-in)
 
-Citizen writes — creating posts, comments and chat messages — require a signed-in
-Google account (Supabase Auth). The API verifies each Bearer token against
-`SUPABASE_URL/auth/v1/user` and attributes the entry to the verified account
-name; a client-supplied `author` is ignored. Unauthenticated writes return 401,
-and missing `SUPABASE_URL`/`SUPABASE_ANON_KEY` fails closed with 503 (same
-pattern as the admin API). Viewing everything stays public.
+Citizen writes — creating structured reviews, posts, comments and chat messages — require a
+verified Google-backed session. Native Android and iOS apps use **Firebase Google
+sign-up/sign-in** and send a Firebase ID token. The API verifies that token with
+Firebase Admin and attributes the entry to the verified account; a client-supplied
+`author` is ignored. The existing web client continues to use Supabase Auth, whose
+tokens are verified against `SUPABASE_URL/auth/v1/user` as a backward-compatible
+fallback. Unauthenticated writes return 401, and missing authentication configuration
+fails closed with 503 (same pattern as the admin API). Viewing everything stays public.
 
-Enable the Google provider in Supabase → Authentication → Providers → Google
-(client ID + secret from Google Cloud Console). The frontend reads
-`VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY`; without them it runs in demo
-mode (browsing works, contribution forms stay open for local development).
+For native Firebase verification, configure `FIREBASE_SERVICE_ACCOUNT` (JSON) or
+`FIREBASE_PROJECT_ID` + `FIREBASE_CLIENT_EMAIL` + `FIREBASE_PRIVATE_KEY` on the server.
+Enable the Google provider in Firebase Authentication and supply the native apps' public
+client values as described in `native/README.md`; no service-account private key belongs
+in either app. The existing web frontend reads `VITE_SUPABASE_URL` /
+`VITE_SUPABASE_ANON_KEY`; without them it runs in demo mode (browsing works,
+contribution forms stay open for local development). Enable Google in Supabase →
+Authentication → Providers → Google for that web workflow.
 
 ### Environment
 
-See `.env.example` — Supabase keys for the frontend (`VITE_SUPABASE_*`) and
-server (`SUPABASE_*`, plus optional `GEMINI_API_KEY` for the assistant's Gemini
-layer), and `PORT`, `KYG_DB_DRIVER`, `KYG_DB_FILE`, `KYG_DATABASE_URL`,
-`ADMIN_PASSWORD_HASH`, `JWT_SECRET` for the API. Root `.env` is loaded
-automatically on boot (gitignored).
+See `.env.example` — Firebase service-account settings for native citizen token
+verification (`FIREBASE_*`), Supabase keys for the existing web frontend
+(`VITE_SUPABASE_*`) and server fallback (`SUPABASE_*`), plus optional
+`GEMINI_API_KEY` for the assistant's Gemini layer, and `PORT`, `KYG_DB_DRIVER`,
+`KYG_DB_FILE`, `KYG_DATABASE_URL`, `ADMIN_PASSWORD_HASH`, `JWT_SECRET` for the API.
+Root `.env` is loaded automatically on boot (gitignored).
 
 ### Deployment (Vercel)
 
@@ -107,8 +123,10 @@ Gemini calls headroom.
 
 Runtime env (project settings): `KYG_DB_DRIVER=pg` + `KYG_DATABASE_URL`
 (Supabase session pooler), `SUPABASE_URL`, `SUPABASE_ANON_KEY`,
-`SUPABASE_SERVICE_ROLE_KEY` (voice-media Storage bucket), `JWT_SECRET`,
-`KYG_UPLOAD_DIR=/tmp/voice-media`, optional `GEMINI_API_KEY`. The voice
+`SUPABASE_SERVICE_ROLE_KEY` (voice-media Storage bucket), Firebase
+`FIREBASE_SERVICE_ACCOUNT` or the three `FIREBASE_*` service-account fields for
+native token verification, `JWT_SECRET`, `KYG_UPLOAD_DIR=/tmp/voice-media`,
+optional `GEMINI_API_KEY`. The voice
 uploads go to Supabase Storage (bucket `voice-media`) so nothing depends on
 ephemeral lambda disks.
 

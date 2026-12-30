@@ -7,6 +7,8 @@ import { useRouter } from "../lib/router";
 import { AuditBadge, Avatar, Badge, Card, CoalitionBadge, DataGap, PersonRow, ScoreRing, SectionTitle, StatCard } from "../components/ui";
 import { useAssistant } from "../components/Assistant";
 import { CitizenSection } from "../components/Contribution";
+import { PublicDebtSection } from "../components/PublicDebt";
+import { RatingsSection } from "../components/Ratings";
 import { repImage } from "../data/rep-images";
 import { Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { type ReactNode } from "react";
@@ -373,6 +375,10 @@ export function CountyPage({ code }: { code: string }) {
       <CountyAuditSummary countyName={county.name} />
 
       <CountyOversight countyName={county.name} />
+
+      <PublicDebtSection view="county" />
+
+      <RatingsSection scope="county" county={county.name} title={`Ratings & reviews — ${county.name}`} />
 
       <div className="grid gap-4 lg:grid-cols-3">
         <Card className="p-5 lg:col-span-2">

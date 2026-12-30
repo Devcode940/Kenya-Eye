@@ -651,6 +651,46 @@ try {
     );
   }
 
+  // --- Structured Ratings & Reviews: Postgres moderation + published-only aggregates ---
+  {
+    const reviewForm = new FormData();
+    reviewForm.set("scope", "national");
+    reviewForm.set("title", "Smoke structured review");
+    reviewForm.set("body", "A written review used to verify the separate moderated review pipeline.");
+    reviewForm.set("serviceQuality", "4");
+    reviewForm.set("transparency", "2");
+    const submitted = await fetch(`${BASE}/reviews`, { method: "POST", headers: CITIZEN, body: reviewForm });
+    const submittedBody = await submitted.json();
+    check(
+      "structured review starts pending with dimension scores",
+      submitted.status === 201 && submittedBody.status === "pending" && submittedBody.ratings.serviceQuality === 4 && submittedBody.ratings.transparency === 2,
+    );
+
+    const pendingFeed = await (await fetch(`${BASE}/reviews`)).json();
+    check("pending structured review is absent from public feed", pendingFeed.total === 0);
+
+    const published = await fetch(`${BASE}/reviews/admin/reviews/${submittedBody.id}`, {
+      method: "PATCH",
+      headers: { "content-type": "application/json", authorization: `Bearer ${token}` },
+      body: JSON.stringify({ status: "published" }),
+    });
+    check("admin publishes structured review", published.status === 200);
+
+    const aggregate = await (await fetch(`${BASE}/reviews/aggregate`)).json();
+    check(
+      "published aggregate includes supplied dimensions only",
+      aggregate.reviewCount === 1 && aggregate.dimensions.serviceQuality.average === 4 && aggregate.dimensions.responsiveness.count === 0,
+    );
+
+    const hidden = await fetch(`${BASE}/reviews/admin/reviews/${submittedBody.id}`, {
+      method: "PATCH",
+      headers: { "content-type": "application/json", authorization: `Bearer ${token}` },
+      body: JSON.stringify({ status: "hidden" }),
+    });
+    const hiddenAggregate = await (await fetch(`${BASE}/reviews/aggregate`)).json();
+    check("hidden structured review leaves public aggregate", hidden.status === 200 && hiddenAggregate.reviewCount === 0);
+  }
+
   // --- Source archive: PDFs + videos (an empty archive in CI is a valid state) ---
   {
     const listRes = await fetch(`${BASE}/sources/media`);

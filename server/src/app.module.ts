@@ -21,6 +21,7 @@ import { BudgetAbsorptionController } from "./budget-absorption.controller";
 import { TenderAnomaliesController } from "./tender-anomalies.controller";
 import { CecmController } from "./cecm.controller";
 import { CitizenVoiceController } from "./citizen-voice.controller";
+import { ReviewsController } from "./reviews.controller";
 import { SourcesController } from "./sources.controller";
 import { PublicDebtController } from "./public-debt.controller";
 import { AuditOpinionsController } from "./audit-opinions.controller";
@@ -57,6 +58,7 @@ import { AssistantController } from "./assistant.controller";
     TenderAnomaliesController,
     CecmController,
     CitizenVoiceController,
+    ReviewsController,
     SourcesController,
     PublicDebtController,
     AuditOpinionsController,

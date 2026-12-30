@@ -100,6 +100,7 @@ export type PageId =
   | "stats"
   | "feedback"
   | "voice"
+  | "ratings"
   | "whistleblower"
   | "ai"
   | "admin"
