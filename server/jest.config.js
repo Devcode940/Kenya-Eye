@@ -24,6 +24,6 @@ module.exports = {
   },
   // NestJS 12 is ESM-only; transform those packages for the CommonJS Jest
   // harness while preserving per-file environment setup and decorator metadata.
-  transformIgnorePatterns: ["/node_modules/(?!@nestjs/)"],
+  transformIgnorePatterns: ["/node_modules/(?!(@nestjs|file-type|strtok3|token-types|@tokenizer)/)"],
   testTimeout: 120_000,
 };
