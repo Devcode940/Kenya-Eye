@@ -1,9 +1,8 @@
 name: Regenerate root lockfile (repair branch only)
 
 on:
-  push:
-    branches:
-      - fix/production-hardening-review-board
+  pull_request:
+    types: [synchronize, ready_for_review]
 
 permissions:
   contents: write
@@ -15,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: ${{ github.ref_name }}
+          ref: ${{ github.head_ref }}
           token: ${{ secrets.GITHUB_TOKEN }}
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
@@ -37,4 +36,4 @@ jobs:
             exit 0
           fi
           git commit -m "chore: regenerate root lockfile"
-          git push origin "HEAD:${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_HEAD_REF}"
