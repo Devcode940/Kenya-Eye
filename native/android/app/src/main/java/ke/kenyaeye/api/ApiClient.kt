@@ -195,9 +195,10 @@ class ApiClient(context: Context, private val secureStore: SecureStore) {
             if (!parent.exists() && !parent.mkdirs()) {
                 throw ApiException("Could not create media cache directory")
             }
-            temporary = File.createTempFile("kenya-eye-", ".part", parent)
+            val tempFile = File.createTempFile("kenya-eye-", ".part", parent)
+            temporary = tempFile
             connection.inputStream.use { input ->
-                temporary.outputStream().use { output ->
+                tempFile.outputStream().use { output ->
                     val buffer = ByteArray(16 * 1024)
                     var total = 0L
                     while (true) {
@@ -213,11 +214,11 @@ class ApiClient(context: Context, private val secureStore: SecureStore) {
             }
             try {
                 Files.move(
-                    temporary.toPath(), destination.toPath(),
+                    tempFile.toPath(), destination.toPath(),
                     StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE,
                 )
             } catch (_: AtomicMoveNotSupportedException) {
-                Files.move(temporary.toPath(), destination.toPath(), StandardCopyOption.REPLACE_EXISTING)
+                Files.move(tempFile.toPath(), destination.toPath(), StandardCopyOption.REPLACE_EXISTING)
             }
             temporary = null
         } catch (error: ApiException) {
