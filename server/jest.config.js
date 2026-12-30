@@ -1,25 +1,29 @@
 module.exports = {
-  preset: "ts-jest",
   testEnvironment: "node",
   testMatch: ["<rootDir>/test/**/*.e2e-spec.ts"],
   transform: {
-    "^.+\\.tsx?$": ["ts-jest", {
-      tsconfig: {
-        module: "CommonJS",
-        moduleResolution: "node",
+    "^.+\\.(t|j)sx?$": [
+      "@swc/jest",
+      {
+        jsc: {
+          parser: {
+            syntax: "typescript",
+            decorators: true,
+          },
+          transform: {
+            legacyDecorator: true,
+            decoratorMetadata: true,
+          },
+          target: "es2022",
+        },
+        module: {
+          type: "commonjs",
+        },
       },
-    }],
-    "^.+\\.js$": ["ts-jest", {
-      tsconfig: {
-        allowJs: true,
-        module: "CommonJS",
-        moduleResolution: "node",
-      },
-    }],
+    ],
   },
-  // NestJS 12 publishes ESM. Transform only its packages to CommonJS for the
-  // existing CommonJS e2e suite, preserving per-file env setup before imports.
+  // NestJS 12 is ESM-only; transform those packages for the CommonJS Jest
+  // harness while preserving per-file environment setup and decorator metadata.
   transformIgnorePatterns: ["/node_modules/(?!@nestjs/)"],
-  // The suite seeds an in-memory Postgres (PGlite) — first run compiles WASM, allow time.
   testTimeout: 120_000,
 };
