@@ -111,6 +111,20 @@ describe("GET /api/representatives/:id/posts", () => {
     expect(headers.Authorization).toBe("Bearer test-only-bearer-token");
   });
 
+  it("fails closed when X resolves the curated handle to a different username", async () => {
+    await db.execute("UPDATE representatives SET twitter = $1 WHERE id = $2", ["kenya_test_123", representativeId]);
+    const fetchMock = jest.fn().mockResolvedValueOnce(
+      new Response(JSON.stringify({ data: { id: "123456789", username: "different_account" } }), { status: 200 }),
+    );
+    global.fetch = fetchMock as typeof fetch;
+
+    await request(app.getHttpServer())
+      .get(`/api/representatives/${representativeId}/posts`)
+      .expect(503);
+
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
   it("returns 404 for malformed representative IDs", async () => {
     await request(app.getHttpServer()).get("/api/representatives/%2Fetc%2Fpasswd/posts").expect(404);
   });
