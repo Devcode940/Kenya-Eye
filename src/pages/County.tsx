@@ -619,7 +619,7 @@ function isOfficialXFeed(value: unknown): value is OfficialXFeed {
   return feed.posts.every((value) => {
     if (!value || typeof value !== "object" || Array.isArray(value)) return false;
     const post = value as Record<string, unknown>;
-    if (typeof post.id !== "string" || !/^\\d{1,25}$/.test(post.id)) return false;
+    if (typeof post.id !== "string" || !/^\d{1,25}$/.test(post.id)) return false;
     if (typeof post.text !== "string" || post.text.length > 10_000) return false;
     if (post.createdAt !== null &&
         (typeof post.createdAt !== "string" || !Number.isFinite(Date.parse(post.createdAt)))) return false;
@@ -627,7 +627,7 @@ function isOfficialXFeed(value: unknown): value is OfficialXFeed {
     try {
       const url = new URL(post.url);
       if (url.protocol !== "https:" || url.hostname !== "x.com" ||
-          !/^\\/[A-Za-z0-9_]{1,15}\\/status\\/\\d{1,25}$/.test(url.pathname)) return false;
+          !/^\/[A-Za-z0-9_]{1,15}\/status\/\d{1,25}$/.test(url.pathname)) return false;
     } catch {
       return false;
     }
