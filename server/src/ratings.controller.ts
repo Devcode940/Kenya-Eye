@@ -21,6 +21,7 @@ import { createHmac, randomUUID } from "node:crypto";
 import { DatabaseService } from "./database.service";
 import { AdminAuthGuard } from "./auth/admin-auth.guard";
 import { CitizenAuthGuard, type CitizenRequest } from "./auth/citizen-auth.guard";
+import { SupporterAuthGuard, SupporterOnlyGuard, type SupporterRequest } from "./supporter/supporter-auth.guard";
 
 export const RATING_DIMENSIONS = [
   "budgetTransparency",
@@ -157,6 +158,7 @@ export class RatingsController {
   @Throttle({ default: { limit: 20, ttl: 60_000 } })
   async create(@Body() dto: CreateRatingDto, @Req() req: CitizenRequest) {
     if (!req.citizen?.id) throw new BadRequestException("verified citizen identity is required");
+    const citizenId = req.citizen.id;
     let countyCode: number | null = null;
     if (dto.scope === "county") {
       if (dto.countyCode == null) throw new BadRequestException("countyCode is required for county ratings");
@@ -180,11 +182,11 @@ export class RatingsController {
       await this.db.execute(
         `INSERT INTO rating_submissions
           (id, target_key, scope, county_code, period, budget_transparency, project_delivery,
-           service_delivery, responsiveness, review, reviewer_hash, moderation_status, created_at)
-         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,'pending',$12)`,
+           service_delivery, responsiveness, review, reviewer_hash, citizen_id, moderation_status, created_at)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,'pending',$13)`,
         [
           id, key, dto.scope, countyCode, dto.period, dto.budgetTransparency, dto.projectDelivery,
-          dto.serviceDelivery, dto.responsiveness, dto.review?.trim() || null, reviewerHash, now,
+          dto.serviceDelivery, dto.responsiveness, dto.review?.trim() || null, reviewerHash, citizenId, now,
         ],
       );
     } catch (error) {
@@ -198,6 +200,18 @@ export class RatingsController {
       throw error;
     }
     return { id, scope: dto.scope, countyCode, period: dto.period, status: "pending" as const };
+  }
+
+  /** Supporter-only private history, including non-public moderation states. */
+  @Get("mine")
+  @UseGuards(CitizenAuthGuard, SupporterAuthGuard, SupporterOnlyGuard)
+  async myRatings(@Req() req: SupporterRequest) {
+    if (!req.citizen?.id) throw new BadRequestException("verified citizen identity is required");
+    const rows = await this.db.query<RatingRow>(
+      "SELECT * FROM rating_submissions WHERE citizen_id = $1 ORDER BY created_at DESC, id DESC LIMIT 100",
+      [req.citizen.id],
+    );
+    return rows.map(presentRating);
   }
 
   @Get("aggregates")

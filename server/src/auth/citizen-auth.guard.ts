@@ -96,7 +96,7 @@ function supabaseConfig(): { url: string; anon: string } | null {
   return { url, anon };
 }
 
-function bearerOf(req: Request): string | null {
+export function bearerOf(req: Request): string | null {
   // Plain string slicing instead of a regex: CodeQL flags the equivalent
   // /^Bearer\s+(.+)$/i as a potential ReDoS on adversarial headers, and the
   // slice form is unambiguous about the single-space separator.
@@ -209,6 +209,9 @@ export class CitizenAuthGuard implements CanActivate {
       );
     }
     const req = ctx.switchToHttp().getRequest<CitizenRequest>();
+    // An optional identity guard may already have verified this request (for
+    // example, the public AI route with a supporter token). Never verify twice.
+    if (req.citizen?.id) return true;
     const token = bearerOf(req);
     if (!token) throw new UnauthorizedException("sign in with Google to contribute");
     let user: CitizenUser | null;

@@ -32,6 +32,12 @@ import { VerifiedSourcesController } from "./verified-sources.controller";
 import { CrossChecksController } from "./crosschecks.controller";
 import { GazetteNoticesController } from "./gazette.controller";
 import { AssistantController } from "./assistant.controller";
+import { SupporterController } from "./supporter/supporter.controller";
+import { DarajaGateway } from "./supporter/daraja.gateway";
+import { SupporterService } from "./supporter/supporter.service";
+import { SupporterAuthGuard, SupporterOnlyGuard } from "./supporter/supporter-auth.guard";
+import { SupporterAiGuard } from "./supporter/supporter-ai.guard";
+import { SupporterMediaInterceptor } from "./supporter/supporter-media.interceptor";
 
 @Module({
   imports: [
@@ -69,8 +75,18 @@ import { AssistantController } from "./assistant.controller";
     CrossChecksController,
     GazetteNoticesController,
     AssistantController,
+    SupporterController,
   ],
-  providers: [DatabaseService, { provide: APP_GUARD, useClass: ThrottlerGuard }],
+  providers: [
+    DatabaseService,
+    DarajaGateway,
+    SupporterService,
+    SupporterAuthGuard,
+    SupporterOnlyGuard,
+    SupporterAiGuard,
+    SupporterMediaInterceptor,
+    { provide: APP_GUARD, useClass: ThrottlerGuard },
+  ],
 })
 export class AppModule implements NestModule {
   /** Trace context + JSON access log + Prometheus HTTP metrics on every request. */

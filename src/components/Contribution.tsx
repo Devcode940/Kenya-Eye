@@ -17,6 +17,7 @@ import {
   type VoicePost,
 } from "../lib/api";
 import { useAuth } from "../lib/auth";
+import { useSupporterMediaLimits } from "../lib/supporter";
 import { Card, DataGap, SectionTitle } from "./ui";
 import { cn } from "../utils/cn";
 
@@ -106,13 +107,51 @@ export function StarRating({
   );
 }
 
+type MediaItem = VoicePost["media"][number];
+
+/** Owner-only review media needs a bearer header; fetch it into a revocable
+ * object URL instead of exposing the private object through a plain img tag. */
+function OwnerMedia({ item, title }: { item: MediaItem; title: string }) {
+  const [url, setUrl] = useState<string | null>(null);
+  const [error, setError] = useState(false);
+
+  useEffect(() => {
+    let alive = true;
+    let objectUrl: string | null = null;
+    api.fetchMedia(item.url, { citizen: true })
+      .then((blob) => {
+        if (!alive) return;
+        objectUrl = URL.createObjectURL(blob);
+        setUrl(objectUrl);
+        setError(false);
+      })
+      .catch(() => {
+        if (alive) setError(true);
+      });
+    return () => {
+      alive = false;
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+    };
+  }, [item.url]);
+
+  if (error) return <p className="rounded-xl border border-border p-3 text-xs text-muted-foreground">Private media is unavailable or your Supporter access has expired.</p>;
+  if (!url) return <p className="rounded-xl border border-border p-3 text-xs text-muted-foreground">Loading private media…</p>;
+  return item.kind === "image" ? (
+    <img src={url} alt={`Photo attached to ${title}`} className="max-h-64 w-full rounded-xl border border-border object-cover" />
+  ) : (
+    <video src={url} controls preload="metadata" className="max-h-64 w-full rounded-xl border border-border bg-black" />
+  );
+}
+
 /** Images and videos attached to a post (renders nothing when empty). */
 export function VoiceMedia({ post }: { post: Pick<VoicePost, "title" | "media"> }) {
   if (post.media.length === 0) return null;
   return (
     <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
       {post.media.map((m) =>
-        m.kind === "image" ? (
+        m.url.startsWith("/api/reviews/mine/") ? (
+          <OwnerMedia key={m.id} item={m} title={post.title} />
+        ) : m.kind === "image" ? (
           <img
             key={m.id}
             src={m.url}
@@ -171,6 +210,7 @@ export function ContributionForm({
   const [err, setErr] = useState("");
   const [receipt, setReceipt] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const mediaLimits = useSupporterMediaLimits();
 
   const chip = (active: boolean) =>
     cn(
@@ -183,18 +223,18 @@ export function ContributionForm({
   const selectFiles = (e: React.ChangeEvent<HTMLInputElement>) => {
     const picked = Array.from(e.target.files ?? []);
     setErr("");
-    if (picked.length + files.length > VOICE_MAX_FILES) {
-      setErr(`At most ${VOICE_MAX_FILES} media files per post.`);
+    if (picked.length + files.length > mediaLimits.files) {
+      setErr(`At most ${mediaLimits.files} media files per post.`);
       return;
     }
     const totalBytes = [...files, ...picked].reduce((sum, file) => sum + file.size, 0);
-    if (totalBytes > VOICE_MAX_TOTAL_BYTES) {
-      setErr("Combined media size must not exceed 16 MiB.");
+    if (totalBytes > mediaLimits.totalBytes) {
+      setErr(`Combined media size must not exceed ${mediaLimits.totalBytes / (1024 * 1024)} MiB.`);
       return;
     }
     for (const f of picked) {
-      if (f.size > VOICE_MAX_FILE_BYTES) {
-        setErr(`"${f.name}" is larger than 8 MiB.`);
+      if (f.size > mediaLimits.fileBytes) {
+        setErr(`"${f.name}" is larger than ${mediaLimits.fileBytes / (1024 * 1024)} MiB.`);
         return;
       }
       if (!VOICE_ACCEPT.split(",").includes(f.type)) {
@@ -353,11 +393,11 @@ export function ContributionForm({
           )}
           <label className="flex h-10 cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-border bg-background px-3 text-sm text-muted-foreground hover:bg-muted">
             <input ref={fileInputRef} type="file" multiple accept={VOICE_ACCEPT} onChange={selectFiles} className="hidden" />
-            Add photos or videos ({files.length}/{VOICE_MAX_FILES})
+            Add photos or videos ({files.length}/{mediaLimits.files})
           </label>
         </div>
         <p className="text-xs text-muted-foreground">
-          {VOICE_ACCEPT_LABEL} · max {VOICE_MAX_FILES} files, 8 MiB each · service proofs need at least one file; complaints may include media.
+          {VOICE_ACCEPT_LABEL} · max {mediaLimits.files} files, {mediaLimits.fileBytes / (1024 * 1024)} MiB each · {mediaLimits.totalBytes / (1024 * 1024)} MiB total · service proofs need at least one file; complaints may include media.
         </p>
         {files.length > 0 && (
           <ul className="grid gap-1">

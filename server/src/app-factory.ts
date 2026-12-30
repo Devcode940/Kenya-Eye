@@ -59,7 +59,14 @@ export async function createNestApp(): Promise<NestExpressApplication> {
           };
         })();
 
-  const app = await NestFactory.create<NestExpressApplication>(AppModule, { cors, logger: new JsonLogger() });
+  // Retain exact JSON bytes for payment-callback inspection in both the
+  // long-running and Vercel runtimes. Daraja STK callbacks are not signed, so
+  // rawBody is an audit aid only; activation still requires STK Query verification.
+  const app = await NestFactory.create<NestExpressApplication>(AppModule, {
+    cors,
+    logger: new JsonLogger(),
+    rawBody: true,
+  });
   // Nest throttling uses Express req.ip. Trust only the configured number of
   // reverse-proxy hops so Vercel/ingress client IPs are used without blindly
   // trusting arbitrary X-Forwarded-For chains.

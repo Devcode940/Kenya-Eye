@@ -413,6 +413,11 @@ portrait looks wrong for someone, replace the file named after their id and open
 | `POST /whistleblower` · `GET /whistleblower/status?ticket=` | encrypted report submit + public status lookup |
 | `GET /whistleblower` · `PATCH /whistleblower/:id` | admin review/triage (JWT required) |
 | `POST /alerts` · `GET /alerts` | public alert subscribe · admin list (JWT required, emails are PII) |
+| `POST /supporter/stk-push` · `GET /supporter/status` | authenticated M-Pesa Supporter initiation and private status |
+| `POST /supporter/mpesa/callback` | Daraja callback; activation also requires STK Query verification |
+| `GET /supporter/admin` | owner-only fund balances and active subscriptions |
+
+See [M-Pesa Supporter subscriptions](docs/supporter-subscriptions.md) for plan prices, entitlement limits, configuration, and payment-state rules.
 
 ## Verify
 
