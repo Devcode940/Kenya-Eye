@@ -25,6 +25,8 @@ export interface DbDriver {
   exec(sql: string): Promise<void>;
   query<T = Record<string, unknown>>(sql: string, params?: SqlParam[]): Promise<T[]>;
   execute(sql: string, params?: SqlParam[]): Promise<void>;
+  /** Execute a write statement with RETURNING and persist it atomically. */
+  executeReturning<T = Record<string, unknown>>(sql: string, params?: SqlParam[]): Promise<T[]>;
   close(): Promise<void>;
 }
 
@@ -72,6 +74,19 @@ class SqliteDriver implements DbDriver {
     this.persist();
   }
 
+  async executeReturning<T = Record<string, unknown>>(sql: string, params: SqlParam[] = []): Promise<T[]> {
+    const stmt = this.db.prepare(SqliteDriver.toSqlite(sql));
+    const rows: T[] = [];
+    try {
+      stmt.bind(params as never);
+      while (stmt.step()) rows.push(stmt.getAsObject() as T);
+    } finally {
+      stmt.free();
+    }
+    this.persist();
+    return rows;
+  }
+
   async close(): Promise<void> {
     this.db.close();
   }
@@ -103,6 +118,11 @@ class PgliteDriver implements DbDriver {
     await this.db.query(sql, params);
   }
 
+  async executeReturning<T = Record<string, unknown>>(sql: string, params: SqlParam[] = []): Promise<T[]> {
+    const result = await this.db.query(sql, params);
+    return result.rows as T[];
+  }
+
   async close(): Promise<void> {
     await this.db.close();
   }
@@ -128,6 +148,11 @@ class PgDriver implements DbDriver {
 
   async execute(sql: string, params: SqlParam[] = []): Promise<void> {
     await this.pool.query(sql, params);
+  }
+
+  async executeReturning<T = Record<string, unknown>>(sql: string, params: SqlParam[] = []): Promise<T[]> {
+    const result = await this.pool.query(sql, params);
+    return result.rows as T[];
   }
 
   async close(): Promise<void> {
@@ -201,6 +226,10 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
 
   execute(sql: string, params: SqlParam[] = []): Promise<void> {
     return this.driver.execute(sql, params);
+  }
+
+  executeReturning<T = Record<string, unknown>>(sql: string, params: SqlParam[] = []): Promise<T[]> {
+    return this.driver.executeReturning<T>(sql, params);
   }
 
   async resolveCountyCode(countyCode?: number | null, countyName?: string | null): Promise<number | null> {
