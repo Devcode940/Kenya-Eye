@@ -506,6 +506,47 @@ if (!Array.isArray(gz.records) || gz.records.length < 1) {
   if (!Array.isArray(gz._meta?.sources) || gz._meta.sources.length < 1) errors.push("gazette: _meta.sources missing");
 }
 
+// Historical officeholders are a separate current-directory boundary. Keep the
+// approved four Presidents + two Deputy Presidents scope and validate the
+// metadata that the backend history API exposes.
+const historical = load("counties/historical-officeholders.json");
+const currentRepresentatives = load("counties/representatives.json");
+const expectedHistoricalIds = [
+  "pres-jomo-kenyatta", "pres-daniel-arap-moi", "pres-mwai-kibaki",
+  "pres-uhuru-kenyatta", "dp-ruto", "dp-gachagua",
+];
+const currentRepIds = new Set(currentRepresentatives.representatives.map((r) => r.id));
+const historicalIds = new Set();
+if (!Array.isArray(historical.records) || historical.records.length !== 6) {
+  errors.push("historical-officeholders: expected exactly six records");
+} else {
+  for (const r of historical.records) {
+    const tag = `historical-officeholders:${r.id ?? "<no id>"}`;
+    if (!r.id || typeof r.id !== "string" || !/^[a-z0-9][a-z0-9-]*$/.test(r.id)) errors.push(`${tag}: invalid stable id`);
+    else if (historicalIds.has(r.id)) errors.push(`${tag}: duplicate id`);
+    else historicalIds.add(r.id);
+    if (currentRepIds.has(r.id)) errors.push(`${tag}: id overlaps current representatives`);
+    if (r.verified !== false) errors.push(`${tag}: historical records must use verified:false`);
+    if (r.isFormer !== true) errors.push(`${tag}: historical records must use isFormer:true`);
+    if (r.party !== "") errors.push(`${tag}: historical party must remain blank`);
+    if (!r.bioSource || typeof r.bioSource !== "string") errors.push(`${tag}: missing bioSource`);
+    if (typeof r.sourceUrl !== "string" || !r.sourceUrl.startsWith("https://")) errors.push(`${tag}: sourceUrl must be https`);
+    if (!/^\d{4}(?:-\d{2}-\d{2})?$/.test(r.termStart ?? "") || !/^\d{4}(?:-\d{2}-\d{2})?$/.test(r.termEnd ?? "")) {
+      errors.push(`${tag}: invalid term date`);
+    }
+    if (r.countyCode != null && !codes.has(r.countyCode)) errors.push(`${tag}: unknown countyCode`);
+    if (/vice president/i.test(r.title ?? "")) errors.push(`${tag}: Vice Presidents are out of scope`);
+  }
+  const actualIds = [...historicalIds].sort();
+  if (JSON.stringify(actualIds) !== JSON.stringify([...expectedHistoricalIds].sort())) {
+    errors.push("historical-officeholders: approved ID set changed");
+  }
+  const presidents = historical.records.filter((r) => r.title === "President of the Republic of Kenya").length;
+  const deputies = historical.records.filter((r) => r.title === "Deputy President of the Republic of Kenya").length;
+  if (presidents !== 4 || deputies !== 2) errors.push("historical-officeholders: expected four Presidents and two Deputy Presidents");
+}
+if (historical._meta?.recordCount !== historical.records?.length) errors.push("historical-officeholders: _meta.recordCount mismatch");
+
 // every JSON file under data/ must parse
 (function walk(dir) {
   for (const e of readdirSync(dir)) {

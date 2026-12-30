@@ -47,6 +47,31 @@ export function slugify(value: string): string {
     .replace(/(^-|-$)/g, "");
 }
 
+/** Compact year range used in officeholder rows and badges. */
+export function formatTermYears(termStart: string, termEnd: string): string {
+  return `${termStart.slice(0, 4)}–${termEnd.slice(0, 4)}`;
+}
+
+/** Display an office term, preserving exact dates when they are available. */
+export function formatTermRange(termStart: string, termEnd: string): string {
+  // Historical records may deliberately use year-only terms when exact dates
+  // are not consistently verified. Do not parse those years as ISO dates.
+  if (/^\d{4}$/.test(termStart) && /^\d{4}$/.test(termEnd)) {
+    return `${termStart}–${termEnd}`;
+  }
+  const format = (value: string) => {
+    const date = new Date(value.length === 10 ? `${value}T00:00:00Z` : value);
+    if (Number.isNaN(date.getTime())) return value;
+    return new Intl.DateTimeFormat("en-GB", {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+      timeZone: "UTC",
+    }).format(date);
+  };
+  return `${format(termStart)} – ${format(termEnd)}`;
+}
+
 export function auditColor(opinion: AuditOpinion): string {
   switch (opinion) {
     case "Unmodified":

@@ -55,6 +55,7 @@ export async function createNestApp(): Promise<NestExpressApplication> {
             methods: ["GET", "POST", "PATCH", "OPTIONS"],
             allowedHeaders: ["Content-Type", "Authorization"],
             credentials: false,
+            exposedHeaders: ["X-Total-Count", "X-Limit", "X-Offset"],
             maxAge: 600,
           };
         })();

@@ -42,6 +42,9 @@ function person(
     twitter: extra?.twitter ?? null,
     website: extra?.website ?? null,
     verified: extra?.verified ?? true,
+    ...(extra?.isFormer !== undefined ? { isFormer: extra.isFormer } : {}),
+    ...(extra?.image !== undefined ? { image: extra.image } : {}),
+    ...(extra?.sourceUrl !== undefined ? { sourceUrl: extra.sourceUrl } : {}),
   };
 }
 
@@ -304,6 +307,108 @@ export const NATIONAL: Person[] = [
   }),
 ];
 
+// Historical national officeholders are deliberately separate from NATIONAL:
+// the home page's current executive must not include former officeholders.
+const PRESIDENTS_SOURCE = {
+  label: "Britannica — List of presidents of Kenya",
+  url: "https://www.britannica.com/topic/list-of-presidents-of-Kenya-2067027",
+};
+const RUTO_DP_SOURCE = {
+  label: "Office of the President — William Ruto biography",
+  url: "https://www.president.go.ke/administration/office-of-the-president/",
+};
+const GACHAGUA_SOURCE = {
+  label: "BBC News — Kithure Kindiki sworn in as Deputy President",
+  url: "https://www.bbc.com/news/articles/cy4d38wnk24o",
+};
+
+function formerNational(
+  id: string,
+  name: string,
+  title: string,
+  termStart: string,
+  termEnd: string,
+  bio: string,
+  source: { label: string; url: string },
+): Person {
+  return person(id, name, title, "", "Other", "National", "Republic of Kenya", undefined, {
+    termStart,
+    termEnd,
+    bio,
+    bioSource: source.label,
+    sourceUrl: source.url,
+    // Keep historical records out of the verified current directory. Party
+    // affiliation is left blank rather than inferred for an entire term;
+    // year-only terms avoid unsupported day-level dates.
+    verified: false,
+    isFormer: true,
+  });
+}
+
+export const PREVIOUS_PRESIDENTS: Person[] = [
+  formerNational(
+    "pres-jomo-kenyatta",
+    "Jomo Kenyatta",
+    "President of the Republic of Kenya",
+    "1964",
+    "1978",
+    "First President of the Republic of Kenya, serving from 1964 to 1978.",
+    PRESIDENTS_SOURCE,
+  ),
+  formerNational(
+    "pres-daniel-arap-moi",
+    "Daniel arap Moi",
+    "President of the Republic of Kenya",
+    "1978",
+    "2002",
+    "Second President of the Republic of Kenya, serving from 1978 to 2002.",
+    PRESIDENTS_SOURCE,
+  ),
+  formerNational(
+    "pres-mwai-kibaki",
+    "Mwai Kibaki",
+    "President of the Republic of Kenya",
+    "2002",
+    "2013",
+    "Third President of the Republic of Kenya, serving from 2002 to 2013.",
+    PRESIDENTS_SOURCE,
+  ),
+  formerNational(
+    "pres-uhuru-kenyatta",
+    "Uhuru Kenyatta",
+    "President of the Republic of Kenya",
+    "2013",
+    "2022",
+    "Fourth President of the Republic of Kenya, serving from 2013 to 2022.",
+    PRESIDENTS_SOURCE,
+  ),
+];
+
+// Only the Deputy Presidency is included here. Earlier Vice Presidents are
+// intentionally excluded from this home-page history section.
+export const PREVIOUS_DEPUTIES: Person[] = [
+  formerNational(
+    "dp-gachagua",
+    "Rigathi Gachagua",
+    "Deputy President of the Republic of Kenya",
+    "2022",
+    "2024",
+    "Served as Deputy President from 2022 to 2024, before Kithure Kindiki was sworn in as his successor in 2024.",
+    GACHAGUA_SOURCE,
+  ),
+  formerNational(
+    "dp-ruto",
+    "William Samoei Ruto",
+    "Deputy President of the Republic of Kenya",
+    "2013",
+    "2022",
+    "Served as Deputy President from 2013 to 2022 before becoming President in 2022.",
+    RUTO_DP_SOURCE,
+  ),
+];
+
+export const NATIONAL_HISTORY: Person[] = [...PREVIOUS_PRESIDENTS, ...PREVIOUS_DEPUTIES];
+
 export const REGIONS: Region[] = ["Coast", "North Eastern", "Eastern", "Central", "Rift Valley", "Western", "Nyanza", "Nairobi"];
 
 export function flattenCounty(c: County): Person[] {
@@ -333,7 +438,9 @@ export function getCountyByName(name: string): County | undefined {
 }
 
 export function getPerson(id: string): Person | undefined {
-  return allRepresentatives().find((p) => p.id === id);
+  // Direct profile links may open history from the home page. Keep the
+  // representative directory and global search on allRepresentatives().
+  return [...allRepresentatives(), ...NATIONAL_HISTORY].find((p) => p.id === id);
 }
 
 export function searchAll(q: string): { counties: County[]; people: Person[] } {

@@ -19,6 +19,7 @@ db.run(schema);
 
 const master = load("counties/county_master.json");
 const reps = load("counties/representatives.json");
+const historical = load("counties/historical-officeholders.json");
 const fin = load("finance/finance.json");
 const domains = {
   health: load("health/health.json"),
@@ -37,6 +38,19 @@ for (const c of master.counties) insCounty.run([c.code, c.name, c.region, c.coun
 
 const insRep = db.prepare(`INSERT OR REPLACE INTO representatives (id,full_name,title,party,coalition,level,jurisdiction,county_code,term_start,term_end,verified,bio,bio_source,email,phone,twitter,website) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`);
 for (const r of reps.representatives) insRep.run([r.id, r.name, r.title, r.party ?? "", r.coalition, r.level, r.jurisdiction, r.countyCode ?? null, r.termStart, r.termEnd, r.verified ? 1 : 0, r.bio ?? null, r.bioSource ?? null, r.email ?? null, r.phone ?? null, r.twitter ?? null, r.website ?? null]);
+
+// Historical officeholders are seeded separately and never added to representatives.
+const currentRepIds = new Set(reps.representatives.map((r) => r.id));
+const historicalIds = new Set();
+for (const r of historical.records) {
+  if (!/^[a-z0-9][a-z0-9-]*$/.test(r.id) || historicalIds.has(r.id) || currentRepIds.has(r.id) ||
+      r.verified !== false || r.isFormer !== true || !r.bioSource || !r.sourceUrl?.startsWith("https://")) {
+    throw new Error(`invalid historical officeholder record: ${r.id}`);
+  }
+  historicalIds.add(r.id);
+}
+const insHistorical = db.prepare(`INSERT OR REPLACE INTO historical_officeholders (id,full_name,title,party,coalition,level,jurisdiction,county_code,term_start,term_end,verified,bio,bio_source,source_url,is_former) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`);
+for (const r of historical.records) insHistorical.run([r.id, r.name, r.title, r.party ?? "", r.coalition, r.level, r.jurisdiction, r.countyCode ?? null, r.termStart, r.termEnd, r.verified ? 1 : 0, r.bio ?? null, r.bioSource, r.sourceUrl, r.isFormer ? 1 : 0]);
 
 const insFin = db.prepare(`INSERT OR REPLACE INTO finance_snapshots (county_code,fiscal_year,level,approved_budget_m,equitable_share_m,osr_target_m,osr_collected_m,actual_expenditure_m,recurrent_expenditure_m,development_expenditure_m,overall_absorption_pct,recurrent_absorption_pct,development_absorption_pct,audit_opinion,pending_bills_m,compliance_score,notes,source) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`);
 for (const r of fin.counties) insFin.run([codeByName[r.countyName] ?? null, r.fiscalYear, "county", r.approvedBudget, r.equitableShare, r.osrTarget, r.ownSourceRevenue ?? null, r.actualExpenditure ?? null, r.recurrentExpenditure ?? null, r.developmentExpenditure ?? null, r.overallAbsorption ?? null, r.recurrentAbsorption ?? null, r.developmentAbsorption ?? null, r.auditOpinion, r.pendingBills ?? null, r.complianceScore ?? null, r.notes ?? null, r.source]);
@@ -85,6 +99,6 @@ for (const [name, file] of Object.entries(domains)) {
 
 mkdirSync(DB_DIR, { recursive: true });
 writeFileSync(DB_FILE, Buffer.from(db.export()));
-const counts = db.exec("SELECT (SELECT COUNT(*) FROM counties) c, (SELECT COUNT(*) FROM representatives) r, (SELECT COUNT(*) FROM finance_snapshots) f, (SELECT COUNT(*) FROM devolution_history) d, (SELECT COUNT(*) FROM budget_absorption) a, (SELECT COUNT(*) FROM tender_anomalies) t, (SELECT COUNT(*) FROM cecm_records) cecm")[0].values[0];
+const counts = db.exec("SELECT (SELECT COUNT(*) FROM counties) c, (SELECT COUNT(*) FROM representatives) r, (SELECT COUNT(*) FROM historical_officeholders) h, (SELECT COUNT(*) FROM finance_snapshots) f, (SELECT COUNT(*) FROM devolution_history) d, (SELECT COUNT(*) FROM budget_absorption) a, (SELECT COUNT(*) FROM tender_anomalies) t, (SELECT COUNT(*) FROM cecm_records) cecm")[0].values[0];
 console.log("seeded dev.db:", JSON.stringify(counts));
 db.close();

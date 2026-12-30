@@ -9,6 +9,7 @@ import { CountiesController } from "./counties.controller";
 import { FinanceController } from "./finance.controller";
 import { ReportsController } from "./reports.controller";
 import { RepresentativesController } from "./representatives.controller";
+import { HistoricalOfficeholdersController } from "./historical-officeholders.controller";
 import { SearchController } from "./search.controller";
 import { FeedbackController } from "./feedback.controller";
 import { WhistleblowerController } from "./whistleblower.controller";
@@ -17,6 +18,8 @@ import { PublicStatsController } from "./public-stats.controller";
 import { AuthController } from "./auth/auth.controller";
 import { MetricsController } from "./metrics.controller";
 import { HansardController } from "./hansard.controller";
+import { CbkController } from "./cbk.controller";
+import { GovDashController } from "./govdash.controller";
 import { BudgetAbsorptionController } from "./budget-absorption.controller";
 import { TenderAnomaliesController } from "./tender-anomalies.controller";
 import { CecmController } from "./cecm.controller";
@@ -53,6 +56,7 @@ import { SupporterMediaInterceptor } from "./supporter/supporter-media.intercept
     FinanceController,
     ReportsController,
     RepresentativesController,
+    HistoricalOfficeholdersController,
     SearchController,
     FeedbackController,
     WhistleblowerController,
@@ -61,6 +65,8 @@ import { SupporterMediaInterceptor } from "./supporter/supporter-media.intercept
     AuthController,
     MetricsController,
     HansardController,
+    CbkController,
+    GovDashController,
     BudgetAbsorptionController,
     TenderAnomaliesController,
     CecmController,

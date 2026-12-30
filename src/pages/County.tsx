@@ -1,15 +1,16 @@
 import { Mail, Phone, Globe, ArrowLeft, MapPin, AtSign, Bot } from "lucide-react";
 import { COUNTIES, getCounty, flattenCounty, getPerson } from "../data/counties";
 import { getCountyFinance, getCountyTimeSeries } from "../data/finance";
-import { formatKesMillions, formatPct, formatPopulation } from "../lib/format";
+import { formatKesMillions, formatPct, formatPopulation, formatTermRange } from "../lib/format";
 import { useLanguage } from "../lib/i18n";
 import { useRouter } from "../lib/router";
-import { AuditBadge, Avatar, Badge, Card, CoalitionBadge, DataGap, PersonRow, ScoreRing, SectionTitle, StatCard } from "../components/ui";
+import { AuditBadge, Avatar, Badge, Card, CoalitionBadge, DataGap, OfficeholderBadge, PersonRow, ScoreRing, SectionTitle, StatCard } from "../components/ui";
 import { useAssistant } from "../components/Assistant";
 import { CitizenSection, RatingsSection } from "../components/Contribution";
+import { CountyTree } from "../components/CountyTree";
 import { repImage } from "../data/rep-images";
 import { Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { type ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 import { DOMAIN_LABELS, getDomain, domainMeta, type DomainKey } from "../data/domains";
 import { BUDGET_ABSORPTION, BUDGET_ABSORPTION_META } from "../data/absorption";
 import { AUDIT_OPINIONS_RECORDS, AUDIT_OPINIONS_META } from "../data/audit-opinions";
@@ -368,9 +369,19 @@ function CountyVoice({ countyName }: { countyName: string }) {
 
 export function CountyPage({ code }: { code: string }) {
   const { countyName } = useLanguage();
-  const { navigate } = useRouter();
+  const { navigate, route } = useRouter();
   const { openPanel: openAssistant } = useAssistant();
   const county = getCounty(Number(code));
+  const citizenRequested = route.query.section === "citizen";
+
+  useEffect(() => {
+    if (!county || !citizenRequested) return;
+    const timer = window.setTimeout(() => {
+      document.getElementById("county-citizen")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 100);
+    return () => window.clearTimeout(timer);
+  }, [county, citizenRequested]);
+
   if (!county) {
     return (
       <div className="p-8 text-center">
@@ -385,6 +396,9 @@ export function CountyPage({ code }: { code: string }) {
   const series = getCountyTimeSeries(county.name);
   const people = flattenCounty(county);
   const leaders = [county.governor, county.deputyGovernor, county.senator, county.womanRep].filter(Boolean);
+  const openCitizenSection = () => {
+    document.getElementById("county-citizen")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   return (
     <div className="space-y-6">
@@ -434,6 +448,15 @@ export function CountyPage({ code }: { code: string }) {
         <StatCard label="Absorption FY23/24" value={formatPct(fin?.overallAbsorption)} hint={fin ? "CoB CG-BIRR" : "Not in published extract"} />
         <StatCard label="CoG compliance" value={fin?.complianceScore != null ? String(fin.complianceScore) : "N/A"} hint={fin?.auditOpinion ?? "Audit N/A"} />
       </div>
+
+      <CountyTree
+        key={county.code}
+        county={county}
+        countyName={countyName}
+        finance={fin}
+        defaultExpanded
+        onCitizenInteraction={openCitizenSection}
+      />
 
       <CountyAuditSummary countyName={county.name} />
 
@@ -516,7 +539,7 @@ export function CountyPage({ code }: { code: string }) {
       </section>
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <Card className="p-5">
+        <Card className="min-w-0 p-5">
           <SectionTitle kicker="National Assembly" title={`Constituency MPs (${county.mps.length})`} />
           {county.mps.length === 0 ? (
             <DataGap note="Constituency MP list for this county is not yet ingested from parliament.go.ke." />
@@ -526,7 +549,7 @@ export function CountyPage({ code }: { code: string }) {
             ))
           )}
         </Card>
-        <Card className="p-5">
+        <Card className="min-w-0 p-5">
           <SectionTitle kicker="County executive" title={`CECMs (${county.cecms.filter((c) => c.verified).length} verified / ${county.cecms.length})`} />
           <div className="max-h-[420px] overflow-y-auto">
             {county.cecms.length === 0 ? (
@@ -545,9 +568,10 @@ export function CountyPage({ code }: { code: string }) {
         </Card>
       </div>
 
-      <RatingsSection scope="county" countyCode={county.code} countyName={county.name} title={`Citizen ratings — ${county.name}`} />
-
-      <CountyVoice countyName={county.name} />
+      <div id="county-citizen" className="space-y-6 scroll-mt-24">
+        <RatingsSection scope="county" countyCode={county.code} countyName={county.name} title={`Citizen ratings — ${county.name}`} />
+        <CountyVoice countyName={county.name} />
+      </div>
 
       <Card className="p-5">
         <SectionTitle kicker="Directory" title={`All ${people.length} attached officials`} />
@@ -591,21 +615,25 @@ export function RepPage({ id }: { id: string }) {
 
   return (
     <div className="space-y-6">
-      <button onClick={() => navigate("reps")} className="inline-flex items-center gap-1 text-sm text-muted-foreground">
-        <ArrowLeft className="h-4 w-4" /> Directory
+      <button onClick={() => navigate(person.isFormer ? "home" : "reps")} className="inline-flex items-center gap-1 text-sm text-muted-foreground">
+        <ArrowLeft className="h-4 w-4" /> {person.isFormer ? "Home" : "Directory"}
       </button>
       <Card className="p-6">
         <div className="flex flex-col gap-5 sm:flex-row">
           <Avatar name={person.name} size="xl" src={person.image ?? repImage(person.id)} />
           <div className="flex-1">
-            <p className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground">{person.level}</p>
+            <p className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
+              {person.level}{person.isFormer ? " · Former officeholder" : ""}
+            </p>
             <h1 className="font-display text-3xl">{person.name}</h1>
             <p className="text-muted-foreground">{person.title}</p>
             <div className="mt-2 flex flex-wrap gap-2">
-              <CoalitionBadge coalition={person.coalition} />
+              <OfficeholderBadge person={person} />
               {person.party && <span className="rounded-full border border-border px-2 py-0.5 text-[11px]">{person.party}</span>}
               <span className="rounded-full border border-border px-2 py-0.5 text-[11px]">
-                {person.termStart.slice(0, 4)}–{person.termEnd.slice(0, 4)}
+                {person.isFormer
+                  ? formatTermRange(person.termStart, person.termEnd)
+                  : `${person.termStart.slice(0, 4)}–${person.termEnd.slice(0, 4)}`}
               </span>
             </div>
             {person.bio ? (
@@ -615,7 +643,17 @@ export function RepPage({ id }: { id: string }) {
                 <DataGap note="No citable biography attached. Official county/Parliament bio not ingested." />
               </div>
             )}
-            {person.bioSource && <p className="mt-1 text-[11px] text-muted-foreground">Source: {person.bioSource}</p>}
+            {person.bioSource && (
+              <p className="mt-1 text-[11px] text-muted-foreground">
+                Source: {person.sourceUrl ? (
+                  <a href={person.sourceUrl} target="_blank" rel="noreferrer" className="underline">
+                    {person.bioSource}
+                  </a>
+                ) : (
+                  person.bioSource
+                )}
+              </p>
+            )}
           </div>
         </div>
         <div className="mt-5 grid gap-2 text-sm sm:grid-cols-2 lg:grid-cols-4">

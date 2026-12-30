@@ -139,6 +139,38 @@ try {
   const stats = await (await fetch(`${BASE}/public-stats`)).json();
   check("public-stats is public with counts", stats.counties === 47 && stats.feedback >= 1 && stats.representatives > 500);
 
+  // --- current/history contract and bounded public reads ---
+  const historyRes = await fetch(`${BASE}/historical-officeholders`);
+  const historyBody = await historyRes.json();
+  check(
+    "historical-officeholders serves six sourced former records",
+    historyRes.status === 200 && historyBody.total === 6 && Array.isArray(historyBody.items) &&
+      historyBody.items.every((r) => r.isFormer === true && r.verified === false && r.sourceUrl?.startsWith("https://")),
+  );
+  const repsPageRes = await fetch(`${BASE}/representatives?limit=2&offset=1`);
+  const repsPage = await repsPageRes.json();
+  check(
+    "representatives pagination is bounded and exposes totals",
+    repsPageRes.status === 200 && Array.isArray(repsPage) && repsPage.length === 2 &&
+      repsPageRes.headers.get("x-limit") === "2" && repsPageRes.headers.get("x-offset") === "1" &&
+      Number(repsPageRes.headers.get("x-total-count")) > 2,
+  );
+  check(
+    "public current representative count excludes historical rows",
+    stats.representatives === Number(repsPageRes.headers.get("x-total-count")) &&
+      stats.representatives !== Number(repsPageRes.headers.get("x-total-count")) + historyBody.total,
+  );
+  const historySearchRes = await fetch(`${BASE}/search?q=Jomo&limit=1`);
+  const historySearch = await historySearchRes.json();
+  check(
+    "search excludes historical people and returns pagination metadata",
+    historySearchRes.status === 200 && Array.isArray(historySearch.people) &&
+      !historySearch.people.some((r) => r.id === "pres-jomo-kenyatta") &&
+      historySearch.pagination?.limit === 1,
+  );
+  const invalidPage = await fetch(`${BASE}/search?limit=0`);
+  check("invalid search limit → 400", invalidPage.status === 400);
+
   // --- observability: trace correlation, Prometheus metrics, JSON access log ---
   const corr = await fetch(`${BASE}/counties/1`);
   check("x-request-id correlation header echoed", Boolean(corr.headers.get("x-request-id")));

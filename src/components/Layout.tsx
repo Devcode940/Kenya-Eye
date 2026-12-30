@@ -244,13 +244,12 @@ export function Layout({ children }: { children: ReactNode }) {
       </footer>
 
       <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card/95 backdrop-blur lg:hidden" style={{ paddingBottom: "env(safe-area-inset-bottom)" }}>
-        <div className="grid grid-cols-6 text-[10px]">
+        <div className="grid grid-cols-5 text-[11px]">
           {[
             { page: "home" as PageId, icon: Home, label: t("bottomnav.home") },
             { page: "finance" as PageId, icon: BarChart3, label: t("nav.finance_audit") },
             { page: "voice" as PageId, icon: Megaphone, label: t("bottomnav.voice") },
             { page: "ai" as PageId, icon: Bot, label: t("bottomnav.ai") },
-            { page: "reps" as PageId, icon: Users, label: t("nav.representatives") },
             { page: "counties" as PageId, icon: MapIcon, label: t("bottomnav.counties") },
           ].map((item) => {
             const Icon = item.icon;
@@ -261,10 +260,11 @@ export function Layout({ children }: { children: ReactNode }) {
               <button
                 key={item.page}
                 onClick={() => navigate(item.page)}
-                className={cn("flex flex-col items-center gap-1 py-2", active ? "text-ke-green dark:text-primary" : "text-muted-foreground")}
+                className={cn("flex min-h-14 flex-col items-center justify-center gap-1.5 px-1 py-2", active ? "text-ke-green dark:text-primary" : "text-muted-foreground")}
+                aria-current={active ? "page" : undefined}
               >
-                <Icon className="h-5 w-5" />
-                <span className="truncate px-1">{item.label}</span>
+                <Icon className="h-5 w-5 shrink-0" />
+                <span className="px-1 text-center leading-tight">{item.label}</span>
               </button>
             );
           })}
