@@ -1,10 +1,9 @@
 import { readJsonBounded } from "../http/bounded-json";
-// Optional Gemini enrichment for assistant answers.
-//
-// The deterministic engine (answer-engine.ts) remains the single source of
-// truth: it extracts every figure, gap and source from the datasets. When a
-// GEMINI_API_KEY is configured, Gemini rewrites/expandsthe engine's grounded
-// output into friendlier prose — under hard constraints:
+// Experimental Gemini rewrite helper. It is intentionally not connected to
+// the production assistant controller: free-form generation cannot currently
+// prove claim-level entailment, even when the numeric tripwire passes.
+// Keep public governance answers deterministic until that validation exists.
+// Citizen-feedback content is explicitly excluded below.
 //
 //   • the model only ever sees deterministic engine output; citizen-submitted text is never sent to Gemini;
 //   • a numeric tripwire discards any output containing a number that does
