@@ -659,21 +659,7 @@ describe("M-Pesa Supporter subscriptions (real app + local gateway)", () => {
     });
   });
 
-  it("rejects a Paystack authorization URL on an untrusted host", async () => {
-    paystackAuthorizationHost = "attacker.example";
-    const response = await request(app.getHttpServer())
-      .post("/api/supporter/paystack/initialize")
-      .set(citizen("lost-token"))
-      .send({ plan: "three_month" })
-      .expect(502);
-    expect(response.body.message).toMatch(/trusted card checkout/i);
 
-    const failed = await db.queryOne<Record<string, unknown>>(
-      "SELECT status FROM supporter_subscriptions WHERE citizen_id = $1 AND payment_method = 'paystack' ORDER BY created_at DESC LIMIT 1",
-      ["lost-user"],
-    );
-    expect(failed?.status).toBe("failed");
-  });
 
   it("confirms a concurrent M-Pesa callback exactly once", async () => {
     queryMode = "success";
@@ -757,6 +743,21 @@ describe("M-Pesa Supporter subscriptions (real app + local gateway)", () => {
       owner_profit_minor: 1960,
       provider_receipt_number: "PAYSTACK-LOST-RESPONSE-RECEIPT",
     });
+  });
+  it("rejects a Paystack authorization URL on an untrusted host", async () => {
+    paystackAuthorizationHost = "attacker.example";
+    const response = await request(app.getHttpServer())
+      .post("/api/supporter/paystack/initialize")
+      .set(citizen("lost-token"))
+      .send({ plan: "three_month" })
+      .expect(502);
+    expect(response.body.message).toMatch(/trusted card checkout/i);
+
+    const failed = await db.queryOne<Record<string, unknown>>(
+      "SELECT status FROM supporter_subscriptions WHERE citizen_id = $1 AND payment_method = 'paystack' ORDER BY created_at DESC LIMIT 1",
+      ["lost-user"],
+    );
+    expect(failed?.status).toBe("failed");
   });
 });
 
