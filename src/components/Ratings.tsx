@@ -76,7 +76,7 @@ export function ReviewForm({ scope: scopeProp, county: countyProp, allowScopeTog
     }
     for (const file of picked) {
       if (file.size > VOICE_MAX_FILE_BYTES) {
-        setErr(`"${file.name}" is larger than 25 MB.`);
+        setErr(`"${file.name}" is larger than 8 MiB.`);
         return;
       }
       if (!VOICE_ACCEPT.split(",").includes(file.type)) {
@@ -263,7 +263,7 @@ export function ReviewForm({ scope: scopeProp, county: countyProp, allowScopeTog
           </label>
         </div>
         <p className="text-xs text-muted-foreground">
-          {VOICE_ACCEPT_LABEL} · max {VOICE_MAX_FILES} files, 25 MB each. Media is optional for written reviews.
+          {VOICE_ACCEPT_LABEL} · max {VOICE_MAX_FILES} files, 8 MiB each. Media is optional for written reviews.
         </p>
         {files.length > 0 && (
           <ul className="grid gap-1">

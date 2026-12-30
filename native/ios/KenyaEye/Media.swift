@@ -94,8 +94,8 @@ struct DocumentPicker: UIViewControllerRepresentable {
 
 /** Copy picked documents into app-owned storage and enforce the API's media limits. */
 func mediaUploads(from urls: [URL], existingCount: Int) throws -> [MediaUpload] {
-    guard existingCount + urls.count <= 6 else {
-        throw APIError("At most 6 media files per submission")
+    guard existingCount + urls.count <= 3 else {
+        throw APIError("At most 3 media files per submission")
     }
     let acceptedExtensions: Set<String> = ["jpg", "jpeg", "png", "webp", "mp4", "webm"]
     var result: [MediaUpload] = []
@@ -117,8 +117,8 @@ func mediaUploads(from urls: [URL], existingCount: Int) throws -> [MediaUpload] 
         guard accessed else { throw APIError("Could not access \(url.lastPathComponent)") }
         let attributes = try FileManager.default.attributesOfItem(atPath: url.path)
         let size = (attributes[.size] as? NSNumber)?.int64Value ?? 0
-        guard size > 0, size <= 25 * 1024 * 1024 else {
-            throw APIError("\(url.lastPathComponent) is empty or larger than 25 MB")
+        guard size > 0, size <= 8 * 1024 * 1024 else {
+            throw APIError("\(url.lastPathComponent) is empty or larger than 8 MiB")
         }
         let destination = FileManager.default.temporaryDirectory
             .appendingPathComponent("upload-\(UUID().uuidString)-\(url.lastPathComponent)")

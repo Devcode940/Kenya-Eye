@@ -71,6 +71,7 @@ describe("Citizen Voice (posts + media + comments + chat + moderation)", () => {
     await new Promise<void>((resolve) => authMock.listen(0, "127.0.0.1", resolve));
     process.env.SUPABASE_URL = `http://127.0.0.1:${(authMock.address() as AddressInfo).port}`;
     process.env.SUPABASE_ANON_KEY = "test-anon-key";
+    process.env.KYG_RATING_HASH_SECRET = "rating-test-secret-" + "x".repeat(40);
 
     process.env.ADMIN_PASSWORD_HASH = hashPassword(ADMIN_PASSWORD, Buffer.alloc(16, 7));
     const moduleRef = await Test.createTestingModule({ imports: [AppModule] }).compile();
@@ -292,6 +293,70 @@ describe("Citizen Voice (posts + media + comments + chat + moderation)", () => {
     expect(badChannel.status).toBe(400);
     const badCounty = await request(app.getHttpServer()).get("/api/voice/chat?channel=county:99");
     expect(badCounty.status).toBe(400);
+  });
+
+  it("structured ratings: one per account/target/quarter, pending until moderation, then aggregated", async () => {
+    const input = {
+      scope: "county",
+      countyCode: 32,
+      period: "2026-Q4",
+      budgetTransparency: 4,
+      projectDelivery: 3,
+      serviceDelivery: 5,
+      responsiveness: 2,
+      review: "The county publishes some budget information, but project updates are inconsistent.",
+    };
+    const created = await cit("/api/ratings").send(input).expect(201);
+    expect(created.body.status).toBe("pending");
+    expect(created.body.countyCode).toBe(32);
+
+    // Pending ratings never leak into public review feeds or aggregates.
+    const pendingAggregate = await request(app.getHttpServer())
+      .get("/api/ratings/aggregates?scope=county&countyCode=32&period=2026-Q4")
+      .expect(200);
+    expect(pendingAggregate.body.totalReviews).toBe(0);
+    const pendingFeed = await request(app.getHttpServer())
+      .get("/api/ratings/reviews?scope=county&countyCode=32&period=2026-Q4")
+      .expect(200);
+    expect(pendingFeed.body).toEqual([]);
+
+    // Unique index protects against duplicate submissions even if requests race.
+    await cit("/api/ratings").send(input).expect(409);
+    const raceInput = { ...input, period: "2026-Q3" };
+    const race = await Promise.all([
+      cit("/api/ratings").send(raceInput),
+      cit("/api/ratings").send(raceInput),
+    ]);
+    expect(race.map((response) => response.status).sort()).toEqual([201, 409]);
+    await cit("/api/ratings").send({ ...input, budgetTransparency: 6, period: "2026-Q2" }).expect(400);
+
+    const login = await request(app.getHttpServer())
+      .post("/api/auth/admin-login")
+      .send({ password: ADMIN_PASSWORD })
+      .expect(200);
+    const auth = { Authorization: `Bearer ${login.body.token}` };
+    const queue = await request(app.getHttpServer()).get("/api/ratings/admin").set(auth).expect(200);
+    expect(queue.body.some((row: { id: string }) => row.id === created.body.id)).toBe(true);
+
+    await request(app.getHttpServer())
+      .patch(`/api/ratings/admin/${created.body.id}`)
+      .set(auth)
+      .send({ status: "published" })
+      .expect(200);
+
+    const aggregate = await request(app.getHttpServer())
+      .get("/api/ratings/aggregates?scope=county&countyCode=32&period=2026-Q4")
+      .expect(200);
+    expect(aggregate.body.totalReviews).toBe(1);
+    expect(aggregate.body.dimensions.budgetTransparency.average).toBe(4);
+    expect(aggregate.body.dimensions.responsiveness.distribution[2]).toBe(1);
+
+    const published = await request(app.getHttpServer())
+      .get("/api/ratings/reviews?scope=county&countyCode=32&period=2026-Q4")
+      .expect(200);
+    expect(published.body).toHaveLength(1);
+    expect(published.body[0].review).toContain("budget information");
+    expect(published.body[0]).not.toHaveProperty("reviewer_hash");
   });
 
   it("admin moderation: hide a post — gone publicly, visible to admins; auth required", async () => {

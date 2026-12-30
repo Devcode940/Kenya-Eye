@@ -12,7 +12,7 @@
 //   trace/span id is generated. Every log line carries trace_id/span_id and the
 //   response echoes x-request-id, so logs are directly correlatable with an
 //   OTel collector (W3C) without changing application code.
-import { randomBytes } from "node:crypto";
+import { randomBytes, timingSafeEqual } from "node:crypto";
 import type { NextFunction, Request, Response } from "express";
 import { collectDefaultMetrics, Counter, Histogram, register } from "prom-client";
 import type { LoggerService } from "@nestjs/common";
@@ -215,12 +215,20 @@ export function accessLogMetricsMiddleware(req: Request, res: Response, next: Ne
   next();
 }
 
-/** GET /api/metrics handler — Prometheus text exposition, optional Bearer gate. */
+/** GET /api/metrics handler — Prometheus text exposition; token required in production. */
 export function metricsHandler(req: Request, res: Response): void {
   const token = process.env.KYG_METRICS_TOKEN?.trim();
+  if (!token && process.env.NODE_ENV === "production") {
+    res.status(503).json({ message: "metrics endpoint is not configured", error: "Service Unavailable", statusCode: 503 });
+    return;
+  }
   if (token) {
-    const auth = (req.headers["authorization"] ?? "").replace(/^Bearer\s+/i, "");
-    if (auth !== token) {
+    const header = req.headers.authorization;
+    const supplied = typeof header === "string" && header.startsWith("Bearer ") ? header.slice(7).trim() : "";
+    const expectedBytes = Buffer.from(token, "utf8");
+    const suppliedBytes = Buffer.from(supplied, "utf8");
+    const valid = suppliedBytes.length === expectedBytes.length && timingSafeEqual(suppliedBytes, expectedBytes);
+    if (!valid) {
       res.status(401).json({ message: "metrics token required", error: "Unauthorized", statusCode: 401 });
       return;
     }
@@ -230,5 +238,7 @@ export function metricsHandler(req: Request, res: Response): void {
     res.setHeader("Content-Type", register.contentType);
     res.setHeader("Cache-Control", "no-store");
     res.end(body);
+  }).catch(() => {
+    if (!res.headersSent) res.status(503).json({ message: "metrics temporarily unavailable", statusCode: 503 });
   });
 }

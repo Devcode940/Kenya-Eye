@@ -9,10 +9,24 @@ let listener: Promise<Express> | null = null;
 
 /** Express request listener for this lambda instance (created lazily). */
 export function getListener(): Promise<Express> {
-  listener ??= (async () => {
+  if (listener) return listener;
+
+  const pending = (async () => {
     const app = await createNestApp();
-    await app.init(); // runs onModuleInit: migrations, seeder, metrics
-    return app.getHttpAdapter().getInstance() as Express;
+    try {
+      await app.init(); // runs onModuleInit: migrations, seeder, metrics
+      return app.getHttpAdapter().getInstance() as Express;
+    } catch (error) {
+      // Do not retain a rejected initialization promise in a warm lambda.
+      // Close partially initialized resources before allowing a later retry.
+      await app.close().catch(() => undefined);
+      throw error;
+    }
   })();
-  return listener;
+
+  listener = pending;
+  void pending.catch(() => {
+    if (listener === pending) listener = null;
+  });
+  return pending;
 }

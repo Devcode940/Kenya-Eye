@@ -1,8 +1,8 @@
-import { Body, Controller, Get, HttpCode, NotFoundException, Param, Patch, Post, Query, UseGuards } from "@nestjs/common";
+import { Body, Controller, Get, HttpCode, NotFoundException, Param, Patch, Post, UseGuards } from "@nestjs/common";
 import { IsIn, IsInt, IsNotEmpty, IsOptional, IsString, Max, MaxLength, Min } from "class-validator";
 import { Type } from "class-transformer";
 import { Throttle } from "@nestjs/throttler";
-import { randomUUID } from "node:crypto";
+import { createHash, randomBytes } from "node:crypto";
 import { DatabaseService } from "./database.service";
 import { AdminAuthGuard } from "./auth/admin-auth.guard";
 
@@ -44,6 +44,18 @@ export class CreateWhistleblowerDto {
 
 export const WB_STATUSES = ["Queued", "Under review", "Escalated", "Closed"] as const;
 export type WbStatus = (typeof WB_STATUSES)[number];
+
+export class TrackWhistleblowerDto {
+  @IsString()
+  @IsNotEmpty()
+  @MaxLength(40)
+  ticket!: string;
+
+  @IsString()
+  @IsNotEmpty()
+  @MaxLength(64)
+  trackingSecret!: string;
+}
 
 export class UpdateWhistleblowerStatusDto {
   @IsIn(WB_STATUSES as unknown as string[])
@@ -88,18 +100,27 @@ export class WhistleblowerController {
     return rows.map((r) => ({ ...r, history: parseHistory(r.history) }));
   }
 
-  /** Public ticket tracking — no ciphertext, no identity. */
-  @Get("status")
-  async status(@Query("ticket") ticket = "") {
-    const id = ticket.trim().toUpperCase();
-    const row = await this.db.queryOne<WbRow>(
-      `SELECT w.id, w.category, w.county_code, c.name AS county_name, w.status, w.created_at, w.history
-         FROM whistleblower_envelopes w LEFT JOIN counties c ON c.code = w.county_code
-        WHERE w.id = $1`,
-      [id],
+  /** Public tracking requires both a high-entropy reference and a secret. */
+  @Post("status")
+  @HttpCode(200)
+  @Throttle({ default: { limit: 20, ttl: 60_000 } })
+  async status(@Body() dto: TrackWhistleblowerDto) {
+    const id = dto.ticket.trim().toUpperCase();
+    const secret = dto.trackingSecret.trim();
+    // Validate shape before querying. Legacy WB-XXXXXXXX references deliberately
+    // cannot be used for public tracking after this security upgrade.
+    if (!/^WB-[A-F0-9]{32}$/.test(id) || !/^[A-Za-z0-9_-]{43}$/.test(secret)) {
+      throw new NotFoundException("ticket not found");
+    }
+    const secretHash = createHash("sha256").update(secret, "utf8").digest("hex");
+    const row = await this.db.queryOne<{ id: string; status: string; created_at: string }>(
+      `SELECT id, status, created_at
+         FROM whistleblower_envelopes
+        WHERE id = $1 AND tracking_secret_hash = $2`,
+      [id, secretHash],
     );
-    if (!row) throw new NotFoundException("no such ticket");
-    return { ...row, history: parseHistory(row.history) };
+    if (!row) throw new NotFoundException("ticket not found");
+    return { id: row.id, status: row.status, createdAt: row.created_at };
   }
 
   /** Public submission — only ciphertext reaches the server. Rate-limited. */
@@ -107,11 +128,13 @@ export class WhistleblowerController {
   @HttpCode(201)
   @Throttle({ default: { limit: 20, ttl: 60_000 } })
   async create(@Body() dto: CreateWhistleblowerDto) {
-    const id = "WB-" + randomUUID().slice(0, 8).toUpperCase();
+    const id = "WB-" + randomBytes(16).toString("hex").toUpperCase();
+    const trackingSecret = randomBytes(32).toString("base64url");
+    const trackingSecretHash = createHash("sha256").update(trackingSecret, "utf8").digest("hex");
     const now = new Date().toISOString();
     const countyCode = await this.db.resolveCountyCode(dto.countyCode ?? null, dto.county ?? null);
     await this.db.execute(
-      "INSERT INTO whistleblower_envelopes (id, wrapped_key, iv, ciphertext, category, county_code, status, created_at, history) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)",
+      "INSERT INTO whistleblower_envelopes (id, wrapped_key, iv, ciphertext, category, county_code, status, created_at, history, tracking_secret_hash) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)",
       [
         id,
         dto.wrappedKey,
@@ -122,9 +145,11 @@ export class WhistleblowerController {
         "Queued",
         now,
         JSON.stringify([{ status: "Queued", at: now }]),
+        trackingSecretHash,
       ],
     );
-    return { ticket: id };
+    // The plaintext secret is returned once only. It is never persisted or logged.
+    return { ticket: id, trackingSecret };
   }
 
   /** Admin — update triage status. */

@@ -17,6 +17,7 @@ import { INestApplication, ValidationPipe } from "@nestjs/common";
 import request from "supertest";
 import { AppModule } from "../src/app.module";
 import { hashPassword } from "../src/auth/scrypt";
+import { DatabaseService } from "../src/database.service";
 
 const ADMIN_PASSWORD = "test-admin-password";
 
@@ -134,24 +135,50 @@ describe("Kenya GovDash API (e2e, throwaway SQLite)", () => {
     expect(patched.body.history).toHaveLength(2);
   });
 
-  it("whistleblower: submit → public status → admin triage with token", async () => {
+  it("whistleblower: secret-gated status, no metadata leak, admin triage with token", async () => {
     const created = await request(app.getHttpServer())
       .post("/api/whistleblower")
       .send({ wrappedKey: "d3JhcHBlZA==", iv: "aXY=", ciphertext: "Y2lwaGVy", category: "Procurement", county: "Nakuru" })
       .expect(201);
     const ticket: string = created.body.ticket;
-    expect(ticket).toMatch(/^WB-/);
+    const trackingSecret: string = created.body.trackingSecret;
+    expect(ticket).toMatch(/^WB-[A-F0-9]{32}$/);
+    expect(trackingSecret).toMatch(/^[A-Za-z0-9_-]{43}$/);
 
-    const pub = await request(app.getHttpServer()).get(`/api/whistleblower/status?ticket=${ticket}`).expect(200);
+    const db = app.get(DatabaseService);
+    const stored = await db.queryOne<{ tracking_secret_hash: string }>(
+      "SELECT tracking_secret_hash FROM whistleblower_envelopes WHERE id = $1",
+      [ticket],
+    );
+    expect(stored?.tracking_secret_hash).toMatch(/^[a-f0-9]{64}$/);
+    expect(stored?.tracking_secret_hash).not.toBe(trackingSecret);
+
+    await request(app.getHttpServer())
+      .post("/api/whistleblower/status")
+      .send({ ticket, trackingSecret: "A".repeat(43) })
+      .expect(404);
+
+    const pub = await request(app.getHttpServer())
+      .post("/api/whistleblower/status")
+      .send({ ticket, trackingSecret })
+      .expect(200);
     expect(pub.body.status).toBe("Queued");
-    expect(pub.body.county_name).toBe("Nakuru");
+    expect(pub.body).not.toHaveProperty("category");
+    expect(pub.body).not.toHaveProperty("county_name");
+    expect(pub.body).not.toHaveProperty("history");
+    expect(pub.body).not.toHaveProperty("tracking_secret_hash");
+
+    // Legacy short ticket identifiers must not remain publicly enumerable.
+    await request(app.getHttpServer())
+      .post("/api/whistleblower/status")
+      .send({ ticket: "WB-ABCDEF12", trackingSecret })
+      .expect(404);
 
     const login = await request(app.getHttpServer()).post("/api/auth/admin-login").send({ password: ADMIN_PASSWORD }).expect(200);
     const auth = { Authorization: `Bearer ${login.body.token}` };
 
     const patched = await request(app.getHttpServer()).patch(`/api/whistleblower/${ticket}`).set(auth).send({ status: "Under review" }).expect(200);
     expect(patched.body.status).toBe("Under review");
-    // PATCH returns the updated admin row, including the ciphertext bundle for offline export.
     expect(patched.body.wrapped_key).toBe("d3JhcHBlZA==");
   });
 

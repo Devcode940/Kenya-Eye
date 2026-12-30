@@ -272,6 +272,37 @@ export interface VoicePostDetail extends VoicePost {
   comments: VoiceComment[];
 }
 
+export type RatingScope = "national" | "county";
+export type RatingDimension = "budgetTransparency" | "projectDelivery" | "serviceDelivery" | "responsiveness";
+export type RatingScores = Record<RatingDimension, 1 | 2 | 3 | 4 | 5>;
+
+export interface RatingSubmission {
+  id: string;
+  scope: RatingScope;
+  countyCode: number | null;
+  period: string;
+  scores: RatingScores;
+  review: string | null;
+  status: "pending" | "published" | "rejected";
+  createdAt: string;
+  moderatedAt?: string;
+  moderationNote?: string;
+}
+
+export interface RatingDimensionAggregate {
+  average: number | null;
+  count: number;
+  distribution: Record<1 | 2 | 3 | 4 | 5, number>;
+}
+
+export interface RatingAggregate {
+  scope: RatingScope;
+  targetKey: string;
+  period: string;
+  totalReviews: number;
+  dimensions: Record<RatingDimension, RatingDimensionAggregate>;
+}
+
 export interface VoiceFeed {
   items: VoicePost[];
   total: number;
@@ -378,11 +409,12 @@ export const api = {
   submitFeedback: (input: FeedbackInput) =>
     req<{ id: string; status: string }>("/feedback", { method: "POST", json: input }),
   submitWhistleblower: (input: WbInput) =>
-    req<{ ticket: string }>("/whistleblower", { method: "POST", json: input }),
-  wbStatus: (ticket: string) =>
-    req<{ id: string; status: string; category: string; county_name?: string | null; history: { status: string; at: string }[] }>(
-      `/whistleblower/status?ticket=${encodeURIComponent(ticket)}`,
-    ),
+    req<{ ticket: string; trackingSecret: string }>("/whistleblower", { method: "POST", json: input }),
+  wbStatus: (ticket: string, trackingSecret: string) =>
+    req<{ id: string; status: string; createdAt: string }>("/whistleblower/status", {
+      method: "POST",
+      json: { ticket, trackingSecret },
+    }),
   subscribeAlert: (input: AlertInput) => req<{ ok: boolean }>("/alerts", { method: "POST", json: input }),
 
   /* Data assistant — POST /api/assistant/ask (server-side grounded engine) */
@@ -415,6 +447,47 @@ export const api = {
     req<{ id: string; status: ReviewStatus; updatedAt: string }>(`/reviews/admin/reviews/${encodeURIComponent(id)}`, {
       method: "PATCH",
       json: { status },
+    }),
+
+  /* Structured, moderated citizen ratings — separate from Citizen Voice reviews. */
+  ratingAggregate: (scope: RatingScope, countyCode?: number, period?: string) => {
+    const qs = new URLSearchParams({ scope });
+    if (scope === "county" && countyCode != null) qs.set("countyCode", String(countyCode));
+    if (period) qs.set("period", period);
+    return req<RatingAggregate>(`/ratings/aggregates?${qs.toString()}`);
+  },
+  ratingReviews: (scope: RatingScope, countyCode?: number, period?: string) => {
+    const qs = new URLSearchParams({ scope });
+    if (scope === "county" && countyCode != null) qs.set("countyCode", String(countyCode));
+    if (period) qs.set("period", period);
+    return req<RatingSubmission[]>(`/ratings/reviews?${qs.toString()}`);
+  },
+  submitRating: (input: {
+    scope: RatingScope;
+    countyCode?: number;
+    period: string;
+    scores: RatingScores;
+    review?: string;
+  }) =>
+    req<{ id: string; scope: RatingScope; countyCode: number | null; period: string; status: "pending" }>(
+      "/ratings",
+      {
+        method: "POST",
+        json: {
+          scope: input.scope,
+          countyCode: input.countyCode,
+          period: input.period,
+          ...input.scores,
+          review: input.review,
+        },
+      },
+    ),
+  listRatingsForModeration: (status = "pending") =>
+    req<RatingSubmission[]>(`/ratings/admin?status=${encodeURIComponent(status)}`),
+  moderateRating: (id: string, status: "published" | "rejected", moderationNote?: string) =>
+    req<RatingSubmission>(`/ratings/admin/${encodeURIComponent(id)}`, {
+      method: "PATCH",
+      json: { status, moderationNote },
     }),
 
   /* Citizen Voice — public posts, comments, chat */

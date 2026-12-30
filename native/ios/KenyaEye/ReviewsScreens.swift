@@ -166,8 +166,8 @@ struct ReviewFormView: View {
                         .frame(minHeight: 140)
                 }
                 Section("Optional media") {
-                    Button("Add photos or videos (\(media.count)/6)") { showPicker = true }
-                    Text("JPEG/PNG/WebP images · MP4/WebM videos · at most 6 files, 25 MB each")
+                    Button("Add photos or videos (\(media.count)/3)") { showPicker = true }
+                    Text("JPEG/PNG/WebP images · MP4/WebM videos · at most 3 files, 8 MiB each")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }

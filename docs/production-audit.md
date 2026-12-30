@@ -186,3 +186,99 @@ README "Production" covers bare-metal build/run (`start:prod`, serve `dist/` fro
 **Assumptions:** PGlite counts as "real Postgres semantics" but not as "Testcontainers-grade" — flagged honestly in #4. Probe rows left in dev.db are intentional realistic demo data. The audit did not hammer rate limits beyond one controlled window.
 
 **Bottom line:** the application is real end-to-end — real DB chain, real auth, real tests (30 green), real CI, real data, zero forbidden anti-patterns. What's missing is the *ops* layer: containers, graceful shutdown, metrics/JSON logs, lint, and deeper test types.
+
+
+---
+
+## 7. Security reassessment — 2026-12-25 (PR #23)
+
+**Scope:** static source review of the current `main` revision `4d80ae5931dfc945da5201f0f6210afd47c02992`, followed by a first remediation slice on `feature/kenya-eye-security-debt-ratings`. This addendum supersedes older configuration and migration observations above where they conflict. Production environment variables, Supabase bucket ACLs, and deployed database behavior still require operator verification.
+
+### Confirmed findings
+
+| ID | Severity | Area | Evidence / exploit path | Remediation state |
+|---|---|---|---|---|
+| WB-01 | High | Whistleblower tracking | Public status lookup previously required only a truncated 32-bit ticket reference and returned category, county and history. Guessing/enumeration could disclose report metadata. | Fixed on PR branch: 128-bit reference + independent 256-bit one-time secret; SHA-256 verifier only in DB; POST lookup; minimal status projection; legacy short tickets are not publicly trackable. |
+| CORS-01 | High | CORS | `app-factory.ts` previously reflected arbitrary origins when `KYG_CORS_ORIGIN` was absent or `true`. | Fixed on PR branch: production startup fails closed unless an exact allowlist or explicit `none` is configured; development uses explicit localhost origins. |
+| MEDIA-01 | High | Citizen media | Uploads previously allowed six in-memory files up to 25 MiB each; declared MIME was checked only by broad media kind; configured Supabase objects were exposed with public URLs. | Partially fixed on PR branch: 3 files, 8 MiB each, 16 MiB aggregate, strict declared/sniffed MIME equality, route throttling, server-side media proxy, published-post check. Operator must set the Supabase bucket to **private**; code cannot retroactively revoke already-public object URLs. |
+| INIT-01 | Medium | Vercel startup | A rejected cached initialization promise remained cached for the life of a warm lambda instance. | Fixed on PR branch: rejected promise is cleared and partially initialized Nest app is closed so later requests can retry. |
+| AUTH-01 | High | Admin JWT | Admin JWT verification previously relied on signature/secret and did not enforce algorithm, issuer, audience or role claim. | Fixed on PR branch: HS256 allowlist, fixed issuer/audience and explicit `role=admin`; login issues matching claims. |
+
+### Residual issues — not yet closed
+
+1. **Distributed abuse controls:** Nest throttling is process-local by default. Serverless instances do not share counters. Sensitive anonymous routes need a shared limiter (Redis or an atomic DB-backed implementation) and trustworthy client-IP derivation behind the deployment proxy.
+2. **Whistleblower status transition concurrency:** admin status updates still use read/append/write history. Concurrent triage updates can overwrite history. Replace with a transaction or append-only status-event table and atomic current-status update.
+3. **Media bucket ACL:** confirm the configured `voice-media` (or `KYG_STORAGE_BUCKET`) bucket is private in Supabase Storage. Review existing objects and revoke public access. The service-role key must remain server-only.
+4. **Authorization inventory:** complete a controller-by-controller route matrix and negative tests for every admin, citizen and internal route. In particular, review metrics exposure and any route relying on a caller-supplied identity or scope.
+5. **Serverless/database concurrency:** test cold-start races, duplicate migration attempts, initialization retry, SQLite/sql.js persistence behavior, concurrent writes and pool exhaustion against the actual deployment driver.
+6. **Dependency and secret scanning:** run root and server dependency audits plus repository history secret scanning; rotate any credential found in history, not merely remove it from the current tree.
+7. **Structured ratings and public debt UI:** remain separate feature work. Existing Citizen Voice `review` is a single-score post and is not the proposed multi-dimension moderated rating system.
+
+### Verification status
+
+- PR #23 CI is the executable gate for the current branch. Early attempts failed lint due to two unused imports; those imports were removed and a newer run was started. Do not treat the branch as verified until the newest CI run completes successfully.
+- No live Supabase ACL inspection or production serverless concurrency test was performed in this session.
+- No production secrets were printed or changed during this review.
+
+### Operator action required before production rollout
+
+- Set `KYG_CORS_ORIGIN` to exact deployed SPA origins, or `none` for same-origin deployment. Production startup now intentionally fails if this is unset or `true`.
+- Set the Supabase media bucket to private and audit previously uploaded objects/public URLs.
+- Deploy both SQLite and PostgreSQL migration `0014_whistleblower_tracking.sql` through the repository's normal migration path before deploying the updated API. Existing legacy tickets will remain admin-visible but cannot be publicly tracked without a newly issued credential.
+- Ensure the frontend and API are deployed together because whistleblower tracking changed from GET query parameters to POST credentials.
+
+
+## 8. Public Debt and structured Ratings — implementation slice on PR #23
+
+### Public Debt UI
+
+- County pages show county-specific exposure only if an official county-scoped record exists. The current source dataset contains national debt records, not verified county borrowing exposures, so the county view explicitly shows an unavailable-data notice.
+- County pages show national domestic/external stock and the published guaranteed-debt subtotal only as national context. It is explicitly labelled as not belonging to the county.
+- National Finance view shows latest published national stock, domestic/external split, guarantees separately and external creditor group subtotals, with source bulletin, report date and source link.
+- No borrowing/repayment flows or county guarantees are calculated where the source dataset does not publish them.
+
+### Structured Ratings API and UI
+
+- New `rating_submissions` table in migration `0015_structured_ratings.sql` for both SQLite and PostgreSQL.
+- Four required dimensions: budget transparency, project delivery, service delivery and responsiveness; each constrained to integer 1–5 in DTO validation and database checks.
+- One submission per verified Supabase account, target and calendar quarter. The unique key uses non-null `target_key` (`national` or `county:<code>`) plus an HMAC-SHA256 reviewer pseudonym and period; raw Supabase user IDs are not stored.
+- New submissions default to `pending`. Public reviews and aggregates include only `published` rows. Admin moderation queue can publish or reject a pending entry.
+- County page and National Citizen Voice page show separate four-dimension aggregates and allow signed-in citizens to submit. Existing Citizen Voice single-score review posts remain unchanged and separate.
+- Current first slice accepts text reviews only. Optional media attachments, moderator identity/audit-event history, and editing/re-submission flows remain follow-up work; do not advertise them as implemented.
+- Server must be configured with `KYG_RATING_HASH_SECRET` (random value, at least 32 bytes) before rating submissions can be accepted. The sample environment file documents this.
+
+### Request protection update
+
+- Express `trust proxy` is configured using `KYG_TRUST_PROXY_HOPS` (production default 1) so throttling uses the expected client IP behind a trusted ingress. Set the hop count to match the real deployment topology.
+- Public feedback and alert-subscription submissions now have per-route throttles; whistleblower submission/status, citizen media and ratings writes are also throttled.
+- These Nest throttles remain in-process and therefore are not a distributed/serverless-wide quota. A shared Redis or atomic database limiter is still required for a hard global abuse budget.
+
+### Verification notes
+
+- Frontend lint, type-check and build passed on the earlier security/media slice. Later commits adding ratings, debt UI, metrics hardening and migrations are under CI verification; check the latest PR run before merging.
+- PostgreSQL smoke initially exposed a malformed quarter CHECK expression in the first 0015 migration draft. The PostgreSQL migration was corrected to use a full-string `SIMILAR TO` constraint; the latest run must confirm it.
+- Ratings e2e coverage exercises pending visibility, admin moderation, aggregate publication and duplicate rejection. A successful latest CI run is required before merge.
+
+
+## 9. Dependency and secret scan results — 2026-12-25
+
+- Frontend `npm audit`: **0 vulnerabilities** after updating the locked transitive `es-toolkit` version from 1.52.0 to 1.54.0.
+- API `npm audit`: **0 high/critical**, with three moderate findings for `@nestjs/core` and related Nest packages, all associated with GHSA-36xv-jgw5-4q75 / CVE-2026-35515. The advisory concerns unsanitized SSE `message.type` and `message.id` fields and is patched in Nest 11.1.18. Current API route inventory contains no SSE controller or `SseStream` usage, so the vulnerable path is not currently exposed by this application. The project remains on Nest 10; a major Nest 11 upgrade is deferred to a dedicated compatibility change rather than forced into this security/product PR. Reassess before adding SSE functionality.
+- Gitleaks PR commit-range scan: **no leaks found**.
+- Initial full branch-history scan reported two findings: a Supabase `anon` public client JWT in `.env.example` and a PEM serialization template in `src/lib/crypto.ts`. The JWT payload was verified to have role `anon`, not `service_role`; it has been replaced with a placeholder. The PEM line only formats a generated in-memory key and contains no key material; it is annotated and its historical fingerprint is documented in `.gitleaksignore`.
+- Full-history Gitleaks 8.30.1 scan: **no leaks found** after documenting the two historical false positives in `.gitleaksignore`. The PR commit-range scan also reports no leaks. The sample environment file now contains only a placeholder for the public Supabase anon key.
+
+Advisory reference: https://github.com/advisories/GHSA-36xv-jgw5-4q75
+
+
+## 10. Final CI verification
+
+Latest branch head `fe42368c0409aa31f13a6c1b1f94bcdaaaa2f4a3` completed all required checks successfully on 2026-12-25:
+
+- Frontend lint, TypeScript check and production build.
+- API lint, production build, E2E tests (including rating uniqueness/moderation and Vercel initialization retry) and PostgreSQL/PGlite migration smoke.
+- Frontend and API dependency audit gates.
+- Gitleaks PR-range scan and full branch-history scan.
+- CodeQL analysis for JavaScript/TypeScript and GitHub Actions.
+
+The API dependency audit still reports three moderate Nest SSE advisory findings. They are recorded as a deferred major-version upgrade because the current API has no SSE controller or `SseStream` usage. Do not add SSE functionality until the Nest dependency upgrade is completed.

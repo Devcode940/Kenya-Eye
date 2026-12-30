@@ -235,8 +235,8 @@ struct VoiceFormView: View {
                     TextEditor(text: $body).frame(minHeight: 140)
                 }
                 Section("Media") {
-                    Button("Add photos or videos (\(media.count)/6)") { showPicker = true }
-                    Text("Service proofs require an image or video. Complaints may include media. At most 6 files, 25 MB each.")
+                    Button("Add photos or videos (\(media.count)/3)") { showPicker = true }
+                    Text("Service proofs require an image or video. Complaints may include media. At most 3 files, 8 MiB each.")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }

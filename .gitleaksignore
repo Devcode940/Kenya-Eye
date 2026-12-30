@@ -1,0 +1,7 @@
+# False positive: this historical line is a PEM serialization template for a
+# generated in-memory private key. It contains no private-key bytes or credential.
+d11c567b18ed3febc03f5ac0e5a21a73d723ee92:src/lib/crypto.ts:private-key:73
+
+# Historical Supabase anon JWT from .env.example. Its decoded role was "anon"
+# (browser-public by design, not service_role); the current sample uses a placeholder.
+b64f2839d2f39df509c4ed12c57b507039baf901:.env.example:jwt:7

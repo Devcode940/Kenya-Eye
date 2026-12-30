@@ -309,7 +309,7 @@ class MainActivity : Activity() {
         mediaButton = ui.button(mediaLabel("review"), card) {
             pickMedia("review") { mediaButton?.text = mediaLabel("review") }
         }
-        ui.text("JPEG/PNG/WebP images · MP4/WebM videos · at most 6 files, 25 MB each", card)
+        ui.text("JPEG/PNG/WebP images · MP4/WebM videos · at most 3 files, 8 MiB each", card)
 
         ui.button("Submit for moderation", card) {
             val titleValue = title.text.toString().trim()
@@ -455,7 +455,7 @@ class MainActivity : Activity() {
         mediaButton = ui.button(mediaLabel("voice"), card) {
             pickMedia("voice") { mediaButton?.text = mediaLabel("voice") }
         }
-        ui.text("Service proofs require an image or video. Complaints may include media. At most 6 files, 25 MB each.", card)
+        ui.text("Service proofs require an image or video. Complaints may include media. At most 3 files, 8 MiB each.", card)
         ui.button("Publish post", card) {
             val titleValue = title.text.toString().trim()
             val bodyValue = body.text.toString().trim()
@@ -702,7 +702,7 @@ class MainActivity : Activity() {
 
     private fun importMedia(uri: Uri) {
         try {
-            if (selectedMedia.size >= 6) throw ApiException("At most 6 media files per submission")
+            if (selectedMedia.size >= 3) throw ApiException("At most 3 media files per submission")
             val name = displayName(uri)
             val extension = name.substringAfterLast('.', "").lowercase(Locale.US)
             val mime = when (extension) {
@@ -715,7 +715,7 @@ class MainActivity : Activity() {
             }
             if (mime !in acceptedMimeTypes) throw ApiException("Unsupported media type: ${name}")
             val declaredSize = querySize(uri)
-            if (declaredSize > MAX_FILE_BYTES) throw ApiException("${name} is larger than 25 MB")
+            if (declaredSize > MAX_FILE_BYTES) throw ApiException("${name} is larger than 8 MiB")
             val safeName = name.replace(Regex("[^A-Za-z0-9._-]"), "_")
             val file = File(cacheDir, "upload-${UUID.randomUUID()}-$safeName")
             contentResolver.openInputStream(uri)?.use { input ->
@@ -723,7 +723,7 @@ class MainActivity : Activity() {
             } ?: throw ApiException("Could not open ${name}")
             if (file.length() == 0L || file.length() > MAX_FILE_BYTES) {
                 file.delete()
-                throw ApiException("${name} is empty or larger than 25 MB")
+                throw ApiException("${name} is empty or larger than 8 MiB")
             }
             selectedMedia.add(MediaUpload(file, mime))
         } catch (error: Exception) {
@@ -749,7 +749,7 @@ class MainActivity : Activity() {
         return -1L
     }
 
-    private fun mediaLabel(purpose: String): String = "Add photos or videos (${selectedMedia.size}/6) · $purpose"
+    private fun mediaLabel(purpose: String): String = "Add photos or videos (${selectedMedia.size}/3) · $purpose"
 
     private fun countiesCacheCode(countyName: String): Int {
         for (index in 0 until countiesCache.length()) {
@@ -769,7 +769,7 @@ class MainActivity : Activity() {
     companion object {
         private const val REQUEST_MEDIA = 4102
         private const val REQUEST_GOOGLE_SIGN_IN = 4103
-        private const val MAX_FILE_BYTES = 25L * 1024L * 1024L
+        private const val MAX_FILE_BYTES = 8L * 1024L * 1024L
         private val acceptedMimeTypes = setOf("image/jpeg", "image/png", "image/webp", "video/mp4", "video/webm")
         private val reviewDimensions = listOf(
             "serviceQuality" to "Service quality",

@@ -1,8 +1,9 @@
 import { join } from "node:path";
 
 /** Shared validation and storage rules for Citizen Voice and structured reviews. */
-export const MAX_FILES = 6;
-export const MAX_FILE_BYTES = 25 * 1024 * 1024; // 25 MB per file
+export const MAX_FILES = 3;
+export const MAX_FILE_BYTES = 8 * 1024 * 1024; // 8 MiB per file
+export const MAX_TOTAL_BYTES = 16 * 1024 * 1024; // hard aggregate cap per request
 export const UPLOAD_DIR = process.env.KYG_UPLOAD_DIR ?? join(__dirname, "..", "uploads", "voice");
 export const MEDIA_NAME_RE = /^[\w-]+\.(jpg|jpeg|png|webp|mp4|webm)$/;
 const STORAGE_BUCKET = process.env.KYG_STORAGE_BUCKET?.trim() || "voice-media";
@@ -39,7 +40,9 @@ export interface StorageConfig {
   bucket: string;
 }
 
-/** Supabase Storage is canonical when configured; local uploads remain the dev fallback. */
+/** Supabase Storage settings — service-role credentials remain server-only.
+ * The configured bucket must be PRIVATE; public reads are proxied through the
+ * API only after checking that the owning post or review is published. */
 export function storageConfig(): StorageConfig | null {
   const url = process.env.SUPABASE_URL?.trim().replace(/\/$/, "");
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
@@ -69,13 +72,12 @@ export interface MediaRecord {
 }
 
 export function presentMedia(m: MediaRecord) {
-  const storage = storageConfig();
+  // Never expose a public Supabase object URL or service-role credential.
+  // Reviews override this with their own status-checked media endpoint.
   return {
     id: m.id,
     kind: m.kind,
-    url: storage
-      ? `${storage.url}/storage/v1/object/public/${storage.bucket}/${m.file_name}`
-      : `/api/voice/media/${m.file_name}`,
+    url: `/api/voice/media/${encodeURIComponent(m.file_name)}`,
     mime: m.mime,
     bytes: m.bytes,
   };

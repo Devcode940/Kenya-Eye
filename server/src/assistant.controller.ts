@@ -67,7 +67,7 @@ export class AssistantController {
   constructor(private readonly db: DatabaseService) {}
 
   @Post("ask")
-  @Throttle({ default: { limit: 60, ttl: 60_000 } })
+  @Throttle({ default: { limit: 20, ttl: 60_000 } })
   async ask(@Body() dto: AskDto): Promise<AssistantAnswer> {
     const countyRows = await this.db.query<{ name: string }>("SELECT name FROM counties ORDER BY name");
     const allNames = countyRows.map((r) => r.name);

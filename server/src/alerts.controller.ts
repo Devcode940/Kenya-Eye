@@ -1,6 +1,7 @@
 import { Body, Controller, Get, HttpCode, Post, UseGuards } from "@nestjs/common";
 import { IsEmail, IsInt, IsNotEmpty, IsNumber, IsOptional, IsString, Max, MaxLength, Min } from "class-validator";
 import { Type } from "class-transformer";
+import { Throttle } from "@nestjs/throttler";
 import { DatabaseService } from "./database.service";
 import { AdminAuthGuard } from "./auth/admin-auth.guard";
 
@@ -51,6 +52,7 @@ export class AlertsController {
   }
 
   /** Public subscribe. */
+  @Throttle({ default: { limit: 20, ttl: 60_000 } })
   @Post()
   @HttpCode(201)
   async create(@Body() dto: CreateAlertDto) {

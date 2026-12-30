@@ -29,6 +29,7 @@ import { CitizenAuthGuard, type CitizenRequest } from "./auth/citizen-auth.guard
 import {
   MAX_FILES,
   MAX_FILE_BYTES,
+  MAX_TOTAL_BYTES,
   MEDIA_NAME_RE,
   UPLOAD_DIR,
   presentMedia,
@@ -345,7 +346,7 @@ export class ReviewsController {
   @UseInterceptors(
     FilesInterceptor("media", MAX_FILES, {
       storage: memoryStorage(),
-      limits: { fileSize: MAX_FILE_BYTES, files: MAX_FILES },
+      limits: { fileSize: MAX_FILE_BYTES, files: MAX_FILES, fields: 12, parts: 16 },
     }),
   )
   async createReview(
@@ -372,14 +373,18 @@ export class ReviewsController {
 
     const uploaded: Express.Multer.File[] = Array.isArray(files) ? files : [];
     if (uploaded.length > MAX_FILES) throw new BadRequestException(`at most ${MAX_FILES} media files per review`);
+    const aggregateBytes = uploaded.reduce((sum, file) => sum + (Buffer.isBuffer(file.buffer) ? file.buffer.length : 0), 0);
+    if (aggregateBytes > MAX_TOTAL_BYTES) {
+      throw new BadRequestException(`combined media size must not exceed ${MAX_TOTAL_BYTES / (1024 * 1024)} MiB`);
+    }
     const planned: { file: Express.Multer.File; sniff: Sniffed; fileName: string }[] = [];
     for (const file of uploaded) {
       if (!file.buffer || file.buffer.length === 0) throw new BadRequestException("empty media file");
       const sniff = sniffMedia(file.buffer);
       if (!sniff) throw new BadRequestException("unsupported media — accepted: JPEG, PNG, WebP images; MP4, WebM videos");
       const declared = (file.mimetype ?? "").toLowerCase();
-      if (declared && !declared.startsWith(sniff.kind)) {
-        throw new BadRequestException(`media type mismatch: file declared ${declared} but content is ${sniff.mime}`);
+      if (declared !== sniff.mime) {
+        throw new BadRequestException(`media type mismatch: file declared ${declared || "missing"} but content is ${sniff.mime}`);
       }
       planned.push({ file, sniff, fileName: `${randomUUID()}.${sniff.ext}` });
     }
