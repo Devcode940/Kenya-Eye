@@ -1,7 +1,8 @@
-import { Body, Controller, HttpException, HttpStatus, Post } from "@nestjs/common";
-import { Throttle } from "@nestjs/throttler";
+import { Body, Controller, HttpException, HttpStatus, Post, UseGuards } from "@nestjs/common";
 import { IsNotEmpty, IsOptional, IsString, MaxLength, MinLength } from "class-validator";
 import { DatabaseService } from "./database.service";
+import { SupporterAuthGuard } from "./supporter/supporter-auth.guard";
+import { SupporterAiGuard } from "./supporter/supporter-ai.guard";
 import { enrichWithGemini, geminiConfig } from "./assistant/gemini";
 import {
   answer,
@@ -67,7 +68,7 @@ export class AssistantController {
   constructor(private readonly db: DatabaseService) {}
 
   @Post("ask")
-  @Throttle({ default: { limit: 20, ttl: 60_000 } })
+  @UseGuards(SupporterAuthGuard, SupporterAiGuard)
   async ask(@Body() dto: AskDto): Promise<AssistantAnswer> {
     const countyRows = await this.db.query<{ name: string }>("SELECT name FROM counties ORDER BY name");
     const allNames = countyRows.map((r) => r.name);

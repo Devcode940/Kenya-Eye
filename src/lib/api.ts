@@ -40,9 +40,11 @@ export class ApiError extends Error {
   }
 }
 
-async function req<T>(path: string, init?: { method?: string; json?: unknown }): Promise<T> {
+async function req<T>(path: string, init?: { method?: string; json?: unknown; citizen?: boolean }): Promise<T> {
   const headers: Record<string, string> = {};
-  const token = await bearerHeader();
+  // Supporter status/initiation must always use the signed-in citizen identity,
+  // even when an admin token is also present in this tab.
+  const token = init?.citizen ? await citizenToken() : await bearerHeader();
   if (token) headers.Authorization = `Bearer ${token}`;
   let body: string | undefined;
   if (init?.json !== undefined) {
@@ -125,6 +127,96 @@ export interface AssistantAnswer {
   generatedAt: string;
 }
 
+/* ---------------- M-Pesa / Paystack Supporter subscriptions ---------------- */
+
+export type SupporterPlanId = "three_month" | "one_year";
+export type SupporterPaymentStatus = "pending" | "active" | "failed" | "expired" | "cancelled";
+
+export interface SupporterMoney {
+  currency: "KES";
+  minor: number;
+  kes: number;
+  formatted: string;
+}
+
+export interface SupporterEntitlement {
+  active: boolean;
+  plan: SupporterPlanId | null;
+  subscriptionId: string | null;
+  confirmedAt: string | null;
+  expiresAt: string | null;
+}
+
+export interface SupporterSubscription {
+  id: string;
+  plan: SupporterPlanId;
+  status: SupporterPaymentStatus;
+  planAmount: SupporterMoney;
+  amountPaid: SupporterMoney | null;
+  serviceFund?: SupporterMoney | null;
+  ownerProfit?: SupporterMoney | null;
+  gatewayReference: string | null;
+  paymentMethod: "mpesa" | "paystack";
+  mpesaReceiptNumber: string | null;
+  providerReceiptNumber: string | null;
+  initiatedAt: string;
+  confirmedAt: string | null;
+  expiresAt: string | null;
+  gatewayTransactionAt: string | null;
+  failureReason: string | null;
+}
+
+export interface SupporterStatusResponse {
+  entitlement: SupporterEntitlement;
+  subscriptions: SupporterSubscription[];
+}
+
+export interface SupporterOwnerOverview {
+  serviceFundBalance: SupporterMoney;
+  ownerProfitBalance: SupporterMoney;
+  serviceFundBalanceKes: number;
+  ownerProfitBalanceKes: number;
+  activeSubscriptions: {
+    count: number;
+    items: Array<SupporterSubscription & { citizenId: string }>;
+  };
+}
+
+export interface SupporterInitiation {
+  id: string;
+  plan: SupporterPlanId;
+  status: SupporterPaymentStatus;
+  planAmount: SupporterMoney;
+  gatewayReference: string | null;
+  paymentMethod: "mpesa";
+  checkoutRequestId: string | null;
+  merchantRequestId: string | null;
+  initiatedAt: string;
+  message: string;
+}
+
+export interface SupporterPaystackInitiation {
+  id: string;
+  plan: SupporterPlanId;
+  status: SupporterPaymentStatus;
+  planAmount: SupporterMoney;
+  reference: string;
+  accessCode: string;
+  authorizationUrl: string;
+  /** Public Paystack key only; the secret key never leaves the server. */
+  publicKey: string;
+  initiatedAt: string;
+  message: string;
+}
+
+export interface SupporterPaystackVerification {
+  reference: string;
+  status: SupporterPaymentStatus | "unknown";
+  activated: boolean;
+  verified: boolean;
+  reason?: string;
+}
+
 /* ---------------- admin rows (server shapes) ---------------- */
 
 export interface FeedbackRow {
@@ -178,6 +270,115 @@ export interface HansardSearchResponse {
   totalElements: number;
   items: HansardItem[];
   source: string;
+}
+
+/* ---------------- CBK and Kenya GovDash public activity ---------------- */
+
+export interface CbkFeedItem {
+  id: number;
+  title: string;
+  excerpt: string;
+  /** WordPress date_gmt, retained as supplied by CBK. */
+  publishedAt: string | null;
+  url: string;
+  categoryIds: number[];
+}
+
+export interface CbkCategoryFeed {
+  slug: string;
+  id: number;
+  name: string;
+  status: "ok" | "empty" | "error";
+  items: CbkFeedItem[];
+  error?: string;
+}
+
+export interface CbkFeedResponse {
+  source: string;
+  fetchedAt: string;
+  categories: CbkCategoryFeed[];
+}
+
+export interface CbkExchangeRate {
+  date: string;
+  currency: string;
+  code: string;
+  rate: number;
+}
+
+export interface CbkExchangeRatesResponse {
+  sourceUrl: string;
+  fetchedAt: string;
+  rates: CbkExchangeRate[];
+}
+
+export interface GovDashActivityItem {
+  id: string;
+  title: string;
+  publishedAt: string | null;
+  url: string;
+  kind: "dashboard-feed" | "commit";
+}
+
+export interface GovDashActivityResponse {
+  source: string;
+  fetchedAt: string;
+  mode: "dashboard" | "commit-fallback";
+  status?: string;
+  items: GovDashActivityItem[];
+}
+
+/* ---------------- Structured Ratings & Reviews (moderated UGC) ---------------- */
+
+export const REVIEW_DIMENSIONS = [
+  { id: "serviceQuality", label: "Service quality" },
+  { id: "transparency", label: "Transparency" },
+  { id: "responsiveness", label: "Responsiveness" },
+  { id: "valueForMoney", label: "Value for money" },
+] as const;
+
+export type ReviewDimension = (typeof REVIEW_DIMENSIONS)[number]["id"];
+export type ReviewStatus = "pending" | "published" | "hidden";
+export type ReviewRatings = Record<ReviewDimension, number | null>;
+
+export interface ServiceReview {
+  id: string;
+  scope: "national" | "county";
+  countyCode: number | null;
+  countyName: string | null;
+  title: string;
+  body: string;
+  author: string;
+  status: ReviewStatus;
+  createdAt: string;
+  updatedAt: string;
+  ratings: ReviewRatings;
+  /** Mean of the dimensions supplied by this reviewer; null when no score exists. */
+  averageRating: number | null;
+  ratingCount: number;
+  media: VoiceMedia[];
+}
+
+export interface ServiceReviewAggregate {
+  reviewCount: number;
+  ratingCount: number;
+  overallAverage: number | null;
+  dimensions: Record<ReviewDimension, { average: number | null; count: number }>;
+}
+
+export interface ServiceReviewFeed {
+  items: ServiceReview[];
+  total: number;
+  limit: number;
+  offset: number;
+}
+
+export interface ReviewFeedParams {
+  scope?: "national" | "county";
+  county?: string;
+  q?: string;
+  limit?: number;
+  offset?: number;
 }
 
 /* ---------------- Citizen Voice (public UGC) ---------------- */
@@ -275,10 +476,11 @@ export interface VoiceFeedParams {
 }
 
 /** Multipart upload: FormData body — no Content-Type header (the browser sets
- * the boundary); admin bearer attached when present, same as req(). */
-async function upload<T>(path: string, fd: FormData): Promise<T> {
+ * the boundary). Citizen contribution routes prefer the verified citizen token
+ * when a tab also contains an admin token. */
+async function upload<T>(path: string, fd: FormData, citizen = false): Promise<T> {
   const headers: Record<string, string> = {};
-  const token = await bearerHeader();
+  const token = citizen ? (await citizenToken()) ?? (await bearerHeader()) : await bearerHeader();
   if (token) headers.Authorization = `Bearer ${token}`;
   let res: Response;
   try {
@@ -321,9 +523,36 @@ export const api = {
   /** Local build-time source archive (PDFs + videos) — empty until `npm run sources:fetch` has run. */
   sourceMedia: () => req<{ count: number; files: SourceMedia[] }>("/sources/media"),
 
+  /** Fetch a protected media blob with the current admin/citizen bearer token.
+   * Used by the admin moderation preview, where plain img/video tags cannot
+   * attach Authorization headers. Object URLs are owned and revoked by the caller. */
+  fetchMedia: async (url: string, options?: { citizen?: boolean }): Promise<Blob> => {
+    const token = options?.citizen ? await citizenToken() : await bearerHeader();
+    const headers: Record<string, string> = {};
+    if (token) headers.Authorization = `Bearer ${token}`;
+    let res: Response;
+    try {
+      res = await fetch(url, { headers });
+    } catch {
+      throw new ApiError("Cannot reach the media server.");
+    }
+    if (!res.ok) throw new ApiError(`Media request failed (${res.status})`, res.status);
+    return res.blob();
+  },
+
   /** Senate Hansard search via the server-side DSpace proxy (GET /api/hansard). */
   hansardSearch: (q: string, page = 0) =>
     req<HansardSearchResponse>(`/hansard?q=${encodeURIComponent(q)}&page=${page}`),
+
+  /** Official CBK public posts, fetched one category at a time by the API. */
+  cbkFeed: (category?: string, limit = 3) => {
+    const qs = new URLSearchParams({ limit: String(limit) });
+    if (category) qs.set("category", category);
+    return req<CbkFeedResponse>(`/cbk/feed?${qs.toString()}`);
+  },
+  cbkExchangeRates: () => req<CbkExchangeRatesResponse>("/cbk/exchange-rates"),
+  /** Public Kenya GovDash dashboard feeds, with an explicitly marked commit fallback. */
+  govDashActivity: (limit = 5) => req<GovDashActivityResponse>(`/govdash/activity?limit=${limit}`),
 
   /** Admin sign-in → 12h JWT (stored via setAdminToken). Rate-limited 10/min. */
   loginAdmin: async (password: string) => {
@@ -347,9 +576,48 @@ export const api = {
     }),
   subscribeAlert: (input: AlertInput) => req<{ ok: boolean }>("/alerts", { method: "POST", json: input }),
 
+  /* Supporter payments — citizen identity is explicit; never use admin credentials. */
+  supporterStatus: () => req<SupporterStatusResponse>("/supporter/status", { citizen: true }),
+  initiateSupporter: (input: { plan: SupporterPlanId; phoneNumber: string }) =>
+    req<SupporterInitiation>("/supporter/stk-push", { method: "POST", json: input, citizen: true }),
+  initiatePaystackSupporter: (input: { plan: SupporterPlanId }) =>
+    req<SupporterPaystackInitiation>("/supporter/paystack/initialize", { method: "POST", json: input, citizen: true }),
+  verifyPaystackSupporter: (input: { reference: string }) =>
+    req<SupporterPaystackVerification>("/supporter/paystack/verify", { method: "POST", json: input, citizen: true }),
+  supporterOwnerOverview: () => req<SupporterOwnerOverview>("/supporter/admin"),
+
   /* Data assistant — POST /api/assistant/ask (server-side grounded engine) */
   askAssistant: (input: { question: string; county?: string }) =>
     req<AssistantAnswer>("/assistant/ask", { method: "POST", json: input }),
+
+  /* Structured Ratings & Reviews — published reads, authenticated pending writes */
+  getReviewAggregate: (params: { scope?: "national" | "county"; county?: string } = {}) => {
+    const qs = new URLSearchParams();
+    if (params.scope) qs.set("scope", params.scope);
+    if (params.county) qs.set("county", params.county);
+    const suffix = qs.toString();
+    return req<ServiceReviewAggregate>(`/reviews/aggregate${suffix ? `?${suffix}` : ""}`);
+  },
+  listReviews: (params: ReviewFeedParams = {}) => {
+    const qs = new URLSearchParams();
+    if (params.scope) qs.set("scope", params.scope);
+    if (params.county) qs.set("county", params.county);
+    if (params.q) qs.set("q", params.q);
+    if (params.limit != null) qs.set("limit", String(params.limit));
+    if (params.offset != null) qs.set("offset", String(params.offset));
+    const suffix = qs.toString();
+    return req<ServiceReviewFeed>(`/reviews${suffix ? `?${suffix}` : ""}`);
+  },
+  getReview: (id: string) => req<ServiceReview>(`/reviews/${encodeURIComponent(id)}`),
+  createReview: (fd: FormData) => upload<ServiceReview>("/reviews", fd, true),
+  myReviews: () => req<ServiceReview[]>("/reviews/mine", { citizen: true }),
+  listAdminReviews: (status?: ReviewStatus) =>
+    req<ServiceReview[]>(`/reviews/admin/reviews${status ? `?status=${encodeURIComponent(status)}` : ""}`),
+  setReviewStatus: (id: string, status: ReviewStatus) =>
+    req<{ id: string; status: ReviewStatus; updatedAt: string }>(`/reviews/admin/reviews/${encodeURIComponent(id)}`, {
+      method: "PATCH",
+      json: { status },
+    }),
 
   /* Structured, moderated citizen ratings — separate from Citizen Voice reviews. */
   ratingAggregate: (scope: RatingScope, countyCode?: number, period?: string) => {
@@ -364,6 +632,7 @@ export const api = {
     if (period) qs.set("period", period);
     return req<RatingSubmission[]>(`/ratings/reviews?${qs.toString()}`);
   },
+  myRatings: () => req<RatingSubmission[]>("/ratings/mine", { citizen: true }),
   submitRating: (input: {
     scope: RatingScope;
     countyCode?: number;
@@ -405,7 +674,7 @@ export const api = {
     return req<VoiceFeed>(`/voice/posts${suffix ? `?${suffix}` : ""}`);
   },
   getVoicePost: (id: string) => req<VoicePostDetail>(`/voice/posts/${encodeURIComponent(id)}`),
-  createVoicePost: (fd: FormData) => upload<VoicePost>("/voice/posts", fd),
+  createVoicePost: (fd: FormData) => upload<VoicePost>("/voice/posts", fd, true),
   createVoiceComment: (postId: string, input: { author?: string; body: string; parentId?: string }) =>
     req<VoiceComment>(`/voice/posts/${encodeURIComponent(postId)}/comments`, { method: "POST", json: input }),
   listVoiceChat: (channel: string, limit = 50) =>

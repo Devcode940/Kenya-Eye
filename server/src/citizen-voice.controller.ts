@@ -15,9 +15,7 @@ import {
   UseGuards,
   UseInterceptors,
 } from "@nestjs/common";
-import { FilesInterceptor } from "@nestjs/platform-express";
 import { Throttle } from "@nestjs/throttler";
-import { memoryStorage } from "multer";
 import { IsIn, IsInt, IsNotEmpty, IsOptional, IsString, Max, MaxLength, Min } from "class-validator";
 import { Type } from "class-transformer";
 import { randomUUID } from "node:crypto";
@@ -28,6 +26,18 @@ import type { Request, Response } from "express";
 import { DatabaseService } from "./database.service";
 import { AdminAuthGuard } from "./auth/admin-auth.guard";
 import { CitizenAuthGuard, type CitizenRequest } from "./auth/citizen-auth.guard";
+import { SupporterAuthGuard, type SupporterRequest } from "./supporter/supporter-auth.guard";
+import { SupporterMediaInterceptor } from "./supporter/supporter-media.interceptor";
+import {
+  MEDIA_NAME_RE,
+  mediaLimits,
+  UPLOAD_DIR,
+  presentMedia,
+  sniffMedia,
+  storageConfig,
+  storageDelete,
+  type Sniffed,
+} from "./voice-media";
 
 /**
  * Citizen Voice — public, citizen-authored content:
@@ -48,36 +58,6 @@ import { CitizenAuthGuard, type CitizenRequest } from "./auth/citizen-auth.guard
  * There is no seed data: tables start empty and every row originates from a
  * real submission.
  */
-
-const MAX_FILES = 3;
-const MAX_FILE_BYTES = 8 * 1024 * 1024; // 8 MiB per file
-const MAX_TOTAL_BYTES = 16 * 1024 * 1024; // hard aggregate cap per request
-const UPLOAD_DIR = process.env.KYG_UPLOAD_DIR ?? join(__dirname, "..", "uploads", "voice");
-const MEDIA_NAME_RE = /^[\w-]+\.(jpg|jpeg|png|webp|mp4|webm)$/;
-const STORAGE_BUCKET = process.env.KYG_STORAGE_BUCKET?.trim() || "voice-media";
-
-/** Supabase Storage settings — service-role credentials remain server-only.
- * The configured bucket must be PRIVATE; public reads are proxied through the
- * API only after checking that the owning post is published. */
-function storageConfig(): { url: string; key: string; bucket: string } | null {
-  const url = process.env.SUPABASE_URL?.trim().replace(/\/$/, "");
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
-  if (!url || !key) return null;
-  return { url, key, bucket: STORAGE_BUCKET };
-}
-
-/** Best-effort removal of objects already pushed to storage (rollback path). */
-async function storageDelete(cfg: { url: string; key: string; bucket: string }, fileName: string): Promise<void> {
-  try {
-    await fetch(`${cfg.url}/storage/v1/object/${cfg.bucket}/${fileName}`, {
-      method: "DELETE",
-      headers: { Authorization: `Bearer ${cfg.key}`, apikey: cfg.key },
-      signal: AbortSignal.timeout(10_000),
-    });
-  } catch {
-    /* best effort */
-  }
-}
 
 /* ----------------------------- validation ----------------------------- */
 
@@ -217,17 +197,6 @@ const POST_SELECT = `
     FROM citizen_posts p
     LEFT JOIN counties c ON c.code = p.county_code`;
 
-function presentMedia(m: MediaRow) {
-  // Never expose a public Supabase object URL or service-role credential.
-  return {
-    id: m.id,
-    kind: m.kind,
-    url: `/api/voice/media/${encodeURIComponent(m.file_name)}`,
-    mime: m.mime,
-    bytes: m.bytes,
-  };
-}
-
 function presentPost(p: PostRow, media: MediaRow[]) {
   return {
     id: p.id,
@@ -261,34 +230,6 @@ function presentChat(m: ChatRow) {
 
 /* ----------------------------- media sniffing ---------------------------- */
 
-interface Sniffed {
-  kind: "image" | "video";
-  mime: string;
-  ext: string;
-}
-
-/** Magic-byte sniff of the formats we accept. The client-declared MIME is
- * never trusted on its own — the stored extension and content type come from
- * what the bytes actually are. */
-function sniffMedia(buf: Buffer): Sniffed | null {
-  if (buf.length >= 3 && buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff) {
-    return { kind: "image", mime: "image/jpeg", ext: "jpg" };
-  }
-  if (buf.length >= 8 && buf.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))) {
-    return { kind: "image", mime: "image/png", ext: "png" };
-  }
-  if (buf.length >= 12 && buf.toString("ascii", 0, 4) === "RIFF" && buf.toString("ascii", 8, 12) === "WEBP") {
-    return { kind: "image", mime: "image/webp", ext: "webp" };
-  }
-  if (buf.length >= 12 && buf.toString("ascii", 4, 8) === "ftyp") {
-    return { kind: "video", mime: "video/mp4", ext: "mp4" };
-  }
-  if (buf.length >= 4 && buf[0] === 0x1a && buf[1] === 0x45 && buf[2] === 0xdf && buf[3] === 0xa3) {
-    return { kind: "video", mime: "video/webm", ext: "webm" };
-  }
-  return null;
-}
-
 const CHANNEL_NATIONAL = "national";
 const CHANNEL_COUNTY_RE = /^county:(\d{1,2})$/;
 
@@ -320,6 +261,9 @@ export class CitizenVoiceController {
   ) {
     const where: string[] = ["p.status = 'published'"];
     const params: (string | number)[] = [];
+    // Legacy single-rating reviews remain readable through an explicit kind=review
+    // request, but are not mixed into the free-form Citizen Voice feed.
+    if (kind === undefined || kind === "") where.push("p.kind IN ('service_proof','complaint')");
 
     if (kind !== undefined && kind !== "" && kind !== "service_proof" && kind !== "complaint" && kind !== "review") return emptyPage();
     if (kind === "service_proof" || kind === "complaint" || kind === "review") {
@@ -391,18 +335,13 @@ export class CitizenVoiceController {
   }
 
   /** Create a post. Multipart/form-data: fields per CreatePostDto plus up to
-   * 6 files under `media`. Service proofs must include at least one file. */
+   * 3 files under `media`. Service proofs must include at least one file. */
   @Post("posts")
   @HttpCode(201)
-  @UseGuards(CitizenAuthGuard)
+  @UseGuards(CitizenAuthGuard, SupporterAuthGuard)
   @Throttle({ default: { limit: 30, ttl: 60_000 } })
-  @UseInterceptors(
-    FilesInterceptor("media", MAX_FILES, {
-      storage: memoryStorage(),
-      limits: { fileSize: MAX_FILE_BYTES, files: MAX_FILES, fields: 12, parts: 16 },
-    }),
-  )
-  async createPost(@Body() dto: CreatePostDto, @Req() req: CitizenRequest, @UploadedFiles() files?: Express.Multer.File[]) {
+  @UseInterceptors(SupporterMediaInterceptor)
+  async createPost(@Body() dto: CreatePostDto, @Req() req: SupporterRequest, @UploadedFiles() files?: Express.Multer.File[]) {
     // Attribution always comes from the verified account, never the client field.
     const author = req.citizen?.name || "Anonymous";
     // Express models req.files loosely (object keyed by field, array, or
@@ -426,10 +365,11 @@ export class CitizenVoiceController {
     if (dto.kind !== "review" && dto.rating != null) {
       throw new BadRequestException("ratings apply to reviews only");
     }
-    if (uploaded.length > MAX_FILES) throw new BadRequestException(`at most ${MAX_FILES} media files per post`);
+    const limits = mediaLimits(req.supporter?.active === true);
+    if (uploaded.length > limits.files) throw new BadRequestException(`at most ${limits.files} media files per post`);
     const aggregateBytes = uploaded.reduce((sum, file) => sum + (Buffer.isBuffer(file.buffer) ? file.buffer.length : 0), 0);
-    if (aggregateBytes > MAX_TOTAL_BYTES) {
-      throw new BadRequestException(`combined media size must not exceed ${MAX_TOTAL_BYTES / (1024 * 1024)} MiB`);
+    if (aggregateBytes > limits.totalBytes) {
+      throw new BadRequestException(`combined media size must not exceed ${limits.totalBytes / (1024 * 1024)} MiB`);
     }
 
     // Validate every file by its bytes before writing anything to disk.

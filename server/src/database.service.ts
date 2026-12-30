@@ -12,7 +12,7 @@ import { Injectable, OnModuleDestroy, OnModuleInit } from "@nestjs/common";
 import initSqlJs, { type Database as SqlJsDatabase } from "sql.js";
 import { PGlite } from "@electric-sql/pglite";
 import pg from "pg";
-import { seedIfEmpty } from "./seeder";
+import { seedHistoricalOfficeholders, seedIfEmpty } from "./seeder";
 import { ensureMigrations } from "./migrations";
 
 const REPO_ROOT = join(__dirname, "..", "..");
@@ -175,6 +175,12 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
     // Baseline + forward migrations first (ledger: schema_migrations), then seed.
     await ensureMigrations(this.driver, { dataDir: DATA_DIR, dialect: this.dialect });
     await seedIfEmpty(this.driver, {
+      dataDir: DATA_DIR,
+      dialect: this.dialect,
+    });
+    // History is independent of the current-only seed: existing databases must
+    // receive it too, rather than returning early because counties exist.
+    await seedHistoricalOfficeholders(this.driver, {
       dataDir: DATA_DIR,
       dialect: this.dialect,
     });

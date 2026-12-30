@@ -11,7 +11,8 @@ kenya-county-data/
 │   ├── counties/
 │   │   ├── county_master.json          # 47 counties: codes, seats, centroids, population, leadership
 │   │   ├── county_boundaries.geojson   # county centroids (Points) — swap in IEBC polygons via ingestion
-│   │   └── representatives.json      # flat list: governors, senators, women reps, MPs, CECMs
+│   │   ├── representatives.json      # current flat list: governors, senators, women reps, MPs, CECMs
+│   │   └── historical-officeholders.json # separate former Presidents/Deputy Presidents; never current reps
 │   ├── demographics/demographics.json # KNBS 2019 Census (population, area, density; households pending)
 │   ├── health/health.json              # referral hospitals; facility counts pending KHIS ingest
 │   ├── education/education.json        # pending KNBS/KNEC ingest

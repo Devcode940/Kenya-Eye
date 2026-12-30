@@ -6,11 +6,17 @@ import { Avatar, Card, CoalitionBadge, DataGap, Empty, LayoutToggle } from "../c
 import { cn } from "../utils/cn";
 import { repImage } from "../data/rep-images";
 import type { Coalition, Level } from "../lib/types";
+import {
+  REPRESENTATIVE_CATEGORIES,
+  REPRESENTATIVE_CATEGORY_QUERY,
+  representativeCategoryFromQuery,
+  type RepresentativeCategory,
+} from "../lib/representative-categories";
 
-type Category = "All" | "Governors" | "Senators" | "MPs" | "Women's Reps" | "MCAs" | "CECMs";
+type Category = RepresentativeCategory;
 type LayoutMode = "list" | "grid";
 
-const CATEGORIES: readonly Category[] = ["All", "Governors", "Senators", "MPs", "Women's Reps", "MCAs", "CECMs"];
+const CATEGORIES: readonly Category[] = REPRESENTATIVE_CATEGORIES;
 
 // Grid is the alternative layout — list is the default; the choice persists.
 const STORAGE_KEY = "kyg-layout-reps";
@@ -105,15 +111,20 @@ function CecmRows({ rows, mode }: { rows: readonly CecmRecord[]; mode: LayoutMod
 }
 
 export function RepsPage() {
-  const { navigate } = useRouter();
+  const { navigate, route } = useRouter();
   const [q, setQ] = useState("");
-  const [category, setCategory] = useState<Category>("All");
+  const category = representativeCategoryFromQuery(route.query.category);
   const [level, setLevel] = useState<Level | "All">("All");
   const [coalition, setCoalition] = useState<Coalition | "All">("All");
   const [county, setCounty] = useState("All");
   const [mode, setMode] = useState<LayoutMode>(initialMode);
   const [page, setPage] = useState(0);
   const pageSize = 30;
+
+  const selectCategory = (next: Category) => {
+    setPage(0);
+    navigate("reps", {}, next === "All" ? {} : { category: REPRESENTATIVE_CATEGORY_QUERY[next] });
+  };
 
   const setLayout = (next: LayoutMode) => {
     setMode(next);
@@ -181,10 +192,7 @@ export function RepsPage() {
           <button
             key={c}
             aria-pressed={category === c}
-            onClick={() => {
-              setCategory(c);
-              setPage(0);
-            }}
+            onClick={() => selectCategory(c)}
             className={cn(
               "rounded-full border px-3.5 py-1.5 text-sm font-medium transition",
               category === c

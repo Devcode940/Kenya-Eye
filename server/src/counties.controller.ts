@@ -1,5 +1,14 @@
-import { Controller, Get, NotFoundException, Param, ParseIntPipe } from "@nestjs/common";
-import { DatabaseService } from "./database.service";
+import { Controller, Get, NotFoundException, Param, ParseIntPipe, Query, Res } from "@nestjs/common";
+import type { Response } from "express";
+import { DatabaseService, type SqlParam } from "./database.service";
+import {
+  MAX_PAGE_SIZE,
+  PaginationQueryDto,
+  pageValues,
+  queryPage,
+  resolveCountyFilter,
+  setPaginationHeaders,
+} from "./api-query";
 
 const DOMAIN_TABLE = /^[a-z_]+$/;
 
@@ -8,21 +17,48 @@ export class CountiesController {
   constructor(private readonly db: DatabaseService) {}
 
   @Get()
-  list() {
-    return this.db.query("SELECT * FROM counties ORDER BY code");
+  async list(@Query() dto: PaginationQueryDto, @Res({ passthrough: true }) res: Response) {
+    const countyCode = await resolveCountyFilter(this.db, dto);
+    const { limit, offset } = pageValues(dto, MAX_PAGE_SIZE);
+    if (countyCode === null) {
+      setPaginationHeaders(res, 0, limit, offset);
+      return [];
+    }
+    const params: SqlParam[] = [];
+    const where = countyCode === undefined ? "" : "WHERE code = $1";
+    if (countyCode !== undefined) params.push(countyCode);
+    const page = await queryPage<Record<string, unknown>>(
+      this.db,
+      `SELECT * FROM counties ${where} ORDER BY code`,
+      `SELECT COUNT(*) AS n FROM counties ${where}`,
+      params,
+      limit,
+      offset,
+    );
+    setPaginationHeaders(res, page.total, limit, offset);
+    return page.items;
   }
 
   @Get(":code")
-  async get(@Param("code", ParseIntPipe) code: number) {
+  async get(
+    @Param("code", ParseIntPipe) code: number,
+    @Query() dto: PaginationQueryDto,
+    @Res({ passthrough: true }) res: Response,
+  ) {
+    if (code < 1 || code > 47) throw new NotFoundException("county not found");
     const county = await this.db.queryOne("SELECT * FROM counties WHERE code = $1", [code]);
     if (!county) throw new NotFoundException("county not found");
-    return {
-      ...county,
-      representatives: await this.db.query(
-        "SELECT * FROM representatives WHERE county_code = $1 ORDER BY title, full_name",
-        [code],
-      ),
-    };
+    const { limit, offset } = pageValues(dto, MAX_PAGE_SIZE);
+    const page = await queryPage<Record<string, unknown>>(
+      this.db,
+      "SELECT * FROM representatives WHERE county_code = $1 ORDER BY title, full_name, id",
+      "SELECT COUNT(*) AS n FROM representatives WHERE county_code = $1",
+      [code],
+      limit,
+      offset,
+    );
+    setPaginationHeaders(res, page.total, limit, offset);
+    return { ...county, representatives: page.items };
   }
 
   @Get(":code/:domain")

@@ -9,9 +9,12 @@ export class PublicStatsController {
 
   @Get()
   async stats() {
-    const count = async (sql: string) => (await this.db.queryOne<{ n: number }>(sql))?.n ?? 0;
+    const count = async (sql: string) =>
+      Number((await this.db.queryOne<{ n: number | string }>(sql))?.n ?? 0);
     return {
       counties: await count("SELECT COUNT(*) AS n FROM counties"),
+      // Current representatives only; historical officeholders are deliberately
+      // stored in a separate read model and must not inflate this public count.
       representatives: await count("SELECT COUNT(*) AS n FROM representatives"),
       feedback: await count("SELECT COUNT(*) AS n FROM feedback"),
       whistleblower: await count("SELECT COUNT(*) AS n FROM whistleblower_envelopes"),

@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from "react";
-import { LayoutGrid, List } from "lucide-react";
+import { GitBranch, LayoutGrid, List, ListTree } from "lucide-react";
 import { cn } from "../utils/cn";
-import { initials } from "../lib/format";
+import { formatTermYears, initials } from "../lib/format";
 import type { AuditOpinion, Coalition, Person } from "../lib/types";
 import { auditBg, coalitionColor } from "../lib/format";
 import { repImage } from "../data/rep-images";
@@ -47,6 +47,18 @@ export function AuditBadge({ opinion }: { opinion: AuditOpinion }) {
 
 export function CoalitionBadge({ coalition }: { coalition: Coalition }) {
   return <Badge className={coalitionColor(coalition)}>{coalition}</Badge>;
+}
+
+/** Current affiliations and historical terms need different labels. */
+export function OfficeholderBadge({ person }: { person: Person }) {
+  if (person.isFormer) {
+    return (
+      <Badge className="border-border bg-transparent text-muted-foreground">
+        Former · {formatTermYears(person.termStart, person.termEnd)}
+      </Badge>
+    );
+  }
+  return <CoalitionBadge coalition={person.coalition} />;
 }
 
 export function Card({ children, className, onClick }: { children: ReactNode; className?: string; onClick?: () => void }) {
@@ -133,7 +145,7 @@ export function PersonRow({ person, onClick, extra }: { person: Person; onClick?
     <button
       type="button"
       onClick={onClick}
-      className="flex w-full items-center gap-3 rounded-xl px-2 py-2 text-left transition hover:bg-muted/70"
+      className="flex w-full min-w-0 items-center gap-3 rounded-xl px-2 py-2 text-left transition hover:bg-muted/70"
     >
       <Avatar name={person.name} src={person.image ?? repImage(person.id)} />
       <div className="min-w-0 flex-1">
@@ -174,21 +186,31 @@ export function DataGap({ note }: { note?: string }) {
   );
 }
 
-/** List ⇄ grid layout switch. The grid is the alternative layout; the caller
- * owns persistence (localStorage) so the choice survives navigation. */
+/** List ⇄ grid layout switch, with optional hierarchy and county-tree modes
+ * for callers that need additional presentations. The caller owns persistence
+ * so the choice survives navigation; Representatives keeps the original
+ * two-mode toggle. */
 export function LayoutToggle({
   mode,
   onChange,
   listLabel = "List",
   gridLabel = "Grid",
+  hierarchyLabel = "Hierarchy",
+  treeLabel = "Tree",
+  onHierarchyChange,
+  onTreeChange,
 }: {
-  mode: "list" | "grid";
+  mode: "list" | "grid" | "hierarchy" | "tree";
   onChange: (mode: "list" | "grid") => void;
   listLabel?: string;
   gridLabel?: string;
+  hierarchyLabel?: string;
+  treeLabel?: string;
+  onHierarchyChange?: () => void;
+  onTreeChange?: () => void;
 }) {
   return (
-    <div className="flex overflow-hidden rounded-full border border-border text-xs font-semibold" role="group" aria-label="Layout">
+    <div className="flex max-w-full flex-wrap overflow-hidden rounded-2xl border border-border text-xs font-semibold sm:rounded-full" role="group" aria-label="Layout">
       <button
         type="button"
         onClick={() => onChange("list")}
@@ -213,6 +235,34 @@ export function LayoutToggle({
         <LayoutGrid className="h-3.5 w-3.5" />
         {gridLabel}
       </button>
+      {onHierarchyChange && (
+        <button
+          type="button"
+          onClick={onHierarchyChange}
+          aria-pressed={mode === "hierarchy"}
+          className={cn(
+            "flex items-center gap-1.5 px-3 py-1.5",
+            mode === "hierarchy" ? "bg-ke-green text-white dark:bg-primary dark:text-primary-foreground" : "text-muted-foreground hover:bg-muted",
+          )}
+        >
+          <ListTree className="h-3.5 w-3.5" />
+          {hierarchyLabel}
+        </button>
+      )}
+      {onTreeChange && (
+        <button
+          type="button"
+          onClick={onTreeChange}
+          aria-pressed={mode === "tree"}
+          className={cn(
+            "flex items-center gap-1.5 px-3 py-1.5",
+            mode === "tree" ? "bg-ke-green text-white dark:bg-primary dark:text-primary-foreground" : "text-muted-foreground hover:bg-muted",
+          )}
+        >
+          <GitBranch className="h-3.5 w-3.5" />
+          {treeLabel}
+        </button>
+      )}
     </div>
   );
 }

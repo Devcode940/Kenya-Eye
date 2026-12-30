@@ -55,11 +55,21 @@ export async function createNestApp(): Promise<NestExpressApplication> {
             methods: ["GET", "POST", "PATCH", "OPTIONS"],
             allowedHeaders: ["Content-Type", "Authorization"],
             credentials: false,
+            exposedHeaders: ["X-Total-Count", "X-Limit", "X-Offset"],
             maxAge: 600,
           };
         })();
 
-  const app = await NestFactory.create<NestExpressApplication>(AppModule, { cors, logger: new JsonLogger() });
+  // Retain exact JSON bytes for payment callbacks in both runtimes. Daraja STK
+  // callbacks are not signed, so their raw body is an audit aid only; activation
+  // still requires STK Query. Paystack webhooks additionally require HMAC
+  // verification over these exact bytes before any event is processed. The
+  // Vercel entry points additionally preserve that stream before Express parsing.
+  const app = await NestFactory.create<NestExpressApplication>(AppModule, {
+    cors,
+    logger: new JsonLogger(),
+    rawBody: true,
+  });
   // Nest throttling uses Express req.ip. Trust only the configured number of
   // reverse-proxy hops so Vercel/ingress client IPs are used without blindly
   // trusting arbitrary X-Forwarded-For chains.

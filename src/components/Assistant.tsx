@@ -12,7 +12,7 @@ import { api, ApiError, type AssistantAnswer } from "../lib/api";
 import { getCounty } from "../data/counties";
 import { useRouter } from "../lib/router";
 import { DataGap } from "./ui";
-import { cn } from "../utils/cn";
+import { RepresentativeFabMenu } from "./RepresentativeFabMenu";
 
 interface AssistantContextValue {
   open: boolean;
@@ -51,6 +51,7 @@ export function AssistantProvider({ children }: { children: ReactNode }) {
   return (
     <AssistantContext.Provider value={value}>
       {children}
+      {!open && <RepresentativeFabMenu />}
       <AssistantDock />
     </AssistantContext.Provider>
   );
@@ -120,7 +121,7 @@ interface Exchange {
 }
 
 function AssistantDock() {
-  const { open, openPanel, closePanel, scopeCounty } = useAssistant();
+  const { open, closePanel, scopeCounty } = useAssistant();
   const [exchanges, setExchanges] = useState<Exchange[]>([]);
   const [draft, setDraft] = useState("");
   const [busy, setBusy] = useState(false);
@@ -157,19 +158,6 @@ function AssistantDock() {
 
   return (
     <>
-      <button
-        type="button"
-        onClick={() => (open ? closePanel() : openPanel())}
-        className={cn(
-          "fixed bottom-16 right-3 z-40 flex h-12 items-center gap-2 rounded-full bg-ke-green px-4 text-sm font-medium text-white shadow-lg transition hover:opacity-90 lg:bottom-6 lg:right-6",
-          open && "hidden",
-        )}
-        aria-label="Ask the data assistant"
-      >
-        <Bot className="h-5 w-5" />
-        Ask AI
-      </button>
-
       {open && (
         <>
           <div className="fixed inset-0 z-40 bg-black/40" onClick={closePanel} aria-hidden />

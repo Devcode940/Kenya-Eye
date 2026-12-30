@@ -10,6 +10,7 @@ import { FinanceController } from "./finance.controller";
 import { ReportsController } from "./reports.controller";
 import { RepresentativesController } from "./representatives.controller";
 import { XPostsController } from "./x-posts.controller";
+import { HistoricalOfficeholdersController } from "./historical-officeholders.controller";
 import { SearchController } from "./search.controller";
 import { FeedbackController } from "./feedback.controller";
 import { WhistleblowerController } from "./whistleblower.controller";
@@ -18,10 +19,13 @@ import { PublicStatsController } from "./public-stats.controller";
 import { AuthController } from "./auth/auth.controller";
 import { MetricsController } from "./metrics.controller";
 import { HansardController } from "./hansard.controller";
+import { CbkController } from "./cbk.controller";
+import { GovDashController } from "./govdash.controller";
 import { BudgetAbsorptionController } from "./budget-absorption.controller";
 import { TenderAnomaliesController } from "./tender-anomalies.controller";
 import { CecmController } from "./cecm.controller";
 import { CitizenVoiceController } from "./citizen-voice.controller";
+import { ReviewsController } from "./reviews.controller";
 import { SourcesController } from "./sources.controller";
 import { PublicDebtController } from "./public-debt.controller";
 import { RatingsController } from "./ratings.controller";
@@ -32,6 +36,13 @@ import { VerifiedSourcesController } from "./verified-sources.controller";
 import { CrossChecksController } from "./crosschecks.controller";
 import { GazetteNoticesController } from "./gazette.controller";
 import { AssistantController } from "./assistant.controller";
+import { SupporterController } from "./supporter/supporter.controller";
+import { DarajaGateway } from "./supporter/daraja.gateway";
+import { PaystackGateway } from "./supporter/paystack.gateway";
+import { SupporterService } from "./supporter/supporter.service";
+import { SupporterAuthGuard, SupporterOnlyGuard } from "./supporter/supporter-auth.guard";
+import { SupporterAiGuard } from "./supporter/supporter-ai.guard";
+import { SupporterMediaInterceptor } from "./supporter/supporter-media.interceptor";
 
 @Module({
   imports: [
@@ -47,6 +58,7 @@ import { AssistantController } from "./assistant.controller";
     ReportsController,
     RepresentativesController,
     XPostsController,
+    HistoricalOfficeholdersController,
     SearchController,
     FeedbackController,
     WhistleblowerController,
@@ -55,10 +67,13 @@ import { AssistantController } from "./assistant.controller";
     AuthController,
     MetricsController,
     HansardController,
+    CbkController,
+    GovDashController,
     BudgetAbsorptionController,
     TenderAnomaliesController,
     CecmController,
     CitizenVoiceController,
+    ReviewsController,
     SourcesController,
     PublicDebtController,
     RatingsController,
@@ -69,8 +84,19 @@ import { AssistantController } from "./assistant.controller";
     CrossChecksController,
     GazetteNoticesController,
     AssistantController,
+    SupporterController,
   ],
-  providers: [DatabaseService, { provide: APP_GUARD, useClass: ThrottlerGuard }],
+  providers: [
+    DatabaseService,
+    DarajaGateway,
+    PaystackGateway,
+    SupporterService,
+    SupporterAuthGuard,
+    SupporterOnlyGuard,
+    SupporterAiGuard,
+    SupporterMediaInterceptor,
+    { provide: APP_GUARD, useClass: ThrottlerGuard },
+  ],
 })
 export class AppModule implements NestModule {
   /** Trace context + JSON access log + Prometheus HTTP metrics on every request. */

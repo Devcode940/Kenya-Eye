@@ -26,10 +26,14 @@ function parseHash(): RouteState {
   if (head === "stats") return { page: "stats", params: {}, query };
   if (head === "feedback") return { page: "feedback", params: {}, query };
   if (head === "voice") return { page: "voice", params: {}, query };
+  if (head === "ratings") return { page: "ratings", params: {}, query };
+  if (head === "supporter") return { page: "supporter", params: {}, query };
   if (head === "whistleblower") return { page: "whistleblower", params: {}, query };
   if (head === "ai") return { page: "ai", params: {}, query };
   if (head === "admin") return { page: "admin", params: {}, query };
   if (head === "oversight") return { page: "oversight", params: { section: parts[1] || "pending-bills" }, query };
+  if (head === "elections") return { page: "elections", params: {}, query };
+  if (head === "election" && parts[1]) return { page: "election", params: { id: decodeURIComponent(parts[1]) }, query };
   return { page: "home", params: {}, query };
 }
 
@@ -75,6 +79,12 @@ function toHash(page: PageId, params: Record<string, string> = {}, query: Record
     case "voice":
       path = "/voice";
       break;
+    case "ratings":
+      path = "/ratings";
+      break;
+    case "supporter":
+      path = "/supporter";
+      break;
     case "whistleblower":
       path = "/whistleblower";
       break;
@@ -86,6 +96,12 @@ function toHash(page: PageId, params: Record<string, string> = {}, query: Record
       break;
     case "oversight":
       path = `/oversight/${params.section || "pending-bills"}`;
+      break;
+    case "elections":
+      path = "/elections";
+      break;
+    case "election":
+      path = `/election/${encodeURIComponent(params.id)}`;
       break;
   }
   const qs = new URLSearchParams(query).toString();

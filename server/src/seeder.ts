@@ -424,3 +424,87 @@ export async function seedIfEmpty(driver: DbDriver, opts: SeedOptions): Promise<
     }
   }
 }
+
+interface HistoricalOfficeholderRecord {
+  id: string;
+  name: string;
+  title: string;
+  party?: string;
+  coalition: string;
+  level: string;
+  jurisdiction: string;
+  countyCode?: number | null;
+  termStart: string;
+  termEnd: string;
+  bio?: string | null;
+  bioSource: string;
+  sourceUrl: string;
+  verified: boolean;
+  isFormer: boolean;
+}
+
+/** Load and validate the small, curated history dataset. This runs independently
+ * of seedIfEmpty so upgrades to an existing database also receive history. */
+export async function seedHistoricalOfficeholders(driver: DbDriver, opts: SeedOptions): Promise<void> {
+  const file = join(opts.dataDir, "data", "counties", "historical-officeholders.json");
+  if (!existsSync(file)) return;
+  const parsed = JSON.parse(readFileSync(file, "utf8")) as { records?: unknown };
+  if (!Array.isArray(parsed.records)) throw new Error("historical-officeholders.json must contain a records array");
+
+  const records: HistoricalOfficeholderRecord[] = [];
+  const ids = new Set<string>();
+  for (const value of parsed.records) {
+    if (value === null || typeof value !== "object" || Array.isArray(value)) {
+      throw new Error("historical officeholder records must be objects");
+    }
+    const r = value as Record<string, unknown>;
+    if (typeof r.id !== "string" || !/^[a-z0-9][a-z0-9-]*$/.test(r.id) || ids.has(r.id)) {
+      throw new Error(`invalid or duplicate historical officeholder id: ${String(r.id)}`);
+    }
+    for (const key of ["name", "title", "coalition", "level", "jurisdiction", "termStart", "termEnd", "bioSource", "sourceUrl"]) {
+      if (typeof r[key] !== "string" || !(r[key] as string).trim()) {
+        throw new Error(`historical officeholder ${r.id} requires ${key}`);
+      }
+    }
+    if (!/^\d{4}(?:-\d{2}-\d{2})?$/.test(r.termStart as string) ||
+        !/^\d{4}(?:-\d{2}-\d{2})?$/.test(r.termEnd as string)) {
+      throw new Error(`historical officeholder ${r.id} has an invalid term date`);
+    }
+    if (r.verified !== false || r.isFormer !== true) {
+      throw new Error(`historical officeholder ${r.id} must use verified:false and isFormer:true`);
+    }
+    if (r.countyCode !== null && r.countyCode !== undefined &&
+        (typeof r.countyCode !== "number" || !Number.isInteger(r.countyCode) || r.countyCode < 1 || r.countyCode > 47)) {
+      throw new Error(`historical officeholder ${r.id} has an invalid countyCode`);
+    }
+    try {
+      const source = new URL(r.sourceUrl as string);
+      if (source.protocol !== "https:") throw new Error("not https");
+    } catch {
+      throw new Error(`historical officeholder ${r.id} requires an https sourceUrl`);
+    }
+    ids.add(r.id);
+    records.push(r as unknown as HistoricalOfficeholderRecord);
+  }
+
+  // IDs are stable public identifiers. A historical ID must never silently
+  // become a second current representative with the same identifier.
+  const current = await driver.query<{ id: string }>("SELECT id FROM representatives");
+  const currentIds = new Set(current.map((row) => row.id));
+  const overlap = records.find((record) => currentIds.has(record.id));
+  if (overlap) throw new Error(`historical officeholder id overlaps a current representative: ${overlap.id}`);
+
+  for (const r of records) {
+    const columns = "id,full_name,title,party,coalition,level,jurisdiction,county_code,term_start,term_end,verified,bio,bio_source,source_url,is_former";
+    const values = [r.id, r.name, r.title, r.party ?? "", r.coalition, r.level, r.jurisdiction, r.countyCode ?? null,
+      r.termStart, r.termEnd, r.verified ? 1 : 0, r.bio ?? null, r.bioSource, r.sourceUrl, r.isFormer ? 1 : 0];
+    const sql = opts.dialect === "postgres"
+      ? `INSERT INTO historical_officeholders (${columns}) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15)
+         ON CONFLICT (id) DO UPDATE SET full_name=EXCLUDED.full_name,title=EXCLUDED.title,party=EXCLUDED.party,
+         coalition=EXCLUDED.coalition,level=EXCLUDED.level,jurisdiction=EXCLUDED.jurisdiction,county_code=EXCLUDED.county_code,
+         term_start=EXCLUDED.term_start,term_end=EXCLUDED.term_end,verified=EXCLUDED.verified,bio=EXCLUDED.bio,
+         bio_source=EXCLUDED.bio_source,source_url=EXCLUDED.source_url,is_former=EXCLUDED.is_former`
+      : `INSERT OR REPLACE INTO historical_officeholders (${columns}) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15)`;
+    await driver.execute(sql, values);
+  }
+}

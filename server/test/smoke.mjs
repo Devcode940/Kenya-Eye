@@ -151,6 +151,38 @@ try {
       stats.representatives === expectedRepresentativeCount,
   );
 
+  // --- current/history contract and bounded public reads ---
+  const historyRes = await fetch(`${BASE}/historical-officeholders`);
+  const historyBody = await historyRes.json();
+  check(
+    "historical-officeholders serves six sourced former records",
+    historyRes.status === 200 && historyBody.total === 6 && Array.isArray(historyBody.items) &&
+      historyBody.items.every((r) => r.isFormer === true && r.verified === false && r.sourceUrl?.startsWith("https://")),
+  );
+  const repsPageRes = await fetch(`${BASE}/representatives?limit=2&offset=1`);
+  const repsPage = await repsPageRes.json();
+  check(
+    "representatives pagination is bounded and exposes totals",
+    repsPageRes.status === 200 && Array.isArray(repsPage) && repsPage.length === 2 &&
+      repsPageRes.headers.get("x-limit") === "2" && repsPageRes.headers.get("x-offset") === "1" &&
+      Number(repsPageRes.headers.get("x-total-count")) > 2,
+  );
+  check(
+    "public current representative count excludes historical rows",
+    stats.representatives === Number(repsPageRes.headers.get("x-total-count")) &&
+      stats.representatives !== Number(repsPageRes.headers.get("x-total-count")) + historyBody.total,
+  );
+  const historySearchRes = await fetch(`${BASE}/search?q=Jomo&limit=1`);
+  const historySearch = await historySearchRes.json();
+  check(
+    "search excludes historical people and returns pagination metadata",
+    historySearchRes.status === 200 && Array.isArray(historySearch.people) &&
+      !historySearch.people.some((r) => r.id === "pres-jomo-kenyatta") &&
+      historySearch.pagination?.limit === 1,
+  );
+  const invalidPage = await fetch(`${BASE}/search?limit=0`);
+  check("invalid search limit → 400", invalidPage.status === 400);
+
   // --- observability: trace correlation, Prometheus metrics, JSON access log ---
   const corr = await fetch(`${BASE}/counties/1`);
   check("x-request-id correlation header echoed", Boolean(corr.headers.get("x-request-id")));
@@ -661,6 +693,46 @@ try {
       "voice chat round-trip",
       chatPost.status === 201 && Array.isArray(chatList) && chatList.some((m) => m.body === "Chat fixture."),
     );
+  }
+
+  // --- Structured Ratings & Reviews: Postgres moderation + published-only aggregates ---
+  {
+    const reviewForm = new FormData();
+    reviewForm.set("scope", "national");
+    reviewForm.set("title", "Smoke structured review");
+    reviewForm.set("body", "A written review used to verify the separate moderated review pipeline.");
+    reviewForm.set("serviceQuality", "4");
+    reviewForm.set("transparency", "2");
+    const submitted = await fetch(`${BASE}/reviews`, { method: "POST", headers: CITIZEN, body: reviewForm });
+    const submittedBody = await submitted.json();
+    check(
+      "structured review starts pending with dimension scores",
+      submitted.status === 201 && submittedBody.status === "pending" && submittedBody.ratings.serviceQuality === 4 && submittedBody.ratings.transparency === 2,
+    );
+
+    const pendingFeed = await (await fetch(`${BASE}/reviews`)).json();
+    check("pending structured review is absent from public feed", pendingFeed.total === 0);
+
+    const published = await fetch(`${BASE}/reviews/admin/reviews/${submittedBody.id}`, {
+      method: "PATCH",
+      headers: { "content-type": "application/json", authorization: `Bearer ${token}` },
+      body: JSON.stringify({ status: "published" }),
+    });
+    check("admin publishes structured review", published.status === 200);
+
+    const aggregate = await (await fetch(`${BASE}/reviews/aggregate`)).json();
+    check(
+      "published aggregate includes supplied dimensions only",
+      aggregate.reviewCount === 1 && aggregate.dimensions.serviceQuality.average === 4 && aggregate.dimensions.responsiveness.count === 0,
+    );
+
+    const hidden = await fetch(`${BASE}/reviews/admin/reviews/${submittedBody.id}`, {
+      method: "PATCH",
+      headers: { "content-type": "application/json", authorization: `Bearer ${token}` },
+      body: JSON.stringify({ status: "hidden" }),
+    });
+    const hiddenAggregate = await (await fetch(`${BASE}/reviews/aggregate`)).json();
+    check("hidden structured review leaves public aggregate", hidden.status === 200 && hiddenAggregate.reviewCount === 0);
   }
 
   // --- Source archive: PDFs + videos (an empty archive in CI is a valid state) ---

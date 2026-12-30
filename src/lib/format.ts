@@ -7,6 +7,13 @@ export function formatKesMillions(value: number | null | undefined): string {
   return `Kshs ${Math.round(value).toLocaleString()}M`;
 }
 
+/** Public-debt records are published in Ksh billions; do not route them through
+ * the millions formatter, which would change the unit and obscure provenance. */
+export function formatKesBillions(value: number | null | undefined): string {
+  if (value === null || value === undefined) return "N/A";
+  return `Kshs ${value.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}B`;
+}
+
 export function formatPopulation(value: number | null | undefined): string {
   if (value === null || value === undefined) return "N/A";
   if (value >= 1_000_000) {
@@ -38,6 +45,31 @@ export function slugify(value: string): string {
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/(^-|-$)/g, "");
+}
+
+/** Compact year range used in officeholder rows and badges. */
+export function formatTermYears(termStart: string, termEnd: string): string {
+  return `${termStart.slice(0, 4)}–${termEnd.slice(0, 4)}`;
+}
+
+/** Display an office term, preserving exact dates when they are available. */
+export function formatTermRange(termStart: string, termEnd: string): string {
+  // Historical records may deliberately use year-only terms when exact dates
+  // are not consistently verified. Do not parse those years as ISO dates.
+  if (/^\d{4}$/.test(termStart) && /^\d{4}$/.test(termEnd)) {
+    return `${termStart}–${termEnd}`;
+  }
+  const format = (value: string) => {
+    const date = new Date(value.length === 10 ? `${value}T00:00:00Z` : value);
+    if (Number.isNaN(date.getTime())) return value;
+    return new Intl.DateTimeFormat("en-GB", {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+      timeZone: "UTC",
+    }).format(date);
+  };
+  return `${format(termStart)} – ${format(termEnd)}`;
 }
 
 export function auditColor(opinion: AuditOpinion): string {

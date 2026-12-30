@@ -24,7 +24,7 @@ import { cn } from "../utils/cn";
 import { MessageSquare, Megaphone, Send } from "lucide-react";
 
 type Tab = "feed" | "complaints" | "chat";
-type KindFilter = "all" | "service_proof" | "complaint" | "review";
+type KindFilter = "all" | "service_proof" | "complaint";
 type ScopeFilter = "all" | "national" | "county";
 
 const loadName = loadVoiceName;
@@ -187,7 +187,6 @@ export function VoicePage() {
   const showScopeChips = true;
   const kindChips: Array<{ id: KindFilter; label: string }> = [
     { id: "all", label: "All" },
-    { id: "review", label: "Reviews" },
     { id: "service_proof", label: "Proofs" },
     { id: "complaint", label: "Complaints" },
   ];
@@ -215,8 +214,8 @@ export function VoicePage() {
         </h1>
         <p className="max-w-2xl text-sm text-muted-foreground">
           Post proof of service delivery with photos or videos, raise complaints for your county or nationally, and
-          chat with fellow citizens. Everything here is public, moderated by admins, and never invented — posts start
-          empty until real citizens contribute.
+          chat with fellow citizens. Structured ratings and written reviews live on the separate Ratings & Reviews page.
+          Everything here is public, moderated by admins, and never invented.
         </p>
       </div>
 
@@ -304,7 +303,7 @@ export function VoicePage() {
       {tab !== "chat" && feedLoaded && posts.length === 0 && !feedErr && (
         <Empty
           title="No posts yet"
-          body="Be the first to post a review with a rating, share proof of service delivery with photos or video, or raise a complaint — for your county or nationally. Nothing here is ever invented; posts appear only when citizens publish them."
+          body="Be the first to share proof of service delivery with photos or video, or raise a complaint — for your county or nationally. Structured ratings and reviews are on their own page. Nothing here is ever invented."
         />
       )}
 
