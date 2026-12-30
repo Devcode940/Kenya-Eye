@@ -24,43 +24,75 @@ async function seedCecmRecords(driver: DbDriver, dataDir: string, dialect: "sqli
     throw new Error("Invalid CECM dataset: expected a records array");
   }
 
-  for (const [index, raw] of (parsed as { records: unknown[] }).records.entries()) {
-    if (!raw || typeof raw !== "object") throw new Error(`Invalid CECM record at index ${index}`);
+  // Validate the entire source before issuing any writes. This prevents a bad
+  // late record from leaving a partially synchronized roster in the database.
+  const records = (parsed as { records: unknown[] }).records;
+  const seenIds = new Set<string>();
+  const isIsoDate = (value: unknown): value is string =>
+    typeof value === "string" &&
+    /^\\d{4}-\\d{2}-\\d{2}$/.test(value) &&
+    !Number.isNaN(Date.parse(value)) &&
+    new Date(value).toISOString().slice(0, 10) === value;
+
+  const validated = records.map((raw, index) => {
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+      throw new Error(`Invalid CECM record at index ${index}`);
+    }
     const r = raw as Record<string, unknown>;
-    const required = ["id", "county", "name", "portfolio", "source", "sourceUrl", "lastUpdated"];
+    const required = ["id", "county", "name", "portfolio", "source", "sourceUrl"];
     for (const field of required) {
       if (typeof r[field] !== "string" || !(r[field] as string).trim()) {
         throw new Error(`Invalid CECM record at index ${index}: ${field} must be a non-empty string`);
       }
     }
+    const id = (r.id as string).trim();
+    if (seenIds.has(id)) throw new Error(`Invalid CECM dataset: duplicate id "${id}"`);
+    seenIds.add(id);
+
     let sourceUrl: URL;
     try {
-      sourceUrl = new URL(r.sourceUrl as string);
+      sourceUrl = new URL((r.sourceUrl as string).trim());
     } catch {
       throw new Error(`Invalid CECM record at index ${index}: sourceUrl must be a valid URL`);
     }
-    if (sourceUrl.protocol !== "https:") {
-      throw new Error(`Invalid CECM record at index ${index}: sourceUrl must use HTTPS`);
+    if (sourceUrl.protocol !== "https:" || !sourceUrl.hostname || sourceUrl.username || sourceUrl.password) {
+      throw new Error(`Invalid CECM record at index ${index}: sourceUrl must be a credential-free HTTPS URL`);
     }
-    if (r.appointmentDate !== null && r.appointmentDate !== undefined && typeof r.appointmentDate !== "string") {
-      throw new Error(`Invalid CECM record at index ${index}: appointmentDate must be a string or null`);
+    if (!isIsoDate(r.lastUpdated)) {
+      throw new Error(`Invalid CECM record at index ${index}: lastUpdated must be a real YYYY-MM-DD date`);
+    }
+    if (r.appointmentDate !== null && r.appointmentDate !== undefined && !isIsoDate(r.appointmentDate)) {
+      throw new Error(`Invalid CECM record at index ${index}: appointmentDate must be a real YYYY-MM-DD date or null`);
     }
 
-    const sql = dialect === "postgres"
-      ? `INSERT INTO cecm_records (id,county,name,portfolio,appointment_date,source,source_url,last_updated)
-         VALUES ($1,$2,$3,$4,$5,$6,$7,$8)
-         ON CONFLICT (id) DO UPDATE SET county=EXCLUDED.county,name=EXCLUDED.name,
-         portfolio=EXCLUDED.portfolio,appointment_date=EXCLUDED.appointment_date,
-         source=EXCLUDED.source,source_url=EXCLUDED.source_url,last_updated=EXCLUDED.last_updated`
-      : `INSERT INTO cecm_records (id,county,name,portfolio,appointment_date,source,source_url,last_updated)
-         VALUES ($1,$2,$3,$4,$5,$6,$7,$8)
-         ON CONFLICT(id) DO UPDATE SET county=excluded.county,name=excluded.name,
-         portfolio=excluded.portfolio,appointment_date=excluded.appointment_date,
-         source=excluded.source,source_url=excluded.source_url,last_updated=excluded.last_updated`;
+    return {
+      id,
+      county: (r.county as string).trim(),
+      name: (r.name as string).trim(),
+      portfolio: (r.portfolio as string).trim(),
+      appointmentDate: (r.appointmentDate as string | null | undefined) ?? null,
+      source: (r.source as string).trim(),
+      sourceUrl: sourceUrl.toString(),
+      lastUpdated: r.lastUpdated,
+    };
+  });
+
+  const sql = dialect === "postgres"
+    ? `INSERT INTO cecm_records (id,county,name,portfolio,appointment_date,source,source_url,last_updated)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8)
+       ON CONFLICT (id) DO UPDATE SET county=EXCLUDED.county,name=EXCLUDED.name,
+       portfolio=EXCLUDED.portfolio,appointment_date=EXCLUDED.appointment_date,
+       source=EXCLUDED.source,source_url=EXCLUDED.source_url,last_updated=EXCLUDED.last_updated`
+    : `INSERT INTO cecm_records (id,county,name,portfolio,appointment_date,source,source_url,last_updated)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8)
+       ON CONFLICT(id) DO UPDATE SET county=excluded.county,name=excluded.name,
+       portfolio=excluded.portfolio,appointment_date=excluded.appointment_date,
+       source=excluded.source,source_url=excluded.source_url,last_updated=excluded.last_updated`;
+
+  for (const r of validated) {
     await driver.execute(sql, [
-      r.id as string, r.county as string, r.name as string, r.portfolio as string,
-      (r.appointmentDate as string | null) ?? null, r.source as string,
-      sourceUrl.toString(), r.lastUpdated as string,
+      r.id, r.county, r.name, r.portfolio, r.appointmentDate,
+      r.source, r.sourceUrl, r.lastUpdated,
     ]);
   }
 }
