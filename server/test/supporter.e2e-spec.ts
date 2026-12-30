@@ -661,38 +661,7 @@ describe("M-Pesa Supporter subscriptions (real app + local gateway)", () => {
 
 
 
-  it("confirms a concurrent M-Pesa callback exactly once", async () => {
-    queryMode = "success";
-    const initiated = await request(app.getHttpServer())
-      .post("/api/supporter/stk-push")
-      .set(citizen("lost-token"))
-      .send({ plan: "three_month", phoneNumber: "0712345678" })
-      .expect(202);
-    const checkout = String(initiated.body.checkoutRequestId);
-    const merchant = String(initiated.body.merchantRequestId);
-    const callback = callbackBody(checkout, merchant, 49, "MPESA-CONCURRENT-RECEIPT");
 
-    const responses = await Promise.all(
-      Array.from({ length: 4 }, () => postCallback(callback)),
-    );
-    expect(responses.every((response) => response.status === 200)).toBe(true);
-
-    const row = await db.queryOne<Record<string, unknown>>(
-      "SELECT * FROM supporter_subscriptions WHERE gateway_reference = $1",
-      [checkout],
-    );
-    expect(row).toMatchObject({
-      status: "active",
-      amount_paid_minor: 4900,
-      service_fund_minor: 2940,
-      owner_profit_minor: 1960,
-      mpesa_receipt_number: "MPESA-CONCURRENT-RECEIPT",
-    });
-    expect(await db.queryOne<Record<string, unknown>>(
-      "SELECT COUNT(*) AS n FROM supporter_subscriptions WHERE mpesa_receipt_number = $1",
-      ["MPESA-CONCURRENT-RECEIPT"],
-    )).toMatchObject({ n: 1 });
-  });
 
   it("reconciles a real payment when the initialization response was lost", async () => {
     paystackInitializeResponseLost = true;
@@ -745,7 +714,40 @@ describe("M-Pesa Supporter subscriptions (real app + local gateway)", () => {
     });
   });
 
-  it("rejects a Paystack authorization URL on an untrusted host", async () => {
+  it("confirms a concurrent M-Pesa callback exactly once", async () => {
+    queryMode = "success";
+    const initiated = await request(app.getHttpServer())
+      .post("/api/supporter/stk-push")
+      .set(citizen("lost-token"))
+      .send({ plan: "three_month", phoneNumber: "0712345678" })
+      .expect(202);
+    const checkout = String(initiated.body.checkoutRequestId);
+    const merchant = String(initiated.body.merchantRequestId);
+    const callback = callbackBody(checkout, merchant, 49, "MPESA-CONCURRENT-RECEIPT");
+
+    const responses = await Promise.all(
+      Array.from({ length: 4 }, () => postCallback(callback)),
+    );
+    expect(responses.every((response) => response.status === 200)).toBe(true);
+
+    const row = await db.queryOne<Record<string, unknown>>(
+      "SELECT * FROM supporter_subscriptions WHERE gateway_reference = $1",
+      [checkout],
+    );
+    expect(row).toMatchObject({
+      status: "active",
+      amount_paid_minor: 4900,
+      service_fund_minor: 2940,
+      owner_profit_minor: 1960,
+      mpesa_receipt_number: "MPESA-CONCURRENT-RECEIPT",
+    });
+    expect(await db.queryOne<Record<string, unknown>>(
+      "SELECT COUNT(*) AS n FROM supporter_subscriptions WHERE mpesa_receipt_number = $1",
+      ["MPESA-CONCURRENT-RECEIPT"],
+    )).toMatchObject({ n: 1 });
+  });
+
+    it("rejects a Paystack authorization URL on an untrusted host", async () => {
     paystackAuthorizationHost = "attacker.example";
     const response = await request(app.getHttpServer())
       .post("/api/supporter/paystack/initialize")
