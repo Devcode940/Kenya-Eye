@@ -6,7 +6,7 @@
 // scope chip shows that county, elsewhere it answers national / all-data
 // questions. The AnswerCard renders a short answer with a toggle into the
 // longer plain-language explanation, plus sources and gaps.
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
 import { Bot, Send, X } from "lucide-react";
 import { api, ApiError, type AssistantAnswer } from "../lib/api";
 import { getCounty } from "../data/counties";
@@ -144,7 +144,7 @@ function AssistantDock() {
     };
   }, [open]);
 
-  function handleDialogKeyDown(event: React.KeyboardEvent<HTMLElement>) {
+  function handleDialogKeyDown(event: KeyboardEvent<HTMLElement>) {
     if (event.key === "Escape") {
       event.preventDefault();
       closePanel();
