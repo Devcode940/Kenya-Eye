@@ -105,7 +105,9 @@ export type PageId =
   | "whistleblower"
   | "ai"
   | "admin"
-  | "oversight";
+  | "oversight"
+  | "elections"
+  | "election";
 
 export interface RouteState {
   page: PageId;
@@ -243,4 +245,149 @@ export interface GazetteRecord {
   sourceUrl: string;
   sourceReportDate: string;
   lastUpdated: string;
+}
+
+// ---------------------------------------------------------------------------
+// Historical election declarations
+// ---------------------------------------------------------------------------
+// These records describe what an election notice declared. They are deliberately
+// separate from Person.termStart/termEnd: an election date is not an exact term
+// date, and later by-elections/replacements do not rewrite an earlier notice.
+
+export type ElectionYear = 2013 | 2017 | 2022;
+export type ElectionOffice = "governor" | "senator" | "womanRepresentative" | "mp";
+export type ElectionHolderRole = ElectionOffice | "deputyGovernor";
+export type ElectionEventType = "general" | "postponed" | "no_contest" | "by_election" | "replacement";
+export type ElectionStatus = "elected" | "postponed" | "no_contest" | "by_election";
+
+export interface ElectionHolder {
+  role: ElectionHolderRole;
+  name: string;
+  /** The name exactly as assembled from the source columns, when different. */
+  printedName?: string;
+  /** Source columns are retained rather than normalizing surname/given-name order. */
+  printedParts?: string[];
+}
+
+export interface ElectionSourceRow {
+  /** PDF page index, where the source binary was available for extraction. */
+  page?: number;
+  table?: number;
+  row?: number;
+  schedule?: string;
+  /** Printed Kenya Gazette page, retained independently of PDF ordering. */
+  printedPage?: string;
+  /** True when wrapped cells were checked against the rendered gazette page. */
+  visualVerified?: boolean;
+  visualVerificationNote?: string;
+}
+
+export interface ElectionCorrection {
+  sourceId: string;
+  noticeNumber: string;
+  gazetteDate: string;
+  pdfPage?: number;
+  printedPage?: string;
+  location: string;
+  originalName: string;
+  replacementName: string;
+}
+
+export interface ElectionDeclaration {
+  id: string;
+  electionYear: ElectionYear;
+  office: ElectionOffice;
+  eventType: ElectionEventType;
+  isLaterDeclaration: boolean;
+  /** Stable navigation key for a seat; later events can share this key. */
+  seatKey: string;
+  countyCode: number;
+  countyName: string;
+  printedCountyCode: string;
+  printedCountyName: string;
+  constituencyCode?: number;
+  constituencyName?: string;
+  printedConstituencyCode?: string;
+  printedConstituencyName?: string;
+  referenceConstituencyName?: string;
+  holders: ElectionHolder[];
+  party: string;
+  partyAbbr: string;
+  partyCode: string;
+  /** Numeric votes are null when the source punctuation/meaning is ambiguous. */
+  votes: number | null;
+  votesAsPrinted: string;
+  status: ElectionStatus;
+  eventDate: string;
+  gazetteDate: string;
+  noticeNumber: string;
+  sourceId: string;
+  pdfPage: number | null;
+  printedPage?: string;
+  sourceRow?: ElectionSourceRow;
+  relatedSourceId?: string;
+  relatedDeclarationId?: string;
+  supersedesId?: string;
+  correction?: ElectionCorrection;
+  reviewFlags: string[];
+  statusNote?: string;
+  voteNote?: string;
+  uncontested?: boolean;
+}
+
+export interface ElectionSource {
+  id: string;
+  noticeNumber: string;
+  title: string;
+  publisher: string;
+  gazetteDate: string;
+  /** Date signed by the IEBC chair when distinct from the gazette issue date. */
+  signedDate?: string;
+  electionDate?: string;
+  officialUrl: string;
+  pdfName: string;
+  printedPage?: string;
+  sha256?: string;
+  localSha256?: string;
+  registeredSha256?: string;
+  retrievalNote: string;
+}
+
+export interface ElectionCoverageGap {
+  seatKey: string;
+  countyCode: number;
+  constituencyCode?: number;
+  office: ElectionOffice;
+  note: string;
+}
+
+export interface ElectionDataset {
+  schemaVersion: number;
+  generatedDate: string;
+  scope: {
+    electionYears: ElectionYear[];
+    periodLabels: Record<string, string>;
+    offices: ElectionOffice[];
+    excluded: string[];
+    termDatesInferred: boolean;
+  };
+  sources: ElectionSource[];
+  declarations: ElectionDeclaration[];
+  reviewNotes: string[];
+  coverageGaps: ElectionCoverageGap[];
+  coverage: {
+    eventDeclarations: number;
+    originalDeclarations: number;
+    laterEvents: number;
+    declarationsWithHolder: number;
+    electedDeclarations: number;
+    holderRecordsIncludingLaterEvents: number;
+    postponedPlaceholders: number;
+    noContestDeclarations: number;
+    byElectionDeclarations: number;
+    replacementDeclarations: number;
+    linkedPostponedDeclarations: number;
+    baseSeatCoverage: Record<string, Record<ElectionOffice, number>>;
+    eventSeatCoverage: Record<string, Record<ElectionOffice, number>>;
+  };
 }

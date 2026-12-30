@@ -14,6 +14,7 @@ import { AdminPage, AIPage, FeedbackPage, OversightPage, SearchPage, StatsPage, 
 import { VoicePage } from "./pages/Voice";
 import { RatingsPage } from "./pages/Ratings";
 import { SupporterPage } from "./pages/Supporter";
+import { ElectionDetailPage, ElectionsPage } from "./pages/Elections";
 
 function Screen() {
   const { route } = useRouter();
@@ -54,6 +55,10 @@ function Screen() {
       return <AdminPage />;
     case "oversight":
       return <OversightPage section={route.params.section} />;
+    case "elections":
+      return <ElectionsPage />;
+    case "election":
+      return <ElectionDetailPage id={route.params.id} />;
     default:
       return <HomePage />;
   }

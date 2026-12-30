@@ -32,9 +32,15 @@ export interface SupporterSubscriptionRow {
   owner_profit_minor: number | null;
   currency: "KES";
   status: SupporterStatus;
+  /** mpesa for Daraja rows; paystack for server-initialized card/Google Pay rows. */
+  payment_method: "mpesa" | "paystack";
+  /** Empty for card rows; M-Pesa verification never uses this value. */
   phone_number: string;
+  customer_email: string | null;
   gateway_reference: string | null;
   merchant_request_id: string | null;
+  provider_transaction_id: string | null;
+  provider_receipt_number: string | null;
   account_reference: string;
   mpesa_receipt_number: string | null;
   gateway_transaction_at: string | null;

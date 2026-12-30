@@ -59,9 +59,11 @@ export async function createNestApp(): Promise<NestExpressApplication> {
           };
         })();
 
-  // Retain exact JSON bytes for payment-callback inspection in both the
-  // long-running and Vercel runtimes. Daraja STK callbacks are not signed, so
-  // rawBody is an audit aid only; activation still requires STK Query verification.
+  // Retain exact JSON bytes for payment callbacks in both runtimes. Daraja STK
+  // callbacks are not signed, so their raw body is an audit aid only; activation
+  // still requires STK Query. Paystack webhooks additionally require HMAC
+  // verification over these exact bytes before any event is processed. The
+  // Vercel entry points additionally preserve that stream before Express parsing.
   const app = await NestFactory.create<NestExpressApplication>(AppModule, {
     cors,
     logger: new JsonLogger(),
