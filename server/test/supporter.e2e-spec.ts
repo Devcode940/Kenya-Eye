@@ -747,7 +747,7 @@ describe("M-Pesa Supporter subscriptions (real app + local gateway)", () => {
     )).toMatchObject({ n: 1 });
   });
 
-    it("rejects a Paystack authorization URL on an untrusted host", async () => {
+  it("rejects a Paystack authorization URL on an untrusted host", async () => {
     paystackAuthorizationHost = "attacker.example";
     const response = await request(app.getHttpServer())
       .post("/api/supporter/paystack/initialize")
