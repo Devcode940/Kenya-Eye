@@ -30,7 +30,7 @@ async function seedCecmRecords(driver: DbDriver, dataDir: string, dialect: "sqli
   const seenIds = new Set<string>();
   const isIsoDate = (value: unknown): value is string =>
     typeof value === "string" &&
-    /^\\d{4}-\\d{2}-\\d{2}$/.test(value) &&
+    /^\d{4}-\d{2}-\d{2}$/.test(value) &&
     !Number.isNaN(Date.parse(value)) &&
     new Date(value).toISOString().slice(0, 10) === value;
 
