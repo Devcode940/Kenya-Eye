@@ -606,6 +606,37 @@ type OfficialXFeed = {
   fetchedAt?: string;
 };
 
+function isOfficialXFeed(value: unknown): value is OfficialXFeed {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+  const feed = value as Record<string, unknown>;
+  if (!["ok", "unlinked", "disabled"].includes(String(feed.status))) return false;
+  if (!Array.isArray(feed.posts) || feed.posts.length > 10) return false;
+  if (feed.username !== undefined &&
+      (typeof feed.username !== "string" || !/^[A-Za-z0-9_]{1,15}$/.test(feed.username))) return false;
+  if (feed.fetchedAt !== undefined &&
+      (typeof feed.fetchedAt !== "string" || !Number.isFinite(Date.parse(feed.fetchedAt)))) return false;
+
+  return feed.posts.every((value) => {
+    if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+    const post = value as Record<string, unknown>;
+    if (typeof post.id !== "string" || !/^\\d{1,25}$/.test(post.id)) return false;
+    if (typeof post.text !== "string" || post.text.length > 10_000) return false;
+    if (post.createdAt !== null &&
+        (typeof post.createdAt !== "string" || !Number.isFinite(Date.parse(post.createdAt)))) return false;
+    if (typeof post.url !== "string") return false;
+    try {
+      const url = new URL(post.url);
+      if (url.protocol !== "https:" || url.hostname !== "x.com" ||
+          !/^\\/[A-Za-z0-9_]{1,15}\\/status\\/\\d{1,25}$/.test(url.pathname)) return false;
+    } catch {
+      return false;
+    }
+    return ["likes", "reposts", "replies"].every((key) =>
+      Number.isSafeInteger(post[key]) && Number(post[key]) >= 0
+    );
+  });
+}
+
 function OfficialXFeedPanel({ representativeId }: { representativeId: string }) {
   const [result, setResult] = useState<{
     representativeId: string;
@@ -620,7 +651,8 @@ function OfficialXFeedPanel({ representativeId }: { representativeId: string }) 
       .then(async (response) => {
         const payload = await response.json().catch(() => null);
         if (!response.ok) throw new Error(typeof payload?.message === "string" ? payload.message : "Could not load X posts.");
-        return payload as OfficialXFeed;
+        if (!isOfficialXFeed(payload)) throw new Error("The X feed returned an invalid response.");
+        return payload;
       })
       .then((payload) => {
         if (!abort.signal.aborted) setResult({ representativeId, feed: payload, error: null, loading: false });
