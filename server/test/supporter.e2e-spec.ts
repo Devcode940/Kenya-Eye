@@ -744,6 +744,7 @@ describe("M-Pesa Supporter subscriptions (real app + local gateway)", () => {
       provider_receipt_number: "PAYSTACK-LOST-RESPONSE-RECEIPT",
     });
   });
+
   it("rejects a Paystack authorization URL on an untrusted host", async () => {
     paystackAuthorizationHost = "attacker.example";
     const response = await request(app.getHttpServer())
@@ -753,9 +754,10 @@ describe("M-Pesa Supporter subscriptions (real app + local gateway)", () => {
       .expect(502);
     expect(response.body.message).toMatch(/trusted card checkout/i);
 
+    const reference = String(paystackRequests[paystackRequests.length - 1]?.reference);
     const failed = await db.queryOne<Record<string, unknown>>(
-      "SELECT status FROM supporter_subscriptions WHERE citizen_id = $1 AND payment_method = 'paystack' ORDER BY created_at DESC LIMIT 1",
-      ["lost-user"],
+      "SELECT status FROM supporter_subscriptions WHERE gateway_reference = $1",
+      [reference],
     );
     expect(failed?.status).toBe("failed");
   });
