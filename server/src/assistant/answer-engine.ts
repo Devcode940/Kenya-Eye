@@ -41,8 +41,7 @@ export interface AssistantAnswer {
   sources: SourceRef[];
   gaps: string[];
   generatedAt: string;
-  /** Which layer produced short/detailed: the deterministic engine, or the
-   * optional Gemini rewrite of it (sources/gaps always stay engine-owned). */
+  /** Production controller marks this deterministic; "gemini" is test-only. */
   engine?: "deterministic" | "gemini";
 }
 
