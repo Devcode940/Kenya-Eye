@@ -1,0 +1,43 @@
+name: Regenerate API lockfile (repair branch only)
+
+on:
+  push:
+    branches:
+      - fix/production-hardening-review-board
+
+permissions:
+  contents: write
+
+jobs:
+  regenerate:
+    if: "!contains(github.event.head_commit.message, 'chore: regenerate API lockfile')"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: server/package-lock.json
+      - name: Regenerate lockfile with npm peer resolution
+        working-directory: server
+        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+      - name: Verify clean install and peer graph
+        working-directory: server
+        run: |
+          npm ci --ignore-scripts
+          npm ls @nestjs/common @nestjs/core @nestjs/platform-express @nestjs/jwt @nestjs/testing @nestjs/throttler
+      - name: Commit generated lockfile
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add server/package-lock.json
+          if git diff --cached --quiet; then
+            echo "Lockfile already matches package.json."
+            exit 0
+          fi
+          git commit -m "chore: regenerate API lockfile"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
