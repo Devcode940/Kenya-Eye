@@ -30,43 +30,6 @@ jobs:
   # Audit both lockfiles independently; keep root/server overrides in sync.
 
 
-  api-dependency-repair:
-    name: Repair API lockfile (repair branch only)
-    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'fix/production-hardening-review-board'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          ref: ${{ github.head_ref }}
-          fetch-depth: 0
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
-        with:
-          node-version: 22
-          cache: npm
-          cache-dependency-path: server/package-lock.json
-      - name: Apply non-breaking API dependency security updates
-        working-directory: server
-        run: npm audit fix --ignore-scripts --no-fund
-      - name: Verify clean API install and audit
-        working-directory: server
-        run: |
-          npm ci --ignore-scripts
-          npm ls uuid js-yaml firebase-admin
-          npm audit --audit-level=moderate
-      - name: Commit regenerated API lockfile
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add server/package-lock.json
-          if git diff --cached --quiet; then
-            echo "API lockfile already matches package.json."
-            exit 0
-          fi
-          git commit -m "chore: repair API dependency lockfile"
-          git push origin "HEAD:${GITHUB_HEAD_REF}"
-
   dependency-audit:
     name: Dependency audit
     runs-on: ubuntu-latest
