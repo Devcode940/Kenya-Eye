@@ -136,8 +136,20 @@ try {
   const patchedBody = await patched.json();
   check("admin triage PATCH round-trip", patched.status === 200 && patchedBody.history?.length === 2);
 
-  const stats = await (await fetch(`${BASE}/public-stats`)).json();
-  check("public-stats is public with counts", stats.counties === 47 && stats.feedback >= 1 && stats.representatives > 500);
+  const statsRes = await fetch(`${BASE}/public-stats`);
+  const stats = await statsRes.json();
+  const representativesPath = join(here, "..", "..", "kenya-county-data", "data", "counties", "representatives.json");
+  const representativesDataset = JSON.parse(readFileSync(representativesPath, "utf8"));
+  const expectedRepresentativeCount = representativesDataset.representatives.length;
+  check(
+    "public-stats is public and reports source-backed counts",
+    statsRes.status === 200 &&
+      Number.isInteger(stats.counties) && stats.counties === 47 &&
+      Number.isInteger(stats.feedback) && stats.feedback >= 1 &&
+      Number.isInteger(stats.representatives) &&
+      expectedRepresentativeCount > 0 &&
+      stats.representatives === expectedRepresentativeCount,
+  );
 
   // --- observability: trace correlation, Prometheus metrics, JSON access log ---
   const corr = await fetch(`${BASE}/counties/1`);
