@@ -253,42 +253,22 @@ describe("POST /api/assistant/ask (grounded answers)", () => {
     expect(text).not.toContain("Nakuru market stalls"); // county posts stay out of the national scope
   });
 
-  it("runs the optional Gemini layer when configured and falls back on invented numbers", async () => {
-    // Local Gemini stand-in (no egress to Google in this sandbox).
-    let mockText = JSON.stringify({
-      short: "Nakuru absorbed 90.9 percent of its approved budget.",
-      detailed: "According to the Controller of Budget, Nakuru spent 90.9 percent of its approved budget in FY2023/24.",
-    });
-    const gmock = createServer((req, res) => {
-      let raw = "";
-      req.on("data", (c) => (raw += c));
-      req.on("end", () => {
-        res.setHeader("Content-Type", "application/json");
-        res.end(
-          JSON.stringify({ candidates: [{ content: { parts: [{ text: mockText }] } }] }),
-        );
-      });
-    });
-    await new Promise<void>((resolve) => gmock.listen(0, "127.0.0.1", resolve));
+  it("keeps factual assistant answers deterministic even when Gemini is configured", async () => {
+    // A deliberately unreachable endpoint proves the public factual route does
+    // not invoke free-form generation, even when legacy Gemini settings exist.
     process.env.GEMINI_API_KEY = "test-key";
-    process.env.GEMINI_BASE_URL = `http://127.0.0.1:${(gmock.address() as AddressInfo).port}`;
+    process.env.GEMINI_BASE_URL = "http://127.0.0.1:1";
     try {
-      const rich = await ask({ question: "What does budget absorption mean for Nakuru?", county: "Nakuru" });
-      expect(rich.status).toBe(201);
-      expect(rich.body.engine).toBe("gemini");
-      expect(rich.body.short).toContain("90.9 percent");
-      expect(rich.body.sources.length).toBeGreaterThan(0); // sources stay engine-owned
-
-      // A number absent from the engine text must discard the rewrite.
-      mockText = JSON.stringify({ short: "Nakuru hit 73.2 percent.", detailed: "Absorption reached 73.2 percent." });
-      const plain = await ask({ question: "What does budget absorption mean for Nakuru?", county: "Nakuru" });
-      expect(plain.status).toBe(201);
-      expect(plain.body.engine).toBe("deterministic");
-      expect(plain.body.short).not.toContain("73.2");
+      const result = await ask({
+        question: `What does budget absorption mean for ${absCounty!.entity}?`,
+      });
+      expect(result.status).toBe(201);
+      expect(result.body.engine).toBe("deterministic");
+      expect(result.body.short).toContain(absCounty!.entity);
+      expect(result.body.sources.length).toBeGreaterThan(0);
     } finally {
       delete process.env.GEMINI_API_KEY;
       delete process.env.GEMINI_BASE_URL;
-      await new Promise<void>((resolve) => gmock.close(() => resolve()));
     }
   });
 });
