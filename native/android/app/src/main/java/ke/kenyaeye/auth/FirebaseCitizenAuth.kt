@@ -72,7 +72,7 @@ class FirebaseCitizenAuth(context: Context, private val secureStore: SecureStore
 
     private fun firebaseAuth(configuration: Configuration): FirebaseAuth {
         val name = appName(configuration)
-        val app = FirebaseApp.getApps().firstOrNull { it.name == name }
+        val app = FirebaseApp.getApps(null).firstOrNull { it.name == name }
             ?: run {
                 val options = FirebaseOptions.Builder()
                     .setApplicationId(configuration.appId)
