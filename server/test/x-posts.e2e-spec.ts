@@ -112,7 +112,7 @@ describe("GET /api/representatives/:id/posts", () => {
   });
 
   it("fails closed when X resolves the curated handle to a different username", async () => {
-    await db.execute("UPDATE representatives SET twitter = $1 WHERE id = $2", ["kenya_test_123", representativeId]);
+    await db.execute("UPDATE representatives SET twitter = $1 WHERE id = $2", ["kenya_mismatch", representativeId]);
     const fetchMock = jest.fn().mockResolvedValueOnce(
       new Response(JSON.stringify({ data: { id: "123456789", username: "different_account" } }), { status: 200 }),
     );
