@@ -7,6 +7,8 @@ import { useLanguage } from "../lib/i18n";
 import { useRouter } from "../lib/router";
 import { AuditBadge, Avatar, Badge, Card, CoalitionBadge, ScoreRing, SectionTitle, StatCard } from "../components/ui";
 import { CitizenSection } from "../components/Contribution";
+import { PublicDebtSection } from "../components/PublicDebt";
+import { RatingsSection } from "../components/Ratings";
 import { repImage } from "../data/rep-images";
 import type { Coalition, Region } from "../lib/types";
 
@@ -189,6 +191,10 @@ export function HomePage() {
           })}
         </div>
       </section>
+
+      <PublicDebtSection view="national" />
+
+      <RatingsSection scope="national" title="National ratings & reviews" />
 
       <CitizenSection scope="national" title="Citizen contributions — National" />
 

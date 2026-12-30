@@ -1,15 +1,12 @@
-// Citizen authentication: verifies the caller's Supabase Auth session by
-// asking the project's /auth/v1/user endpoint, then attaches the verified
-// account to the request. Used as a route guard on every citizen write
-// (posts, comments, chat) so attribution comes from the account, never from
-// a client-supplied name.
+// Citizen authentication verifies Firebase ID tokens for the native apps and
+// retains Supabase verification for the existing web client. The verified
+// account is attached to the request so attribution never comes from a
+// client-supplied name.
 //
-//   • SUPABASE_URL / SUPABASE_ANON_KEY missing → 503 (mirrors the admin
-//     login's "not configured" behaviour — fail closed, never open).
-//   • Missing/invalid/expired bearer token → 401.
-//
-// Verification is a server-side call to Supabase (5s budget); no JWT secret
-// is needed on this side and revocation is respected immediately.
+// Firebase can be configured with FIREBASE_SERVICE_ACCOUNT (a JSON service
+// account) or FIREBASE_PROJECT_ID + FIREBASE_CLIENT_EMAIL + FIREBASE_PRIVATE_KEY.
+// Supabase remains available through SUPABASE_URL + SUPABASE_ANON_KEY. If
+// neither provider is configured, citizen writes fail closed with 503.
 import {
   CanActivate,
   ExecutionContext,
@@ -17,6 +14,8 @@ import {
   ServiceUnavailableException,
   UnauthorizedException,
 } from "@nestjs/common";
+import { cert, getApps, initializeApp } from "firebase-admin/app";
+import { getAuth } from "firebase-admin/auth";
 import type { Request } from "express";
 
 export interface CitizenUser {
@@ -29,7 +28,66 @@ export interface CitizenRequest extends Request {
   citizen?: CitizenUser;
 }
 
+interface FirebaseServiceAccount {
+  projectId: string;
+  clientEmail: string;
+  privateKey: string;
+}
+
+export class CitizenAuthConfigurationError extends Error {}
+
 const VERIFY_TIMEOUT_MS = 5000;
+const FIREBASE_APP_NAME = "kenya-eye-citizen-auth";
+
+function configurationError(message: string): CitizenAuthConfigurationError {
+  return new CitizenAuthConfigurationError(message);
+}
+
+function requiredString(value: unknown, field: string): string {
+  if (typeof value !== "string" || !value.trim()) {
+    throw configurationError(`Firebase service account is missing ${field}.`);
+  }
+  return value.trim();
+}
+
+function parseFirebaseServiceAccount(raw: string): FirebaseServiceAccount {
+  let value: unknown;
+  try {
+    value = JSON.parse(raw);
+  } catch {
+    throw configurationError("FIREBASE_SERVICE_ACCOUNT must contain valid JSON.");
+  }
+  if (typeof value !== "object" || value === null || Array.isArray(value)) {
+    throw configurationError("FIREBASE_SERVICE_ACCOUNT must be a JSON object.");
+  }
+  const account = value as Record<string, unknown>;
+  return {
+    projectId: requiredString(account.project_id, "project_id"),
+    clientEmail: requiredString(account.client_email, "client_email"),
+    privateKey: requiredString(account.private_key, "private_key"),
+  };
+}
+
+/** Read Firebase configuration without ever logging credentials. */
+function firebaseServiceAccount(): FirebaseServiceAccount | null {
+  const raw = process.env.FIREBASE_SERVICE_ACCOUNT?.trim();
+  if (raw) return parseFirebaseServiceAccount(raw);
+
+  const projectId = process.env.FIREBASE_PROJECT_ID?.trim() ?? "";
+  const clientEmail = process.env.FIREBASE_CLIENT_EMAIL?.trim() ?? "";
+  const privateKey = process.env.FIREBASE_PRIVATE_KEY?.trim() ?? "";
+  if (!projectId && !clientEmail && !privateKey) return null;
+  if (!projectId || !clientEmail || !privateKey) {
+    throw configurationError(
+      "Firebase citizen auth requires FIREBASE_PROJECT_ID, FIREBASE_CLIENT_EMAIL, and FIREBASE_PRIVATE_KEY, or FIREBASE_SERVICE_ACCOUNT.",
+    );
+  }
+  return {
+    projectId,
+    clientEmail,
+    privateKey: privateKey.replace(/\\n/g, "\n"),
+  };
+}
 
 function supabaseConfig(): { url: string; anon: string } | null {
   const url = process.env.SUPABASE_URL?.trim().replace(/\/$/, "");
@@ -48,8 +106,50 @@ function bearerOf(req: Request): string | null {
   return header.slice(7).trim() || null;
 }
 
-/** Verify a Supabase access token; returns the account or null when invalid. */
-export async function verifyCitizenToken(token: string): Promise<CitizenUser | null> {
+function firebaseAuth(account: FirebaseServiceAccount) {
+  // A named app avoids interfering with any other Firebase Admin app in the
+  // process. The application is initialized lazily, only when it is used.
+  const app =
+    getApps().find((candidate) => candidate.name === FIREBASE_APP_NAME) ??
+    initializeApp(
+      {
+        credential: cert({
+          projectId: account.projectId,
+          clientEmail: account.clientEmail,
+          privateKey: account.privateKey,
+        }),
+      },
+      FIREBASE_APP_NAME,
+    );
+  return getAuth(app);
+}
+
+/** Verify a Firebase ID token; returns null for an invalid or expired token. */
+async function verifyFirebaseCitizenToken(
+  token: string,
+  account: FirebaseServiceAccount,
+): Promise<CitizenUser | null> {
+  let auth: ReturnType<typeof getAuth>;
+  try {
+    auth = firebaseAuth(account);
+  } catch {
+    throw configurationError("Firebase Admin could not be initialized with the supplied service account.");
+  }
+  try {
+    const checkRevoked = process.env.FIREBASE_CHECK_REVOKED === "true";
+    const decoded = await auth.verifyIdToken(token, checkRevoked);
+    const email = typeof decoded.email === "string" ? decoded.email : "";
+    const name = (decoded.name || email.split("@")[0] || "Citizen").trim() || "Citizen";
+    return { id: decoded.uid, email, name };
+  } catch {
+    // Firebase signature, audience, issuer, expiry, and optional revocation
+    // failures all follow the same fail-closed 401 path.
+    return null;
+  }
+}
+
+/** Verify a legacy Supabase access token for the existing web workflow. */
+async function verifySupabaseCitizenToken(token: string): Promise<CitizenUser | null> {
   const cfg = supabaseConfig();
   if (!cfg) return null;
   let res: Response;
@@ -78,18 +178,48 @@ export async function verifyCitizenToken(token: string): Promise<CitizenUser | n
   return { id: body.id, email: body.email ?? "", name };
 }
 
+/**
+ * Verify a bearer token with Firebase first, then with Supabase when the
+ * legacy web configuration is present. Configuration errors are deliberately
+ * not swallowed: the guard turns them into a clear 503 response.
+ */
+export async function verifyCitizenToken(token: string): Promise<CitizenUser | null> {
+  const firebase = firebaseServiceAccount();
+  if (firebase) {
+    const user = await verifyFirebaseCitizenToken(token, firebase);
+    if (user) return user;
+  }
+  return verifySupabaseCitizenToken(token);
+}
+
 @Injectable()
 export class CitizenAuthGuard implements CanActivate {
   async canActivate(ctx: ExecutionContext): Promise<boolean> {
-    if (!supabaseConfig()) {
+    let firebaseConfigured: boolean;
+    try {
+      firebaseConfigured = firebaseServiceAccount() !== null;
+    } catch (error) {
       throw new ServiceUnavailableException(
-        "Citizen sign-in is not configured — set SUPABASE_URL and SUPABASE_ANON_KEY.",
+        error instanceof Error ? error.message : "Citizen authentication is not configured.",
+      );
+    }
+    if (!firebaseConfigured && !supabaseConfig()) {
+      throw new ServiceUnavailableException(
+        "Citizen sign-in is not configured — configure Firebase service-account credentials or SUPABASE_URL and SUPABASE_ANON_KEY.",
       );
     }
     const req = ctx.switchToHttp().getRequest<CitizenRequest>();
     const token = bearerOf(req);
     if (!token) throw new UnauthorizedException("sign in with Google to contribute");
-    const user = await verifyCitizenToken(token);
+    let user: CitizenUser | null;
+    try {
+      user = await verifyCitizenToken(token);
+    } catch (error) {
+      if (error instanceof CitizenAuthConfigurationError) {
+        throw new ServiceUnavailableException(error.message);
+      }
+      throw error;
+    }
     if (!user) throw new UnauthorizedException("sign-in session expired — sign in again to contribute");
     req.citizen = user;
     return true;

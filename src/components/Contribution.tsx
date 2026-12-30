@@ -1,10 +1,10 @@
 // Shared Citizen Voice building blocks — the contribution form, star ratings,
 // media renderer and kind/date helpers used by the Voice page, the National
 // view (HomePage) and every county view. The form posts to the existing
-// POST /api/voice/posts multipart endpoint (proofs require ≥1 media file,
-// reviews require a 1–5 rating); nothing is seeded — every row is a real
-// submission. Callers control where it appears; scope is fixed per view so a
-// county page only ever posts to that county.
+// POST /api/voice/posts multipart endpoint (proofs require ≥1 media file);
+// structured reviews use the separate /api/reviews workflow. Nothing is seeded —
+// every row is a real submission. Callers control where it appears; scope is
+// fixed per view so a county page only ever posts to that county.
 import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { MessageSquare, Send, X } from "lucide-react";
 import { COUNTIES } from "../data/counties";
@@ -68,15 +68,17 @@ export function StarRating({
   value,
   onChange,
   className,
+  label = "Rating",
 }: {
   value: number | null;
   onChange?: (v: number) => void;
   className?: string;
+  label?: string;
 }) {
   if (value == null && !onChange) return null;
   const interactive = typeof onChange === "function";
   return (
-    <span className={cn("inline-flex items-center gap-0.5", className)} role={interactive ? "radiogroup" : "img"} aria-label={interactive ? "Rate" : `Rated ${value} out of 5`}>
+    <span className={cn("inline-flex items-center gap-0.5", className)} role={interactive ? "radiogroup" : "img"} aria-label={interactive ? label : `Rated ${value} out of 5`}>
       {[1, 2, 3, 4, 5].map((n) =>
         interactive ? (
           <button
@@ -84,7 +86,7 @@ export function StarRating({
             type="button"
             role="radio"
             aria-checked={value === n}
-            aria-label={`${n} star${n === 1 ? "" : "s"}`}
+            aria-label={`${label}: ${n} out of 5`}
             onClick={() => onChange(n)}
             className={cn(
               "px-0.5 text-lg leading-none transition",
@@ -105,7 +107,7 @@ export function StarRating({
 }
 
 /** Images and videos attached to a post (renders nothing when empty). */
-export function VoiceMedia({ post }: { post: VoicePost }) {
+export function VoiceMedia({ post }: { post: Pick<VoicePost, "title" | "media"> }) {
   if (post.media.length === 0) return null;
   return (
     <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -134,19 +136,19 @@ export interface ContributionFormProps {
   /** Required when scope is "county". */
   county?: string;
   defaultCounty?: string;
-  defaultKind?: VoicePost["kind"];
+  defaultKind?: "service_proof" | "complaint";
   /** Called after a successful publish (e.g. to refresh the local feed). */
   onPosted?: (post: VoicePost) => void;
   /** Extra content rendered under the header row (e.g. a note). */
   note?: ReactNode;
 }
 
-type ComposeKind = VoicePost["kind"];
+type ComposeKind = "service_proof" | "complaint";
 
 /**
- * The contribution form: reviews (with required 1–5 rating), service proofs
- * (≥1 image/video) and complaints — plus threaded-comment support on the
- * parent pages. Renders its own success receipt; errors stay inline.
+ * The contribution form: service proofs (≥1 image/video) and complaints —
+ * plus threaded-comment support on the parent pages. Structured reviews use
+ * the separate Ratings & Reviews form. Renders its own success receipt; errors stay inline.
  */
 export function ContributionForm({
   scope: scopeProp,
@@ -161,7 +163,6 @@ export function ContributionForm({
   const [kind, setKind] = useState<ComposeKind>(defaultKind);
   const [scope, setScope] = useState<"national" | "county">(scopeProp);
   const [county, setCounty] = useState(countyProp ?? defaultCounty);
-  const [rating, setRating] = useState<number | null>(null);
   const [title, setTitle] = useState("");
   const [body, setBody] = useState("");
   const [author, setAuthor] = useState(loadVoiceName);
@@ -221,14 +222,6 @@ export function ContributionForm({
       if (targetScope === "county" && targetCounty) fd.set("county", targetCounty);
       fd.set("title", title.trim());
       fd.set("body", body.trim());
-      if (kind === "review") {
-        if (rating == null) {
-          setErr("Choose a star rating (1–5) for your review.");
-          setBusy(false);
-          return;
-        }
-        fd.set("rating", String(rating));
-      }
       const name = author.trim();
       if (name) fd.set("author", name);
       for (const f of files) fd.append("media", f);
@@ -237,7 +230,6 @@ export function ContributionForm({
       setReceipt(post.id);
       setTitle("");
       setBody("");
-      setRating(null);
       setFiles([]);
       if (fileInputRef.current) fileInputRef.current.value = "";
       onPosted?.(post);
@@ -262,8 +254,8 @@ export function ContributionForm({
           <span className="rounded-full bg-muted px-2 py-0.5 text-[10px] text-muted-foreground">verified account · attributed</span>
         </div>
         <p className="text-xs text-muted-foreground">
-          Reviews, ratings, service-delivery proofs, complaints, comments and chat are posted from your Google account so
-          every contribution is traceable and moderatable. Browsing the dashboard stays open to everyone.
+          Service-delivery proofs, complaints, comments and chat are posted from your Google account so every contribution is
+          traceable and moderatable. Structured ratings and written reviews have their own separate page. Browsing stays open to everyone.
         </p>
         <button
           onClick={() => void signIn()}
@@ -283,8 +275,8 @@ export function ContributionForm({
           <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-ke-red">Citizen contribution</p>
           <p className="text-sm font-medium">
             {allowScopeToggle
-              ? "Reviews, ratings, proofs and complaints — for a county or the National view"
-              : `Post to ${scopeProp === "county" ? countyProp ?? "the county" : "the National view"} — reviews, ratings, proofs, complaints`}
+              ? "Service-delivery proofs and complaints — for a county or the National view"
+              : `Post to ${scopeProp === "county" ? countyProp ?? "the county" : "the National view"} — proofs and complaints`}
           </p>
         </div>
         <span className="rounded-full bg-muted px-2 py-0.5 text-[10px] text-muted-foreground">Citizen-submitted · not official data</span>
@@ -293,7 +285,6 @@ export function ContributionForm({
       <form onSubmit={submit} className="grid gap-3">
         <div className="flex flex-wrap gap-2">
           {([
-            ["review", "Review + rating"],
             ["service_proof", "Service proof"],
             ["complaint", "Complaint"],
           ] as Array<[ComposeKind, string]>).map(([id, label]) => (
@@ -328,20 +319,12 @@ export function ContributionForm({
           )}
         </div>
 
-        {kind === "review" && (
-          <div className="flex flex-wrap items-center gap-3 rounded-xl border border-border bg-background px-3 py-2">
-            <span className="text-sm text-muted-foreground">Your rating</span>
-            <StarRating value={rating} onChange={setRating} />
-            <span className="text-xs text-muted-foreground">{rating == null ? "required (1–5)" : `${rating} of 5`}</span>
-          </div>
-        )}
-
         <input
           required
           maxLength={140}
           value={title}
           onChange={(e) => setTitle(e.target.value)}
-          placeholder={kind === "review" ? "Title — what are you reviewing" : kind === "service_proof" ? "Title — what happened, where" : "Title — what happened, where"}
+          placeholder="Title — what happened, where"
           className="h-10 rounded-xl border border-border bg-background px-3"
         />
         <textarea
@@ -350,13 +333,7 @@ export function ContributionForm({
           rows={4}
           value={body}
           onChange={(e) => setBody(e.target.value)}
-          placeholder={
-            kind === "service_proof"
-              ? "Describe the service delivery you witnessed…"
-              : kind === "review"
-                ? "Describe your experience — what went well or poorly…"
-                : "Describe your complaint…"
-          }
+          placeholder={kind === "service_proof" ? "Describe the service delivery you witnessed…" : "Describe your complaint…"}
           className="rounded-xl border border-border bg-background px-3 py-2"
         />
         <div className="grid gap-3 sm:grid-cols-2">
@@ -380,8 +357,7 @@ export function ContributionForm({
           </label>
         </div>
         <p className="text-xs text-muted-foreground">
-          {VOICE_ACCEPT_LABEL} · max {VOICE_MAX_FILES} files, 25 MB each · service proofs need at least one file; reviews and
-          complaints may include media.
+          {VOICE_ACCEPT_LABEL} · max {VOICE_MAX_FILES} files, 8 MiB each · service proofs need at least one file; complaints may include media.
         </p>
         {files.length > 0 && (
           <ul className="grid gap-1">
@@ -480,9 +456,9 @@ export function CitizenSection({
         action={<span className="text-[10px] font-medium text-muted-foreground">user submissions · not official data</span>}
       />
       <p className="mb-3 max-w-3xl text-xs text-muted-foreground">
-        Reviews, ratings, service-delivery proofs, complaints and comments below are written by citizens through this
-        app — they are opinions and first-hand accounts, kept separate from the official OAG / CoB figures above. Every
-        entry is a real submission; nothing is seeded or invented.
+        Service-delivery proofs, complaints and comments below are written by citizens through this app — they are opinions and
+        first-hand accounts, kept separate from official OAG / CoB figures. Structured Ratings & Reviews are a separate, moderated
+        workflow. Every entry is a real submission; nothing is seeded or invented.
       </p>
       <div className="space-y-4">
         <ContributionForm scope={scope} county={county} onPosted={() => void load()} />

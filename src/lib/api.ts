@@ -180,6 +180,59 @@ export interface HansardSearchResponse {
   source: string;
 }
 
+/* ---------------- Structured Ratings & Reviews (moderated UGC) ---------------- */
+
+export const REVIEW_DIMENSIONS = [
+  { id: "serviceQuality", label: "Service quality" },
+  { id: "transparency", label: "Transparency" },
+  { id: "responsiveness", label: "Responsiveness" },
+  { id: "valueForMoney", label: "Value for money" },
+] as const;
+
+export type ReviewDimension = (typeof REVIEW_DIMENSIONS)[number]["id"];
+export type ReviewStatus = "pending" | "published" | "hidden";
+export type ReviewRatings = Record<ReviewDimension, number | null>;
+
+export interface ServiceReview {
+  id: string;
+  scope: "national" | "county";
+  countyCode: number | null;
+  countyName: string | null;
+  title: string;
+  body: string;
+  author: string;
+  status: ReviewStatus;
+  createdAt: string;
+  updatedAt: string;
+  ratings: ReviewRatings;
+  /** Mean of the dimensions supplied by this reviewer; null when no score exists. */
+  averageRating: number | null;
+  ratingCount: number;
+  media: VoiceMedia[];
+}
+
+export interface ServiceReviewAggregate {
+  reviewCount: number;
+  ratingCount: number;
+  overallAverage: number | null;
+  dimensions: Record<ReviewDimension, { average: number | null; count: number }>;
+}
+
+export interface ServiceReviewFeed {
+  items: ServiceReview[];
+  total: number;
+  limit: number;
+  offset: number;
+}
+
+export interface ReviewFeedParams {
+  scope?: "national" | "county";
+  county?: string;
+  q?: string;
+  limit?: number;
+  offset?: number;
+}
+
 /* ---------------- Citizen Voice (public UGC) ---------------- */
 
 export interface VoiceMedia {
@@ -321,6 +374,23 @@ export const api = {
   /** Local build-time source archive (PDFs + videos) — empty until `npm run sources:fetch` has run. */
   sourceMedia: () => req<{ count: number; files: SourceMedia[] }>("/sources/media"),
 
+  /** Fetch a protected media blob with the current admin/citizen bearer token.
+   * Used by the admin moderation preview, where plain img/video tags cannot
+   * attach Authorization headers. Object URLs are owned and revoked by the caller. */
+  fetchMedia: async (url: string): Promise<Blob> => {
+    const token = await bearerHeader();
+    const headers: Record<string, string> = {};
+    if (token) headers.Authorization = `Bearer ${token}`;
+    let res: Response;
+    try {
+      res = await fetch(url, { headers });
+    } catch {
+      throw new ApiError("Cannot reach the media server.");
+    }
+    if (!res.ok) throw new ApiError(`Media request failed (${res.status})`, res.status);
+    return res.blob();
+  },
+
   /** Senate Hansard search via the server-side DSpace proxy (GET /api/hansard). */
   hansardSearch: (q: string, page = 0) =>
     req<HansardSearchResponse>(`/hansard?q=${encodeURIComponent(q)}&page=${page}`),
@@ -350,6 +420,34 @@ export const api = {
   /* Data assistant — POST /api/assistant/ask (server-side grounded engine) */
   askAssistant: (input: { question: string; county?: string }) =>
     req<AssistantAnswer>("/assistant/ask", { method: "POST", json: input }),
+
+  /* Structured Ratings & Reviews — published reads, authenticated pending writes */
+  getReviewAggregate: (params: { scope?: "national" | "county"; county?: string } = {}) => {
+    const qs = new URLSearchParams();
+    if (params.scope) qs.set("scope", params.scope);
+    if (params.county) qs.set("county", params.county);
+    const suffix = qs.toString();
+    return req<ServiceReviewAggregate>(`/reviews/aggregate${suffix ? `?${suffix}` : ""}`);
+  },
+  listReviews: (params: ReviewFeedParams = {}) => {
+    const qs = new URLSearchParams();
+    if (params.scope) qs.set("scope", params.scope);
+    if (params.county) qs.set("county", params.county);
+    if (params.q) qs.set("q", params.q);
+    if (params.limit != null) qs.set("limit", String(params.limit));
+    if (params.offset != null) qs.set("offset", String(params.offset));
+    const suffix = qs.toString();
+    return req<ServiceReviewFeed>(`/reviews${suffix ? `?${suffix}` : ""}`);
+  },
+  getReview: (id: string) => req<ServiceReview>(`/reviews/${encodeURIComponent(id)}`),
+  createReview: (fd: FormData) => upload<ServiceReview>("/reviews", fd),
+  listAdminReviews: (status?: ReviewStatus) =>
+    req<ServiceReview[]>(`/reviews/admin/reviews${status ? `?status=${encodeURIComponent(status)}` : ""}`),
+  setReviewStatus: (id: string, status: ReviewStatus) =>
+    req<{ id: string; status: ReviewStatus; updatedAt: string }>(`/reviews/admin/reviews/${encodeURIComponent(id)}`, {
+      method: "PATCH",
+      json: { status },
+    }),
 
   /* Structured, moderated citizen ratings — separate from Citizen Voice reviews. */
   ratingAggregate: (scope: RatingScope, countyCode?: number, period?: string) => {
