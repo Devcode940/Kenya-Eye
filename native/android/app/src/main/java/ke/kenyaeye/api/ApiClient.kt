@@ -36,9 +36,12 @@ class ApiClient(context: Context, private val secureStore: SecureStore) {
     private val firebaseAuth = FirebaseCitizenAuth(appContext, secureStore)
 
     var baseUrl: String
-        get() = preferences.getString("api_base_url", BuildConfig.API_BASE_URL)
-            ?.trim()?.trimEnd('/')?.ifEmpty { BuildConfig.API_BASE_URL.trimEnd('/') }
-            ?: BuildConfig.API_BASE_URL.trimEnd('/')
+        get() {
+            val stored = preferences.getString("api_base_url", BuildConfig.API_BASE_URL)
+                ?: BuildConfig.API_BASE_URL
+            return runCatching { validateBaseUrl(stored) }
+                .getOrElse { validateBaseUrl(BuildConfig.API_BASE_URL) }
+        }
         set(value) {
             preferences.edit().putString("api_base_url", validateBaseUrl(value)).apply()
         }
@@ -157,7 +160,10 @@ class ApiClient(context: Context, private val secureStore: SecureStore) {
         try {
             if (token != null) connection.setRequestProperty("Authorization", "Bearer $token")
             val status = connection.responseCode
-            val bytes = readBytes(if (status >= 400) connection.errorStream else connection.inputStream)
+            val bytes = readBytes(
+                if (status >= 400) connection.errorStream else connection.inputStream,
+                if (status in 200..299) MAX_IN_MEMORY_MEDIA_BYTES else MAX_ERROR_BYTES,
+            )
             if (status !in 200..299) throw ApiException("Media request failed ($status)", status)
             return bytes
         } catch (error: ApiException) {
@@ -178,7 +184,7 @@ class ApiClient(context: Context, private val secureStore: SecureStore) {
             if (token != null) connection.setRequestProperty("Authorization", "Bearer $token")
             val status = connection.responseCode
             if (status !in 200..299) {
-                val bytes = readBytes(connection.errorStream)
+                val bytes = readBytes(connection.errorStream, MAX_ERROR_BYTES)
                 throw ApiException(errorMessage(bytes, status), status)
             }
             if (connection.contentLengthLong > MAX_FILE_MEDIA_BYTES) {
@@ -380,7 +386,10 @@ class ApiClient(context: Context, private val secureStore: SecureStore) {
         }
     }
 
-    private fun readBytes(stream: java.io.InputStream?): ByteArray {
+    private fun readBytes(
+        stream: java.io.InputStream?,
+        maxBytes: Long = MAX_RESPONSE_BYTES,
+    ): ByteArray {
         if (stream == null) return ByteArray(0)
         return stream.use { input ->
             val output = java.io.ByteArrayOutputStream()
@@ -390,7 +399,7 @@ class ApiClient(context: Context, private val secureStore: SecureStore) {
                 val count = input.read(buffer)
                 if (count < 0) break
                 total += count
-                if (total > MAX_RESPONSE_BYTES) throw ApiException("Response exceeds the permitted size")
+                if (total > maxBytes) throw ApiException("Response exceeds the permitted size")
                 output.write(buffer, 0, count)
             }
             output.toByteArray()
@@ -399,6 +408,8 @@ class ApiClient(context: Context, private val secureStore: SecureStore) {
 
     private companion object {
         const val MAX_RESPONSE_BYTES = 2L * 1024 * 1024
+        const val MAX_ERROR_BYTES = 64L * 1024
+        const val MAX_IN_MEMORY_MEDIA_BYTES = 50L * 1024 * 1024
         const val MAX_FILE_MEDIA_BYTES = 512L * 1024 * 1024
     }
 
