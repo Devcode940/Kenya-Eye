@@ -27,6 +27,7 @@ jobs:
       - run: npx tsc --noEmit
       - run: npm run build
 
+  # Audit both lockfiles independently; keep root/server overrides in sync.
   dependency-audit:
     name: Dependency audit
     runs-on: ubuntu-latest
