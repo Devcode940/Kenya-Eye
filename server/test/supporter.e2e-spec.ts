@@ -68,6 +68,7 @@ describe("M-Pesa Supporter subscriptions (real app + local gateway)", () => {
   let nextPaystackId = 0;
   let paystackVerifyUnavailable = false;
   let paystackInitializeResponseLost = false;
+  let paystackAuthorizationHost = "checkout.paystack.test";
 
   const citizen = (token: string) => ({
     Authorization: `Bearer ${token}`,
@@ -154,7 +155,7 @@ describe("M-Pesa Supporter subscriptions (real app + local gateway)", () => {
             data: {
               access_code: `access-${reference}`,
               reference,
-              authorization_url: `https://checkout.paystack.test/${reference}`,
+              authorization_url: `https://${paystackAuthorizationHost}/${reference}`,
             },
           });
         }
@@ -263,6 +264,7 @@ describe("M-Pesa Supporter subscriptions (real app + local gateway)", () => {
   beforeEach(() => {
     paystackVerifyUnavailable = false;
     paystackInitializeResponseLost = false;
+    paystackAuthorizationHost = "checkout.paystack.test";
   });
 
   it("starts with an empty ledger and initiates the KSh 49 plan without paying it", async () => {
@@ -655,6 +657,22 @@ describe("M-Pesa Supporter subscriptions (real app + local gateway)", () => {
       owner_profit_minor: 5960,
       provider_receipt_number: "PAYSTACK-WEBHOOK-RECEIPT",
     });
+  });
+
+  it("rejects a Paystack authorization URL on an untrusted host", async () => {
+    paystackAuthorizationHost = "attacker.example";
+    const response = await request(app.getHttpServer())
+      .post("/api/supporter/paystack/initialize")
+      .set(citizen("lost-token"))
+      .send({ plan: "three_month" })
+      .expect(502);
+    expect(response.body.message).toMatch(/trusted card checkout/i);
+
+    const failed = await db.queryOne<Record<string, unknown>>(
+      "SELECT status FROM supporter_subscriptions WHERE citizen_id = $1 AND payment_method = 'paystack' ORDER BY created_at DESC LIMIT 1",
+      ["lost-user"],
+    );
+    expect(failed?.status).toBe("failed");
   });
 
   it("confirms a concurrent M-Pesa callback exactly once", async () => {
