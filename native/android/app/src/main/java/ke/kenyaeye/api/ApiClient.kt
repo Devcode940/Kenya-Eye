@@ -335,10 +335,7 @@ class ApiClient(context: Context, private val secureStore: SecureStore) {
         val normalized = baseUrl
         val resolved = when {
             raw.startsWith("/api/") && normalized.endsWith("/api") -> normalized.removeSuffix("/api") + raw
-            raw.startsWith("/") -> {
-                val origin = URL(normalized)
-                "${origin.protocol}://${origin.authority}$raw"
-            }
+            raw.startsWith("/") -> normalized + raw
             else -> URL(URL("$normalized/"), raw).toString()
         }
         val parsed = URL(resolved)
