@@ -331,27 +331,39 @@ class ApiClient(context: Context, private val secureStore: SecureStore) {
     }
 
     private fun resolveMediaUrl(raw: String, auth: Auth): String {
-        require(raw.isNotBlank() && raw.length <= 4_096) { "Invalid media URL" }
-        val normalized = baseUrl
-        val resolved = when {
-            raw.startsWith("/api/") && normalized.endsWith("/api") -> normalized.removeSuffix("/api") + raw
-            raw.startsWith("/") -> normalized + raw
-            else -> URL(URL("$normalized/"), raw).toString()
+        try {
+            if (raw.isBlank() || raw.length > 4_096) {
+                throw ApiException("Invalid media URL")
+            }
+            val normalized = baseUrl
+            val resolved = when {
+                raw.startsWith("/api/") && normalized.endsWith("/api") -> normalized.removeSuffix("/api") + raw
+                raw.startsWith("/") -> normalized + raw
+                else -> URL(URL("$normalized/"), raw).toString()
+            }
+            val parsed = URL(resolved)
+            val configured = URL(normalized)
+            val localHttp = BuildConfig.DEBUG && parsed.protocol == "http:" &&
+                parsed.host.lowercase() in setOf("localhost", "127.0.0.1")
+            if (parsed.protocol != "https:" && !localHttp) {
+                throw ApiException("Insecure media URL rejected")
+            }
+            if (parsed.userInfo != null || parsed.ref != null || parsed.host.isBlank()) {
+                throw ApiException("Unsafe media URL rejected")
+            }
+            if (auth != Auth.NONE && (
+                !parsed.protocol.equals(configured.protocol, ignoreCase = true) ||
+                    !parsed.host.equals(configured.host, ignoreCase = true) ||
+                    parsed.port != configured.port
+            )) {
+                throw ApiException("Authenticated media must use the configured API origin")
+            }
+            return parsed.toString()
+        } catch (error: ApiException) {
+            throw error
+        } catch (_: Exception) {
+            throw ApiException("Invalid media URL")
         }
-        val parsed = URL(resolved)
-        val configured = URL(normalized)
-        val localHttp = BuildConfig.DEBUG && parsed.protocol == "http:" &&
-            parsed.host.lowercase() in setOf("localhost", "127.0.0.1")
-        require(parsed.protocol == "https:" || localHttp) { "Insecure media URL rejected" }
-        require(parsed.userInfo == null && parsed.ref == null) { "Unsafe media URL rejected" }
-        if (auth != Auth.NONE) {
-            require(
-                parsed.protocol.equals(configured.protocol, ignoreCase = true) &&
-                    parsed.host.equals(configured.host, ignoreCase = true) &&
-                    parsed.port == configured.port
-            ) { "Authenticated media must use the configured API origin" }
-        }
-        return parsed.toString()
     }
 
     private fun requiredToken(auth: Auth): String? {
