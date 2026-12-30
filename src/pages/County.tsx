@@ -613,6 +613,8 @@ function isOfficialXFeed(value: unknown): value is OfficialXFeed {
   if (!Array.isArray(feed.posts) || feed.posts.length > 10) return false;
   if (feed.username !== undefined &&
       (typeof feed.username !== "string" || !/^[A-Za-z0-9_]{1,15}$/.test(feed.username))) return false;
+  if (feed.status === "ok" && typeof feed.username !== "string") return false;
+  if (feed.status !== "ok" && feed.posts.length !== 0) return false;
   if (feed.fetchedAt !== undefined &&
       (typeof feed.fetchedAt !== "string" || !Number.isFinite(Date.parse(feed.fetchedAt)))) return false;
 
@@ -626,8 +628,19 @@ function isOfficialXFeed(value: unknown): value is OfficialXFeed {
     if (typeof post.url !== "string") return false;
     try {
       const url = new URL(post.url);
-      if (url.protocol !== "https:" || url.hostname !== "x.com" ||
-          !/^\/[A-Za-z0-9_]{1,15}\/status\/\d{1,25}$/.test(url.pathname)) return false;
+      const match = /^\/([A-Za-z0-9_]{1,15})\/status\/(\d{1,25})$/.exec(url.pathname);
+      if (
+        url.protocol !== "https:" ||
+        url.hostname !== "x.com" ||
+        url.port ||
+        url.username ||
+        url.password ||
+        url.search ||
+        url.hash ||
+        !match ||
+        match[1].toLowerCase() !== String(feed.username).toLowerCase() ||
+        match[2] !== post.id
+      ) return false;
     } catch {
       return false;
     }
