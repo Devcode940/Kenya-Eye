@@ -239,11 +239,9 @@ function AssistantDock() {
               {exchanges.map((x) => (
                 <div key={x.id} className="space-y-2">
                   <p className="ml-auto max-w-[90%] rounded-2xl bg-ke-green px-3 py-2 text-sm text-white">{x.question}</p>
-                  {x.scopeCounty && (
-                    <p className="text-[10px] text-muted-foreground">
-                      Answered in {x.scopeCounty} County context
-                    </p>
-                  )}
+                  <p className="text-[10px] text-muted-foreground">
+                    Answered in {x.scopeCounty ? `${x.scopeCounty} County` : "national"} context
+                  </p>
                   <AnswerCard answer={x.answer} />
                 </div>
               ))}
