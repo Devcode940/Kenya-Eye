@@ -551,12 +551,21 @@ describe("M-Pesa Supporter subscriptions (real app + local gateway)", () => {
     ))?.status).toBe("pending");
 
     Object.assign(transaction, { amount: 4900, receipt_number: "PAYSTACK-RECEIPT-1" });
-    const verified = await request(app.getHttpServer())
-      .post("/api/supporter/paystack/verify")
-      .set(citizen("good-token"))
-      .send({ reference: paystackReference })
-      .expect(200);
-    expect(verified.body).toMatchObject({ status: "active", activated: true, verified: true });
+    const concurrentVerifications = await Promise.all(
+      Array.from({ length: 4 }, () =>
+        request(app.getHttpServer())
+          .post("/api/supporter/paystack/verify")
+          .set(citizen("good-token"))
+          .send({ reference: paystackReference })
+          .expect(200)
+      ),
+    );
+    expect(concurrentVerifications.every((result) =>
+      result.body.status === "active" && result.body.verified === true
+    )).toBe(true);
+    // A pending payment may be activated only once, even when several
+    // authenticated verification requests race on the same reference.
+    expect(concurrentVerifications.filter((result) => result.body.activated)).toHaveLength(1);
     const row = await db.queryOne<Record<string, unknown>>(
       "SELECT * FROM supporter_subscriptions WHERE id = $1",
       [paystackSubscriptionId],
