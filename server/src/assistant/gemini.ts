@@ -6,9 +6,8 @@ import { readJsonBounded } from "../http/bounded-json";
 // Citizen-feedback content is explicitly excluded below.
 //
 //   • the model only ever sees deterministic engine output; citizen-submitted text is never sent to Gemini;
-//   • a numeric tripwire discards any output containing a number that does
-//     not already appear in the engine text, so a figure can never be
-//     invented, altered or dropped-in from model memory;
+//   • a numeric tripwire rejects novel numeric tokens, but does not prove
+//     semantic entailment — therefore this helper is not used in production;
 //   • sources and gaps are never taken from the model — they stay exactly
 //     what the engine produced;
 //   • any error, timeout or malformed reply falls back to the engine text.
