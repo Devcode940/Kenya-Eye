@@ -81,6 +81,27 @@ jobs:
           exit "$scan_status"
 
 
+
+  ios:
+    name: iOS Simulator build
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Show Xcode version
+        run: xcodebuild -version
+      - name: Resolve Swift packages
+        run: xcodebuild -resolvePackageDependencies -project native/ios/KenyaEye.xcodeproj -scheme KenyaEye
+      - name: Build iOS simulator target
+        run: |
+          xcodebuild \
+            -project native/ios/KenyaEye.xcodeproj \
+            -scheme KenyaEye \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
   android:
     name: Android (debug + tests + minified release)
     runs-on: ubuntu-latest
