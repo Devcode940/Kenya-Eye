@@ -106,7 +106,7 @@ Authentication → Providers → Google for that web workflow.
 See `.env.example` — Firebase service-account settings for native citizen token
 verification (`FIREBASE_*`), Supabase keys for the existing web frontend
 (`VITE_SUPABASE_*`) and server fallback (`SUPABASE_*`), plus optional
-`GEMINI_API_KEY` for the assistant's Gemini layer, and `PORT`, `KYG_DB_DRIVER`,
+`GEMINI_API_KEY` is reserved for isolated tests; public factual answers stay deterministic. API settings also include `PORT`, `KYG_DB_DRIVER`,
 `KYG_DB_FILE`, `KYG_DATABASE_URL`, `ADMIN_PASSWORD_HASH`, `JWT_SECRET` for the API.
 Root `.env` is loaded automatically on boot (gitignored).
 
