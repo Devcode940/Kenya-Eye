@@ -135,8 +135,15 @@ export class XPostsController {
 
     const lookupBody: unknown = await lookup.json().catch(() => null);
     const user = (lookupBody as { data?: { id?: unknown; username?: unknown } } | null)?.data;
-    if (typeof user?.id !== "string" || !/^\d{1,20}$/.test(user.id)) {
-      throw new ServiceUnavailableException("The linked X account could not be resolved");
+    if (
+      typeof user?.id !== "string" ||
+      !/^\d{1,20}$/.test(user.id) ||
+      typeof user.username !== "string" ||
+      user.username.toLowerCase() !== username.toLowerCase()
+    ) {
+      // A renamed or mismatched upstream account must never be attributed to
+      // the representative whose curated handle was requested.
+      throw new ServiceUnavailableException("The linked X account could not be verified");
     }
 
     const postsUrl = new URL(`https://api.x.com/2/users/${user.id}/tweets`);
