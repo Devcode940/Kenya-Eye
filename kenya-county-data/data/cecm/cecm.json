@@ -1,6 +1,206 @@
 {
   "records": [
     {
+      "id": "cecm-baringo-01",
+      "county": "Baringo",
+      "name": "Richard Naaman Tamar",
+      "portfolio": "CECM Department of Youth, Sports, Gender and Cultural Services",
+      "appointmentDate": null,
+      "source": "County Executive Committee (official county website)",
+      "sourceUrl": "https://www.baringo.go.ke/county-executive-committee/",
+      "lastUpdated": "2026-12-25"
+    },
+    {
+      "id": "cecm-baringo-02",
+      "county": "Baringo",
+      "name": "Arch. Reuben Cheruiyot Rutto",
+      "portfolio": "CECM Department of Water, Irrigation, Environment, Natural Resources and Climate Change",
+      "appointmentDate": null,
+      "source": "County Executive Committee (official county website)",
+      "sourceUrl": "https://www.baringo.go.ke/county-executive-committee/",
+      "lastUpdated": "2026-12-25"
+    },
+    {
+      "id": "cecm-baringo-03",
+      "county": "Baringo",
+      "name": "Peninah Jepkorir Bartuin",
+      "portfolio": "CECM Department of Education, Vocational Training and Library Services",
+      "appointmentDate": null,
+      "source": "County Executive Committee (official county website)",
+      "sourceUrl": "https://www.baringo.go.ke/county-executive-committee/",
+      "lastUpdated": "2026-12-25"
+    },
+    {
+      "id": "cecm-baringo-04",
+      "county": "Baringo",
+      "name": "Maurine Karelo Limashep",
+      "portfolio": "CECM Department of Devolution, Public Service, Administration and e-Government",
+      "appointmentDate": null,
+      "source": "County Executive Committee (official county website)",
+      "sourceUrl": "https://www.baringo.go.ke/county-executive-committee/",
+      "lastUpdated": "2026-12-25"
+    },
+    {
+      "id": "cecm-baringo-05",
+      "county": "Baringo",
+      "name": "Eng. Lekonaya K. Kibwalei",
+      "portfolio": "CECM Department of Lands, Housing and Urban Development",
+      "appointmentDate": null,
+      "source": "County Executive Committee (official county website)",
+      "sourceUrl": "https://www.baringo.go.ke/county-executive-committee/",
+      "lastUpdated": "2026-12-25"
+    },
+    {
+      "id": "cecm-baringo-06",
+      "county": "Baringo",
+      "name": "Rev. Symon Kiuta Lonyayo, PHD",
+      "portfolio": "CECM Department of Transport, Roads, Infrastructure and Public Works",
+      "appointmentDate": null,
+      "source": "County Executive Committee (official county website)",
+      "sourceUrl": "https://www.baringo.go.ke/county-executive-committee/",
+      "lastUpdated": "2026-12-25"
+    },
+    {
+      "id": "cecm-baringo-07",
+      "county": "Baringo",
+      "name": "Dr. Solomon Kibet Sirma",
+      "portfolio": "CECM Health Services",
+      "appointmentDate": null,
+      "source": "County Executive Committee (official county website)",
+      "sourceUrl": "https://www.baringo.go.ke/county-executive-committee/",
+      "lastUpdated": "2026-12-25"
+    },
+    {
+      "id": "cecm-baringo-08",
+      "county": "Baringo",
+      "name": "Risper K. Chepkonga",
+      "portfolio": "CECM Agriculture Livestock and Fisheries",
+      "appointmentDate": null,
+      "source": "County Executive Committee (official county website)",
+      "sourceUrl": "https://www.baringo.go.ke/county-executive-committee/",
+      "lastUpdated": "2026-12-25"
+    },
+    {
+      "id": "cecm-baringo-09",
+      "county": "Baringo",
+      "name": "Wilson Cheserek Ruto",
+      "portfolio": "CECM: Finance and Economic Planning",
+      "appointmentDate": null,
+      "source": "County Executive Committee (official county website)",
+      "sourceUrl": "https://www.baringo.go.ke/county-executive-committee/",
+      "lastUpdated": "2026-12-25"
+    },
+    {
+      "id": "cecm-baringo-10",
+      "county": "Baringo",
+      "name": "Zachary Kipsang Kiprotich-Kobetbet",
+      "portfolio": "CECM Industry, Commerce, Tourism, Enterprise and Cooperative Development",
+      "appointmentDate": null,
+      "source": "County Executive Committee (official county website)",
+      "sourceUrl": "https://www.baringo.go.ke/county-executive-committee/",
+      "lastUpdated": "2026-12-25"
+    },
+    {
+      "id": "cecm-bomet-01",
+      "county": "Bomet",
+      "name": "Hon. Justus Maina",
+      "portfolio": "CECM Administration, Public Service & Special Programs",
+      "appointmentDate": null,
+      "source": "County Executive Committee Members (official county website)",
+      "sourceUrl": "https://bomet.go.ke/county-executive-committee-members",
+      "lastUpdated": "2026-12-25"
+    },
+    {
+      "id": "cecm-bomet-02",
+      "county": "Bomet",
+      "name": "Hon. Ambrose Koech",
+      "portfolio": "CECM Agriculture, Livestock, Fisheries & Cooperatives",
+      "appointmentDate": null,
+      "source": "County Executive Committee Members (official county website)",
+      "sourceUrl": "https://bomet.go.ke/county-executive-committee-members",
+      "lastUpdated": "2026-12-25"
+    },
+    {
+      "id": "cecm-bomet-03",
+      "county": "Bomet",
+      "name": "Hon. Patrick Maritim",
+      "portfolio": "CECM Education, Youth, Sports & Vocational Training",
+      "appointmentDate": null,
+      "source": "County Executive Committee Members (official county website)",
+      "sourceUrl": "https://bomet.go.ke/county-executive-committee-members",
+      "lastUpdated": "2026-12-25"
+    },
+    {
+      "id": "cecm-bomet-04",
+      "county": "Bomet",
+      "name": "Hon. CPA Bernard Kibet Cheruiyot",
+      "portfolio": "CECM Finance, Economic Planning & ICT",
+      "appointmentDate": null,
+      "source": "County Executive Committee Members (official county website)",
+      "sourceUrl": "https://bomet.go.ke/county-executive-committee-members",
+      "lastUpdated": "2026-12-25"
+    },
+    {
+      "id": "cecm-bomet-05",
+      "county": "Bomet",
+      "name": "Hon. Cecilia Mutai",
+      "portfolio": "CECM Gender, Culture & Social Services",
+      "appointmentDate": null,
+      "source": "County Executive Committee Members (official county website)",
+      "sourceUrl": "https://bomet.go.ke/county-executive-committee-members",
+      "lastUpdated": "2026-12-25"
+    },
+    {
+      "id": "cecm-bomet-06",
+      "county": "Bomet",
+      "name": "Hon. Rosa Chepngetich",
+      "portfolio": "CECM Lands, Housing & Urban Planning",
+      "appointmentDate": null,
+      "source": "County Executive Committee Members (official county website)",
+      "sourceUrl": "https://bomet.go.ke/county-executive-committee-members",
+      "lastUpdated": "2026-12-25"
+    },
+    {
+      "id": "cecm-bomet-07",
+      "county": "Bomet",
+      "name": "Hon. Dr. Joseph Sitonik",
+      "portfolio": "CECM Medical & Health Services",
+      "appointmentDate": null,
+      "source": "County Executive Committee Members (official county website)",
+      "sourceUrl": "https://bomet.go.ke/county-executive-committee-members",
+      "lastUpdated": "2026-12-25"
+    },
+    {
+      "id": "cecm-bomet-08",
+      "county": "Bomet",
+      "name": "Hon. Agnes Chepkorir Ngeno",
+      "portfolio": "CECM Roads, Public Works & Transport",
+      "appointmentDate": null,
+      "source": "County Executive Committee Members (official county website)",
+      "sourceUrl": "https://bomet.go.ke/county-executive-committee-members",
+      "lastUpdated": "2026-12-25"
+    },
+    {
+      "id": "cecm-bomet-09",
+      "county": "Bomet",
+      "name": "Hon. Josephine Chepkoech",
+      "portfolio": "CECM Trade, Energy, Tourism, Investment & Industry",
+      "appointmentDate": null,
+      "source": "County Executive Committee Members (official county website)",
+      "sourceUrl": "https://bomet.go.ke/county-executive-committee-members",
+      "lastUpdated": "2026-12-25"
+    },
+    {
+      "id": "cecm-bomet-10",
+      "county": "Bomet",
+      "name": "Hon. Joseph Kirui",
+      "portfolio": "CECM Water, Sanitation, Environment, Natural Resources & Climate Change",
+      "appointmentDate": null,
+      "source": "County Executive Committee Members (official county website)",
+      "sourceUrl": "https://bomet.go.ke/county-executive-committee-members",
+      "lastUpdated": "2026-12-25"
+    },
+    {
       "id": "cecm-garissa-01",
       "county": "Garissa",
       "name": "Hon. Ahmednadhir Omar",
@@ -389,6 +589,106 @@
       "source": "County Executive Committee Members (official county website)",
       "sourceUrl": "https://kirinyaga.go.ke/county-executive-committee-members/",
       "lastUpdated": "2026-11-06"
+    },
+    {
+      "id": "cecm-kisii-01",
+      "county": "Kisii",
+      "name": "Mr. Richard Machuka Atandi",
+      "portfolio": "CECM - Finance, Economic Planning and ICT Services",
+      "appointmentDate": null,
+      "source": "County Executive Committee Members (official county website)",
+      "sourceUrl": "https://kisii.go.ke/county_structure/county-executive-committee-members/",
+      "lastUpdated": "2026-12-25"
+    },
+    {
+      "id": "cecm-kisii-02",
+      "county": "Kisii",
+      "name": "Mr. Cyrus Masenge Nyabicha",
+      "portfolio": "CECM - Water, Environment, Natural Resources, Energy and Climate Change",
+      "appointmentDate": null,
+      "source": "County Executive Committee Members (official county website)",
+      "sourceUrl": "https://kisii.go.ke/county_structure/county-executive-committee-members/",
+      "lastUpdated": "2026-12-25"
+    },
+    {
+      "id": "cecm-kisii-03",
+      "county": "Kisii",
+      "name": "Dr. Timothy Arege",
+      "portfolio": "CECM – Infrastructure, Energy and Public Works",
+      "appointmentDate": null,
+      "source": "County Executive Committee Members (official county website)",
+      "sourceUrl": "https://kisii.go.ke/county_structure/county-executive-committee-members/",
+      "lastUpdated": "2026-12-25"
+    },
+    {
+      "id": "cecm-kisii-04",
+      "county": "Kisii",
+      "name": "Dr. Margaret Kemunto Obaga",
+      "portfolio": "CECM – Youth, Sports, Culture, Arts & Social Services",
+      "appointmentDate": null,
+      "source": "County Executive Committee Members (official county website)",
+      "sourceUrl": "https://kisii.go.ke/county_structure/county-executive-committee-members/",
+      "lastUpdated": "2026-12-25"
+    },
+    {
+      "id": "cecm-kisii-05",
+      "county": "Kisii",
+      "name": "Mr Elijah Okemwa Obwori",
+      "portfolio": "CECM - Agriculture, Livestock, Fisheries, Cooperative Development and Irrigation",
+      "appointmentDate": null,
+      "source": "County Executive Committee Members (official county website)",
+      "sourceUrl": "https://kisii.go.ke/county_structure/county-executive-committee-members/",
+      "lastUpdated": "2026-12-25"
+    },
+    {
+      "id": "cecm-kisii-06",
+      "county": "Kisii",
+      "name": "Grace Kerubo Nyarango",
+      "portfolio": "CECM - Lands, Physical Planning, Housing and Urban Development",
+      "appointmentDate": null,
+      "source": "County Executive Committee Members (official county website)",
+      "sourceUrl": "https://kisii.go.ke/county_structure/county-executive-committee-members/",
+      "lastUpdated": "2026-12-25"
+    },
+    {
+      "id": "cecm-kisii-07",
+      "county": "Kisii",
+      "name": "Mrs. Leah Bwari Ogega",
+      "portfolio": "CECM - Trade, Tourism, Industry and Marketing",
+      "appointmentDate": null,
+      "source": "County Executive Committee Members (official county website)",
+      "sourceUrl": "https://kisii.go.ke/county_structure/county-executive-committee-members/",
+      "lastUpdated": "2026-12-25"
+    },
+    {
+      "id": "cecm-kisii-08",
+      "county": "Kisii",
+      "name": "Mr. Ronald Gideon Nyakweba",
+      "portfolio": "CECM - Medical Services, Public Health and Sanitation",
+      "appointmentDate": null,
+      "source": "County Executive Committee Members (official county website)",
+      "sourceUrl": "https://kisii.go.ke/county_structure/county-executive-committee-members/",
+      "lastUpdated": "2026-12-25"
+    },
+    {
+      "id": "cecm-kisii-09",
+      "county": "Kisii",
+      "name": "Mr. Daniel Ondabu Nyakundi",
+      "portfolio": "CECM - Public Service, County Administration and Participatory Development, Office of the Governor",
+      "appointmentDate": null,
+      "source": "County Executive Committee Members (official county website)",
+      "sourceUrl": "https://kisii.go.ke/county_structure/county-executive-committee-members/",
+      "lastUpdated": "2026-12-25"
+    },
+    {
+      "id": "cecm-kisii-10",
+      "county": "Kisii",
+      "name": "Mr. Erick Ongeri Miyienda",
+      "portfolio": "CECM - Education, Technical Training and Innovation",
+      "appointmentDate": null,
+      "source": "County Executive Committee Members (official county website)",
+      "sourceUrl": "https://kisii.go.ke/county_structure/county-executive-committee-members/",
+      "lastUpdated": "2026-12-25"
     },
     {
       "id": "cecm-kisumu-01",
@@ -1061,6 +1361,106 @@
       "lastUpdated": "2026-11-06"
     },
     {
+      "id": "cecm-nyandarua-01",
+      "county": "Nyandarua",
+      "name": "Hon. Francis Miring'u",
+      "portfolio": "CECM – Agriculture, Livestock, and Fisheries",
+      "appointmentDate": null,
+      "source": "County Executive Committee Members (official county website)",
+      "sourceUrl": "https://www.nyandarua.go.ke/?page_id=9971",
+      "lastUpdated": "2026-12-25"
+    },
+    {
+      "id": "cecm-nyandarua-02",
+      "county": "Nyandarua",
+      "name": "Hon. Mary Wanjiku Kamande",
+      "portfolio": "CECM – Finance, Economic Planning, ICT & ICT",
+      "appointmentDate": null,
+      "source": "County Executive Committee Members (official county website)",
+      "sourceUrl": "https://www.nyandarua.go.ke/?page_id=9971",
+      "lastUpdated": "2026-12-25"
+    },
+    {
+      "id": "cecm-nyandarua-03",
+      "county": "Nyandarua",
+      "name": "Hon. (Dr.) Juliana Syoweu Tsinanga",
+      "portfolio": "CECM – Health Services",
+      "appointmentDate": null,
+      "source": "County Executive Committee Members (official county website)",
+      "sourceUrl": "https://www.nyandarua.go.ke/?page_id=9971",
+      "lastUpdated": "2026-12-25"
+    },
+    {
+      "id": "cecm-nyandarua-04",
+      "county": "Nyandarua",
+      "name": "Hon. Cecilia Wangari Kirira",
+      "portfolio": "CECM – Roads and Public Works",
+      "appointmentDate": null,
+      "source": "County Executive Committee Members (official county website)",
+      "sourceUrl": "https://www.nyandarua.go.ke/?page_id=9971",
+      "lastUpdated": "2026-12-25"
+    },
+    {
+      "id": "cecm-nyandarua-05",
+      "county": "Nyandarua",
+      "name": "Hon. Agnes Wamahiga Njunji",
+      "portfolio": "CECM – Education, Children, Gender Affairs, Culture and Social Services",
+      "appointmentDate": null,
+      "source": "County Executive Committee Members (official county website)",
+      "sourceUrl": "https://www.nyandarua.go.ke/?page_id=9971",
+      "lastUpdated": "2026-12-25"
+    },
+    {
+      "id": "cecm-nyandarua-06",
+      "county": "Nyandarua",
+      "name": "Hon. John Ndung'u Muiru",
+      "portfolio": "CECM – Cooperative Development, Trade and Industrialisation",
+      "appointmentDate": null,
+      "source": "County Executive Committee Members (official county website)",
+      "sourceUrl": "https://www.nyandarua.go.ke/?page_id=9971",
+      "lastUpdated": "2026-12-25"
+    },
+    {
+      "id": "cecm-nyandarua-07",
+      "county": "Nyandarua",
+      "name": "Hon. Mungai Kiongo",
+      "portfolio": "CECM – Youth Affairs, Sports, and Innovation",
+      "appointmentDate": null,
+      "source": "County Executive Committee Members (official county website)",
+      "sourceUrl": "https://www.nyandarua.go.ke/?page_id=9971",
+      "lastUpdated": "2026-12-25"
+    },
+    {
+      "id": "cecm-nyandarua-08",
+      "county": "Nyandarua",
+      "name": "Hon. Samuel Wachira Mugo",
+      "portfolio": "CECM – Water, Environment, Climate Change and Natural Resources",
+      "appointmentDate": null,
+      "source": "County Executive Committee Members (official county website)",
+      "sourceUrl": "https://www.nyandarua.go.ke/?page_id=9971",
+      "lastUpdated": "2026-12-25"
+    },
+    {
+      "id": "cecm-nyandarua-09",
+      "county": "Nyandarua",
+      "name": "Hon. Hon. (Dr) Simon Kanying",
+      "portfolio": "CECM – Public Service, Administration, and Devolution.",
+      "appointmentDate": null,
+      "source": "County Executive Committee Members (official county website)",
+      "sourceUrl": "https://www.nyandarua.go.ke/?page_id=9971",
+      "lastUpdated": "2026-12-25"
+    },
+    {
+      "id": "cecm-nyandarua-10",
+      "county": "Nyandarua",
+      "name": "Hon. Stephen Kinyanjui",
+      "portfolio": "CECM – Lands, Physical planning and Urban Development",
+      "appointmentDate": null,
+      "source": "County Executive Committee Members (official county website)",
+      "sourceUrl": "https://www.nyandarua.go.ke/?page_id=9971",
+      "lastUpdated": "2026-12-25"
+    },
+    {
       "id": "cecm-siaya-01",
       "county": "Siaya",
       "name": "Hon. Joseph Rading Otieno",
@@ -1162,18 +1562,21 @@
     }
   ],
   "_meta": {
-    "lastUpdated": "2026-11-06",
-    "recordCount": 116,
-    "countiesCovered": 12,
+    "lastUpdated": "2026-12-25",
+    "recordCount": 156,
+    "countiesCovered": 16,
     "countiesTotal": 47,
     "coverage": {
-      "coveredCount": 12,
-      "gapCount": 35,
+      "coveredCount": 16,
+      "gapCount": 31,
       "covered": [
+        "Baringo",
+        "Bomet",
         "Garissa",
         "Kakamega",
         "Kiambu",
         "Kirinyaga",
+        "Kisii",
         "Kisumu",
         "Lamu",
         "Machakos",
@@ -1181,11 +1584,10 @@
         "Mombasa",
         "Nairobi City",
         "Nakuru",
+        "Nyandarua",
         "Siaya"
       ],
       "gaps": [
-        "Baringo",
-        "Bomet",
         "Bungoma",
         "Busia",
         "Elgeyo-Marakwet",
@@ -1195,7 +1597,6 @@
         "Kajiado",
         "Kericho",
         "Kilifi",
-        "Kisii",
         "Kitui",
         "Kwale",
         "Laikipia",
@@ -1207,7 +1608,6 @@
         "Nandi",
         "Narok",
         "Nyamira",
-        "Nyandarua",
         "Nyeri",
         "Samburu",
         "Taita Taveta",

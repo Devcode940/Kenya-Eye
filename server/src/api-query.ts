@@ -50,7 +50,7 @@ export class SearchQueryDto extends PaginationQueryDto {
 
 export class RepresentativesQueryDto extends SearchQueryDto {
   @IsOptional()
-  @IsIn(["", "all", "senators", "governors", "women-reps"])
+  @IsIn(["", "all", "senators", "mps", "mcas", "governors", "women-reps"])
   type?: string;
 }
 

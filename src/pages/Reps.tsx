@@ -178,7 +178,8 @@ export function RepsPage() {
   const governors = all.filter((p) => p.title.startsWith("Governor")).length;
   const senators = all.filter((p) => p.title.startsWith("Senator")).length;
   const wrs = all.filter((p) => p.title.startsWith("Woman")).length;
-  const mps = all.filter((p) => p.level === "Constituency").length;
+  const mps = all.filter((p) => p.title.startsWith("MP")).length;
+  const mcas = all.filter((p) => p.title.startsWith("MCA") || p.title.includes("Member of County Assembly")).length;
 
   return (
     <div className="space-y-6">
@@ -203,12 +204,13 @@ export function RepsPage() {
           </button>
         ))}
       </div>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
         {[
           ["Governors", governors],
           ["Senators", senators],
           ["Women Reps", wrs],
-          ["MPs (attached)", mps],
+          ["MPs (attached / 290)", mps],
+          ["MCAs (records)", mcas],
           ["CECMs (sourced)", CECM_RECORDS.length],
         ].map(([l, v]) => (
           <Card key={String(l)} className="p-3 text-center">

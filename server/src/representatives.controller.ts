@@ -47,6 +47,8 @@ export class RepresentativesController {
       where.push(`county_code = $${params.length}`);
     }
     if (dto.type === "senators") where.push("title LIKE 'Senator%'");
+    if (dto.type === "mps") where.push("title LIKE 'MP%'");
+    if (dto.type === "mcas") where.push("(title LIKE 'MCA%' OR title LIKE '%Member of County Assembly%')");
     if (dto.type === "governors") where.push("title LIKE 'Governor%'");
     if (dto.type === "women-reps") where.push("title LIKE 'Woman%'");
 

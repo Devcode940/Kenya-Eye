@@ -9,6 +9,7 @@ import { CountiesController } from "./counties.controller";
 import { FinanceController } from "./finance.controller";
 import { ReportsController } from "./reports.controller";
 import { RepresentativesController } from "./representatives.controller";
+import { XPostsController } from "./x-posts.controller";
 import { HistoricalOfficeholdersController } from "./historical-officeholders.controller";
 import { SearchController } from "./search.controller";
 import { FeedbackController } from "./feedback.controller";
@@ -56,6 +57,7 @@ import { SupporterMediaInterceptor } from "./supporter/supporter-media.intercept
     FinanceController,
     ReportsController,
     RepresentativesController,
+    XPostsController,
     HistoricalOfficeholdersController,
     SearchController,
     FeedbackController,
