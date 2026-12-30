@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState, type FormEvent } from "react";
+import PaystackPop from "@paystack/inline-js";
 import {
   AlertCircle,
   BadgeCheck,
@@ -43,7 +44,7 @@ const PLANS: Array<{
 ];
 
 const STATUS_LABEL: Record<string, string> = {
-  pending: "Awaiting M-Pesa confirmation",
+  pending: "Awaiting payment confirmation",
   active: "Active",
   failed: "Not confirmed",
   expired: "Expired",
@@ -137,6 +138,63 @@ export function SupporterPage() {
     }
   };
 
+  const beginGooglePayPayment = async () => {
+    setNotice("");
+    setActionError("");
+    if (!user) {
+      setActionError("Sign in with Google before starting Paystack checkout.");
+      return;
+    }
+    if (!user.email) {
+      setActionError("Your verified account needs an email address for Paystack checkout.");
+      return;
+    }
+    setBusy(true);
+    try {
+      const initiation = await api.initiatePaystackSupporter({ plan: selectedPlan });
+      const popup = new PaystackPop();
+      // checkout() surfaces Paystack's hosted Google Pay/card form. Passing only
+      // the server-created access code verifies that transaction; the browser
+      // does not supply a key, amount, email, reference, or metadata.
+      await popup.checkout({
+        accessCode: initiation.accessCode,
+        onSuccess: (transaction) => {
+          const reference = transaction.reference ?? transaction.trxref;
+          if (reference !== initiation.reference) {
+            setActionError("Paystack returned an unexpected reference. No access was granted.");
+            setBusy(false);
+            return;
+          }
+          void (async () => {
+            try {
+              const result = await api.verifyPaystackSupporter({ reference });
+              setNotice(
+                result.status === "active"
+                  ? "Payment verified. Your Supporter access is active."
+                  : "Paystack response received; waiting for final payment confirmation.",
+              );
+            } catch (error) {
+              setActionError(error instanceof Error ? error.message : "Paystack payment could not be verified.");
+            }
+            await loadStatus();
+            setBusy(false);
+          })();
+        },
+        onCancel: () => {
+          setNotice("Paystack checkout was closed. No payment was confirmed.");
+          setBusy(false);
+        },
+        onError: (error) => {
+          setActionError(error.message || "Paystack checkout could not be opened.");
+          setBusy(false);
+        },
+      });
+    } catch (error) {
+      setActionError(error instanceof Error ? error.message : "Paystack checkout could not be started.");
+      setBusy(false);
+    }
+  };
+
   const entitlement = status?.entitlement;
   const active = entitlement?.active === true;
   const userId = user?.id;
@@ -167,13 +225,13 @@ export function SupporterPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-ke-red">Citizen Tools · M-Pesa</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-ke-red">Citizen Tools · Payments</p>
           <h1 className="mt-1 flex items-center gap-2 font-display text-3xl sm:text-4xl">
             <HeartHandshake className="h-8 w-8 text-ke-green dark:text-primary" aria-hidden="true" />
             Supporter subscriptions
           </h1>
           <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">
-            Support Kenya Eye with a verified M-Pesa payment and get higher-capacity citizen tools. Public datasets, moderation, and the free tier remain available to everyone.
+            Support Kenya Eye with a verified M-Pesa or Paystack card/Google Pay payment and get higher-capacity citizen tools. Public datasets, moderation, and the free tier remain available to everyone.
           </p>
         </div>
         <button
@@ -234,7 +292,7 @@ export function SupporterPage() {
                 <h2 className="font-display text-xl">No payment shortcut</h2>
               </div>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                STK Push acceptance is not payment. The server matches the original checkout, validates the callback, and confirms the authenticated STK Query before granting access.
+                STK Push acceptance and browser checkout callbacks are not payment. The server verifies the original M-Pesa or Paystack transaction before granting access.
               </p>
             </Card>
           </div>
@@ -263,12 +321,40 @@ export function SupporterPage() {
                   <p className="mt-3 text-sm text-muted-foreground">{plan.description}</p>
                   <div className="mt-4 flex items-center gap-2 text-xs font-medium text-ke-green dark:text-primary">
                     <CheckCircle2 className="h-4 w-4" />
-                    {selectedPlan === plan.id ? "Selected for M-Pesa" : "Select this plan"}
+                    {selectedPlan === plan.id ? "Selected for checkout" : "Select this plan"}
                   </div>
                 </button>
               ))}
             </div>
           </section>
+
+          <Card className="p-5">
+            <div className="flex items-center gap-2">
+              <CreditCard className="h-5 w-5 text-ke-green dark:text-primary" />
+              <h2 className="font-display text-xl">Pay with Google Pay or card</h2>
+            </div>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+              Use Paystack Checkout with your eligible card saved to Google. Google Pay appears when your device and card support it; card details can also be entered. This option does not send an M-Pesa phone prompt. Bank or Google authentication may still be required.
+            </p>
+            <p className="mt-3 text-xs text-muted-foreground">Selected: {planName(selectedPlan)} · {PLANS.find((plan) => plan.id === selectedPlan)?.price}</p>
+            <button
+              type="button"
+              onClick={() => void beginGooglePayPayment()}
+              disabled={busy}
+              className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-ke-black px-4 py-3 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-primary dark:text-primary-foreground"
+            >
+              <CreditCard className="h-4 w-4" />
+              {busy ? "Opening secure checkout…" : `Pay ${PLANS.find((plan) => plan.id === selectedPlan)?.price} with Google Pay / card`}
+            </button>
+            <p className="mt-3 text-xs leading-relaxed text-muted-foreground">Paystack processes the payment. Kenya Eye never receives your card number or Paystack secret key.</p>
+          </Card>
+
+          {(notice || actionError) && (
+            <div className="space-y-2" aria-live="polite">
+              {notice && <p className="rounded-xl bg-ke-green/10 p-3 text-sm text-ke-green dark:text-primary">{notice}</p>}
+              {actionError && <p className="flex items-start gap-2 rounded-xl bg-destructive/10 p-3 text-sm text-destructive"><AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />{actionError}</p>}
+            </div>
+          )}
 
           <div className="grid gap-4 lg:grid-cols-2">
             <Card className="p-5">
@@ -295,8 +381,6 @@ export function SupporterPage() {
                   {busy ? "Requesting M-Pesa prompt…" : `Pay ${PLANS.find((plan) => plan.id === selectedPlan)?.price} with M-Pesa`}
                 </button>
               </form>
-              {notice && <p className="mt-3 rounded-xl bg-ke-green/10 p-3 text-sm text-ke-green dark:text-primary">{notice}</p>}
-              {actionError && <p className="mt-3 flex items-start gap-2 rounded-xl bg-destructive/10 p-3 text-sm text-destructive"><AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />{actionError}</p>}
             </Card>
 
             <Card className="p-5">
@@ -336,7 +420,9 @@ export function SupporterPage() {
                     </div>
                     <div className="mt-3 grid gap-2 text-xs text-muted-foreground sm:grid-cols-2">
                       <p>Amount: {subscription.amountPaid?.formatted ?? subscription.planAmount.formatted} KSh</p>
+                      <p>Method: {subscription.paymentMethod === "paystack" ? "Paystack / Google Pay" : "M-Pesa"}</p>
                       {subscription.mpesaReceiptNumber && <p>Receipt: {subscription.mpesaReceiptNumber}</p>}
+                      {subscription.providerReceiptNumber && <p>Paystack reference: {subscription.providerReceiptNumber}</p>}
                       {subscription.expiresAt && <p>Expires: {dateLabel(subscription.expiresAt)}</p>}
                       {subscription.failureReason && <p className="sm:col-span-2 text-destructive">{subscription.failureReason}</p>}
                     </div>

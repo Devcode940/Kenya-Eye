@@ -34,6 +34,7 @@ import { GazetteNoticesController } from "./gazette.controller";
 import { AssistantController } from "./assistant.controller";
 import { SupporterController } from "./supporter/supporter.controller";
 import { DarajaGateway } from "./supporter/daraja.gateway";
+import { PaystackGateway } from "./supporter/paystack.gateway";
 import { SupporterService } from "./supporter/supporter.service";
 import { SupporterAuthGuard, SupporterOnlyGuard } from "./supporter/supporter-auth.guard";
 import { SupporterAiGuard } from "./supporter/supporter-ai.guard";
@@ -80,6 +81,7 @@ import { SupporterMediaInterceptor } from "./supporter/supporter-media.intercept
   providers: [
     DatabaseService,
     DarajaGateway,
+    PaystackGateway,
     SupporterService,
     SupporterAuthGuard,
     SupporterOnlyGuard,

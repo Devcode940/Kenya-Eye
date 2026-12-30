@@ -7,6 +7,12 @@ representatives and pending bills — non-partisan, source-cited, and transparen
 **Stack:** React 19 + Vite + Tailwind v4 frontend (`src/`) · NestJS API (`server/`) · structured
 JSON dataset (`kenya-county-data/data/`) mirrored into the database on first run.
 
+## Historical election archive
+
+The app includes a declaration-based archive for 2013, 2017 and 2022 elections. Open `#/elections` or a declaration at `#/election/<declaration-id>`. Representatives and county pages do not currently embed the archive while its validation and exposure are being reviewed. Each record links back to its gazette notice and retains printed provenance, event type and review flags.
+
+See [docs/election-archive.md](docs/election-archive.md) for coverage, known gaps and validation. Validate the bundled dataset with `npm run data:validate:elections`.
+
 ## Native applications
 
 Separate fully native clients are available in [`native/`](native/README.md):
@@ -126,9 +132,12 @@ Runtime env (project settings): `KYG_DB_DRIVER=pg` + `KYG_DATABASE_URL`
 `SUPABASE_SERVICE_ROLE_KEY` (voice-media Storage bucket), Firebase
 `FIREBASE_SERVICE_ACCOUNT` or the three `FIREBASE_*` service-account fields for
 native token verification, `JWT_SECRET`, `KYG_UPLOAD_DIR=/tmp/voice-media`,
-optional `GEMINI_API_KEY`. The voice
-uploads go to Supabase Storage (bucket `voice-media`) so nothing depends on
-ephemeral lambda disks.
+optional `GEMINI_API_KEY`. Paystack card/Google Pay checkout additionally uses
+`PAYSTACK_SECRET_KEY`, `PAYSTACK_PUBLIC_KEY`, `PAYSTACK_WEBHOOK_SECRET`, and the
+optional `PAYSTACK_CALLBACK_URL`; keep the secret and webhook values server-only.
+The Vercel entry points preserve the signed webhook's raw body before Express
+parsing. The voice uploads go to Supabase Storage (bucket `voice-media`) so
+nothing depends on ephemeral lambda disks.
 
 ### Hardening already in place
 
@@ -415,9 +424,11 @@ portrait looks wrong for someone, replace the file named after their id and open
 | `POST /alerts` · `GET /alerts` | public alert subscribe · admin list (JWT required, emails are PII) |
 | `POST /supporter/stk-push` · `GET /supporter/status` | authenticated M-Pesa Supporter initiation and private status |
 | `POST /supporter/mpesa/callback` | Daraja callback; activation also requires STK Query verification |
+| `POST /supporter/paystack/initialize` · `POST /supporter/paystack/verify` | authenticated Paystack card/Google Pay checkout and server-side verification |
+| `POST /supporter/paystack/webhook` | signed Paystack events; activation still requires transaction verification |
 | `GET /supporter/admin` | owner-only fund balances and active subscriptions |
 
-See [M-Pesa Supporter subscriptions](docs/supporter-subscriptions.md) for plan prices, entitlement limits, configuration, and payment-state rules.
+See [Supporter subscriptions](docs/supporter-subscriptions.md) for M-Pesa and Paystack plan prices, entitlement limits, configuration, and payment-state rules.
 
 ## Verify
 

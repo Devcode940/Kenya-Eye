@@ -127,7 +127,7 @@ export interface AssistantAnswer {
   generatedAt: string;
 }
 
-/* ---------------- M-Pesa Supporter subscriptions ---------------- */
+/* ---------------- M-Pesa / Paystack Supporter subscriptions ---------------- */
 
 export type SupporterPlanId = "three_month" | "one_year";
 export type SupporterPaymentStatus = "pending" | "active" | "failed" | "expired" | "cancelled";
@@ -156,7 +156,9 @@ export interface SupporterSubscription {
   serviceFund?: SupporterMoney | null;
   ownerProfit?: SupporterMoney | null;
   gatewayReference: string | null;
+  paymentMethod: "mpesa" | "paystack";
   mpesaReceiptNumber: string | null;
+  providerReceiptNumber: string | null;
   initiatedAt: string;
   confirmedAt: string | null;
   expiresAt: string | null;
@@ -186,10 +188,33 @@ export interface SupporterInitiation {
   status: SupporterPaymentStatus;
   planAmount: SupporterMoney;
   gatewayReference: string | null;
+  paymentMethod: "mpesa";
   checkoutRequestId: string | null;
   merchantRequestId: string | null;
   initiatedAt: string;
   message: string;
+}
+
+export interface SupporterPaystackInitiation {
+  id: string;
+  plan: SupporterPlanId;
+  status: SupporterPaymentStatus;
+  planAmount: SupporterMoney;
+  reference: string;
+  accessCode: string;
+  authorizationUrl: string;
+  /** Public Paystack key only; the secret key never leaves the server. */
+  publicKey: string;
+  initiatedAt: string;
+  message: string;
+}
+
+export interface SupporterPaystackVerification {
+  reference: string;
+  status: SupporterPaymentStatus | "unknown";
+  activated: boolean;
+  verified: boolean;
+  reason?: string;
 }
 
 /* ---------------- admin rows (server shapes) ---------------- */
@@ -485,10 +510,14 @@ export const api = {
     }),
   subscribeAlert: (input: AlertInput) => req<{ ok: boolean }>("/alerts", { method: "POST", json: input }),
 
-  /* M-Pesa Supporter — citizen identity is explicit; never use admin credentials. */
+  /* Supporter payments — citizen identity is explicit; never use admin credentials. */
   supporterStatus: () => req<SupporterStatusResponse>("/supporter/status", { citizen: true }),
   initiateSupporter: (input: { plan: SupporterPlanId; phoneNumber: string }) =>
     req<SupporterInitiation>("/supporter/stk-push", { method: "POST", json: input, citizen: true }),
+  initiatePaystackSupporter: (input: { plan: SupporterPlanId }) =>
+    req<SupporterPaystackInitiation>("/supporter/paystack/initialize", { method: "POST", json: input, citizen: true }),
+  verifyPaystackSupporter: (input: { reference: string }) =>
+    req<SupporterPaystackVerification>("/supporter/paystack/verify", { method: "POST", json: input, citizen: true }),
   supporterOwnerOverview: () => req<SupporterOwnerOverview>("/supporter/admin"),
 
   /* Data assistant — POST /api/assistant/ask (server-side grounded engine) */

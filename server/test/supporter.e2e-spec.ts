@@ -2,6 +2,7 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createServer, type Server } from "node:http";
+import { createHmac } from "node:crypto";
 import type { AddressInfo } from "node:net";
 
 const tmp = mkdtempSync(join(tmpdir(), "kyg-supporter-"));
@@ -10,7 +11,9 @@ const envNames = [
   "KYG_RATING_HASH_SECRET", "SUPABASE_URL", "SUPABASE_ANON_KEY", "SUPABASE_SERVICE_ROLE_KEY",
   "FIREBASE_SERVICE_ACCOUNT", "FIREBASE_PROJECT_ID", "FIREBASE_CLIENT_EMAIL", "FIREBASE_PRIVATE_KEY",
   "MPESA_ENV", "MPESA_BASE_URL", "MPESA_CONSUMER_KEY", "MPESA_CONSUMER_SECRET", "MPESA_SHORTCODE",
-  "MPESA_PASSKEY", "MPESA_CALLBACK_URL", "MPESA_TRANSACTION_TYPE", "MPESA_PARTY_B", "NODE_ENV",
+  "MPESA_PASSKEY", "MPESA_CALLBACK_URL", "MPESA_TRANSACTION_TYPE", "MPESA_PARTY_B",
+  "PAYSTACK_BASE_URL", "PAYSTACK_SECRET_KEY", "PAYSTACK_PUBLIC_KEY", "PAYSTACK_WEBHOOK_SECRET",
+  "PAYSTACK_CALLBACK_URL", "NODE_ENV",
 ] as const;
 const previousEnv = new Map<string, string | undefined>(envNames.map((name) => [name, process.env[name]]));
 function setEnv(name: string, value: string | undefined) {
@@ -23,14 +26,13 @@ setEnv("KYG_UPLOAD_DIR", join(tmp, "uploads"));
 setEnv("JWT_SECRET", "supporter-test-secret");
 setEnv("NODE_ENV", "test");
 
-import { Test } from "@nestjs/testing";
-import { INestApplication, ValidationPipe } from "@nestjs/common";
+import { INestApplication } from "@nestjs/common";
 import request from "supertest";
-import { AppModule } from "../src/app.module";
+import { createNestApp } from "../src/app-factory";
 import { hashPassword } from "../src/auth/scrypt";
 import { DatabaseService } from "../src/database.service";
 import { SupporterService } from "../src/supporter/supporter.service";
-import { addCalendarMonths } from "../src/supporter/supporter.types";
+import { addCalendarMonths, type SupporterSubscriptionRow } from "../src/supporter/supporter.types";
 
 const ADMIN_PASSWORD = "supporter-test-admin";
 const PNG = Buffer.from(
@@ -49,6 +51,23 @@ describe("M-Pesa Supporter subscriptions (real app + local gateway)", () => {
   let nextCheckout = 0;
   const merchants = new Map<string, string>();
   const stkRequests: Array<Record<string, unknown>> = [];
+  const paystackRequests: Array<Record<string, unknown>> = [];
+  type PaystackMockTransaction = {
+    id: number;
+    reference: string;
+    amount: number;
+    currency: string;
+    status: string;
+    channel: string;
+    customer: { email: string };
+    metadata: string;
+    receipt_number: string | null;
+    paid_at: string | null;
+  };
+  const paystackTransactions = new Map<string, PaystackMockTransaction>();
+  let nextPaystackId = 0;
+  let paystackVerifyUnavailable = false;
+  let paystackInitializeResponseLost = false;
 
   const citizen = (token: string) => ({
     Authorization: `Bearer ${token}`,
@@ -98,10 +117,53 @@ describe("M-Pesa Supporter subscriptions (real app + local gateway)", () => {
             "good-token": { id: "supporter-user", name: "Supporter User" },
             "free-token": { id: "free-user", name: "Free User" },
             "rate-token": { id: "rate-user", name: "Rate User" },
+            "lost-token": { id: "lost-user", name: "Lost Response User" },
           };
           const user = token ? users[token] : undefined;
           if (user) return send(200, { id: user.id, email: `${user.id}@example.test`, user_metadata: { full_name: user.name } });
           return send(401, {});
+        }
+        if (url.pathname === "/transaction/initialize") {
+          const payload = JSON.parse(raw || "{}") as Record<string, unknown>;
+          paystackRequests.push(payload);
+          if (typeof payload.reference !== "string" || typeof payload.amount !== "number" || typeof payload.email !== "string") {
+            return send(400, { status: false, message: "invalid test initialization" });
+          }
+          const reference = payload.reference;
+          const transaction: PaystackMockTransaction = {
+            id: ++nextPaystackId,
+            reference,
+            amount: payload.amount,
+            currency: typeof payload.currency === "string" ? payload.currency : "KES",
+            status: "pending",
+            channel: "card",
+            customer: { email: payload.email },
+            metadata: typeof payload.metadata === "string" ? payload.metadata : "",
+            receipt_number: null,
+            paid_at: null,
+          };
+          paystackTransactions.set(reference, transaction);
+          if (paystackInitializeResponseLost) {
+            // Simulate Paystack creating the transaction but the response being
+            // lost before the browser receives its access code.
+            res.destroy();
+            return;
+          }
+          return send(200, {
+            status: true,
+            data: {
+              access_code: `access-${reference}`,
+              reference,
+              authorization_url: `https://checkout.paystack.test/${reference}`,
+            },
+          });
+        }
+        if (url.pathname.startsWith("/transaction/verify/")) {
+          if (paystackVerifyUnavailable) return send(500, { status: false, message: "temporary verification outage" });
+          const reference = decodeURIComponent(url.pathname.slice("/transaction/verify/".length));
+          const transaction = paystackTransactions.get(reference);
+          if (!transaction) return send(404, { status: false, message: "not found" });
+          return send(200, { status: true, data: transaction });
         }
         if (url.pathname === "/oauth/v1/generate") {
           return send(200, { access_token: "local-daraja-token", expires_in: 3600 });
@@ -160,11 +222,15 @@ describe("M-Pesa Supporter subscriptions (real app + local gateway)", () => {
     setEnv("MPESA_CALLBACK_URL", "https://payments.example.test/api/supporter/mpesa/callback");
     setEnv("MPESA_TRANSACTION_TYPE", "CustomerPayBillOnline");
     setEnv("MPESA_PARTY_B", undefined);
+    setEnv("PAYSTACK_BASE_URL", `http://127.0.0.1:${port}`);
+    setEnv("PAYSTACK_SECRET_KEY", "sk_test_supporter_secret");
+    setEnv("PAYSTACK_PUBLIC_KEY", "pk_test_supporter_public");
+    setEnv("PAYSTACK_WEBHOOK_SECRET", "whsec_supporter_test");
+    setEnv("PAYSTACK_CALLBACK_URL", "https://payments.example.test/supporter");
 
-    const moduleRef = await Test.createTestingModule({ imports: [AppModule] }).compile();
-    app = moduleRef.createNestApplication();
-    app.setGlobalPrefix("api");
-    app.useGlobalPipes(new ValidationPipe({ whitelist: true, transform: true, transformOptions: { enableImplicitConversion: false } }));
+    // Use the same factory as the long-running and Vercel deployments. In
+    // particular, rawBody:true must preserve the exact webhook bytes for HMAC.
+    app = await createNestApp();
     await app.init();
     db = app.get(DatabaseService);
     const login = await request(app.getHttpServer()).post("/api/auth/admin-login").send({ password: ADMIN_PASSWORD });
@@ -191,6 +257,13 @@ describe("M-Pesa Supporter subscriptions (real app + local gateway)", () => {
   let supporterRatingId = "";
   let supporterReviewId = "";
   let supporterReviewMediaUrl = "";
+  let paystackReference = "";
+  let paystackSubscriptionId = "";
+
+  beforeEach(() => {
+    paystackVerifyUnavailable = false;
+    paystackInitializeResponseLost = false;
+  });
 
   it("starts with an empty ledger and initiates the KSh 49 plan without paying it", async () => {
     expect(await db.queryOne("SELECT COUNT(*) AS n FROM supporter_subscriptions")).toMatchObject({ n: 0 });
@@ -405,6 +478,225 @@ describe("M-Pesa Supporter subscriptions (real app + local gateway)", () => {
     expect(overview.body.activeSubscriptions.count).toBe(0);
     expect(overview.body.serviceFundBalance.minor).toBe(11880);
     expect(overview.body.ownerProfitBalance.minor).toBe(7920);
+  });
+
+  it("initializes Paystack card/Google Pay checkout with server-owned amount and identity", async () => {
+    const res = await request(app.getHttpServer())
+      .post("/api/supporter/paystack/initialize")
+      .set(citizen("good-token"))
+      .send({ plan: "three_month" })
+      .expect(202);
+    paystackReference = String(res.body.reference);
+    paystackSubscriptionId = String(res.body.id);
+    expect(res.body).toMatchObject({
+      reference: paystackReference,
+      publicKey: "pk_test_supporter_public",
+      status: "pending",
+      planAmount: { minor: 4900, kes: 49 },
+    });
+    expect(res.body.accessCode).toEqual(expect.any(String));
+    expect(res.body).not.toHaveProperty("secretKey");
+    const row = await db.queryOne<Record<string, unknown>>(
+      "SELECT * FROM supporter_subscriptions WHERE id = $1",
+      [paystackSubscriptionId],
+    );
+    expect(row).toMatchObject({
+      citizen_id: "supporter-user",
+      payment_method: "paystack",
+      phone_number: "",
+      customer_email: "supporter-user@example.test",
+      gateway_reference: paystackReference,
+      status: "pending",
+      amount_paid_minor: null,
+    });
+    expect(paystackRequests[0]).toMatchObject({
+      amount: 4900,
+      currency: "KES",
+      channels: ["card", "google_pay"],
+      email: "supporter-user@example.test",
+      reference: paystackReference,
+    });
+    const metadata = JSON.parse(String(paystackRequests[0].metadata)) as Record<string, unknown>;
+    expect(metadata).toMatchObject({
+      supporter_subscription_id: paystackSubscriptionId,
+      citizen_id: "supporter-user",
+      payment_method: "paystack",
+    });
+  });
+
+  it("requires matching Paystack verification and confirms once with exact accounting", async () => {
+    await request(app.getHttpServer())
+      .post("/api/supporter/paystack/verify")
+      .set(citizen("free-token"))
+      .send({ reference: paystackReference })
+      .expect(404);
+    const transaction = paystackTransactions.get(paystackReference);
+    if (!transaction) throw new Error("Paystack test transaction missing");
+    Object.assign(transaction, {
+      status: "success",
+      amount: 1,
+      channel: "card",
+      receipt_number: "PAYSTACK-WRONG-AMOUNT",
+      paid_at: "2026-11-06T10:00:00.000Z",
+    });
+    const wrong = await request(app.getHttpServer())
+      .post("/api/supporter/paystack/verify")
+      .set(citizen("good-token"))
+      .send({ reference: paystackReference })
+      .expect(200);
+    expect(wrong.body).toMatchObject({ status: "pending", verified: false });
+    expect((await db.queryOne<Record<string, unknown>>(
+      "SELECT status FROM supporter_subscriptions WHERE id = $1",
+      [paystackSubscriptionId],
+    ))?.status).toBe("pending");
+
+    Object.assign(transaction, { amount: 4900, receipt_number: "PAYSTACK-RECEIPT-1" });
+    const verified = await request(app.getHttpServer())
+      .post("/api/supporter/paystack/verify")
+      .set(citizen("good-token"))
+      .send({ reference: paystackReference })
+      .expect(200);
+    expect(verified.body).toMatchObject({ status: "active", activated: true, verified: true });
+    const row = await db.queryOne<Record<string, unknown>>(
+      "SELECT * FROM supporter_subscriptions WHERE id = $1",
+      [paystackSubscriptionId],
+    );
+    expect(row).toMatchObject({
+      status: "active",
+      amount_paid_minor: 4900,
+      service_fund_minor: 2940,
+      owner_profit_minor: 1960,
+      provider_transaction_id: String(transaction.id),
+      provider_receipt_number: "PAYSTACK-RECEIPT-1",
+    });
+    const confirmedAt = row?.confirmed_at;
+    const replay = await request(app.getHttpServer())
+      .post("/api/supporter/paystack/verify")
+      .set(citizen("good-token"))
+      .send({ reference: paystackReference })
+      .expect(200);
+    expect(replay.body).toMatchObject({ status: "active", activated: false, verified: true });
+    expect((await db.queryOne<Record<string, unknown>>(
+      "SELECT confirmed_at FROM supporter_subscriptions WHERE id = $1",
+      [paystackSubscriptionId],
+    ))?.confirmed_at).toBe(confirmedAt);
+  });
+
+  it("rejects invalid webhook signatures and independently verifies signed events", async () => {
+    const initiated = await request(app.getHttpServer())
+      .post("/api/supporter/paystack/initialize")
+      .set(citizen("rate-token"))
+      .send({ plan: "one_year" })
+      .expect(202);
+    const reference = String(initiated.body.reference);
+    const transaction = paystackTransactions.get(reference);
+    if (!transaction) throw new Error("Paystack webhook transaction missing");
+    Object.assign(transaction, {
+      status: "success",
+      amount: 14900,
+      channel: "google_pay",
+      receipt_number: "PAYSTACK-WEBHOOK-RECEIPT",
+      paid_at: "2026-11-06T10:00:00.000Z",
+    });
+    // The event amount is deliberately wrong. The server must use Verify Transaction,
+    // not trust the webhook's amount or status.
+    const event = { event: "charge.success", data: { reference, status: "success", amount: 1, channel: "card" } };
+    // Whitespace makes reserializing the parsed JSON produce different bytes;
+    // a valid signature therefore proves the raw body reached verification.
+    const raw = JSON.stringify(event, null, 2);
+    const timestamp = Math.floor(Date.now() / 1000);
+    await request(app.getHttpServer())
+      .post("/api/supporter/paystack/webhook")
+      .set("Content-Type", "application/json")
+      .set("Paystack-Signature", `t=${timestamp},v1=whk_test:${"0".repeat(128)}`)
+      .send(raw)
+      .expect(401);
+    expect((await db.queryOne<Record<string, unknown>>(
+      "SELECT status FROM supporter_subscriptions WHERE id = $1",
+      [initiated.body.id],
+    ))?.status).toBe("pending");
+
+    const signature = createHmac("sha512", "whsec_supporter_test")
+      .update(`${timestamp}.`)
+      .update(raw)
+      .digest("hex");
+    const signedRequest = () => request(app.getHttpServer())
+      .post("/api/supporter/paystack/webhook")
+      .set("Content-Type", "application/json")
+      .set("Paystack-Signature", `t=${timestamp},v1=whk_test:${signature}`)
+      .send(raw);
+
+    paystackVerifyUnavailable = true;
+    await signedRequest().expect(503);
+    expect((await db.queryOne<Record<string, unknown>>(
+      "SELECT status FROM supporter_subscriptions WHERE id = $1",
+      [initiated.body.id],
+    ))?.status).toBe("pending");
+
+    paystackVerifyUnavailable = false;
+    const valid = await signedRequest().expect(200);
+    expect(valid.body).toMatchObject({ received: true, status: "active" });
+    expect(await db.queryOne<Record<string, unknown>>(
+      "SELECT * FROM supporter_subscriptions WHERE id = $1",
+      [initiated.body.id],
+    )).toMatchObject({
+      status: "active",
+      amount_paid_minor: 14900,
+      service_fund_minor: 8940,
+      owner_profit_minor: 5960,
+      provider_receipt_number: "PAYSTACK-WEBHOOK-RECEIPT",
+    });
+  });
+
+  it("reconciles a real payment when the initialization response was lost", async () => {
+    paystackInitializeResponseLost = true;
+    await request(app.getHttpServer())
+      .post("/api/supporter/paystack/initialize")
+      .set(citizen("lost-token"))
+      .send({ plan: "three_month" })
+      .expect(502);
+    paystackInitializeResponseLost = false;
+
+    const failed = await db.queryOne<SupporterSubscriptionRow>(
+      "SELECT * FROM supporter_subscriptions WHERE citizen_id = $1",
+      ["lost-user"],
+    );
+    expect(failed).toMatchObject({ status: "failed", payment_method: "paystack" });
+    if (!failed) throw new Error("lost initialization row missing");
+    const reference = String(failed.gateway_reference);
+    const transaction = paystackTransactions.get(reference);
+    if (!transaction) throw new Error("Paystack transaction missing after lost response");
+    Object.assign(transaction, {
+      status: "success",
+      amount: 4900,
+      channel: "google_pay",
+      receipt_number: "PAYSTACK-LOST-RESPONSE-RECEIPT",
+      paid_at: "2026-11-06T10:00:00.000Z",
+    });
+    const raw = JSON.stringify({ event: "charge.success", data: { reference } });
+    const timestamp = Math.floor(Date.now() / 1000);
+    const signature = createHmac("sha512", "whsec_supporter_test")
+      .update(`${timestamp}.`)
+      .update(raw)
+      .digest("hex");
+
+    await request(app.getHttpServer())
+      .post("/api/supporter/paystack/webhook")
+      .set("Content-Type", "application/json")
+      .set("Paystack-Signature", `t=${timestamp},v1=whk_test:${signature}`)
+      .send(raw)
+      .expect(200);
+
+    expect(await db.queryOne<SupporterSubscriptionRow>(
+      "SELECT * FROM supporter_subscriptions WHERE id = $1",
+      [failed.id],
+    )).toMatchObject({
+      status: "active",
+      amount_paid_minor: 4900,
+      service_fund_minor: 2940,
+      owner_profit_minor: 1960,
+      provider_receipt_number: "PAYSTACK-LOST-RESPONSE-RECEIPT",
+    });
   });
 });
 
