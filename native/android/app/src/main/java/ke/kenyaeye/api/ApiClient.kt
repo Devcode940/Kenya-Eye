@@ -149,8 +149,8 @@ class ApiClient(context: Context, private val secureStore: SecureStore) {
 
     /** Downloads public or admin-protected media using the appropriate bearer token. */
     fun download(url: String, auth: Auth = Auth.NONE): ByteArray {
-        val token = tokenFor(auth)
-        val connection = open(resolveMediaUrl(url), "GET")
+        val token = requiredToken(auth)
+        val connection = open(resolveMediaUrl(url, auth), "GET")
         try {
             if (token != null) connection.setRequestProperty("Authorization", "Bearer $token")
             val status = connection.responseCode
@@ -168,8 +168,8 @@ class ApiClient(context: Context, private val secureStore: SecureStore) {
 
     /** Stream a media response to a cache file instead of holding a video in memory. */
     fun downloadToFile(url: String, destination: File, auth: Auth = Auth.NONE) {
-        val token = tokenFor(auth)
-        val connection = open(resolveMediaUrl(url), "GET")
+        val token = requiredToken(auth)
+        val connection = open(resolveMediaUrl(url, auth), "GET")
         try {
             if (token != null) connection.setRequestProperty("Authorization", "Bearer $token")
             val status = connection.responseCode
@@ -266,7 +266,8 @@ class ApiClient(context: Context, private val secureStore: SecureStore) {
         connection.requestMethod = method
         connection.connectTimeout = 20_000
         connection.readTimeout = 45_000
-        connection.instanceFollowRedirects = true
+        // Never forward Authorization through an implicit redirect.
+        connection.instanceFollowRedirects = false
         return connection
     }
 
@@ -275,14 +276,37 @@ class ApiClient(context: Context, private val secureStore: SecureStore) {
         return baseUrl + path + if (suffix.isEmpty()) "" else "?$suffix"
     }
 
-    private fun resolveMediaUrl(url: String): String {
-        if (url.startsWith("http://") || url.startsWith("https://")) return url
+    private fun resolveMediaUrl(raw: String, auth: Auth): String {
+        require(raw.isNotBlank() && raw.length <= 4_096) { "Invalid media URL" }
         val normalized = baseUrl
-        return when {
-            url.startsWith("/api/") && normalized.endsWith("/api") -> normalized.removeSuffix("/api") + url
-            url.startsWith("/") -> normalized + url
-            else -> "$normalized/$url"
+        val resolved = when {
+            raw.startsWith("/api/") && normalized.endsWith("/api") -> normalized.removeSuffix("/api") + raw
+            raw.startsWith("/") -> {
+                val origin = URL(normalized)
+                "${origin.protocol}://${origin.authority}$raw"
+            }
+            else -> URL(URL("$normalized/"), raw).toString()
         }
+        val parsed = URL(resolved)
+        val configured = URL(normalized)
+        val localHttp = BuildConfig.DEBUG && parsed.protocol == "http:" &&
+            parsed.host.lowercase() in setOf("localhost", "127.0.0.1")
+        require(parsed.protocol == "https:" || localHttp) { "Insecure media URL rejected" }
+        require(parsed.userInfo == null && parsed.ref == null) { "Unsafe media URL rejected" }
+        if (auth != Auth.NONE) {
+            require(
+                parsed.protocol.equals(configured.protocol, ignoreCase = true) &&
+                    parsed.host.equals(configured.host, ignoreCase = true) &&
+                    parsed.port == configured.port
+            ) { "Authenticated media must use the configured API origin" }
+        }
+        return parsed.toString()
+    }
+
+    private fun requiredToken(auth: Auth): String? {
+        if (auth == Auth.NONE) return null
+        return tokenFor(auth)?.takeIf { it.isNotBlank() }
+            ?: throw ApiException(if (auth == Auth.ADMIN) "Admin sign-in required" else "Citizen sign-in required", 401)
     }
 
     private fun parseResponse(connection: HttpURLConnection): Any {
@@ -309,8 +333,26 @@ class ApiClient(context: Context, private val secureStore: SecureStore) {
         }
     }
 
-    private fun readBytes(stream: java.io.InputStream?): ByteArray =
-        stream?.use { it.readBytes() } ?: ByteArray(0)
+    private fun readBytes(stream: java.io.InputStream?): ByteArray {
+        if (stream == null) return ByteArray(0)
+        return stream.use { input ->
+            val output = java.io.ByteArrayOutputStream()
+            val buffer = ByteArray(8 * 1024)
+            var total = 0L
+            while (true) {
+                val count = input.read(buffer)
+                if (count < 0) break
+                total += count
+                if (total > MAX_RESPONSE_BYTES) throw ApiException("Response exceeds the permitted size")
+                output.write(buffer, 0, count)
+            }
+            output.toByteArray()
+        }
+    }
+
+    private companion object {
+        const val MAX_RESPONSE_BYTES = 2L * 1024 * 1024
+    }
 
     private fun encode(value: String): String = URLEncoder.encode(value, "UTF-8").replace("+", "%20")
 
