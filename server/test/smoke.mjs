@@ -284,6 +284,8 @@ try {
   ]);
   const TA_STATUS = new Set(["under_investigation", "charged", "resolved", "flagged_in_audit"]);
   check("tender-anomalies.json has >= 25 records", Array.isArray(ta.records) && ta.records.length >= 25);
+  check("tender evidence tiers and amount bases are explicit", ta.records.every((r) => r.sourceTier === "secondary" && r.evidenceMode === "relayed" && r.originalPublisher && r.retrievalMethod && r.documentVersion && r.amountBasis && r.amountQualifier));
+  check("tender amounts preserve unknown, multi-year and lower-bound semantics", ta.records.filter((r) => r.amountKes === null).length === 7 && ta.records.some((r) => r.id === "oag-fafi-ngcdf-2025" && r.amountQualifier === "multi-year" && r.periodStart === "2013/14" && r.periodEnd === "2015/16") && ta.records.some((r) => r.id === "oag-mombasa-covid-2021" && r.amountQualifier === "greater-than" && r.amountKes === 177000000) && ta.records.filter((r) => r.id.startsWith("eacc-kitui-")).every((r) => r.amountQualifier === "unverified-basis")),
   check(
     "every tender-anomaly record cites source + status + reportingDate + lastUpdated",
     Array.isArray(ta.records) &&
@@ -498,10 +500,13 @@ try {
     // Summarized Auditor-General report findings
     const af = JSON.parse(readFileSync(join(dataDir, "audit", "audit-findings.json"), "utf8"));
     check(
-      "audit-findings: every record carries provenance and verbatim key issues",
+      "audit-findings: every record carries direct/relayed provenance and qualified issue summaries",
       af.records.length > 0 && af.records.every(
         (r) => r.source && r.sourceUrl?.startsWith("https://") && /^\d{4}-\d{2}-\d{2}$/.test(r.lastUpdated) &&
           Array.isArray(r.keyIssues) && r.keyIssues.length > 0 && r.keyIssues.every((q) => typeof q === "string" && q.length >= 30) &&
+          ["primary", "secondary"].includes(r.sourceTier) && ["direct", "relayed"].includes(r.evidenceMode) &&
+          r.originalPublisher && r.retrievalMethod && r.documentVersion &&
+          (r.retrievedAt === null || /^\d{4}-\d{2}-\d{2}$/.test(r.retrievedAt)) &&
           (r.level === "county" ? typeof r.entity === "string" : r.entity == null),
       ),
     );
