@@ -119,6 +119,20 @@ const SENATORS_2022: Record<number, [string, string, Coalition]> = {
   47: ["Edwin Sifuna", "ODM", "Azimio"],
 };
 
+// Current Senate directory corrections are separate from the immutable 2022 election snapshot above.
+// Effective dates below are the first directly evidenced public parliamentary dates; they are not
+// substituted into the historical IEBC declaration archive.
+const CURRENT_SENATOR_OVERRIDES: Record<number, [string, string, Coalition]> = {
+  30: ["Cheburet Kiprono Chemitei", "UDA", "Kenya Kwanza"],
+  28: ["William Kisang", "UDA", "Kenya Kwanza"],
+  39: ["David Wafula Wakoli", "FORD-Kenya", "Kenya Kwanza"],
+};
+const CURRENT_SENATOR_EVIDENCE: Record<number, { effectiveDate: string; sourceUrl: string; source: string }> = {
+  30: { effectiveDate: "2025-12-02", sourceUrl: "https://www.parliament.go.ke/the-senate/sen-cheburet-kiprono-chemitei-v", source: "Parliament of Kenya Senate Hansard, oath administered 2 December 2025" },
+  28: { effectiveDate: "2023-01-11", sourceUrl: "https://parliament.go.ke/the-senate/sen-kisang-william-kipkemoi-cbs", source: "Parliament of Kenya senator profile; IEBC Notice 143 (published 11 January 2023)" },
+  39: { effectiveDate: "2022-12-30", sourceUrl: "https://www.parliament.go.ke/the-senate/sen-david-wafula-wakoli-cbs-mp", source: "Parliament of Kenya Senate Hansard, oath administered 30 December 2022; IEBC Bungoma by-election" },
+};
+
 // ===== IEBC 2022 general election — all 47 woman representatives =====
 // Source: Tuko / twendesasa compiled IEBC 2022 results.
 const WOMEN_REPS_2022: Record<number, [string, string, Coalition]> = {
@@ -268,11 +282,18 @@ function buildCounty(s: Seed): County {
   if (s.dg) {
     county.deputyGovernor = person(`dg-${s.code}`, s.dg[0], `Deputy Governor, ${s.name} County`, s.dg[1], s.dg[2], "County", `${s.name} County`, s.code);
   }
-  const sen = SENATORS_2022[s.code];
+  const sen = CURRENT_SENATOR_OVERRIDES[s.code] ?? SENATORS_2022[s.code];
   if (sen) {
+    const currentEvidence = CURRENT_SENATOR_EVIDENCE[s.code];
     county.senator = person(`sen-${s.code}`, sen[0], `Senator, ${s.name} County`, sen[1], sen[2], "County", `${s.name} County`, s.code, {
-      bio: `Elected Senator for ${s.name} County in the 9 August 2022 general election.`,
-      bioSource: "IEBC 2022 senatorial results",
+      termStart: currentEvidence?.effectiveDate ?? "2022-08-09",
+      termEnd: currentEvidence ? "N/A" : "2027-08-09",
+      bio: currentEvidence
+        ? `Current Senator for ${s.name} County. Effective record date: ${currentEvidence.effectiveDate}. The 2022 general-election declaration and subsequent by-election/replacement history are retained separately.`
+        : `2022 election snapshot; current tenure has not been independently re-verified in this directory.`,
+      bioSource: currentEvidence?.source ?? "IEBC 2022 senatorial declaration; current status not independently re-verified",
+      sourceUrl: currentEvidence?.sourceUrl ?? null,
+      verified: Boolean(currentEvidence),
     });
   }
   const wr = WOMEN_REPS_2022[s.code];
