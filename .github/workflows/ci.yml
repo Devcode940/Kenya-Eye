@@ -17,6 +17,10 @@ jobs:
           cache: npm
       # Offline proof that the source pipeline works (fixture HTTP server,
       # no external network) — runs before npm ci because it needs no deps.
+      - name: Install PDF text extractor
+        run: sudo apt-get update -qq && sudo apt-get install -y poppler-utils
+      - name: Validate KNBS Volume I Table 2.4
+        run: node kenya-county-data/ingestion/knbs/fetch_knbs.mjs
       - name: Source pipeline self-test (PDFs + videos)
         run: node scripts/download-sources.mjs --self-test
       - run: npm ci
