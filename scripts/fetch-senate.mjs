@@ -34,7 +34,7 @@ const PARLIAMENT_SENATE_ROSTER = "https://www.parliament.go.ke/the-senate/senato
 const OFFICIAL_CURRENT_SENATE = new Map([
   ["Fatuma Adan Dullo", { sourceUrl: PARLIAMENT_ISIOLO_PROFILE, sourceTier: "primary", evidenceMode: "direct", retrievalMethod: "Parliament of Kenya senator profile", documentVersion: "Parliament profile", effectiveDate: "2022" }],
   ["Cheburet Kiprono Chemitei V.", { sourceUrl: "https://www.parliament.go.ke/index.php/node/24998", sourceTier: "primary", evidenceMode: "direct", retrievalMethod: "Parliament of Kenya Senate Hansard", documentVersion: "Hansard: oath administered 2 December 2025", effectiveDate: "2025-12-02" }],
-  ["William Kisang", { sourceUrl: "https://www.parliament.go.ke/index.php/the-senate/sen-kisang-william-kipkemoi-cbs", sourceTier: "primary", evidenceMode: "direct", retrievalMethod: "Parliament of Kenya Senate profile/Hansard; IEBC Notice 143", documentVersion: "IEBC Notice 143 published 11 January 2023; oath 19 January 2023", effectiveDate: "2023-01-19" }],
+  ["Kisang William Kipkemoi", { sourceUrl: "https://www.parliament.go.ke/index.php/the-senate/sen-kisang-william-kipkemoi-cbs", sourceTier: "primary", evidenceMode: "direct", retrievalMethod: "Parliament of Kenya Senate profile/Hansard; IEBC Notice 143", documentVersion: "IEBC Notice 143 published 11 January 2023; oath 19 January 2023", effectiveDate: "2023-01-19" }],
   ["David Wafula Wakoli", { sourceUrl: "https://www.parliament.go.ke/the-senate/sen-david-wafula-wakoli-cbs-mp", sourceTier: "primary", evidenceMode: "direct", retrievalMethod: "Parliament of Kenya Senate profile/Hansard; IEBC Bungoma by-election", documentVersion: "Oath administered 30 December 2022", effectiveDate: "2022-12-30" }],
 ]);
 
