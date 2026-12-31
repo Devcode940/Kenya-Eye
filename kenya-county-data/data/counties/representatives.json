@@ -3,7 +3,7 @@
     "generatedAt": "2026-12-31T00:00:00.000Z",
     "source": "IEBC 2022 declarations; Parliament of Kenya current profiles; county gazettes",
     "total": 189,
-    "note": "verified is an explicit row-level evidence assertion; absence of a direct sourceUrl must never be interpreted as verified. The 2022 election archive is historical and is not treated as a current MP officeholder roster.",
+    "note": "verified is an explicit row-level evidence assertion; absence of a direct sourceUrl must never be interpreted as verified. The 2022 election archive is historical and is not treated as a current MP officeholder roster. Senate rows without direct current-holder evidence have null term dates.",
     "verifiedRows": 4,
     "rowsWithoutDirectSourceUrl": 185,
     "identityReviewCount": 2,
@@ -14,7 +14,8 @@
     ],
     "mpRows": 41,
     "mpSeatsIn2022Archive": 290,
-    "mpCoverageStatus": "partial"
+    "mpCoverageStatus": "partial",
+    "senateRowsWithoutCurrentEvidence": 43
   },
   "representatives": [
     {
