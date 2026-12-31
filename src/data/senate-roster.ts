@@ -48,7 +48,7 @@ export interface SenateRosterMeta {
 
 export const SENATE_ROSTER_META: SenateRosterMeta = {
   source: "OpenSanctions mirror (offline snapshot) + four official primary-source supplements",
-  dataset: "ke_senate + Parliament of Kenya supplement",
+  dataset: "ke_senate + IEBC and Parliament supplements",
   url: "https://data.opensanctions.org/datasets/latest/ke_senate/entities.ftm.json",
   version: "local-snapshot",
   exportedAt: "not recorded in the local snapshot",
