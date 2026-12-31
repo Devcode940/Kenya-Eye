@@ -34,6 +34,9 @@ function person(
     ...(extra?.isFormer !== undefined ? { isFormer: extra.isFormer } : {}),
     ...(extra?.image !== undefined ? { image: extra.image } : {}),
     ...(extra?.sourceUrl !== undefined ? { sourceUrl: extra.sourceUrl } : {}),
+    ...(name === "Cynthia Muge" ? { identityReviewStatus: "unresolved" as const, identityReviewNote: "Same name appears as Buuri MP and Nandi Woman Representative. The 2022 IEBC archive lists Murwithania Rindikiri Mugambi for Buuri; verify identity and effective dates before merging or replacing either record." } : {}),
+    ...(extra?.identityReviewStatus !== undefined ? { identityReviewStatus: extra.identityReviewStatus } : {}),
+    ...(extra?.identityReviewNote !== undefined ? { identityReviewNote: extra.identityReviewNote } : {}),
   };
 }
 
