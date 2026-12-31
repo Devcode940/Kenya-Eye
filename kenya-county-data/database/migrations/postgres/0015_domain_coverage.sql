@@ -1,0 +1,33 @@
+-- Reconcile all 11 declared county domains and preserve per-row source URLs.
+ALTER TABLE representatives ADD COLUMN IF NOT EXISTS source_url TEXT;
+
+DELETE FROM representatives WHERE id = 'mp-22-dagoretti-south';
+
+CREATE TABLE IF NOT EXISTS domain_demographics (
+  county_code INTEGER PRIMARY KEY REFERENCES counties(code),
+  payload_json TEXT NOT NULL,
+  source TEXT,
+  source_url TEXT,
+  updated_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS domain_finance (
+  county_code INTEGER PRIMARY KEY REFERENCES counties(code),
+  payload_json TEXT NOT NULL,
+  source TEXT,
+  source_url TEXT,
+  updated_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS domain_governance (
+  county_code INTEGER PRIMARY KEY REFERENCES counties(code),
+  payload_json TEXT NOT NULL,
+  source TEXT,
+  source_url TEXT,
+  updated_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS domain_elections (
+  county_code INTEGER PRIMARY KEY REFERENCES counties(code),
+  payload_json TEXT NOT NULL,
+  source TEXT,
+  source_url TEXT,
+  updated_at TEXT NOT NULL
+);
