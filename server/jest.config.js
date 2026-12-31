@@ -14,6 +14,7 @@ module.exports = {
       },
     ],
   },
+  // SWC handles TypeScript and Nest decorators without an unlisted ts-jest dependency.
   // The suite seeds an in-memory Postgres (PGlite) — first run compiles WASM, allow time.
   testTimeout: 120_000,
 };
