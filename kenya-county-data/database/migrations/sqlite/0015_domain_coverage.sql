@@ -90,3 +90,6 @@ ALTER TABLE domain_environment ADD COLUMN source_url TEXT;
 -- Keep unresolved identity collisions explicit instead of silently merging records.
 ALTER TABLE representatives ADD COLUMN identity_review_status TEXT;
 ALTER TABLE representatives ADD COLUMN identity_review_note TEXT;
+
+-- Store the effective date separately from the original election declaration date.
+ALTER TABLE representatives ADD COLUMN effective_date TEXT;
