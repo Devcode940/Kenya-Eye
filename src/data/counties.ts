@@ -498,26 +498,8 @@ export const NATIONAL_HISTORY: Person[] = [...PREVIOUS_PRESIDENTS, ...PREVIOUS_D
 export const REGIONS: Region[] = ["Coast", "North Eastern", "Eastern", "Central", "Rift Valley", "Western", "Nyanza", "Nairobi"];
 
 export export function getCountyCecms(countyName: string): Person[] {
-  const county = COUNTIES.find((c) => c.name === countyName);
-  return CECM_RECORDS.filter((r) => r.county === countyName).map((r) => ({
-    id: r.id,
-    name: r.name,
-    title: `CECM — ${r.portfolio}`,
-    party: "—",
-    coalition: "Other",
-    level: "County",
-    jurisdiction: `${r.county} County`,
-    countyCode: county?.code,
-    termStart: r.appointmentDate ?? "Not recorded",
-    termEnd: "Not recorded",
-    effectiveDate: r.appointmentDate,
-    bioSource: r.source,
-    verified: true,
-    isFormer: false,
-    sourceUrl: r.sourceUrl,
-  }));
+  return COUNTIES.find((county) => county.name === countyName)?.cecms ?? [];
 }
-
 // Replace legacy placeholder lists with the 116 source-backed county CECM records.
 for (const county of COUNTIES) county.cecms = getCountyCecms(county.name);
 
