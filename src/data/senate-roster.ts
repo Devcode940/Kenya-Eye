@@ -31,6 +31,7 @@ export interface SenateRosterMeta {
   size: number;
   entityCount: number;
   targetCount: number;
+  supplementalSources?: string[];
 }
 
 export const SENATE_ROSTER_META: SenateRosterMeta = {
