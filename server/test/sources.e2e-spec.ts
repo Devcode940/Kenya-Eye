@@ -68,11 +68,13 @@ process.env.JWT_SECRET = "sources-test-secret";
 
 // Load environment-sensitive Nest modules only after their test configuration
 // and archive fixtures have been created.
+// eslint-disable-next-line @typescript-eslint/no-require-imports
 const { Test } = require("@nestjs/testing") as typeof import("@nestjs/testing");
+// eslint-disable-next-line @typescript-eslint/no-require-imports
 const { ValidationPipe } = require("@nestjs/common") as typeof import("@nestjs/common");
-const { DatabaseService } = require("../src/database.service") as typeof import("../src/database.service");
-const { SourcesController } = require("../src/sources.controller") as typeof import("../src/sources.controller");
+// eslint-disable-next-line @typescript-eslint/no-require-imports
 const { AppModule } = require("../src/app.module") as typeof import("../src/app.module");
+// eslint-disable-next-line @typescript-eslint/no-require-imports
 const { hashPassword } = require("../src/auth/scrypt") as typeof import("../src/auth/scrypt");
 
 import request from "supertest";
