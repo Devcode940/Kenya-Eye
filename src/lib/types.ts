@@ -23,6 +23,8 @@ export interface Person {
   /** ISO dates for current records; historical year-only terms use YYYY. */
   termStart: string;
   termEnd: string;
+  /** Actual date the current officeholder took office; distinct from the 2022 election declaration date. */
+  effectiveDate?: string | null;
   bio?: string | null;
   bioSource?: string | null;
   email?: string | null;
