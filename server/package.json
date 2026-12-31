@@ -11,7 +11,7 @@
     "seed": "node ../kenya-county-data/backend/seed.mjs",
     "set-admin-password": "node scripts/set-admin-password.mjs",
     "db:backup": "node scripts/backup-db.mjs",
-    "test": "jest --runInBand",
+    "test": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --runInBand",
     "test:smoke": "node test/smoke.mjs",
     "lint": "eslint ."
   },
