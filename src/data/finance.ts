@@ -301,6 +301,11 @@ export function getCountyTimeSeries(name: string): CountyFinance[] {
   );
 }
 
+function sumPresent(values: Array<number | null | undefined>): number | null {
+  const present = values.filter((value): value is number => value != null && Number.isFinite(value));
+  return present.length ? present.reduce((sum, value) => sum + value, 0) : null;
+}
+
 function meanPresent(values: Array<number | null | undefined>): number | null {
   const present = values.filter((value): value is number => value != null && Number.isFinite(value));
   return present.length ? present.reduce((sum, value) => sum + value, 0) / present.length : null;
@@ -319,10 +324,10 @@ export function getAggregateFrom(records: CountyFinance[]) {
     count: records.length,
     totalApprovedBudget: records.reduce((s, r) => s + r.approvedBudget, 0),
     totalEquitableShare: records.reduce((s, r) => s + r.equitableShare, 0),
-    totalOsrCollected: records.reduce((s, r) => s + (r.ownSourceRevenue || 0), 0),
+    totalOsrCollected: sumPresent(records.map((r) => r.ownSourceRevenue)),
     totalOsrTarget: records.reduce((s, r) => s + r.osrTarget, 0),
-    totalPendingBills: records.reduce((s, r) => s + (r.pendingBills || 0), 0),
-    totalActualExpenditure: records.reduce((s, r) => s + (r.actualExpenditure || 0), 0),
+    totalPendingBills: sumPresent(records.map((r) => r.pendingBills)),
+    totalActualExpenditure: sumPresent(records.map((r) => r.actualExpenditure)),
     avgOverallAbsorption: meanPresent(records.map((r) => r.overallAbsorption)),
     avgDevelopmentAbsorption: meanPresent(records.map((r) => r.developmentAbsorption)),
     avgCompliance: meanPresent(records.map((r) => r.complianceScore)),
@@ -349,10 +354,10 @@ export function getAggregate(fy = "2023/24") {
     count: records.length,
     totalApprovedBudget: records.reduce((s, r) => s + r.approvedBudget, 0),
     totalEquitableShare: records.reduce((s, r) => s + r.equitableShare, 0),
-    totalOsrCollected: records.reduce((s, r) => s + (r.ownSourceRevenue || 0), 0),
+    totalOsrCollected: sumPresent(records.map((r) => r.ownSourceRevenue)),
     totalOsrTarget: records.reduce((s, r) => s + r.osrTarget, 0),
-    totalPendingBills: records.reduce((s, r) => s + (r.pendingBills || 0), 0),
-    totalActualExpenditure: records.reduce((s, r) => s + (r.actualExpenditure || 0), 0),
+    totalPendingBills: sumPresent(records.map((r) => r.pendingBills)),
+    totalActualExpenditure: sumPresent(records.map((r) => r.actualExpenditure)),
     avgOverallAbsorption: meanPresent(records.map((r) => r.overallAbsorption)),
     avgDevelopmentAbsorption: meanPresent(records.map((r) => r.developmentAbsorption)),
     avgCompliance: meanPresent(records.map((r) => r.complianceScore)),
