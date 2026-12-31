@@ -21,7 +21,7 @@ import { fileURLToPath } from "node:url";
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, "..", "..", "..");
 
-const LAST_UPDATED = "2026-11-06";
+const LAST_UPDATED = "2026-12-31";
 
 function fail(message) {
   console.error(`FAIL: ${message}`);
