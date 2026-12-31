@@ -63,7 +63,7 @@ export const SENATE_ROSTER_META: SenateRosterMeta = {
   rosterCount: 67,
   electedSeatCount: 47,
   nominatedSeatCount: 20,
-  supplementalSources: ["https://www.parliament.go.ke/the-senate/senators", "https://www.parliament.go.ke/index.php/node/17468", "https://www.parliament.go.ke/index.php/node/24998", "https://www.parliament.go.ke/index.php/the-senate/sen-kisang-william-kipkemoi-cbs", "https://www.parliament.go.ke/the-senate/sen-david-wafula-wakoli-cbs-mp"],
+  supplementalSources: ["https://www.parliament.go.ke/the-senate/senators", "https://www.parliament.go.ke/index.php/node/17468", "https://iebc.or.ke/uploads/resources/EHWTStffeC.pdf", "https://www.parliament.go.ke/index.php/node/24998", "https://iebc.or.ke/uploads/resources/1I8vyxes9K.pdf", "https://www.parliament.go.ke/index.php/the-senate/sen-kisang-william-kipkemoi-cbs", "https://iebc.or.ke/uploads/resources/Tf9F34eDJZ.pdf", "https://www.parliament.go.ke/the-senate/sen-david-wafula-wakoli-cbs-mp"],
 };
 
 /** 67 seats: 47 elected county seats + 20 nominated. One missing upstream county row is supplemented from Parliament. */
