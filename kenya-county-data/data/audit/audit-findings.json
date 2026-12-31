@@ -2,7 +2,7 @@
   "_meta": {
     "domain": "audit-findings",
     "title": "Summarized Auditor-General report findings — counties and national",
-    "generatedAt": "2026-11-06T00:00:00.000Z",
+    "generatedAt": "2026-12-31T00:00:00.000Z",
     "lastUpdated": "2026-11-06",
     "generatedBy": "kenya-county-data/ingestion/audit/fetch_audit_findings.mjs",
     "command": "npm run data:audit-findings",
@@ -51,9 +51,9 @@
       }
     ],
     "notes": [
-      "Summaries restate only what the cited OAG report extracts state; every summary fragment and every keyIssues quote is asserted verbatim against its extract at ingest (whitespace-normalised).",
       "fiscalYear is null where the published extract does not state it — never inferred. Audit opinion types are NOT carried here; they live in the audit-opinions dataset and are joined only at display time.",
-      "Only counties with retrieved official report findings appear; all others are an explicit gap in the UI — no findings are estimated or generalised."
+      "Only counties with retrieved official report findings appear; all others are an explicit gap in the UI — no findings are estimated or generalised.",
+      "Only records with an official OAG-host source URL are direct primary evidence. News and mirror URLs are secondary relays, even when they quote an OAG report. retrievedAt is null where not captured; sourceReportDate and lastUpdated are distinct."
     ]
   },
   "records": [
@@ -73,7 +73,13 @@
       "source": "Auditor-General report on County Executives for FY2023/2024 (People Daily, 11 August 2025)",
       "sourceUrl": "https://peopledaily.digital/news/32-devolved-units-flagged-for-sh10b-irregularities",
       "sourceReportDate": "2025-08-11",
-      "lastUpdated": "2026-11-06"
+      "lastUpdated": "2026-11-06",
+      "originalPublisher": "Office of the Auditor-General",
+      "sourceTier": "secondary",
+      "evidenceMode": "relayed",
+      "retrievalMethod": "media-relay",
+      "documentVersion": "Auditor-General report on County Executives for FY2023/2024 (People Daily, 11 August 2025)",
+      "retrievedAt": null
     },
     {
       "id": "find-national-greenbook-fy2023-24",
@@ -87,7 +93,13 @@
       "source": "Auditor-General's Report on the County Governments 2023-2024 (Green Book), Volume 1 - County Executives, foreword",
       "sourceUrl": "https://www.oagkenya.go.ke/wp-content/uploads/2025/02/GREEN-BOOK-EXECUTIVES-2024-FINAL-5.3.2025-SIGNED.pdf",
       "sourceReportDate": "2025-05-03",
-      "lastUpdated": "2026-11-06"
+      "lastUpdated": "2026-11-06",
+      "originalPublisher": "Office of the Auditor-General",
+      "sourceTier": "primary",
+      "evidenceMode": "direct",
+      "retrievalMethod": "official-document",
+      "documentVersion": "Auditor-General's Report on the County Governments 2023-2024 (Green Book), Volume 1 - County Executives, foreword",
+      "retrievedAt": null
     },
     {
       "id": "find-national-popular-fy2023-24",
@@ -102,7 +114,13 @@
       "source": "Auditor-General's Popular Report on National Government 2023/2024 (audit opinion distribution), as reported by The Star",
       "sourceUrl": "https://www.the-star.co.ke/counties/2025-06-23-auditor-general-report-flags-ifmis-inadequacies",
       "sourceReportDate": "2025-06-23",
-      "lastUpdated": "2026-11-06"
+      "lastUpdated": "2026-11-06",
+      "originalPublisher": "Office of the Auditor-General",
+      "sourceTier": "secondary",
+      "evidenceMode": "relayed",
+      "retrievalMethod": "media-relay",
+      "documentVersion": "Auditor-General's Popular Report on National Government 2023/2024 (audit opinion distribution), as reported by The Star",
+      "retrievedAt": null
     },
     {
       "id": "find-nairobi-city-fy2023-24",
@@ -118,7 +136,13 @@
       "source": "Auditor-General report on County Executives for FY2023/2024 (People Daily, 11 August 2025)",
       "sourceUrl": "https://peopledaily.digital/news/32-devolved-units-flagged-for-sh10b-irregularities",
       "sourceReportDate": "2025-08-11",
-      "lastUpdated": "2026-11-06"
+      "lastUpdated": "2026-11-06",
+      "originalPublisher": "Office of the Auditor-General",
+      "sourceTier": "secondary",
+      "evidenceMode": "relayed",
+      "retrievalMethod": "media-relay",
+      "documentVersion": "Auditor-General report on County Executives for FY2023/2024 (People Daily, 11 August 2025)",
+      "retrievedAt": null
     },
     {
       "id": "find-kericho-fy2023-24",
@@ -134,7 +158,13 @@
       "source": "Auditor-General report on County Executives for FY2023/2024 (People Daily, 11 August 2025)",
       "sourceUrl": "https://peopledaily.digital/news/32-devolved-units-flagged-for-sh10b-irregularities",
       "sourceReportDate": "2025-08-11",
-      "lastUpdated": "2026-11-06"
+      "lastUpdated": "2026-11-06",
+      "originalPublisher": "Office of the Auditor-General",
+      "sourceTier": "secondary",
+      "evidenceMode": "relayed",
+      "retrievalMethod": "media-relay",
+      "documentVersion": "Auditor-General report on County Executives for FY2023/2024 (People Daily, 11 August 2025)",
+      "retrievedAt": null
     },
     {
       "id": "find-kakamega-fy2023-24",
@@ -149,7 +179,13 @@
       "source": "Auditor-General report on County Executives for FY2023/2024 (People Daily, 11 August 2025)",
       "sourceUrl": "https://peopledaily.digital/news/32-devolved-units-flagged-for-sh10b-irregularities",
       "sourceReportDate": "2025-08-11",
-      "lastUpdated": "2026-11-06"
+      "lastUpdated": "2026-11-06",
+      "originalPublisher": "Office of the Auditor-General",
+      "sourceTier": "secondary",
+      "evidenceMode": "relayed",
+      "retrievalMethod": "media-relay",
+      "documentVersion": "Auditor-General report on County Executives for FY2023/2024 (People Daily, 11 August 2025)",
+      "retrievedAt": null
     },
     {
       "id": "find-nyandarua-fy2023-24",
@@ -164,7 +200,13 @@
       "source": "Auditor-General report on County Executives for FY2023/2024 (People Daily, 11 August 2025)",
       "sourceUrl": "https://peopledaily.digital/news/32-devolved-units-flagged-for-sh10b-irregularities",
       "sourceReportDate": "2025-08-11",
-      "lastUpdated": "2026-11-06"
+      "lastUpdated": "2026-11-06",
+      "originalPublisher": "Office of the Auditor-General",
+      "sourceTier": "secondary",
+      "evidenceMode": "relayed",
+      "retrievalMethod": "media-relay",
+      "documentVersion": "Auditor-General report on County Executives for FY2023/2024 (People Daily, 11 August 2025)",
+      "retrievedAt": null
     },
     {
       "id": "find-kisii-fy2023-24",
@@ -179,7 +221,13 @@
       "source": "Auditor-General report on County Executives for FY2023/2024 (People Daily, 11 August 2025)",
       "sourceUrl": "https://peopledaily.digital/news/32-devolved-units-flagged-for-sh10b-irregularities",
       "sourceReportDate": "2025-08-11",
-      "lastUpdated": "2026-11-06"
+      "lastUpdated": "2026-11-06",
+      "originalPublisher": "Office of the Auditor-General",
+      "sourceTier": "secondary",
+      "evidenceMode": "relayed",
+      "retrievalMethod": "media-relay",
+      "documentVersion": "Auditor-General report on County Executives for FY2023/2024 (People Daily, 11 August 2025)",
+      "retrievedAt": null
     },
     {
       "id": "find-migori-fy2023-24",
@@ -194,7 +242,13 @@
       "source": "Auditor-General report on County Executives for FY2023/2024 (People Daily, 11 August 2025)",
       "sourceUrl": "https://peopledaily.digital/news/32-devolved-units-flagged-for-sh10b-irregularities",
       "sourceReportDate": "2025-08-11",
-      "lastUpdated": "2026-11-06"
+      "lastUpdated": "2026-11-06",
+      "originalPublisher": "Office of the Auditor-General",
+      "sourceTier": "secondary",
+      "evidenceMode": "relayed",
+      "retrievalMethod": "media-relay",
+      "documentVersion": "Auditor-General report on County Executives for FY2023/2024 (People Daily, 11 August 2025)",
+      "retrievedAt": null
     },
     {
       "id": "find-samburu-fy2023-24",
@@ -209,7 +263,13 @@
       "source": "Auditor-General report on County Executives for FY2023/2024 (People Daily, 11 August 2025)",
       "sourceUrl": "https://peopledaily.digital/news/32-devolved-units-flagged-for-sh10b-irregularities",
       "sourceReportDate": "2025-08-11",
-      "lastUpdated": "2026-11-06"
+      "lastUpdated": "2026-11-06",
+      "originalPublisher": "Office of the Auditor-General",
+      "sourceTier": "secondary",
+      "evidenceMode": "relayed",
+      "retrievalMethod": "media-relay",
+      "documentVersion": "Auditor-General report on County Executives for FY2023/2024 (People Daily, 11 August 2025)",
+      "retrievedAt": null
     },
     {
       "id": "find-machakos-fy2023-24",
@@ -224,7 +284,13 @@
       "source": "Auditor-General report on County Executives for FY2023/2024 (People Daily, 11 August 2025)",
       "sourceUrl": "https://peopledaily.digital/news/32-devolved-units-flagged-for-sh10b-irregularities",
       "sourceReportDate": "2025-08-11",
-      "lastUpdated": "2026-11-06"
+      "lastUpdated": "2026-11-06",
+      "originalPublisher": "Office of the Auditor-General",
+      "sourceTier": "secondary",
+      "evidenceMode": "relayed",
+      "retrievalMethod": "media-relay",
+      "documentVersion": "Auditor-General report on County Executives for FY2023/2024 (People Daily, 11 August 2025)",
+      "retrievedAt": null
     },
     {
       "id": "find-narok-fy2023-24",
@@ -239,7 +305,13 @@
       "source": "Auditor-General report on County Executives for FY2023/2024 (People Daily, 11 August 2025)",
       "sourceUrl": "https://peopledaily.digital/news/32-devolved-units-flagged-for-sh10b-irregularities",
       "sourceReportDate": "2025-08-11",
-      "lastUpdated": "2026-11-06"
+      "lastUpdated": "2026-11-06",
+      "originalPublisher": "Office of the Auditor-General",
+      "sourceTier": "secondary",
+      "evidenceMode": "relayed",
+      "retrievalMethod": "media-relay",
+      "documentVersion": "Auditor-General report on County Executives for FY2023/2024 (People Daily, 11 August 2025)",
+      "retrievedAt": null
     },
     {
       "id": "find-kiambu-fy2023-24",
@@ -254,7 +326,13 @@
       "source": "Auditor-General report on County Executives for FY2023/2024 (People Daily, 11 August 2025)",
       "sourceUrl": "https://peopledaily.digital/news/32-devolved-units-flagged-for-sh10b-irregularities",
       "sourceReportDate": "2025-08-11",
-      "lastUpdated": "2026-11-06"
+      "lastUpdated": "2026-11-06",
+      "originalPublisher": "Office of the Auditor-General",
+      "sourceTier": "secondary",
+      "evidenceMode": "relayed",
+      "retrievalMethod": "media-relay",
+      "documentVersion": "Auditor-General report on County Executives for FY2023/2024 (People Daily, 11 August 2025)",
+      "retrievedAt": null
     },
     {
       "id": "find-kilifi-fy2023-24",
@@ -269,7 +347,13 @@
       "source": "Auditor-General report on County Executives for FY2023/2024 (People Daily, 11 August 2025)",
       "sourceUrl": "https://peopledaily.digital/news/32-devolved-units-flagged-for-sh10b-irregularities",
       "sourceReportDate": "2025-08-11",
-      "lastUpdated": "2026-11-06"
+      "lastUpdated": "2026-11-06",
+      "originalPublisher": "Office of the Auditor-General",
+      "sourceTier": "secondary",
+      "evidenceMode": "relayed",
+      "retrievalMethod": "media-relay",
+      "documentVersion": "Auditor-General report on County Executives for FY2023/2024 (People Daily, 11 August 2025)",
+      "retrievedAt": null
     },
     {
       "id": "find-west-pokot-fy2023-24",
@@ -284,7 +368,13 @@
       "source": "Auditor-General report on County Executives for FY2023/2024 (People Daily, 11 August 2025)",
       "sourceUrl": "https://peopledaily.digital/news/32-devolved-units-flagged-for-sh10b-irregularities",
       "sourceReportDate": "2025-08-11",
-      "lastUpdated": "2026-11-06"
+      "lastUpdated": "2026-11-06",
+      "originalPublisher": "Office of the Auditor-General",
+      "sourceTier": "secondary",
+      "evidenceMode": "relayed",
+      "retrievalMethod": "media-relay",
+      "documentVersion": "Auditor-General report on County Executives for FY2023/2024 (People Daily, 11 August 2025)",
+      "retrievedAt": null
     },
     {
       "id": "find-uasin-gishu-fy2023-24",
@@ -299,7 +389,13 @@
       "source": "Auditor-General report on County Executives for FY2023/2024 (People Daily, 11 August 2025)",
       "sourceUrl": "https://peopledaily.digital/news/32-devolved-units-flagged-for-sh10b-irregularities",
       "sourceReportDate": "2025-08-11",
-      "lastUpdated": "2026-11-06"
+      "lastUpdated": "2026-11-06",
+      "originalPublisher": "Office of the Auditor-General",
+      "sourceTier": "secondary",
+      "evidenceMode": "relayed",
+      "retrievalMethod": "media-relay",
+      "documentVersion": "Auditor-General report on County Executives for FY2023/2024 (People Daily, 11 August 2025)",
+      "retrievedAt": null
     },
     {
       "id": "find-tana-river-fy2023-24",
@@ -314,7 +410,13 @@
       "source": "Auditor-General report on County Executives for FY2023/2024 (People Daily, 11 August 2025)",
       "sourceUrl": "https://peopledaily.digital/news/32-devolved-units-flagged-for-sh10b-irregularities",
       "sourceReportDate": "2025-08-11",
-      "lastUpdated": "2026-11-06"
+      "lastUpdated": "2026-11-06",
+      "originalPublisher": "Office of the Auditor-General",
+      "sourceTier": "secondary",
+      "evidenceMode": "relayed",
+      "retrievalMethod": "media-relay",
+      "documentVersion": "Auditor-General report on County Executives for FY2023/2024 (People Daily, 11 August 2025)",
+      "retrievedAt": null
     },
     {
       "id": "find-lamu-fy2023-24",
@@ -329,7 +431,13 @@
       "source": "Auditor-General report on County Executives for FY2023/2024 (People Daily, 11 August 2025)",
       "sourceUrl": "https://peopledaily.digital/news/32-devolved-units-flagged-for-sh10b-irregularities",
       "sourceReportDate": "2025-08-11",
-      "lastUpdated": "2026-11-06"
+      "lastUpdated": "2026-11-06",
+      "originalPublisher": "Office of the Auditor-General",
+      "sourceTier": "secondary",
+      "evidenceMode": "relayed",
+      "retrievalMethod": "media-relay",
+      "documentVersion": "Auditor-General report on County Executives for FY2023/2024 (People Daily, 11 August 2025)",
+      "retrievedAt": null
     },
     {
       "id": "find-nandi-fy2023-24",
@@ -344,7 +452,13 @@
       "source": "Auditor-General report on County Executives for FY2023/2024 (People Daily, 11 August 2025)",
       "sourceUrl": "https://peopledaily.digital/news/32-devolved-units-flagged-for-sh10b-irregularities",
       "sourceReportDate": "2025-08-11",
-      "lastUpdated": "2026-11-06"
+      "lastUpdated": "2026-11-06",
+      "originalPublisher": "Office of the Auditor-General",
+      "sourceTier": "secondary",
+      "evidenceMode": "relayed",
+      "retrievalMethod": "media-relay",
+      "documentVersion": "Auditor-General report on County Executives for FY2023/2024 (People Daily, 11 August 2025)",
+      "retrievedAt": null
     },
     {
       "id": "find-isiolo-fy2023-24",
@@ -359,7 +473,13 @@
       "source": "Auditor-General report on County Executives for FY2023/2024 (People Daily, 11 August 2025)",
       "sourceUrl": "https://peopledaily.digital/news/32-devolved-units-flagged-for-sh10b-irregularities",
       "sourceReportDate": "2025-08-11",
-      "lastUpdated": "2026-11-06"
+      "lastUpdated": "2026-11-06",
+      "originalPublisher": "Office of the Auditor-General",
+      "sourceTier": "secondary",
+      "evidenceMode": "relayed",
+      "retrievalMethod": "media-relay",
+      "documentVersion": "Auditor-General report on County Executives for FY2023/2024 (People Daily, 11 August 2025)",
+      "retrievedAt": null
     },
     {
       "id": "find-laikipia-fy2023-24",
@@ -374,7 +494,13 @@
       "source": "Auditor-General report on County Executives for FY2023/2024 (People Daily, 11 August 2025)",
       "sourceUrl": "https://peopledaily.digital/news/32-devolved-units-flagged-for-sh10b-irregularities",
       "sourceReportDate": "2025-08-11",
-      "lastUpdated": "2026-11-06"
+      "lastUpdated": "2026-11-06",
+      "originalPublisher": "Office of the Auditor-General",
+      "sourceTier": "secondary",
+      "evidenceMode": "relayed",
+      "retrievalMethod": "media-relay",
+      "documentVersion": "Auditor-General report on County Executives for FY2023/2024 (People Daily, 11 August 2025)",
+      "retrievedAt": null
     },
     {
       "id": "find-nyeri-fy2023-24",
@@ -389,7 +515,13 @@
       "source": "Auditor-General report on County Executives for FY2023/2024 (People Daily, 11 August 2025)",
       "sourceUrl": "https://peopledaily.digital/news/32-devolved-units-flagged-for-sh10b-irregularities",
       "sourceReportDate": "2025-08-11",
-      "lastUpdated": "2026-11-06"
+      "lastUpdated": "2026-11-06",
+      "originalPublisher": "Office of the Auditor-General",
+      "sourceTier": "secondary",
+      "evidenceMode": "relayed",
+      "retrievalMethod": "media-relay",
+      "documentVersion": "Auditor-General report on County Executives for FY2023/2024 (People Daily, 11 August 2025)",
+      "retrievedAt": null
     },
     {
       "id": "find-bomet-fy2023-24",
@@ -404,7 +536,13 @@
       "source": "Auditor-General report on County Executives for FY2023/2024 (People Daily, 11 August 2025)",
       "sourceUrl": "https://peopledaily.digital/news/32-devolved-units-flagged-for-sh10b-irregularities",
       "sourceReportDate": "2025-08-11",
-      "lastUpdated": "2026-11-06"
+      "lastUpdated": "2026-11-06",
+      "originalPublisher": "Office of the Auditor-General",
+      "sourceTier": "secondary",
+      "evidenceMode": "relayed",
+      "retrievalMethod": "media-relay",
+      "documentVersion": "Auditor-General report on County Executives for FY2023/2024 (People Daily, 11 August 2025)",
+      "retrievedAt": null
     },
     {
       "id": "find-nakuru-fy2023-24",
@@ -419,7 +557,13 @@
       "source": "Auditor-General report on County Executives for FY2023/2024 (People Daily, 11 August 2025)",
       "sourceUrl": "https://peopledaily.digital/news/32-devolved-units-flagged-for-sh10b-irregularities",
       "sourceReportDate": "2025-08-11",
-      "lastUpdated": "2026-11-06"
+      "lastUpdated": "2026-11-06",
+      "originalPublisher": "Office of the Auditor-General",
+      "sourceTier": "secondary",
+      "evidenceMode": "relayed",
+      "retrievalMethod": "media-relay",
+      "documentVersion": "Auditor-General report on County Executives for FY2023/2024 (People Daily, 11 August 2025)",
+      "retrievedAt": null
     },
     {
       "id": "find-elgeyo-marakwet-fy2023-24",
@@ -434,7 +578,13 @@
       "source": "Auditor-General report on County Executives for FY2023/2024 (People Daily, 11 August 2025)",
       "sourceUrl": "https://peopledaily.digital/news/32-devolved-units-flagged-for-sh10b-irregularities",
       "sourceReportDate": "2025-08-11",
-      "lastUpdated": "2026-11-06"
+      "lastUpdated": "2026-11-06",
+      "originalPublisher": "Office of the Auditor-General",
+      "sourceTier": "secondary",
+      "evidenceMode": "relayed",
+      "retrievalMethod": "media-relay",
+      "documentVersion": "Auditor-General report on County Executives for FY2023/2024 (People Daily, 11 August 2025)",
+      "retrievedAt": null
     },
     {
       "id": "find-wajir-fy2023-24",
@@ -449,7 +599,13 @@
       "source": "Auditor-General report on County Executives for FY2023/2024 (People Daily, 11 August 2025)",
       "sourceUrl": "https://peopledaily.digital/news/32-devolved-units-flagged-for-sh10b-irregularities",
       "sourceReportDate": "2025-08-11",
-      "lastUpdated": "2026-11-06"
+      "lastUpdated": "2026-11-06",
+      "originalPublisher": "Office of the Auditor-General",
+      "sourceTier": "secondary",
+      "evidenceMode": "relayed",
+      "retrievalMethod": "media-relay",
+      "documentVersion": "Auditor-General report on County Executives for FY2023/2024 (People Daily, 11 August 2025)",
+      "retrievedAt": null
     },
     {
       "id": "find-kisumu-fy2018-19",
@@ -466,7 +622,13 @@
       "source": "Auditor-General FY2018/19 report on Kisumu County (via The Star, 22 February 2021)",
       "sourceUrl": "https://www.the-star.co.ke/news/2021-02-22-kisumu-county-cant-account-for-sh2bn-says-auditor-general",
       "sourceReportDate": "2021-02-22",
-      "lastUpdated": "2026-11-06"
+      "lastUpdated": "2026-11-06",
+      "originalPublisher": "Office of the Auditor-General",
+      "sourceTier": "secondary",
+      "evidenceMode": "relayed",
+      "retrievalMethod": "media-relay",
+      "documentVersion": "Auditor-General FY2018/19 report on Kisumu County (via The Star, 22 February 2021)",
+      "retrievedAt": null
     },
     {
       "id": "find-mandera-covid-special",
@@ -482,7 +644,13 @@
       "source": "Auditor-General special report on Covid-19 funds — Mandera County (via The Star, 22 March 2021)",
       "sourceUrl": "https://www.the-star.co.ke/counties/2021-03-22-irregularities-cited-in-manderas-sh480m-covid-items-procurement",
       "sourceReportDate": "2021-03-22",
-      "lastUpdated": "2026-11-06"
+      "lastUpdated": "2026-11-06",
+      "originalPublisher": "Office of the Auditor-General",
+      "sourceTier": "secondary",
+      "evidenceMode": "relayed",
+      "retrievalMethod": "media-relay",
+      "documentVersion": "Auditor-General special report on Covid-19 funds — Mandera County (via The Star, 22 March 2021)",
+      "retrievedAt": null
     },
     {
       "id": "find-mombasa-covid-special",
@@ -498,7 +666,13 @@
       "source": "Auditor-General report on Covid-19 funds in six coastal counties — Mombasa (via Tuko.co.ke, 9 April 2021)",
       "sourceUrl": "https://www.tuko.co.ke/408273-auditor-general-raises-red-flag-over-mismanagement-covid-19-funds-6-coastal-counties.html",
       "sourceReportDate": "2021-04-09",
-      "lastUpdated": "2026-11-06"
+      "lastUpdated": "2026-11-06",
+      "originalPublisher": "Office of the Auditor-General",
+      "sourceTier": "secondary",
+      "evidenceMode": "relayed",
+      "retrievalMethod": "media-relay",
+      "documentVersion": "Auditor-General report on Covid-19 funds in six coastal counties — Mombasa (via Tuko.co.ke, 9 April 2021)",
+      "retrievedAt": null
     },
     {
       "id": "find-nairobi-fy2019-20",
@@ -513,7 +687,13 @@
       "source": "Report of the Auditor-General on County Executive of Nairobi for the year ended 30 June 2020 (Nairobi City County Assembly paperlaid)",
       "sourceUrl": "https://nairobiassembly.go.ke/ncca/wp-content/uploads/paperlaid/2022/THE-REPORT-OF-THE-AUDITOR-GENERAL-ON-FINANCIAL-STATEMENTS-OF-NAIROBI-CITY-COUNTY-EXECUTIVE-FOR-THE-YEAR-ENDED-30TH-JUNE-2020.pdf",
       "sourceReportDate": "2022",
-      "lastUpdated": "2026-11-06"
+      "lastUpdated": "2026-11-06",
+      "originalPublisher": "Office of the Auditor-General",
+      "sourceTier": "secondary",
+      "evidenceMode": "relayed",
+      "retrievalMethod": "media-relay",
+      "documentVersion": "Report of the Auditor-General on County Executive of Nairobi for the year ended 30 June 2020 (Nairobi City County Assembly paperlaid)",
+      "retrievedAt": null
     },
     {
       "id": "find-wajir-fy2019-20",
@@ -529,7 +709,13 @@
       "source": "Auditor-General FY2019/20 report on Wajir County (via The Star, 25 January 2022)",
       "sourceUrl": "https://www.the-star.co.ke/siasa/2022-01-25-gathungu-exposes-sh800m-irregular-procurement-in-wajir",
       "sourceReportDate": "2022-01-25",
-      "lastUpdated": "2026-11-06"
+      "lastUpdated": "2026-11-06",
+      "originalPublisher": "Office of the Auditor-General",
+      "sourceTier": "secondary",
+      "evidenceMode": "relayed",
+      "retrievalMethod": "media-relay",
+      "documentVersion": "Auditor-General FY2019/20 report on Wajir County (via The Star, 25 January 2022)",
+      "retrievedAt": null
     }
   ]
 }
