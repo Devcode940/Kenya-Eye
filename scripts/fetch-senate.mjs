@@ -273,7 +273,7 @@ export const SENATE_ROSTER_META: SenateRosterMeta = {
   rosterCount: ${meta.rosterCount},
   electedSeatCount: ${meta.electedSeatCount},
   nominatedSeatCount: ${meta.nominatedSeatCount},
-  supplementalSources: [${ts(PARLIAMENT_SENATE_ROSTER)}, ${ts(PARLIAMENT_ISIOLO_PROFILE)}],
+  supplementalSources: [${ts(PARLIAMENT_SENATE_ROSTER)}, ${ts(PARLIAMENT_ISIOLO_PROFILE)}, ${ts("https://www.parliament.go.ke/index.php/node/24998")}, ${ts("https://www.parliament.go.ke/index.php/the-senate/sen-kisang-william-kipkemoi-cbs")}, ${ts("https://www.parliament.go.ke/the-senate/sen-david-wafula-wakoli-cbs-mp")}],
 };
 
 /** ${rows.length} sitting senators: ${rows.filter((r) => r.seat === "Elected").length} elected + ${rows.filter((r) => r.seat === "Nominated").length} nominated. */
