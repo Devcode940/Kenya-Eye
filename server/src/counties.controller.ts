@@ -12,6 +12,15 @@ import {
 
 const COUNTY_DOMAINS = new Set(["health", "education", "agriculture", "infrastructure", "projects", "procurement", "environment", "demographics", "finance", "governance", "elections"]);
 
+function parseJsonArray(value: unknown): unknown[] {
+  try {
+    const parsed: unknown = JSON.parse(String(value ?? "[]"));
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
 @Controller("counties")
 export class CountiesController {
   constructor(private readonly db: DatabaseService) {}
@@ -90,14 +99,7 @@ export class CountiesController {
       };
     }
     if (raw && "partial_fields_json" in raw) {
-      const partialFields: unknown[] = (() => {
-        try {
-          const parsed = JSON.parse(String(raw.partial_fields_json ?? "[]"));
-          return Array.isArray(parsed) ? parsed : [];
-        } catch {
-          return [];
-        }
-      })();
+      const partialFields = parseJsonArray(raw.partial_fields_json);
       let note: unknown = raw.note ?? null;
       try {
         note = JSON.parse(String(raw.note ?? "null"));
