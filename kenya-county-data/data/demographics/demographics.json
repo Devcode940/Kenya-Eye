@@ -1,11 +1,13 @@
 {
   "_meta": {
     "generatedAt": "2026-12-31T00:00:00.000Z",
-    "source": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
-    "url": "https://www.knbs.or.ke/wp-content/uploads/2023/09/2019-Kenya-population-and-Housing-Census-Volume-1-Population-By-County-And-Sub-County.pdf",
+    "source": "Kenya National Bureau of Statistics (KNBS), 2019 Census Volume I Table 2.4",
+    "url": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content",
     "note": "Population, land area and density are transcribed from Table 2.4. Household, urban and rural fields remain null pending the relevant KNBS tables.",
     "referenceYear": 2019,
-    "populationTotal2019": 47564296
+    "populationTotal2019": 47564296,
+    "sourcePageUrl": "https://repository.knbs.or.ke/entities/publication/2521aa6d-1c77-4929-b238-f2d4db65ceab",
+    "reportDate": "2019-11"
   },
   "counties": {
     "Mombasa": {
