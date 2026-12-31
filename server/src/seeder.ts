@@ -196,7 +196,7 @@ export async function seedIfEmpty(driver: DbDriver, opts: SeedOptions): Promise<
         : "INSERT OR REPLACE INTO representatives (id,full_name,title,party,coalition,level,jurisdiction,county_code,term_start,term_end,effective_date,verified,bio,bio_source,email,phone,twitter,website,source_url,identity_review_status,identity_review_note) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21)";
     await driver.execute(sql, [
       r.id, r.name, r.title, r.party ?? "", r.coalition, r.level, r.jurisdiction, r.countyCode ?? null,
-      r.termStart, r.termEnd, r.effectiveDate ?? null, r.verified ? 1 : 0, r.bio ?? null, r.bioSource ?? null,
+      r.termStart ?? "N/A", r.termEnd ?? "N/A", r.effectiveDate ?? null, r.verified ? 1 : 0, r.bio ?? null, r.bioSource ?? null,
       r.email ?? null, r.phone ?? null, r.twitter ?? null, r.website ?? null, r.sourceUrl ?? null, r.identityReviewStatus ?? null, r.identityReviewNote ?? null,
     ]);
   }
