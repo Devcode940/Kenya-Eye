@@ -10,7 +10,7 @@
 //
 // Provenance: nothing is estimated. Records are as published and must not be summed
 // across sources (CoB pending bills and OAG outstanding bills are different measures);
-// every record carries source, sourceUrl, sourceReportDate and lastUpdated.
+// every record carries source and sourceUrl; sourceReportDate is null when not recorded, and lastUpdated is a dataset timestamp.
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -477,7 +477,7 @@ export interface PendingBillsMeta {
     readonly publisher: string;
     readonly title: string;
     readonly url: string;
-    readonly reportDate: string;
+    readonly reportDate: string | null;
     readonly retrieval: string;
   }>;
   readonly notes: readonly string[];
