@@ -39,7 +39,7 @@ export interface SenateRosterMeta {
   electedSeatCount: number;
   nominatedSeatCount: number;
   /** Byte size of the ingested snapshot. */
-  size: number;
+  size: number | null;
   entityCount: number;
   targetCount: number;
   supplementalSources?: string[];
@@ -50,13 +50,13 @@ export const SENATE_ROSTER_META: SenateRosterMeta = {
   dataset: "ke_senate + Parliament of Kenya supplement",
   url: "https://data.opensanctions.org/datasets/latest/ke_senate/entities.ftm.json",
   version: "local-snapshot",
-  exportedAt: "",
+  exportedAt: "not recorded in the local snapshot",
   snapshotSha1: "f05b04764e3f03cdd4dfcf01131fb2b864764757",
   publishedSha1: null,
   upstreamMetadataStatus: "not-checked-offline",
   upstreamEntityCount: null,
   upstreamTargetCount: null,
-  size: 0,
+  size: null,
   entityCount: 133,
   targetCount: 66,
   rosterCount: 67,
@@ -67,7 +67,7 @@ export const SENATE_ROSTER_META: SenateRosterMeta = {
 
 /** 67 seats: 47 elected county seats + 20 nominated. One missing upstream county row is supplemented from Parliament. */
 export const SENATE_ROSTER: SenateRosterRow[] = [
-  { id: "parliament-senator-isiolo-fatuma-adan-dullo", name: "Fatuma Adan Dullo", party: "JP", county: "Isiolo", seat: "Elected", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null, sourceUrl: "https://www.parliament.go.ke/index.php/node/17468" },
+  { id: "parliament-senator-isiolo-fatuma-adan-dullo", name: "Fatuma Adan Dullo", party: "JP", county: "Isiolo", seat: "Elected", sourceTier: "primary", evidenceMode: "direct", retrievalMethod: "Parliament of Kenya profile", documentVersion: "Parliament profile", retrievedAt: null, sourceUrl: "https://www.parliament.go.ke/index.php/node/17468" },
   { id: "ke-senate-senator-sen-cheburet-kiprono-chemitei-v", name: "Cheburet Kiprono Chemitei V.", party: "UDA", county: "Baringo", seat: "Elected", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
   { id: "ke-senate-senator-sen-wakili-hillary-kiprotich-sigei-cbs-mp", name: "Wakili Hillary Kiprotich Sigei", party: "UDA", county: "Bomet", seat: "Elected", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
   { id: "ke-senate-senator-sen-david-wafula-wakoli-cbs-mp", name: "David Wafula Wakoli", party: "(Ford K)", county: "Bungoma County", seat: "Elected", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
