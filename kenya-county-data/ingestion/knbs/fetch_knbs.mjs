@@ -64,22 +64,8 @@ try {
       const tableText = text.slice(start, end);
       for (const row of expected) {
         const nameParts = row.county.split(/[^A-Za-z0-9]+/).filter(Boolean);
-        const namePattern = nameParts.map((part) => part.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\      const lines = tableText.split(/\r?\n/);
-      for (const row of expected) {
-        const line = lines.find((candidate) => normalize(candidate).includes(normalize(row.county)) && /\d/.test(candidate));
-        if (!line) {
-          report.errors.push(`PDF Table 2.4 row missing: ${row.county}`);
-          continue;
-        }
-        const values = line.match(/[\d,]+(?:\.\d+)?/g) ?? [];
-        if (values.length < 3) {
-          report.errors.push(`PDF Table 2.4 values unreadable: ${row.county} — ${line}`);
-          continue;
-        }
-        const population = Number(values[0].replace(/,/g, ""));
-        const area = Number(values[1].replace(/,/g, ""));
-        const density = Number(values[2].replace(/,/g, ""));")).join("[^A-Za-z0-9]+");
-        const rowPattern = new RegExp(`${namePattern}[^\\\\d]*([\\\\d,]+)\\\\s+([\\\\d,]+(?:\\\\.\\\\d+)?)\\\\s+([\\\\d,]+)`, "i");
+        const namePattern = nameParts.join("[^A-Za-z0-9]+");
+        const rowPattern = new RegExp(`${namePattern}[^\\d]{0,120}([\\d,]+)\\s+([\\d,]+(?:\\.\\d+)?)\\s+([\\d,]+)`, "i");
         const match = rowPattern.exec(tableText);
         if (!match) {
           report.errors.push(`PDF Table 2.4 row missing: ${row.county}`);
