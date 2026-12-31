@@ -952,3 +952,5 @@ export const AUDIT_OPINION_TERMS: AuditOpinion[] = [
   "Qualified",
   "Unmodified"
 ];
+
+export const AUDIT_OPINIONS_RECORDS = AUDIT_OPINIONS;
