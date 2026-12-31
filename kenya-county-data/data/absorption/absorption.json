@@ -3,7 +3,7 @@
     "domain": "absorption",
     "title": "National and county budget absorption — Controller of Budget BIRR",
     "generatedAt": "2026-12-31T00:00:00.000Z",
-    "lastUpdated": "2026-11-06",
+    "lastUpdated": "2026-12-31",
     "unit": "Ksh millions",
     "rateUnit": "percent",
     "generatedBy": "kenya-county-data/ingestion/treasury/fetch_cob_absorption.mjs",
