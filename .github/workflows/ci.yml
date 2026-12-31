@@ -15,8 +15,8 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      # Offline proof that the source pipeline works (fixture HTTP server,
-      # no external network) — runs before npm ci because it needs no deps.
+      # Validate the official KNBS census PDF and run the source-pipeline fixture.
+      # The KNBS check uses poppler-utils and the official repository PDF.
       - name: Install PDF text extractor
         run: sudo apt-get update -qq && sudo apt-get install -y poppler-utils
       - name: Validate KNBS Volume I Table 2.4
