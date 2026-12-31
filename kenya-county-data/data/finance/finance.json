@@ -33,7 +33,9 @@
     },
     "note": "National and county-government aggregates are separate scopes. County rows exist only where published extracts are held; unavailable values are null, not zero. sourceUrl is null where the exact report document has not been retrieved.",
     "countyAggregateRows": 1,
-    "historicalCountyRows": 18
+    "historicalCountyRows": 18,
+    "lastUpdated": "2026-12-31",
+    "lastUpdatedMeaning": "Dataset update timestamp only; sourceReportDate is the underlying report publication date and may be null."
   },
   "national": [
     {
@@ -1049,6 +1051,7 @@
     "totalDebt": null,
     "source": "CoB Annual CG-BIRR FY 2024/25 (figures relayed via Nation Africa / People Daily; direct report table not verified)",
     "sourceUrl": null,
-    "evidenceStatus": "secondary-relay-awaiting-direct-report"
+    "evidenceStatus": "secondary-relay-awaiting-direct-report",
+    "lastUpdated": "2026-12-31"
   }
 }
