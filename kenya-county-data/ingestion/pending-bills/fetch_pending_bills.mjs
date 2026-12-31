@@ -439,7 +439,7 @@ const meta = {
   notes: [
     "Records are as published and must not be summed across sources: CoB pending bills and OAG outstanding bills are different measures of arrears; county trade payables (CG-BIRR) are a different stock again. Filter by source before comparing.",
     "Cross-checks enforced where the source publishes both a total and its components: components must sum to the published total within the source's own rounding (0.1 Ksh bn;0.2 Ksh bn for the county FY2023/24 pair, which the source rounds differently).",
-    "Per-county rows carry sourceReportDate = dataset lastUpdated because the exact publication date is not held per row; the reports are listed at cob.go.ke/reports/. The fiscal-year asOf is the fiscal year end of the row's reporting year.",
+    "Per-county rows have sourceReportDate null because exact report dates are not recorded per row. lastUpdated is a dataset update timestamp; asOf is the fiscal-year stock date.",
     "Counties and years without a published figure in the held sources are absent (N/A), never estimated.",
   ],
 };
