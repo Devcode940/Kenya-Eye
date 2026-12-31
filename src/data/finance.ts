@@ -285,8 +285,12 @@ export function getCountyTimeSeries(name: string): CountyFinance[] {
   );
 }
 
+function meanPresent(values: Array<number | null | undefined>): number | null {
+  const present = values.filter((value): value is number => value != null && Number.isFinite(value));
+  return present.length ? present.reduce((sum, value) => sum + value, 0) / present.length : null;
+}
+
 export function getAggregateFrom(records: CountyFinance[]) {
-  const n = records.length || 1;
   const auditOpinionCounts = records.reduce(
     (acc, r) => {
       acc[r.auditOpinion] = (acc[r.auditOpinion] || 0) + 1;
@@ -294,7 +298,7 @@ export function getAggregateFrom(records: CountyFinance[]) {
     },
     {} as Record<AuditOpinion, number>,
   );
-  const sorted = [...records].sort((a, b) => (b.complianceScore || 0) - (a.complianceScore || 0));
+  const sorted = [...records].sort((a, b) => (b.complianceScore ?? -Infinity) - (a.complianceScore ?? -Infinity));
   return {
     count: records.length,
     totalApprovedBudget: records.reduce((s, r) => s + r.approvedBudget, 0),
@@ -303,9 +307,10 @@ export function getAggregateFrom(records: CountyFinance[]) {
     totalOsrTarget: records.reduce((s, r) => s + r.osrTarget, 0),
     totalPendingBills: records.reduce((s, r) => s + (r.pendingBills || 0), 0),
     totalActualExpenditure: records.reduce((s, r) => s + (r.actualExpenditure || 0), 0),
-    avgOverallAbsorption: records.reduce((s, r) => s + (r.overallAbsorption || 0), 0) / n,
-    avgDevelopmentAbsorption: records.reduce((s, r) => s + (r.developmentAbsorption || 0), 0) / n,
-    avgCompliance: records.reduce((s, r) => s + (r.complianceScore || 0), 0) / n,
+    avgOverallAbsorption: meanPresent(records.map((r) => r.overallAbsorption)),
+    avgDevelopmentAbsorption: meanPresent(records.map((r) => r.developmentAbsorption)),
+    avgCompliance: meanPresent(records.map((r) => r.complianceScore)),
+    coverage: { totalRows: records.length, overallAbsorptionRows: records.filter((r) => r.overallAbsorption != null).length, developmentAbsorptionRows: records.filter((r) => r.developmentAbsorption != null).length, complianceRows: records.filter((r) => r.complianceScore != null).length },
     auditOpinionCounts,
     topPerformers: sorted.slice(0, 5),
     bottomPerformers: sorted.slice(-5).reverse(),
@@ -315,7 +320,7 @@ export function getAggregateFrom(records: CountyFinance[]) {
 
 export function getAggregate(fy = "2023/24") {
   const records = COUNTY_FINANCE.filter((r) => r.fiscalYear === fy);
-  const n = records.length || 1;
+
   const auditOpinionCounts = records.reduce(
     (acc, r) => {
       acc[r.auditOpinion] = (acc[r.auditOpinion] || 0) + 1;
@@ -323,7 +328,7 @@ export function getAggregate(fy = "2023/24") {
     },
     {} as Record<AuditOpinion, number>,
   );
-  const sorted = [...records].sort((a, b) => (b.complianceScore || 0) - (a.complianceScore || 0));
+  const sorted = [...records].sort((a, b) => (b.complianceScore ?? -Infinity) - (a.complianceScore ?? -Infinity));
   return {
     count: records.length,
     totalApprovedBudget: records.reduce((s, r) => s + r.approvedBudget, 0),
@@ -332,9 +337,10 @@ export function getAggregate(fy = "2023/24") {
     totalOsrTarget: records.reduce((s, r) => s + r.osrTarget, 0),
     totalPendingBills: records.reduce((s, r) => s + (r.pendingBills || 0), 0),
     totalActualExpenditure: records.reduce((s, r) => s + (r.actualExpenditure || 0), 0),
-    avgOverallAbsorption: records.reduce((s, r) => s + (r.overallAbsorption || 0), 0) / n,
-    avgDevelopmentAbsorption: records.reduce((s, r) => s + (r.developmentAbsorption || 0), 0) / n,
-    avgCompliance: records.reduce((s, r) => s + (r.complianceScore || 0), 0) / n,
+    avgOverallAbsorption: meanPresent(records.map((r) => r.overallAbsorption)),
+    avgDevelopmentAbsorption: meanPresent(records.map((r) => r.developmentAbsorption)),
+    avgCompliance: meanPresent(records.map((r) => r.complianceScore)),
+    coverage: { totalRows: records.length, overallAbsorptionRows: records.filter((r) => r.overallAbsorption != null).length, developmentAbsorptionRows: records.filter((r) => r.developmentAbsorption != null).length, complianceRows: records.filter((r) => r.complianceScore != null).length },
     auditOpinionCounts,
     topPerformers: sorted.slice(0, 5),
     bottomPerformers: sorted.slice(-5).reverse(),
