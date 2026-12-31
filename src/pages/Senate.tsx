@@ -144,12 +144,12 @@ export function SenatePage() {
         </div>
         <div className="border-t border-border p-5 pt-3 text-[11px] leading-relaxed text-muted-foreground">
           <p>
-            Source: OpenSanctions <span className="font-mono">ke_senate</span> offline snapshot (secondary mirror) plus the official Parliament of Kenya profile for Isiolo
+            Source: OpenSanctions <span className="font-mono">ke_senate</span> offline snapshot (secondary mirror) plus four official Parliament of Kenya profile/Hansard supplements
             · export {SENATE_ROSTER_META.exportedAt} · {SENATE_ROSTER_META.entityCount} observed entities · {SENATE_ROSTER_META.targetCount} observed target persons · SHA-1{" "}
             <span className="font-mono">{SENATE_ROSTER_META.snapshotSha1.slice(0, 12)}…</span>
           </p>
           <p className="mt-1">
-            Upstream metadata status: {SENATE_ROSTER_META.upstreamMetadataStatus}. The 47 elected + 20 nominated totals are structural coverage checks, not independent confirmation of every holder. Only rows labelled Primary have a direct Parliament profile link; verify the remaining holders against current Parliament records.
+            Upstream metadata status: {SENATE_ROSTER_META.upstreamMetadataStatus}. The 47 elected + 20 nominated totals are structural coverage checks, not independent confirmation of every holder. Four replacement/current holders have direct Parliament evidence links; the remaining rows are secondary mirror data and require individual verification.
           </p>p>
         </div>
       </Card>
