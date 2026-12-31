@@ -349,7 +349,7 @@ const meta = {
   notes: [
     "Entity records carry an opinion and null counts; aggregate records carry counts and a null opinion. Every complete distribution is cross-checked: the four opinion counts must sum to the published audited-entity count.",
     "Per-entity national MDA opinions are published only in the OAG Blue Book appendices, which were not retrievable from this ingest environment; the audited-entity distribution record is the published national aggregate and entity-level national rows are absent (N/A), never estimated.",
-    "Per-entity county rows are the latest published OAG opinion carried per the repo finance dataset (see src/data/finance.ts); fiscalYear is the row's reporting year. sourceUrl for those rows cites the Controller of Budget reports index because the exact per-report PDF URL is not held per row.",
+    "Per-entity rows inherit the finance dataset; exact source report dates are not recorded per row and remain null. lastUpdated is a dataset update timestamp, not a report publication date.",
     "Opinions use the published OAG terms: Unmodified, Qualified, Adverse, Disclaimer (plus Not Audited where the finance dataset records it).",
   ],
 };
