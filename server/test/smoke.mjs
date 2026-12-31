@@ -380,6 +380,11 @@ try {
       "every debt/audit/pending record cites source + sourceUrl + lastUpdated",
       pd.records.every(hasAttribution) && ao.records.every(hasAttribution) && pb.records.every(hasAttribution),
     );
+    check(
+      "unknown audit/pending report dates remain null, not copied from dataset update stamps",
+      ao.records.filter((r) => r.sourceDateStatus === "not-recorded").every((r) => r.sourceReportDate === null) &&
+        pb.records.filter((r) => r.sourceDateStatus === "not-recorded").every((r) => r.sourceReportDate === null),
+    );
 
     const pdRes = await fetch(`${BASE}/public-debt`);
     const pdBody = await pdRes.json();
@@ -525,6 +530,17 @@ try {
     check("audit-findings unknown level → []", Array.isArray(afBad) && afBad.length === 0);
   }
 
+  // --- Finance scope and explicit nulls ---
+  {
+    const financePath = join(here, "..", "..", "kenya-county-data", "data", "finance", "finance.json");
+    const finance = JSON.parse(readFileSync(financePath, "utf8"));
+    const national2524 = finance.national.find((r) => r.fiscalYear === "2024/25");
+    const countyAggregate = finance.countyGovernmentAggregate;
+    check("FY2024/25 national and county-government finance scopes are separate", national2524?.scope === "national-government" && national2524.overallAbsorption === 92.2 && countyAggregate?.scope === "county-government-aggregate" && countyAggregate.overallAbsorption === null && countyAggregate.recurrentExpenditure === null && countyAggregate.totalDebt === null);
+    check("county finance row count metadata distinguishes 21 current from 18 historical rows", finance.counties.length === 39 && finance._meta.countyRows === 21 && finance.counties.filter((r) => r.fiscalYear === "2023/24").length === 21);
+    const knbs = JSON.parse(readFileSync(join(here, "..", "..", "kenya-county-data", "data", "demographics", "knbs-table-2-4.json"), "utf8"));
+    check("KNBS Volume I Table 2.4 manifest contains all 47 counties and official total", knbs.counties.length === 47 && knbs._meta.populationTotal === 47564296);
+  }
   // --- Data assistant: grounded answers, cited sources, explicit gaps ---
   {
     const dataDir = join(here, "..", "..", "kenya-county-data", "data");
