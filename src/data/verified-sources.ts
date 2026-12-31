@@ -12,7 +12,7 @@ export interface VerifiedSourceRecord {
   retrieval: string;
   originalPublisher: string;
   retrievalMethod: string;
-  evidenceMode: "direct" | "relayed" | "registered";
+  evidenceMode: "direct" | "relayed" | "mixed" | "registered";
   documentVersion: string | null;
   retrievedAt: string | null;
   status: "figures-ingested" | "registered";
@@ -39,10 +39,9 @@ export const VERIFIED_SOURCES_META = {
     "wb-imf"
   ],
   "notes": [
-    "Publisher tier identifies the institution (primary Kenyan public body or secondary international institution); it does not prove direct retrieval.",
-    "Evidence mode is separate: media relays are relayed evidence even when the original publisher is a Kenyan public institution.",
-    "retrievedAt is null where the actual retrieval timestamp was not captured; lastUpdated is only the dataset update timestamp.",
-    "Figures-ingested requires an evidence record; registered means no figure has been asserted (explicit gap, never estimated)."
+    "Publisher tier identifies the institution; it does not prove direct retrieval.",
+    "Evidence mode is separate: direct, relayed, mixed or registered. Cross-check sides carry their own evidence mode and tier.",
+    "retrievedAt is null where the actual retrieval timestamp was not captured; lastUpdated is only the dataset update timestamp."
   ],
   "lastUpdatedMeaning": "Dataset metadata update timestamp only; not a report publication date or source retrieval date."
 } as const;
@@ -64,7 +63,7 @@ export const VERIFIED_SOURCES: VerifiedSourceRecord[] = [
     "lastUpdated": "2026-12-31",
     "originalPublisher": "Central Bank of Kenya",
     "retrievalMethod": "search-index",
-    "evidenceMode": "relayed",
+    "evidenceMode": "mixed",
     "documentVersion": null,
     "retrievedAt": null
   },
@@ -146,7 +145,7 @@ export const VERIFIED_SOURCES: VerifiedSourceRecord[] = [
     "lastUpdated": "2026-12-31",
     "originalPublisher": "Office of the Auditor-General",
     "retrievalMethod": "search-index",
-    "evidenceMode": "relayed",
+    "evidenceMode": "mixed",
     "documentVersion": null,
     "retrievedAt": null
   },
