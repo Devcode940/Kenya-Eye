@@ -1,21 +1,6 @@
-import type { AuditOpinion, CountyFinance, NationalFinance } from "../lib/types";
+import type { AuditOpinion, CountyFinance, CountyGovernmentAggregateFinance, NationalFinance } from "../lib/types";
 
 export const NATIONAL_FINANCE: NationalFinance[] = [
-  {
-    fiscalYear: "2024/25",
-    approvedBudget: 601_690,
-    actualExpenditure: 470_740,
-    recurrentExpenditure: 0,
-    developmentExpenditure: 126_640,
-    overallAbsorption: 78.0,
-    recurrentAbsorption: 0,
-    developmentAbsorption: 54.21,
-    pendingBills: 172_530,
-    totalDebt: 0,
-    auditOpinion: "Not Audited",
-    notes: "47 county governments spent Kshs 470.74B of Kshs 601.69B approved (78%). Development absorption 54.21% of Kshs 233.69B. County trade payables Kshs 172.53B, of which Nairobi City Kshs 86.90B (~50%).",
-    source: "CoB Annual CG-BIRR FY 2024/25 (via Nation Africa / People Daily, Sep 2025–2026)",
-  },
   {
     fiscalYear: "2023/24",
     approvedBudget: 3_959_464,
@@ -60,6 +45,26 @@ export const NATIONAL_FINANCE: NationalFinance[] = [
     source: "OAG Audit Report FY 2021/22; National Treasury",
   },
 ];
+
+// FY2024/25 county-government aggregate. This is NOT central/national-government finance.
+// Values relayed by secondary reporting are retained with explicit evidence status; unverified
+// expenditure components/absorption/debt remain null rather than being represented as zero.
+export const COUNTY_GOVERNMENT_AGGREGATE_FINANCE: CountyGovernmentAggregateFinance = {
+  fiscalYear: "2024/25",
+  scope: "county-government-aggregate",
+  approvedBudget: 601_690,
+  actualExpenditure: 470_740,
+  recurrentExpenditure: null,
+  developmentExpenditure: 126_640,
+  overallAbsorption: null,
+  recurrentAbsorption: null,
+  developmentAbsorption: null,
+  pendingBills: 172_530,
+  totalDebt: null,
+  source: "CoB Annual CG-BIRR FY 2024/25 (figures relayed via Nation Africa / People Daily; direct report table not yet verified)",
+  sourceUrl: null,
+  evidenceStatus: "secondary-relay-awaiting-direct-report",
+};
 
 export const COUNTY_FINANCE: CountyFinance[] = [
   { countyName: "Nairobi City", fiscalYear: "2023/24", approvedBudget: 41200, equitableShare: 13945, osrTarget: 19500, ownSourceRevenue: 11300, actualExpenditure: 22400, recurrentExpenditure: 19500, developmentExpenditure: 2900, overallAbsorption: 54.4, recurrentAbsorption: 87.0, developmentAbsorption: 3.3, auditOpinion: "Adverse", pendingBills: 24500, complianceScore: 62, notes: "Low development absorption + high pending bills flagged by CoG.", source: "CoB Annual CG-BIRR FY 2023/24" },
