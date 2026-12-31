@@ -90,6 +90,11 @@ async function seedCecmRecords(driver: DbDriver, dataDir: string, dialect: "sqli
        portfolio=excluded.portfolio,appointment_date=excluded.appointment_date,
        source=excluded.source,source_url=excluded.source_url,last_updated=excluded.last_updated`;
 
+  const cecmIds = validated.map((r) => r.id);
+  if (cecmIds.length) {
+    const placeholders = cecmIds.map((_, i) => `${i + 1}`).join(",");
+    await driver.execute(`DELETE FROM cecm_records WHERE id NOT IN (${placeholders})`, cecmIds);
+  }
   for (const r of validated) {
     await driver.execute(sql, [
       r.id, r.county, r.name, r.portfolio, r.appointmentDate,
@@ -139,6 +144,20 @@ export async function seedIfEmpty(driver: DbDriver, opts: SeedOptions): Promise<
     domain_governance: "governance/governance.json",
     domain_elections: "elections/elections_2022.json",
   };
+  // These tables are complete source-backed read models. Clear and reseed them
+  // when the source revision changes so removed rows do not survive as stale rows.
+  const snapshotTables = [
+    "finance_snapshots", "national_finance", "devolution_history", "budget_absorption",
+    "public_debt", "audit_opinions", "audit_findings", "pending_bills",
+    "tender_anomalies", "crosschecks", "verified_sources", "gazette_notices",
+    ...Object.keys(domainFiles),
+  ];
+  for (const table of snapshotTables) await driver.execute(`DELETE FROM ${table}`, []);
+  const representativeIds = (reps.representatives as Array<{ id: string }>).map((r) => r.id);
+  if (representativeIds.length) {
+    const placeholders = representativeIds.map((_, i) => `$${i + 1}`).join(",");
+    await driver.execute(`DELETE FROM representatives WHERE id NOT IN (${placeholders})`, representativeIds);
+  }
 
   const normalizeCountyName = (value: string) => value.toLowerCase().replace(/[^a-z0-9]/g, "");
   const codeByName = new Map<string, number>();
