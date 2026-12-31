@@ -10,7 +10,12 @@ export interface SenateRosterRow {
   party: string;
   /** County for elected senators; null for nominated members. */
   county: string | null;
-  seat: "Elected" | "Nominated";
+  seat: "Elected", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null | "Nominated";
+  sourceTier: "primary" | "secondary";
+  evidenceMode: "direct" | "mirror";
+  retrievalMethod: string;
+  documentVersion: string;
+  retrievedAt: string | null;
   /** Direct official source for manually reconciled rows. */
   sourceUrl?: string;
 }
@@ -26,7 +31,13 @@ export interface SenateRosterMeta {
   /** SHA-1 of the ingested bytes. */
   snapshotSha1: string;
   /** Checksum published by index.json (may differ from snapshotSha1 — upstream inconsistency). */
-  publishedSha1: string;
+  publishedSha1: string | null;
+  upstreamMetadataStatus: "checked-against-index" | "not-checked-offline";
+  upstreamEntityCount: number | null;
+  upstreamTargetCount: number | null;
+  rosterCount: number;
+  electedSeatCount: number;
+  nominatedSeatCount: number;
   /** Byte size of the ingested snapshot. */
   size: number;
   entityCount: number;
@@ -35,88 +46,92 @@ export interface SenateRosterMeta {
 }
 
 export const SENATE_ROSTER_META: SenateRosterMeta = {
-  source: "OpenSanctions snapshot + official Parliament of Kenya reconciliation",
-  dataset: "ke_senate + Parliament of Kenya",
+  source: "OpenSanctions mirror (offline snapshot) + official Parliament profile supplement",
+  dataset: "ke_senate + Parliament of Kenya supplement",
   url: "https://data.opensanctions.org/datasets/latest/ke_senate/entities.ftm.json",
   version: "local-snapshot",
-  exportedAt: "2026-11-23T14:38:07",
+  exportedAt: "",
   snapshotSha1: "f05b04764e3f03cdd4dfcf01131fb2b864764757",
-  publishedSha1: "",
-  size: 52967,
+  publishedSha1: null,
+  upstreamMetadataStatus: "not-checked-offline",
+  upstreamEntityCount: null,
+  upstreamTargetCount: null,
+  size: 0,
   entityCount: 133,
   targetCount: 66,
-  // The upstream snapshot omits Isiolo; the official Parliament roster/profile is
-  // used as a separately attributed supplement rather than silently trusting the mirror.
-  supplementalSources: ["https://www.parliament.go.ke/the-senate/senators?page=1", "https://www.parliament.go.ke/index.php/node/17468"],
+  rosterCount: 67,
+  electedSeatCount: 47,
+  nominatedSeatCount: 20,
+  supplementalSources: ["https://www.parliament.go.ke/the-senate/senators", "https://www.parliament.go.ke/index.php/node/17468"],
 };
 
 /** 67 seats: 47 elected county seats + 20 nominated. One missing upstream county row is supplemented from Parliament. */
 export const SENATE_ROSTER: SenateRosterRow[] = [
-  { id: "parliament-senator-isiolo-fatuma-adan-dullo", name: "Fatuma Adan Dullo", party: "JP", county: "Isiolo", seat: "Elected", sourceUrl: "https://www.parliament.go.ke/index.php/node/17468" },
-  { id: "ke-senate-senator-sen-cheburet-kiprono-chemitei-v", name: "Cheburet Kiprono Chemitei V.", party: "UDA", county: "Baringo", seat: "Elected" },
-  { id: "ke-senate-senator-sen-wakili-hillary-kiprotich-sigei-cbs-mp", name: "Wakili Hillary Kiprotich Sigei", party: "UDA", county: "Bomet", seat: "Elected" },
-  { id: "ke-senate-senator-sen-david-wafula-wakoli-cbs-mp", name: "David Wafula Wakoli", party: "(Ford K)", county: "Bungoma County", seat: "Elected" },
-  { id: "ke-senate-senator-sen-okoiti-andrew-omtatah", name: "Okoiti Andrew Omtatah", party: "NRA", county: "Busia", seat: "Elected" },
-  { id: "Q47494748", name: "Kisang William Kipkemoi", party: "UDA", county: "Elgeyo Marakwet", seat: "Elected" },
-  { id: "ke-senate-senator-sen-munyi-alexander-mundigi", name: "Munyi Alexander Mundigi", party: "DP", county: "Embu", seat: "Elected" },
-  { id: "ke-senate-senator-sen-haji-abdul-mohammed", name: "Haji Abdul Mohammed", party: "JP", county: "Garissa", seat: "Elected" },
-  { id: "Q27893074", name: "Kajwang' Moses Otieno", party: "ODM", county: "Homa Bay", seat: "Elected" },
-  { id: "ke-senate-senator-sen-seki-lenku-ole-kanar", name: "Seki Lenku Ole Kanar", party: "UDA", county: "Kajiado", seat: "Elected" },
-  { id: "Q4942502", name: "Khalwale Boni", party: "UDA", county: "Kakamega", seat: "Elected" },
-  { id: "ke-senate-senator-sen-cheruiyot-aaron-kipkirui-egh-mp", name: "Cheruiyot Aaron Kipkirui, EGH", party: "UDA", county: "Kericho", seat: "Elected" },
-  { id: "ke-senate-senator-sen-karungo-paul-thangwa", name: "Karungo Paul Thangwa", party: "UDA", county: "Kiambu", seat: "Elected" },
-  { id: "ke-senate-senator-sen-justice-rtd-stewart-madzayo-egh-mp", name: "(Rtd.) Stewart Madzayo, EGH", party: "ODM", county: "Kilifi", seat: "Elected" },
-  { id: "Q6138825", name: "Murango James Kamau", party: "UDA", county: "Kirinyaga", seat: "Elected" },
-  { id: "Q7327862", name: "Onyonka Richard Momoima", party: "ODM", county: "Kisii", seat: "Elected" },
-  { id: "ke-senate-senator-sen-prof-tom-odhiambo-ojienda-sc-mp", name: "Tom Odhiambo Ojienda, SC", party: "ODM", county: "Kisumu", seat: "Elected" },
-  { id: "Q47514898", name: "Wambua Enoch Kiio", party: "WDM", county: "Kitui", seat: "Elected" },
-  { id: "Q47514874", name: "Boy Issa Juma", party: "ODM", county: "Kwale", seat: "Elected" },
-  { id: "Q47514797", name: "Nderitu John Kinyua", party: "UDA", county: "Laikipia", seat: "Elected" },
-  { id: "ke-senate-senator-sen-kamau-joseph-githuku", name: "Kamau Joseph Githuku", party: "JP", county: "Lamu", seat: "Elected" },
-  { id: "Q116771764", name: "Muthama Agnes Kavindu Mbuku", party: "WDM", county: "Machakos", seat: "Elected" },
-  { id: "Q47494709", name: "Maanzo Daniel Kitonga", party: "WDM", county: "Makueni", seat: "Elected" },
-  { id: "ke-senate-senator-sen-ali-ibrahim-roba-egh-mp", name: "Ali Ibrahim Roba, EGH", party: "UDM", county: "Mandera", seat: "Elected" },
-  { id: "ke-senate-senator-sen-chute-mohamed-said-cbs", name: "Chute Mohamed Said", party: "UDA", county: "Marsabit", seat: "Elected" },
-  { id: "Q47495046", name: "Murungi Kathuri", party: "UDA", county: "Meru", seat: "Elected" },
-  { id: "ke-senate-senator-sen-oketch-eddy-gicheru", name: "Oketch Eddy Gicheru", party: "ODM", county: "Migori", seat: "Elected" },
-  { id: "ke-senate-senator-sen-mwinyihaji-mohamed-faki-cbs-mp", name: "Mwinyihaji Mohamed Faki", party: "ODM", county: "Mombasa", seat: "Elected" },
-  { id: "ke-senate-senator-sen-joe-nyutu", name: "Joe Nyutu", party: "UDA", county: "Muranga", seat: "Elected" },
-  { id: "Q114753735", name: "Sifuna Edwin Watenya", party: "ODM", county: "Nairobi", seat: "Elected" },
-  { id: "ke-senate-senator-sen-keroche-tabitha-karanja", name: "Keroche Tabitha Karanja", party: "UDA", county: "Nakuru", seat: "Elected" },
-  { id: "Q47514820", name: "Cherarkey Samson K", party: "UDA", county: "Nandi", seat: "Elected" },
-  { id: "ke-senate-senator-sen-ledama-olekina-cbs-mp", name: "Ledama Olekina", party: "ODM", county: "Narok", seat: "Elected" },
-  { id: "Q28131389", name: "Mogeni Erick Okongo", party: "ODM", county: "Nyamira", seat: "Elected" },
-  { id: "Q141913912", name: "Methu John Muhia", party: "UDA", county: "Nyandarua", seat: "Elected" },
-  { id: "ke-senate-senator-sen-wamatinga-wahome-cbs", name: "Wamatinga Wahome", party: "UDA", county: "Nyeri", seat: "Elected" },
-  { id: "Q47514912", name: "Lelegwe Steve Ltumbesi", party: "UDA", county: "Samburu", seat: "Elected" },
-  { id: "ke-senate-senator-sen-oginga-oburu", name: "Oginga Oburu", party: "ODM", county: "Siaya", seat: "Elected" },
-  { id: "Q47514877", name: "Mwaruma Johnes M", party: "ODM", county: "Taita Taveta", seat: "Elected" },
-  { id: "Q5221098", name: "Mungatana Danson Buya", party: "UDA", county: "Tana River", seat: "Elected" },
-  { id: "ke-senate-senator-sen-mwenda-gataya-mo-fire", name: "Mwenda Gataya Mo Fire", party: "UDA", county: "Tharaka Nithi", seat: "Elected" },
-  { id: "ke-senate-senator-sen-chesang-allan-kiprotich-cbs", name: "Chesang Allan Kiprotich", party: "UDA", county: "Trans Nzoia", seat: "Elected" },
-  { id: "Q47495159", name: "Ekomwa James Lomenen", party: "JP", county: "Turkana", seat: "Elected" },
-  { id: "Q48009463", name: "Kiplagat Jackson Mandago", party: "UDA", county: "Uasin Gishu", seat: "Elected" },
-  { id: "Q111180034", name: "Osotsi Godfrey Atieno", party: "ODM", county: "Vihiga", seat: "Elected" },
-  { id: "Q111188206", name: "Mohamed Abass Sheikh", party: "UDM", county: "Wajir", seat: "Elected" },
-  { id: "Q6309975", name: "Recha Julius Murgor", party: "UDA", county: "West Pokot", seat: "Elected" },
-  { id: "ke-senate-senator-sen-beatrice-akinyi-ogolla", name: "Beatrice Akinyi Ogolla", party: "ODM", county: null, seat: "Nominated" },
-  { id: "ke-senate-senator-sen-beth-kalunda-syengo", name: "Beth Kalunda Syengo", party: "ODM", county: null, seat: "Nominated" },
-  { id: "ke-senate-senator-sen-betty-batuli-montet", name: "Betty Batuli Montet", party: "ODM", county: null, seat: "Nominated" },
-  { id: "Q116982849", name: "Catherine Muyeka Mumma", party: "ODM", county: null, seat: "Nominated" },
-  { id: "ke-senate-senator-sen-chimera-raphael-mwinzago", name: "Chimera Raphael Mwinzago", party: "UDA", county: null, seat: "Nominated" },
-  { id: "ke-senate-senator-sen-consolata-nabwire-wakwabubi", name: "Consolata Nabwire Wakwabubi", party: "UDA", county: null, seat: "Nominated" },
-  { id: "ke-senate-senator-sen-crystal-asige-mp", name: "Crystal Asige", party: "ODM", county: null, seat: "Nominated" },
-  { id: "Q121358970", name: "Essy Okenyuri Nyaituga Anyieni", party: "UDA", county: null, seat: "Nominated" },
-  { id: "ke-senate-senator-sen-george-mungai-mbugua", name: "George Mungai Mbugua", party: "UDA", county: null, seat: "Nominated" },
-  { id: "ke-senate-senator-sen-hamida-ali-kibwana", name: "Hamida Ali Kibwana", party: "ODM", county: null, seat: "Nominated" },
-  { id: "Q116965644", name: "Hezena M. Lemaletian", party: "ODM", county: null, seat: "Nominated" },
-  { id: "Q47490021", name: "Joyce Chepkoech Korir", party: "UDA", county: null, seat: "Nominated" },
-  { id: "Q6759579", name: "Margaret Jepkoech Kamar", party: "JP", county: null, seat: "Nominated" },
-  { id: "ke-senate-senator-sen-miraj-abdillahi-abdulrahman", name: "Miraj Abdillahi Abdulrahman", party: "UDA", county: null, seat: "Nominated" },
-  { id: "ke-senate-senator-sen-mutinda-maureen-tabitha-cbs", name: "Mutinda Maureen Tabitha", party: "UDA", county: null, seat: "Nominated" },
-  { id: "Q123670350", name: "Nyamu Karen Njeri", party: "UDA", county: null, seat: "Nominated" },
-  { id: "ke-senate-senator-sen-omar-mariam-sheikh", name: "Omar Mariam Sheikh", party: "UDM", county: null, seat: "Nominated" },
-  { id: "Q16886147", name: "Pesi Peris Tobiko", party: "UDA", county: null, seat: "Nominated" },
-  { id: "ke-senate-senator-sen-shakila-abdalla-mohamed-mp", name: "Shakila Abdalla Mohamed", party: "WDM", county: null, seat: "Nominated" },
-  { id: "ke-senate-senator-sen-veronica-waheti-nduati-cbs-mp", name: "Veronica Waheti Nduati", party: "UDA", county: null, seat: "Nominated" },
+  { id: "parliament-senator-isiolo-fatuma-adan-dullo", name: "Fatuma Adan Dullo", party: "JP", county: "Isiolo", seat: "Elected", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null, sourceUrl: "https://www.parliament.go.ke/index.php/node/17468" },
+  { id: "ke-senate-senator-sen-cheburet-kiprono-chemitei-v", name: "Cheburet Kiprono Chemitei V.", party: "UDA", county: "Baringo", seat: "Elected", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
+  { id: "ke-senate-senator-sen-wakili-hillary-kiprotich-sigei-cbs-mp", name: "Wakili Hillary Kiprotich Sigei", party: "UDA", county: "Bomet", seat: "Elected", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
+  { id: "ke-senate-senator-sen-david-wafula-wakoli-cbs-mp", name: "David Wafula Wakoli", party: "(Ford K)", county: "Bungoma County", seat: "Elected", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
+  { id: "ke-senate-senator-sen-okoiti-andrew-omtatah", name: "Okoiti Andrew Omtatah", party: "NRA", county: "Busia", seat: "Elected", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
+  { id: "Q47494748", name: "Kisang William Kipkemoi", party: "UDA", county: "Elgeyo Marakwet", seat: "Elected", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
+  { id: "ke-senate-senator-sen-munyi-alexander-mundigi", name: "Munyi Alexander Mundigi", party: "DP", county: "Embu", seat: "Elected", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
+  { id: "ke-senate-senator-sen-haji-abdul-mohammed", name: "Haji Abdul Mohammed", party: "JP", county: "Garissa", seat: "Elected", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
+  { id: "Q27893074", name: "Kajwang' Moses Otieno", party: "ODM", county: "Homa Bay", seat: "Elected", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
+  { id: "ke-senate-senator-sen-seki-lenku-ole-kanar", name: "Seki Lenku Ole Kanar", party: "UDA", county: "Kajiado", seat: "Elected", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
+  { id: "Q4942502", name: "Khalwale Boni", party: "UDA", county: "Kakamega", seat: "Elected", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
+  { id: "ke-senate-senator-sen-cheruiyot-aaron-kipkirui-egh-mp", name: "Cheruiyot Aaron Kipkirui, EGH", party: "UDA", county: "Kericho", seat: "Elected", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
+  { id: "ke-senate-senator-sen-karungo-paul-thangwa", name: "Karungo Paul Thangwa", party: "UDA", county: "Kiambu", seat: "Elected", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
+  { id: "ke-senate-senator-sen-justice-rtd-stewart-madzayo-egh-mp", name: "(Rtd.) Stewart Madzayo, EGH", party: "ODM", county: "Kilifi", seat: "Elected", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
+  { id: "Q6138825", name: "Murango James Kamau", party: "UDA", county: "Kirinyaga", seat: "Elected", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
+  { id: "Q7327862", name: "Onyonka Richard Momoima", party: "ODM", county: "Kisii", seat: "Elected", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
+  { id: "ke-senate-senator-sen-prof-tom-odhiambo-ojienda-sc-mp", name: "Tom Odhiambo Ojienda, SC", party: "ODM", county: "Kisumu", seat: "Elected", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
+  { id: "Q47514898", name: "Wambua Enoch Kiio", party: "WDM", county: "Kitui", seat: "Elected", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
+  { id: "Q47514874", name: "Boy Issa Juma", party: "ODM", county: "Kwale", seat: "Elected", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
+  { id: "Q47514797", name: "Nderitu John Kinyua", party: "UDA", county: "Laikipia", seat: "Elected", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
+  { id: "ke-senate-senator-sen-kamau-joseph-githuku", name: "Kamau Joseph Githuku", party: "JP", county: "Lamu", seat: "Elected", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
+  { id: "Q116771764", name: "Muthama Agnes Kavindu Mbuku", party: "WDM", county: "Machakos", seat: "Elected", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
+  { id: "Q47494709", name: "Maanzo Daniel Kitonga", party: "WDM", county: "Makueni", seat: "Elected", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
+  { id: "ke-senate-senator-sen-ali-ibrahim-roba-egh-mp", name: "Ali Ibrahim Roba, EGH", party: "UDM", county: "Mandera", seat: "Elected", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
+  { id: "ke-senate-senator-sen-chute-mohamed-said-cbs", name: "Chute Mohamed Said", party: "UDA", county: "Marsabit", seat: "Elected", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
+  { id: "Q47495046", name: "Murungi Kathuri", party: "UDA", county: "Meru", seat: "Elected", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
+  { id: "ke-senate-senator-sen-oketch-eddy-gicheru", name: "Oketch Eddy Gicheru", party: "ODM", county: "Migori", seat: "Elected", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
+  { id: "ke-senate-senator-sen-mwinyihaji-mohamed-faki-cbs-mp", name: "Mwinyihaji Mohamed Faki", party: "ODM", county: "Mombasa", seat: "Elected", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
+  { id: "ke-senate-senator-sen-joe-nyutu", name: "Joe Nyutu", party: "UDA", county: "Muranga", seat: "Elected", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
+  { id: "Q114753735", name: "Sifuna Edwin Watenya", party: "ODM", county: "Nairobi", seat: "Elected", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
+  { id: "ke-senate-senator-sen-keroche-tabitha-karanja", name: "Keroche Tabitha Karanja", party: "UDA", county: "Nakuru", seat: "Elected", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
+  { id: "Q47514820", name: "Cherarkey Samson K", party: "UDA", county: "Nandi", seat: "Elected", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
+  { id: "ke-senate-senator-sen-ledama-olekina-cbs-mp", name: "Ledama Olekina", party: "ODM", county: "Narok", seat: "Elected", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
+  { id: "Q28131389", name: "Mogeni Erick Okongo", party: "ODM", county: "Nyamira", seat: "Elected", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
+  { id: "Q141913912", name: "Methu John Muhia", party: "UDA", county: "Nyandarua", seat: "Elected", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
+  { id: "ke-senate-senator-sen-wamatinga-wahome-cbs", name: "Wamatinga Wahome", party: "UDA", county: "Nyeri", seat: "Elected", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
+  { id: "Q47514912", name: "Lelegwe Steve Ltumbesi", party: "UDA", county: "Samburu", seat: "Elected", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
+  { id: "ke-senate-senator-sen-oginga-oburu", name: "Oginga Oburu", party: "ODM", county: "Siaya", seat: "Elected", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
+  { id: "Q47514877", name: "Mwaruma Johnes M", party: "ODM", county: "Taita Taveta", seat: "Elected", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
+  { id: "Q5221098", name: "Mungatana Danson Buya", party: "UDA", county: "Tana River", seat: "Elected", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
+  { id: "ke-senate-senator-sen-mwenda-gataya-mo-fire", name: "Mwenda Gataya Mo Fire", party: "UDA", county: "Tharaka Nithi", seat: "Elected", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
+  { id: "ke-senate-senator-sen-chesang-allan-kiprotich-cbs", name: "Chesang Allan Kiprotich", party: "UDA", county: "Trans Nzoia", seat: "Elected", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
+  { id: "Q47495159", name: "Ekomwa James Lomenen", party: "JP", county: "Turkana", seat: "Elected", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
+  { id: "Q48009463", name: "Kiplagat Jackson Mandago", party: "UDA", county: "Uasin Gishu", seat: "Elected", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
+  { id: "Q111180034", name: "Osotsi Godfrey Atieno", party: "ODM", county: "Vihiga", seat: "Elected", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
+  { id: "Q111188206", name: "Mohamed Abass Sheikh", party: "UDM", county: "Wajir", seat: "Elected", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
+  { id: "Q6309975", name: "Recha Julius Murgor", party: "UDA", county: "West Pokot", seat: "Elected", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
+  { id: "ke-senate-senator-sen-beatrice-akinyi-ogolla", name: "Beatrice Akinyi Ogolla", party: "ODM", county: null, seat: "Nominated", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
+  { id: "ke-senate-senator-sen-beth-kalunda-syengo", name: "Beth Kalunda Syengo", party: "ODM", county: null, seat: "Nominated", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
+  { id: "ke-senate-senator-sen-betty-batuli-montet", name: "Betty Batuli Montet", party: "ODM", county: null, seat: "Nominated", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
+  { id: "Q116982849", name: "Catherine Muyeka Mumma", party: "ODM", county: null, seat: "Nominated", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
+  { id: "ke-senate-senator-sen-chimera-raphael-mwinzago", name: "Chimera Raphael Mwinzago", party: "UDA", county: null, seat: "Nominated", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
+  { id: "ke-senate-senator-sen-consolata-nabwire-wakwabubi", name: "Consolata Nabwire Wakwabubi", party: "UDA", county: null, seat: "Nominated", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
+  { id: "ke-senate-senator-sen-crystal-asige-mp", name: "Crystal Asige", party: "ODM", county: null, seat: "Nominated", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
+  { id: "Q121358970", name: "Essy Okenyuri Nyaituga Anyieni", party: "UDA", county: null, seat: "Nominated", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
+  { id: "ke-senate-senator-sen-george-mungai-mbugua", name: "George Mungai Mbugua", party: "UDA", county: null, seat: "Nominated", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
+  { id: "ke-senate-senator-sen-hamida-ali-kibwana", name: "Hamida Ali Kibwana", party: "ODM", county: null, seat: "Nominated", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
+  { id: "Q116965644", name: "Hezena M. Lemaletian", party: "ODM", county: null, seat: "Nominated", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
+  { id: "Q47490021", name: "Joyce Chepkoech Korir", party: "UDA", county: null, seat: "Nominated", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
+  { id: "Q6759579", name: "Margaret Jepkoech Kamar", party: "JP", county: null, seat: "Nominated", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
+  { id: "ke-senate-senator-sen-miraj-abdillahi-abdulrahman", name: "Miraj Abdillahi Abdulrahman", party: "UDA", county: null, seat: "Nominated", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
+  { id: "ke-senate-senator-sen-mutinda-maureen-tabitha-cbs", name: "Mutinda Maureen Tabitha", party: "UDA", county: null, seat: "Nominated", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
+  { id: "Q123670350", name: "Nyamu Karen Njeri", party: "UDA", county: null, seat: "Nominated", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
+  { id: "ke-senate-senator-sen-omar-mariam-sheikh", name: "Omar Mariam Sheikh", party: "UDM", county: null, seat: "Nominated", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
+  { id: "Q16886147", name: "Pesi Peris Tobiko", party: "UDA", county: null, seat: "Nominated", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
+  { id: "ke-senate-senator-sen-shakila-abdalla-mohamed-mp", name: "Shakila Abdalla Mohamed", party: "WDM", county: null, seat: "Nominated", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
+  { id: "ke-senate-senator-sen-veronica-waheti-nduati-cbs-mp", name: "Veronica Waheti Nduati", party: "UDA", county: null, seat: "Nominated", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
 ];
