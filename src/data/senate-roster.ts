@@ -10,7 +10,7 @@ export interface SenateRosterRow {
   party: string;
   /** County for elected senators; null for nominated members. */
   county: string | null;
-  seat: "Elected", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null | "Nominated";
+  seat: "Elected" | "Nominated";
   sourceTier: "primary" | "secondary";
   evidenceMode: "direct" | "mirror";
   retrievalMethod: string;
