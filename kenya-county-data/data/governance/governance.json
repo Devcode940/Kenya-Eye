@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "generatedAt": "2026-11-06T20:42:25.222Z",
+    "generatedAt": "2026-12-31T00:00:00.000Z",
     "source": "IEBC 2022 declarations; Parliament of Kenya current profiles; county government gazettes",
     "url": "https://www.parliament.go.ke/the-senate/senators",
     "senateLeadership": [
@@ -122,7 +122,14 @@
         "party": "UDA"
       }
     ],
-    "note": "Senate current replacements are separate from the historical 2022 declaration archive. OpenSanctions is a mirror and the Isiolo seat is supplemented from the official Parliament profile. Constituency MPs are unique by county + constituency; unresolved identity records remain unverified."
+    "note": "Senate current replacements are separate from the historical 2022 declaration archive. OpenSanctions is a mirror and the Isiolo seat is supplemented from the official Parliament profile. Constituency MPs are unique by county + constituency; unresolved identity records remain unverified.",
+    "constituencyMpRows": 41,
+    "uniqueConstituencySeats": 41,
+    "senateRoster": {
+      "total": 67,
+      "elected": 47,
+      "nominated": 20
+    }
   },
   "counties": {
     "Mombasa": {
