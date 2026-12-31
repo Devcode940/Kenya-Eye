@@ -34,3 +34,9 @@ CREATE TABLE IF NOT EXISTS domain_elections (
   source_url TEXT,
   updated_at TEXT NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS data_seed_versions (
+  dataset TEXT PRIMARY KEY,
+  revision TEXT NOT NULL,
+  applied_at TEXT NOT NULL
+);
