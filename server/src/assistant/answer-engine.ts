@@ -238,7 +238,7 @@ const DEF_TENDER =
 const DEF_CECM =
   "A CECM (County Executive Committee Member) is a senior county official the Governor nominates and the county assembly approves to head a county department such as finance or health. Together with the Governor they form the County Executive Committee that runs the county's day-to-day government.";
 const DEF_FINDINGS =
-  "Auditor-General findings are the official statements in an audit report about irregularities, unsupported expenditure or non-compliance with financial and procurement law. The dashboard summarises them with quotes taken verbatim from the retrieved report extracts — never paraphrased into new claims.";
+  "Auditor-General findings are summaries of statements attributed to cited audit-report extracts about irregularities, unsupported expenditure or non-compliance with financial and procurement law. Each record identifies whether evidence was directly retrieved from an official publisher or relayed through a secondary source; a media relay must never be described as direct official evidence.";
 const DEF_FISCAL_YEAR =
   "Fiscal years here are written the Kenyan government way: 2023/24 runs from 1 July 2023 to 30 June 2024.";
 
@@ -254,7 +254,7 @@ const CAPABILITY_POINTS = [
   "Citizen feedback — counts, review ratings, complaint/proof breakdowns and real excerpts from published submissions for a county or nationally",
   "Budget absorption — what the rate means and the published county or national figures",
   "Pending bills — published outstanding amounts and what they represent",
-  "Auditor-General findings — per-county summaries and verbatim key issues, plus national report-level findings",
+  "Auditor-General findings — sourced per-county summaries and quoted key issues, plus national report-level findings",
   "Audit opinions — the latest published opinion for a county and what that opinion type means",
   "Tender anomalies — flagged procurement records for a county and why they matter",
   "CECMs and representatives — who they are, what roles they hold, for any county",
@@ -745,10 +745,10 @@ function composeFindings(plan: PlanRequest, data: AssistantData): AssistantAnswe
       if (rows.length > 1) parts.points.push(`${county} has ${rows.length} summarized finding sets in this dashboard.`);
     } else {
       parts.short.push(
-        `No summarized Auditor-General findings for ${county} in the retrieved official report extracts — N/A, not estimated.`,
+        `No summarized Auditor-General findings record for ${county} in the current evidence set — N/A, not estimated.`,
       );
       parts.detailed.push(
-        `${county} has no summarized finding record in this dashboard. Findings appear only where the official report text was retrieved and asserted verbatim — nothing is inferred for counties without one. ${plan.wantsMeaning ? DEF_FINDINGS : ""}`,
+        `${county} has no summarized finding record in this dashboard. Findings appear only where a cited extract supports the statement; direct and media-relayed evidence are labelled separately, and nothing is inferred for counties without a record. ${plan.wantsMeaning ? DEF_FINDINGS : ""}`,
       );
       parts.points.push(DEF_FINDINGS);
       parts.gaps.push(`No summarized Auditor-General findings for ${county} in the retrieved official report extracts — N/A, not estimated.`);
