@@ -264,7 +264,7 @@ const representativeRows = COUNTIES.flatMap((c) => [
 ].filter((p): p is NonNullable<typeof p> => Boolean(p)));
 const mpRows = representativeRows.filter((p) => p.title.startsWith("MP,")).length;
 const identityReviewCount = representativeRows.filter((p) => p.identityReviewStatus === "unresolved").length;
-const senateRowsWithoutCurrentEvidence = representativeRows.filter((p) => p.title.startsWith("Senator,") && !p.effectiveDate).length;
+const senateRowsWithoutCurrentEvidence = representativeRows.filter((p) => p.title.startsWith("Senator,") && !p.verified).length;
 write("counties/representatives.json", {
   _meta: {
     generatedAt: NOW,
