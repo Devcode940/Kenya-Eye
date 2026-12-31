@@ -72,9 +72,9 @@ export class CountiesController {
     if (!exists) throw new NotFoundException("unknown domain");
     const raw = (await this.db.queryOne<Record<string, unknown>>(`SELECT * FROM ${table} WHERE county_code = $1`, [code])) ?? null;
     if (raw && ["demographics", "finance", "governance", "elections"].includes(domain)) {
-      let payload: Record<string, unknown> | null = null;
+      let payload: Record<string, unknown>;
       try {
-        payload = JSON.parse(String(raw.payload_json ?? "null")) as Record<string, unknown> | null;
+        payload = JSON.parse(String(raw.payload_json ?? "null")) as Record<string, unknown>;
       } catch {
         throw new NotFoundException("domain payload is invalid");
       }
