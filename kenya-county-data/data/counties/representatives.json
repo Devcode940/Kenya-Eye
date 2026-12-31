@@ -1,7 +1,7 @@
 {
   "_meta": {
-    "generatedAt": "2026-11-06T20:42:25.222Z",
-    "source": "IEBC 2022; parliament.go.ke; county gazettes",
+    "generatedAt": "2026-12-31T00:00:00.000Z",
+    "source": "IEBC 2022 declarations; Parliament of Kenya current profiles; county gazettes",
     "total": 189,
     "note": "County representatives only; national executive officeholders are separate. verified=true requires a row-level direct sourceUrl. Constituency MP seats are deduplicated by county + constituency; unresolved identity flags remain unverified.",
     "verifiedRows": 4,
