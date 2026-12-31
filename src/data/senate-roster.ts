@@ -11,6 +11,8 @@ export interface SenateRosterRow {
   /** County for elected senators; null for nominated members. */
   county: string | null;
   seat: "Elected" | "Nominated";
+  /** Direct official source for manually reconciled rows. */
+  sourceUrl?: string;
 }
 
 export interface SenateRosterMeta {
@@ -32,8 +34,8 @@ export interface SenateRosterMeta {
 }
 
 export const SENATE_ROSTER_META: SenateRosterMeta = {
-  source: "OpenSanctions",
-  dataset: "ke_senate",
+  source: "OpenSanctions snapshot with official Parliament reconciliation",
+  dataset: "ke_senate + Parliament of Kenya",
   url: "https://data.opensanctions.org/datasets/latest/ke_senate/entities.ftm.json",
   version: "local-snapshot",
   exportedAt: "2026-11-23T14:38:07",
@@ -42,10 +44,14 @@ export const SENATE_ROSTER_META: SenateRosterMeta = {
   size: 52967,
   entityCount: 133,
   targetCount: 66,
+  // The upstream snapshot omits Isiolo; the official Parliament roster/profile is
+  // used as a separately attributed supplement rather than silently trusting the mirror.
+  supplementalSources: ["https://www.parliament.go.ke/the-senate/senators?page=1", "https://www.parliament.go.ke/index.php/node/17468"],
 };
 
-/** 66 sitting senators: 46 elected + 20 nominated. */
+/** 67 seats: 47 elected county seats + 20 nominated. One missing upstream county row is supplemented from Parliament. */
 export const SENATE_ROSTER: SenateRosterRow[] = [
+  { id: "parliament-senator-isiolo-fatuma-adan-dullo", name: "Fatuma Adan Dullo", party: "JP", county: "Isiolo", seat: "Elected", sourceUrl: "https://www.parliament.go.ke/index.php/node/17468" },
   { id: "ke-senate-senator-sen-cheburet-kiprono-chemitei-v", name: "Cheburet Kiprono Chemitei V.", party: "UDA", county: "Baringo", seat: "Elected" },
   { id: "ke-senate-senator-sen-wakili-hillary-kiprotich-sigei-cbs-mp", name: "Wakili Hillary Kiprotich Sigei", party: "UDA", county: "Bomet", seat: "Elected" },
   { id: "ke-senate-senator-sen-david-wafula-wakoli-cbs-mp", name: "David Wafula Wakoli", party: "(Ford K)", county: "Bungoma County", seat: "Elected" },
