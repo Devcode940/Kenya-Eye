@@ -1,6 +1,19 @@
 import Foundation
 import Combine
 
+private final class NoRedirectDelegate: NSObject, URLSessionTaskDelegate {
+    func urlSession(
+        _ session: URLSession,
+        task: URLSessionTask,
+        willPerformHTTPRedirection response: HTTPURLResponse,
+        newRequest request: URLRequest,
+        completionHandler: @escaping (URLRequest?) -> Void
+    ) {
+        // API and authenticated media endpoints must never silently change origin.
+        completionHandler(nil)
+    }
+}
+
 struct MediaUpload {
     let fileURL: URL
     let mimeType: String
@@ -48,7 +61,18 @@ final class ApiClient: ObservableObject {
     let keychain = KeychainStore()
     let firebaseAuth = FirebaseCitizenAuth()
     private let decoder = JSONDecoder()
-    private let session = URLSession.shared
+    private let redirectDelegate = NoRedirectDelegate()
+    private lazy var session: URLSession = {
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.urlCache = nil
+        configuration.httpCookieStorage = nil
+        configuration.httpShouldSetCookies = false
+        configuration.requestCachePolicy = .reloadIgnoringLocalCacheData
+        configuration.timeoutIntervalForRequest = 45
+        configuration.timeoutIntervalForResource = 120
+        return URLSession(configuration: configuration, delegate: redirectDelegate, delegateQueue: nil)
+    }()
+    private let maxMediaDownloadBytes: Int64 = 512 * 1024 * 1024
 
     init() {
         let defaults = UserDefaults.standard
@@ -158,10 +182,11 @@ final class ApiClient: ObservableObject {
     /** Download public or protected media to a local file for native image/video views. */
     func download(_ urlString: String, auth: Auth = .none, to destination: URL) async throws {
         let token = try await token(for: auth)
-        var request = URLRequest(url: try resolveMediaURL(urlString))
+        var request = URLRequest(url: try resolveMediaURL(urlString, auth: auth))
         request.timeoutInterval = 60
         request.setValue("application/octet-stream", forHTTPHeaderField: "Accept")
         if let token { request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization") }
+
         let temporary: URL
         let response: URLResponse
         do {
@@ -169,14 +194,31 @@ final class ApiClient: ObservableObject {
         } catch {
             throw APIError("Could not download media. Check your connection.")
         }
+        defer { try? FileManager.default.removeItem(at: temporary) }
+
         guard let http = response as? HTTPURLResponse, (200..<300).contains(http.statusCode) else {
             let status = (response as? HTTPURLResponse)?.statusCode
             throw APIError("Media request failed (\(status ?? 0))", status: status)
         }
-        if FileManager.default.fileExists(atPath: destination.path) {
-            try FileManager.default.removeItem(at: destination)
+        if http.expectedContentLength > maxMediaDownloadBytes {
+            throw APIError("Media file exceeds the permitted download size")
         }
-        try FileManager.default.moveItem(at: temporary, to: destination)
+        let attributes = try FileManager.default.attributesOfItem(atPath: temporary.path)
+        let size = (attributes[.size] as? NSNumber)?.int64Value ?? 0
+        guard size <= maxMediaDownloadBytes else {
+            throw APIError("Media file exceeds the permitted download size")
+        }
+
+        let parent = destination.deletingLastPathComponent()
+        try FileManager.default.createDirectory(at: parent, withIntermediateDirectories: true)
+        let staging = parent.appendingPathComponent(".kenya-eye-\(UUID().uuidString).part")
+        defer { try? FileManager.default.removeItem(at: staging) }
+        try FileManager.default.moveItem(at: temporary, to: staging)
+        if FileManager.default.fileExists(atPath: destination.path) {
+            _ = try FileManager.default.replaceItemAt(destination, withItemAt: staging)
+        } else {
+            try FileManager.default.moveItem(at: staging, to: destination)
+        }
     }
 
     private func request(
@@ -254,11 +296,41 @@ final class ApiClient: ObservableObject {
         }
     }
 
+    private func validatedBaseURL() throws -> URL {
+        let raw = baseURL.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard raw.count <= 2_048,
+              var components = URLComponents(string: raw),
+              let scheme = components.scheme?.lowercased(),
+              let host = components.host?.lowercased(),
+              !host.isEmpty,
+              components.user == nil,
+              components.password == nil,
+              components.query == nil,
+              components.fragment == nil,
+              components.port.map({ (1...65_535).contains($0) }) ?? true else {
+            throw APIError("Invalid API base URL")
+        }
+        #if DEBUG
+        let localHTTP = scheme == "http" && ["localhost", "127.0.0.1"].contains(host)
+        #else
+        let localHTTP = false
+        #endif
+        guard scheme == "https" || localHTTP else {
+            throw APIError("API URL must use HTTPS")
+        }
+        components.path = components.path.trimmingCharacters(in: CharacterSet(charactersIn: "/"))
+        guard let url = components.url else { throw APIError("Invalid API base URL") }
+        return url
+    }
+
     private func apiURL(_ path: String, query: [String: String]) throws -> URL {
-        let normalized = baseURL.trimmingCharacters(in: .whitespacesAndNewlines).hasSuffix("/")
-            ? String(baseURL.trimmingCharacters(in: .whitespacesAndNewlines).dropLast())
-            : baseURL.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard var components = URLComponents(string: normalized + path) else { throw APIError("Invalid API URL") }
+        let base = try validatedBaseURL()
+        let normalized = base.absoluteString.hasSuffix("/")
+            ? String(base.absoluteString.dropLast())
+            : base.absoluteString
+        guard var components = URLComponents(string: normalized + path) else {
+            throw APIError("Invalid API URL")
+        }
         if !query.isEmpty {
             components.queryItems = query.map { URLQueryItem(name: $0.key, value: $0.value) }
         }
@@ -266,20 +338,49 @@ final class ApiClient: ObservableObject {
         return url
     }
 
-    private func resolveMediaURL(_ value: String) throws -> URL {
-        if let url = URL(string: value), url.scheme != nil { return url }
-        let normalized = baseURL.trimmingCharacters(in: .whitespacesAndNewlines).hasSuffix("/")
-            ? String(baseURL.trimmingCharacters(in: .whitespacesAndNewlines).dropLast())
-            : baseURL.trimmingCharacters(in: .whitespacesAndNewlines)
+    private func resolveMediaURL(_ value: String, auth: Auth) throws -> URL {
+        guard !value.isEmpty, value.count <= 4_096 else { throw APIError("Invalid media URL") }
+        let base = try validatedBaseURL()
+        let normalized = base.absoluteString.hasSuffix("/")
+            ? String(base.absoluteString.dropLast())
+            : base.absoluteString
         let candidate: String
-        if value.hasPrefix("/api/") && normalized.hasSuffix("/api") {
+        if let absolute = URL(string: value), absolute.scheme != nil {
+            candidate = absolute.absoluteString
+        } else if value.hasPrefix("/api/") && normalized.hasSuffix("/api") {
             candidate = String(normalized.dropLast(4)) + value
         } else if value.hasPrefix("/") {
             candidate = normalized + value
         } else {
             candidate = normalized + "/" + value
         }
-        guard let url = URL(string: candidate) else { throw APIError("Invalid media URL") }
+
+        guard let url = URL(string: candidate),
+              let components = URLComponents(url: url, resolvingAgainstBaseURL: false),
+              let scheme = components.scheme?.lowercased(),
+              let host = components.host?.lowercased(),
+              !host.isEmpty,
+              components.user == nil,
+              components.password == nil,
+              components.fragment == nil else {
+            throw APIError("Invalid media URL")
+        }
+        #if DEBUG
+        let localHTTP = scheme == "http" && ["localhost", "127.0.0.1"].contains(host)
+        #else
+        let localHTTP = false
+        #endif
+        guard scheme == "https" || localHTTP else {
+            throw APIError("Insecure media URL rejected")
+        }
+        if auth != .none {
+            let configured = try validatedBaseURL()
+            guard url.scheme?.lowercased() == configured.scheme?.lowercased(),
+                  url.host?.lowercased() == configured.host?.lowercased(),
+                  url.port == configured.port else {
+                throw APIError("Authenticated media must use the configured API origin")
+            }
+        }
         return url
     }
 
