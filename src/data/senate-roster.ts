@@ -63,12 +63,12 @@ export const SENATE_ROSTER_META: SenateRosterMeta = {
   rosterCount: 67,
   electedSeatCount: 47,
   nominatedSeatCount: 20,
-  supplementalSources: ["https://www.parliament.go.ke/the-senate/senators", "https://www.parliament.go.ke/index.php/node/17468"],
+  supplementalSources: ["https://www.parliament.go.ke/the-senate/senators", "https://www.parliament.go.ke/index.php/node/17468", "https://www.parliament.go.ke/index.php/node/24998", "https://www.parliament.go.ke/index.php/the-senate/sen-kisang-william-kipkemoi-cbs", "https://www.parliament.go.ke/the-senate/sen-david-wafula-wakoli-cbs-mp"],
 };
 
 /** 67 seats: 47 elected county seats + 20 nominated. One missing upstream county row is supplemented from Parliament. */
 export const SENATE_ROSTER: SenateRosterRow[] = [
-  { id: "parliament-senator-isiolo-fatuma-adan-dullo", name: "Fatuma Adan Dullo", party: "JP", county: "Isiolo", seat: "Elected", sourceTier: "primary", evidenceMode: "direct", retrievalMethod: "Parliament of Kenya profile", documentVersion: "Parliament profile", retrievedAt: null, sourceUrl: "https://www.parliament.go.ke/index.php/node/17468" },
+  { id: "parliament-senator-isiolo-fatuma-adan-dullo", name: "Fatuma Adan Dullo", party: "JP", county: "Isiolo", seat: "Elected", sourceTier: "primary", evidenceMode: "direct", retrievalMethod: "Parliament of Kenya profile", documentVersion: "Parliament profile", retrievedAt: null, effectiveDate: "2022", sourceUrl: "https://www.parliament.go.ke/index.php/node/17468" },
   { id: "ke-senate-senator-sen-cheburet-kiprono-chemitei-v", name: "Cheburet Kiprono Chemitei V.", party: "UDA", county: "Baringo", seat: "Elected", sourceTier: "primary", evidenceMode: "direct", retrievalMethod: "Parliament of Kenya Senate Hansard", documentVersion: "Hansard: oath administered 2 December 2025", retrievedAt: null, effectiveDate: "2025-12-02", sourceUrl: "https://www.parliament.go.ke/index.php/node/24998" },
   { id: "ke-senate-senator-sen-wakili-hillary-kiprotich-sigei-cbs-mp", name: "Wakili Hillary Kiprotich Sigei", party: "UDA", county: "Bomet", seat: "Elected", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
   { id: "ke-senate-senator-sen-david-wafula-wakoli-cbs-mp", name: "David Wafula Wakoli", party: "(Ford K)", county: "Bungoma County", seat: "Elected", sourceTier: "primary", evidenceMode: "direct", retrievalMethod: "Parliament of Kenya Senate profile/Hansard; IEBC Bungoma by-election", documentVersion: "Oath administered 30 December 2022", retrievedAt: null, effectiveDate: "2022-12-30", sourceUrl: "https://www.parliament.go.ke/the-senate/sen-david-wafula-wakoli-cbs-mp" },
