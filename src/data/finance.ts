@@ -2,6 +2,22 @@ import type { AuditOpinion, CountyFinance, CountyGovernmentAggregateFinance, Nat
 
 export const NATIONAL_FINANCE: NationalFinance[] = [
   {
+    fiscalYear: "2024/25",
+    approvedBudget: 4_370_000,
+    actualExpenditure: 4_030_000,
+    recurrentExpenditure: null,
+    developmentExpenditure: null,
+    overallAbsorption: 92.2,
+    recurrentAbsorption: null,
+    developmentAbsorption: null,
+    pendingBills: null,
+    totalDebt: null,
+    auditOpinion: "Not Audited",
+    notes: "National-government budget execution. This is a different reporting scope from the 47 county-government aggregate shown separately.",
+    source: "National Treasury FY 2024/25 national budget outturn figures (KSh millions); source document URL pending direct retrieval",
+    sourceUrl: null,
+  },
+  {
     fiscalYear: "2023/24",
     approvedBudget: 3_959_464,
     actualExpenditure: 3_810_000,
