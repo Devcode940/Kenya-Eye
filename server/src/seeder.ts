@@ -342,13 +342,14 @@ export async function seedIfEmpty(driver: DbDriver, opts: SeedOptions): Promise<
     for (const r of vs.records as Array<Record<string, unknown>>) {
       const sql =
         dialect === "postgres"
-          ? `INSERT INTO verified_sources (id,category,publisher,tier,official_url,retrieval,status,used_in,notes,last_updated)
-             VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) ON CONFLICT (id) DO NOTHING`
-          : `INSERT OR REPLACE INTO verified_sources (id,category,publisher,tier,official_url,retrieval,status,used_in,notes,last_updated)
-             VALUES (?,?,?,?,?,?,?,?,?,?)`;
+          ? `INSERT INTO verified_sources (id,category,publisher,tier,official_url,retrieval,original_publisher,retrieval_method,evidence_mode,document_version,retrieved_at,status,used_in,notes,last_updated)
+             VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15)
+             ON CONFLICT (id) DO UPDATE SET category=EXCLUDED.category,publisher=EXCLUDED.publisher,tier=EXCLUDED.tier,official_url=EXCLUDED.official_url,retrieval=EXCLUDED.retrieval,original_publisher=EXCLUDED.original_publisher,retrieval_method=EXCLUDED.retrieval_method,evidence_mode=EXCLUDED.evidence_mode,document_version=EXCLUDED.document_version,retrieved_at=EXCLUDED.retrieved_at,status=EXCLUDED.status,used_in=EXCLUDED.used_in,notes=EXCLUDED.notes,last_updated=EXCLUDED.last_updated`
+          : `INSERT OR REPLACE INTO verified_sources (id,category,publisher,tier,official_url,retrieval,original_publisher,retrieval_method,evidence_mode,document_version,retrieved_at,status,used_in,notes,last_updated)
+             VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`;
       await driver.execute(sql, [
         r.id as string, r.category as string, r.publisher as string, r.tier as string,
-        r.officialUrl as string, r.retrieval as string, r.status as string,
+        r.officialUrl as string, r.retrieval as string, r.originalPublisher as string, r.retrievalMethod as string, r.evidenceMode as string, (r.documentVersion as string | null) ?? null, (r.retrievedAt as string | null) ?? null, r.status as string,
         JSON.stringify(r.usedIn as string[]), r.notes as string, r.lastUpdated as string,
       ]);
     }
@@ -361,16 +362,19 @@ export async function seedIfEmpty(driver: DbDriver, opts: SeedOptions): Promise<
       const b = r.sideB as Record<string, unknown>;
       const sql =
         dialect === "postgres"
-          ? `INSERT INTO crosschecks (id,topic,figure,status,basis_note,unit_a,value_a,source_a,source_url_a,report_date_a,tier_a,unit_b,value_b,source_b,source_url_b,report_date_b,tier_b,gap_pct,last_updated)
-             VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19) ON CONFLICT (id) DO NOTHING`
-          : `INSERT OR REPLACE INTO crosschecks (id,topic,figure,status,basis_note,unit_a,value_a,source_a,source_url_a,report_date_a,tier_a,unit_b,value_b,source_b,source_url_b,report_date_b,tier_b,gap_pct,last_updated)
-             VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`;
+          ? `INSERT INTO crosschecks (id,topic,figure,status,basis_note,unit_a,value_a,source_a,source_url_a,report_date_a,tier_a,original_publisher_a,retrieval_method_a,evidence_mode_a,document_version_a,retrieved_at_a,unit_b,value_b,source_b,source_url_b,report_date_b,tier_b,original_publisher_b,retrieval_method_b,evidence_mode_b,document_version_b,retrieved_at_b,gap_pct,last_updated)
+             VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23,$24,$25,$26,$27,$28,$29)
+             ON CONFLICT (id) DO UPDATE SET topic=EXCLUDED.topic,figure=EXCLUDED.figure,status=EXCLUDED.status,basis_note=EXCLUDED.basis_note,unit_a=EXCLUDED.unit_a,value_a=EXCLUDED.value_a,source_a=EXCLUDED.source_a,source_url_a=EXCLUDED.source_url_a,report_date_a=EXCLUDED.report_date_a,tier_a=EXCLUDED.tier_a,original_publisher_a=EXCLUDED.original_publisher_a,retrieval_method_a=EXCLUDED.retrieval_method_a,evidence_mode_a=EXCLUDED.evidence_mode_a,document_version_a=EXCLUDED.document_version_a,retrieved_at_a=EXCLUDED.retrieved_at_a,unit_b=EXCLUDED.unit_b,value_b=EXCLUDED.value_b,source_b=EXCLUDED.source_b,source_url_b=EXCLUDED.source_url_b,report_date_b=EXCLUDED.report_date_b,tier_b=EXCLUDED.tier_b,original_publisher_b=EXCLUDED.original_publisher_b,retrieval_method_b=EXCLUDED.retrieval_method_b,evidence_mode_b=EXCLUDED.evidence_mode_b,document_version_b=EXCLUDED.document_version_b,retrieved_at_b=EXCLUDED.retrieved_at_b,gap_pct=EXCLUDED.gap_pct,last_updated=EXCLUDED.last_updated`
+          : `INSERT OR REPLACE INTO crosschecks (id,topic,figure,status,basis_note,unit_a,value_a,source_a,source_url_a,report_date_a,tier_a,original_publisher_a,retrieval_method_a,evidence_mode_a,document_version_a,retrieved_at_a,unit_b,value_b,source_b,source_url_b,report_date_b,tier_b,original_publisher_b,retrieval_method_b,evidence_mode_b,document_version_b,retrieved_at_b,gap_pct,last_updated)
+             VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`;
       await driver.execute(sql, [
         r.id as string, r.topic as string, r.figure as string, r.status as string,
         r.basisNote as string, a.unit as string, a.value as number, a.source as string,
         a.sourceUrl as string, a.reportDate as string, a.tier as string,
+        a.originalPublisher as string, a.retrievalMethod as string, a.evidenceMode as string, a.documentVersion as string, (a.retrievedAt as string | null) ?? null,
         b.unit as string, b.value as number, b.source as string,
         b.sourceUrl as string, b.reportDate as string, b.tier as string,
+        b.originalPublisher as string, b.retrievalMethod as string, b.evidenceMode as string, b.documentVersion as string, (b.retrievedAt as string | null) ?? null,
         (r.gapPct as number | null) ?? null, r.lastUpdated as string,
       ]);
     }
