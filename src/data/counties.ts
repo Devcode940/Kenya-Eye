@@ -135,7 +135,7 @@ const CURRENT_SENATOR_OVERRIDES: Record<number, [string, string, Coalition]> = {
 };
 const CURRENT_SENATOR_EVIDENCE: Record<number, { effectiveDate: string; sourceUrl: string; source: string }> = {
   11: { effectiveDate: "2022-08-09", sourceUrl: "https://www.parliament.go.ke/index.php/node/17468", source: "Parliament of Kenya senator profile; current Isiolo representation" },
-  30: { effectiveDate: "2025-12-02", sourceUrl: "https://iebc.or.ke/uploads/resources/EHWTStffeC.pdf", source: "IEBC Gazette Notice 17611 declares the Baringo winner with 55,246 votes; Parliament Hansard confirms oath 2 December 2025" },
+  30: { effectiveDate: "2025-12-02", sourceUrl: "https://www.parliament.go.ke/index.php/node/24998", source: "Parliament of Kenya Senate Hansard confirms oath 2 December 2025; IEBC Gazette Notice 17611 PDF contents not independently verified" },
   28: { effectiveDate: "2023-01-19", sourceUrl: "https://iebc.or.ke/uploads/resources/1I8vyxes9K.pdf", source: "IEBC Gazette Notice 143 declares Kisang elected with 41,378 votes; Parliament Hansard confirms oath 19 January 2023" },
   39: { effectiveDate: "2022-12-30", sourceUrl: "https://iebc.or.ke/uploads/resources/Tf9F34eDJZ.pdf", source: "IEBC Gazette Notice 15569 declares Wakoli elected with 66,032 votes; Parliament Hansard confirms oath 30 December 2022" },
 };
