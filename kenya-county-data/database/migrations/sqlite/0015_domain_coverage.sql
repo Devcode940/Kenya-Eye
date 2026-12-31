@@ -40,3 +40,19 @@ CREATE TABLE IF NOT EXISTS data_seed_versions (
   revision TEXT NOT NULL,
   applied_at TEXT NOT NULL
 );
+
+ALTER TABLE verified_sources ADD COLUMN original_publisher TEXT;
+ALTER TABLE verified_sources ADD COLUMN retrieval_method TEXT;
+ALTER TABLE verified_sources ADD COLUMN evidence_mode TEXT;
+ALTER TABLE verified_sources ADD COLUMN document_version TEXT;
+ALTER TABLE verified_sources ADD COLUMN retrieved_at TEXT;
+ALTER TABLE crosschecks ADD COLUMN original_publisher_a TEXT;
+ALTER TABLE crosschecks ADD COLUMN retrieval_method_a TEXT;
+ALTER TABLE crosschecks ADD COLUMN evidence_mode_a TEXT;
+ALTER TABLE crosschecks ADD COLUMN document_version_a TEXT;
+ALTER TABLE crosschecks ADD COLUMN retrieved_at_a TEXT;
+ALTER TABLE crosschecks ADD COLUMN original_publisher_b TEXT;
+ALTER TABLE crosschecks ADD COLUMN retrieval_method_b TEXT;
+ALTER TABLE crosschecks ADD COLUMN evidence_mode_b TEXT;
+ALTER TABLE crosschecks ADD COLUMN document_version_b TEXT;
+ALTER TABLE crosschecks ADD COLUMN retrieved_at_b TEXT;
