@@ -36,6 +36,9 @@ export interface Person {
   image?: string | null;
   /** Optional URL for the source supporting the biography and term dates. */
   sourceUrl?: string | null;
+  /** Identity collision requiring manual source review before asserting the person is the same individual. */
+  identityReviewStatus?: "unresolved" | "resolved";
+  identityReviewNote?: string | null;
 }
 
 export interface County {
