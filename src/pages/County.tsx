@@ -702,7 +702,7 @@ export function RepPage({ id }: { id: string }) {
     { label: "Overall accountability", score: fin?.complianceScore ?? null },
     { label: "Budget absorption", score: fin?.overallAbsorption ?? null },
     { label: "Development delivery", score: fin?.developmentAbsorption ?? null },
-    { label: "OSR performance", score: fin && fin.osrTarget ? Math.round(((fin.ownSourceRevenue || 0) / fin.osrTarget) * 100) : null },
+    { label: "OSR performance", score: fin && fin.osrTarget != null && fin.ownSourceRevenue != null ? Math.round((fin.ownSourceRevenue / fin.osrTarget) * 100) : null },
     { label: "Manifesto fulfillment", score: null },
     { label: "Legislative oversight", score: null },
     { label: "Public sentiment", score: null },
