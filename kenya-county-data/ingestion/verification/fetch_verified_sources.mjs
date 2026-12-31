@@ -204,12 +204,13 @@ const SOURCES = [
   },
 ];
 
-const RELAYED_CATEGORIES = new Set(["cbk", "cob", "oag", "eacc-odpp", "ppra-ppard"]);
+const RELAYED_CATEGORIES = new Set(["cob", "eacc-odpp", "ppra-ppard"]);
+const MIXED_CATEGORIES = new Set(["cbk", "oag"]);
 const DOCUMENT_VERSIONS = { cbk: null, pdmo: "PDMO External Debt by Creditor Category, updated 30 October 2026", treasury: "National Treasury Public Debt Monthly Bulletin, August 2026", cob: null, oag: null, "eacc-odpp": null, "ppra-ppard": null, knbs: "2019 Kenya Population and Housing Census, Volume I, Table 2.4", gazette: null, crb: null, "wb-imf": "World Bank Kenya public debt note (end-2023) and IMF Kenya public debt statistics assessment (2026)" };
 for (const source of SOURCES) {
   source.originalPublisher = source.publisher;
   source.retrievalMethod = source.retrieval;
-  source.evidenceMode = source.status === "registered" ? "registered" : RELAYED_CATEGORIES.has(source.id) ? "relayed" : "direct";
+  source.evidenceMode = source.status === "registered" ? "registered" : RELAYED_CATEGORIES.has(source.id) ? "relayed" : MIXED_CATEGORIES.has(source.id) ? "mixed" : "direct";
   source.documentVersion = DOCUMENT_VERSIONS[source.id] ?? null;
   source.retrievedAt = null;
 }
@@ -265,8 +266,9 @@ const records = SOURCES.map((s) => ({ ...s }));
 const meta = {
   dataset: "verified-sources",
   description:
-    "Registry of the eleven official / high-trust source categories of the verified-data layer, with primary (Kenyan official) vs secondary (international) tiering, retrieval method, and ingestion status.",
+    "Registry separates original publisher, publisher tier, actual retrieval method, direct/relayed/mixed evidence mode, document version and retrieval timestamp.",
   lastUpdated: LAST_UPDATED,
+  lastUpdatedMeaning: "Dataset metadata update timestamp only; not a report publication date or source retrieval date.",
   categories: REQUIRED_CATEGORIES,
   notes: [
     "Tier rule: primary = official Kenyan sources; secondary = World Bank / IMF — cross-check only, never preferred over primary Kenyan sources.",
@@ -290,6 +292,11 @@ export interface VerifiedSourceRecord {
   tier: SourceTier;
   officialUrl: string;
   retrieval: string;
+  originalPublisher: string;
+  retrievalMethod: string;
+  evidenceMode: "direct" | "relayed" | "mixed" | "registered";
+  documentVersion: string | null;
+  retrievedAt: string | null;
   status: "figures-ingested" | "registered";
   usedIn: string[];
   notes: string;
