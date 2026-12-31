@@ -468,8 +468,8 @@
         "id": "sen-11",
         "name": "Fatuma Adan Dullo",
         "title": "Senator, Isiolo County",
-        "party": "Jubilee",
-        "coalition": "Azimio",
+        "party": "JP",
+        "coalition": "Other",
         "verified": true,
         "sourceUrl": "https://www.parliament.go.ke/index.php/node/17468",
         "termStart": "2022",
@@ -1212,8 +1212,8 @@
         "party": "UDA",
         "coalition": "Kenya Kwanza",
         "verified": true,
-        "sourceUrl": "https://parliament.go.ke/the-senate/sen-kisang-william-kipkemoi-cbs",
-        "termStart": "2023-01-11",
+        "sourceUrl": "https://www.parliament.go.ke/index.php/the-senate/sen-kisang-william-kipkemoi-cbs",
+        "termStart": "2023-01-19",
         "termEnd": "N/A"
       },
       "womanRepresentative": {
@@ -1302,7 +1302,7 @@
         "party": "UDA",
         "coalition": "Kenya Kwanza",
         "verified": true,
-        "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-cheburet-kiprono-chemitei-v",
+        "sourceUrl": "https://www.parliament.go.ke/index.php/node/24998",
         "termStart": "2025-12-02",
         "termEnd": "N/A"
       },
