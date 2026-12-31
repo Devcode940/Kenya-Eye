@@ -133,7 +133,7 @@ const CURRENT_SENATOR_OVERRIDES: Record<number, [string, string, Coalition]> = {
   28: ["William Kisang", "UDA", "Kenya Kwanza"],
   39: ["David Wafula Wakoli", "FORD-KENYA", "Kenya Kwanza"],
 };
-const CURRENT_SENATOR_EVIDENCE: Record<number, { effectiveDate: string; sourceUrl: string; source: string }> = {
+const CURRENT_SENATOR_EVIDENCE: Record<number, { effectiveDate: string | null; sourceUrl: string; source: string }> = {
   11: { effectiveDate: null, sourceUrl: "https://www.parliament.go.ke/index.php/node/17468", source: "Parliament of Kenya senator profile; current Isiolo representation" },
   30: { effectiveDate: "2025-12-02", sourceUrl: "https://www.parliament.go.ke/index.php/node/24998", source: "Parliament of Kenya Senate Hansard confirms oath 2 December 2025; IEBC Gazette Notice 17611 PDF contents not independently verified" },
   28: { effectiveDate: "2023-01-19", sourceUrl: "https://iebc.or.ke/uploads/resources/1I8vyxes9K.pdf", source: "IEBC Gazette Notice 143 declares Kisang elected with 41,378 votes; Parliament Hansard confirms oath 19 January 2023" },
