@@ -70,10 +70,23 @@ export class CountiesController {
         ? await this.db.queryOne("SELECT name FROM sqlite_master WHERE type = 'table' AND name = $1", [table])
         : await this.db.queryOne("SELECT table_name AS name FROM information_schema.tables WHERE table_name = $1", [table]);
     if (!exists) throw new NotFoundException("unknown domain");
-    return {
-      county_code: code,
-      domain,
-      row: (await this.db.queryOne(`SELECT * FROM ${table} WHERE county_code = $1`, [code])) ?? null,
-    };
+    const raw = (await this.db.queryOne<Record<string, unknown>>(`SELECT * FROM ${table} WHERE county_code = $1`, [code])) ?? null;
+    if (raw && ["demographics", "finance", "governance", "elections"].includes(domain)) {
+      let payload: Record<string, unknown> | null = null;
+      try {
+        payload = JSON.parse(String(raw.payload_json ?? "null")) as Record<string, unknown> | null;
+      } catch {
+        throw new NotFoundException("domain payload is invalid");
+      }
+      return {
+        county_code: code,
+        domain,
+        row: payload,
+        source: raw.source ?? null,
+        source_url: raw.source_url ?? null,
+        updated_at: raw.updated_at ?? null,
+      };
+    }
+    return { county_code: code, domain, row: raw };
   }
 }
