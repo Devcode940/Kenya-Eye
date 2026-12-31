@@ -433,7 +433,7 @@ export async function seedIfEmpty(driver: DbDriver, opts: SeedOptions): Promise<
         ? { payload: raw, __source: file._meta?.source ?? null, __sourceUrl: raw.sourceUrl ?? null }
         : raw;
       const { cols, vals } = builder(d, codeByName.get(countyName) ?? codeByName.get(normalizeCountyName(countyName)) ?? null);
-      const placeholders = cols.map((_, i) => `${i + 1}`).join(",");
+      const placeholders = cols.map((_, i) => "$" + (i + 1)).join(",");
       const updates = cols.slice(1).map((column) => `${column}=EXCLUDED.${column}`).join(",");
       const sql =
         dialect === "postgres"
