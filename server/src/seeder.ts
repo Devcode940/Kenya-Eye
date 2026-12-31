@@ -171,14 +171,14 @@ export async function seedIfEmpty(driver: DbDriver, opts: SeedOptions): Promise<
   for (const r of reps.representatives) {
     const sql =
       dialect === "postgres"
-        ? `INSERT INTO representatives (id,full_name,title,party,coalition,level,jurisdiction,county_code,term_start,term_end,verified,bio,bio_source,email,phone,twitter,website,source_url)
-           VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18)
-           ON CONFLICT (id) DO UPDATE SET full_name=EXCLUDED.full_name,title=EXCLUDED.title,party=EXCLUDED.party,coalition=EXCLUDED.coalition,level=EXCLUDED.level,jurisdiction=EXCLUDED.jurisdiction,county_code=EXCLUDED.county_code,term_start=EXCLUDED.term_start,term_end=EXCLUDED.term_end,verified=EXCLUDED.verified,bio=EXCLUDED.bio,bio_source=EXCLUDED.bio_source,email=EXCLUDED.email,phone=EXCLUDED.phone,twitter=EXCLUDED.twitter,website=EXCLUDED.website,source_url=EXCLUDED.source_url`
-        : "INSERT OR REPLACE INTO representatives (id,full_name,title,party,coalition,level,jurisdiction,county_code,term_start,term_end,verified,bio,bio_source,email,phone,twitter,website,source_url) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18)";
+        ? `INSERT INTO representatives (id,full_name,title,party,coalition,level,jurisdiction,county_code,term_start,term_end,verified,bio,bio_source,email,phone,twitter,website,source_url,identity_review_status,identity_review_note)
+           VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20)
+           ON CONFLICT (id) DO UPDATE SET full_name=EXCLUDED.full_name,title=EXCLUDED.title,party=EXCLUDED.party,coalition=EXCLUDED.coalition,level=EXCLUDED.level,jurisdiction=EXCLUDED.jurisdiction,county_code=EXCLUDED.county_code,term_start=EXCLUDED.term_start,term_end=EXCLUDED.term_end,verified=EXCLUDED.verified,bio=EXCLUDED.bio,bio_source=EXCLUDED.bio_source,email=EXCLUDED.email,phone=EXCLUDED.phone,twitter=EXCLUDED.twitter,website=EXCLUDED.website,source_url=EXCLUDED.source_url,identity_review_status=EXCLUDED.identity_review_status,identity_review_note=EXCLUDED.identity_review_note`
+        : "INSERT OR REPLACE INTO representatives (id,full_name,title,party,coalition,level,jurisdiction,county_code,term_start,term_end,verified,bio,bio_source,email,phone,twitter,website,source_url,identity_review_status,identity_review_note) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20)";
     await driver.execute(sql, [
       r.id, r.name, r.title, r.party ?? "", r.coalition, r.level, r.jurisdiction, r.countyCode ?? null,
       r.termStart, r.termEnd, r.verified ? 1 : 0, r.bio ?? null, r.bioSource ?? null,
-      r.email ?? null, r.phone ?? null, r.twitter ?? null, r.website ?? null, r.sourceUrl ?? null,
+      r.email ?? null, r.phone ?? null, r.twitter ?? null, r.website ?? null, r.sourceUrl ?? null, r.identityReviewStatus ?? null, r.identityReviewNote ?? null,
     ]);
   }
 
