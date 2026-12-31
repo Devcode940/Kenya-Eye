@@ -20,7 +20,7 @@ import { fileURLToPath } from "node:url";
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, "..", "..", "..");
 
-const LAST_UPDATED = "2026-11-06";
+const LAST_UPDATED = "2026-12-31";
 
 const REQUIRED_CATEGORIES = [
   "cbk",
@@ -203,6 +203,16 @@ const SOURCES = [
     lastUpdated: LAST_UPDATED,
   },
 ];
+
+const RELAYED_CATEGORIES = new Set(["cbk", "cob", "oag", "eacc-odpp", "ppra-ppard"]);
+const DOCUMENT_VERSIONS = { cbk: null, pdmo: "PDMO External Debt by Creditor Category, updated 30 October 2026", treasury: "National Treasury Public Debt Monthly Bulletin, August 2026", cob: null, oag: null, "eacc-odpp": null, "ppra-ppard": null, knbs: "2019 Kenya Population and Housing Census, Volume I, Table 2.4", gazette: null, crb: null, "wb-imf": "World Bank Kenya public debt note (end-2023) and IMF Kenya public debt statistics assessment (2026)" };
+for (const source of SOURCES) {
+  source.originalPublisher = source.publisher;
+  source.retrievalMethod = source.retrieval;
+  source.evidenceMode = source.status === "registered" ? "registered" : RELAYED_CATEGORIES.has(source.id) ? "relayed" : "direct";
+  source.documentVersion = DOCUMENT_VERSIONS[source.id] ?? null;
+  source.retrievedAt = null;
+}
 
 function fail(message) {
   console.error(`FAIL: ${message}`);
