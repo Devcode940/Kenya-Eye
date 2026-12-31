@@ -540,7 +540,7 @@ export function searchAll(q: string): { counties: County[]; people: Person[] } {
   if (!s) return { counties: [], people: [] };
   return {
     counties: COUNTIES.filter((c) => `${c.name} ${c.region} ${c.governor.name}`.toLowerCase().includes(s)),
-    people: [...NATIONAL, ...allRepresentatives()].filter((p) =>
+    people: [...NATIONAL, ...allRepresentatives(), ...COUNTIES.flatMap((county) => getCountyCecms(county.name))].filter((p) =>
       `${p.name} ${p.title} ${p.party} ${p.coalition} ${p.jurisdiction}`.toLowerCase().includes(s),
     ),
   };
