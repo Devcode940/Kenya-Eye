@@ -264,6 +264,7 @@ const representativeRows = COUNTIES.flatMap((c) => [
 ].filter((p): p is NonNullable<typeof p> => Boolean(p)));
 const mpRows = representativeRows.filter((p) => p.title.startsWith("MP,")).length;
 const identityReviewCount = representativeRows.filter((p) => p.identityReviewStatus === "unresolved").length;
+const senateRowsWithoutCurrentEvidence = representativeRows.filter((p) => p.title.startsWith("Senator,") && !p.effectiveDate).length;
 write("counties/representatives.json", {
   _meta: {
     generatedAt: NOW,
@@ -274,9 +275,10 @@ write("counties/representatives.json", {
     mpSeatsIn2022Archive: 290,
     mpCoverageStatus: mpRows < 290 ? "partial" : "complete",
     identityReviewCount,
+    senateRowsWithoutCurrentEvidence,
     verifiedRows: representativeRows.filter((p) => p.verified === true && Boolean(p.sourceUrl)).length,
     rowsWithoutDirectSourceUrl: representativeRows.filter((p) => !p.sourceUrl).length,
-    note: "verified is an explicit row-level evidence assertion; absence of a direct sourceUrl must never be interpreted as verified. The 2022 election archive is historical and is not treated as a current MP officeholder roster.",
+    note: "verified is an explicit row-level evidence assertion; absence of a direct sourceUrl must never be interpreted as verified. The 2022 election archive is historical and is not treated as a current MP officeholder roster. Senate rows without direct current-holder evidence have null term dates.",
   },
   representatives: representativeRows.map((p) => ({ ...p, verified: p.verified === true && Boolean(p.sourceUrl), sourceUrl: p.sourceUrl ?? null })),
 });
