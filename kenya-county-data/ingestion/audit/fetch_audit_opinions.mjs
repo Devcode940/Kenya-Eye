@@ -8,7 +8,7 @@
 // and writes kenya-county-data/data/audit/audit-opinions.json + src/data/audit-opinions.ts.
 //
 // Provenance: nothing is estimated. Opinions and counts that are not published are null;
-// every record carries source, sourceUrl, sourceReportDate and lastUpdated.
+// every record carries source and sourceUrl; sourceReportDate is null when not recorded, and lastUpdated is a dataset timestamp.
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -386,7 +386,7 @@ export interface AuditOpinionsMeta {
     readonly publisher: string;
     readonly title: string;
     readonly url: string;
-    readonly reportDate: string;
+    readonly reportDate: string | null;
     readonly retrieval: string;
   }>;
   readonly notes: readonly string[];
