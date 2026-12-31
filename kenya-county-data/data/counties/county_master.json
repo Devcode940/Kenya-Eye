@@ -5,7 +5,8 @@
     "license": "CC-BY-4.0 data / MIT code",
     "counties": 47,
     "populationTotal2019": 47564296,
-    "demographicsSourceUrl": "https://www.knbs.or.ke/wp-content/uploads/2023/09/2019-Kenya-population-and-Housing-Census-Volume-1-Population-By-County-And-Sub-County.pdf"
+    "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content",
+    "demographicsSourcePageUrl": "https://repository.knbs.or.ke/entities/publication/2521aa6d-1c77-4929-b238-f2d4db65ceab"
   },
   "counties": [
     {
