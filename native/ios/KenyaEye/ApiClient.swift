@@ -334,7 +334,8 @@ final class ApiClient: ObservableObject {
         guard scheme == "https" || localHTTP else {
             throw APIError("API URL must use HTTPS")
         }
-        components.path = components.path.trimmingCharacters(in: CharacterSet(charactersIn: "/"))
+        let path = components.path.trimmingCharacters(in: CharacterSet(charactersIn: "/"))
+        components.path = path.isEmpty ? "" : "/" + path
         guard let url = components.url else { throw APIError("Invalid API base URL") }
         return url
     }
