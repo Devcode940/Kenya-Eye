@@ -269,9 +269,9 @@ export const DEVOLUTION_HISTORY: DevolutionYear[] = [
   },
   {
     fiscalYear: "2024/25", equitableShareB: 387, countyBudgetB: 601.69, expenditureB: 470.74,
-    overallAbsorptionPct: 78.0, developmentAbsorptionPct: 54.21, osrCollectedB: 67.3, osrTargetB: null,
+    overallAbsorptionPct: null, developmentAbsorptionPct: null, osrCollectedB: 67.3, osrTargetB: null,
     auditUnmodified: 1, auditQualified: 44, auditAdverse: 2, auditDisclaimer: 0,
-    source: "CoB Annual CG-BIRR FY 2024/25 (spent 470.74B of 601.69B = 78%; dev 54.21% of 233.69B); DoRA (Amendment) Act 2024 (387.4B); CRA (OSR 67.3B); OAG Green Book FY 2024/25 Vol 1 (executives 1U/44Q/2A/0D; assemblies 9U/37Q)",
+    source: "CoB Annual CG-BIRR FY 2024/25: county budget and expenditure figures relayed through secondary reporting; absorption rates withheld pending direct report-table verification. DoRA (Amendment) Act 2024 (387.4B); CRA (OSR 67.3B); OAG Green Book FY 2024/25 Vol 1 (executives 1U/44Q/2A/0D; assemblies 9U/37Q)",
   },
 ];
 
