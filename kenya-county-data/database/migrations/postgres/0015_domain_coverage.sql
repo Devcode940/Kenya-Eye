@@ -86,3 +86,7 @@ ALTER TABLE domain_environment ADD COLUMN data_available BOOLEAN;
 ALTER TABLE domain_environment ADD COLUMN partial_fields_json TEXT NOT NULL DEFAULT '[]';
 ALTER TABLE domain_environment ADD COLUMN note TEXT;
 ALTER TABLE domain_environment ADD COLUMN source_url TEXT;
+
+-- Keep unresolved identity collisions explicit instead of silently merging records.
+ALTER TABLE representatives ADD COLUMN IF NOT EXISTS identity_review_status TEXT;
+ALTER TABLE representatives ADD COLUMN IF NOT EXISTS identity_review_note TEXT;
