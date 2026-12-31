@@ -108,8 +108,8 @@ export async function seedIfEmpty(driver: DbDriver, opts: SeedOptions): Promise<
   // guard so updated CECM records reach databases that already contain counties.
   await seedCecmRecords(driver, opts.dataDir, opts.dialect);
 
-  // Migrations run before this function. Reconcile every generated read model on
-  // every boot so existing databases receive corrected sources, nulls and rows.
+  // Migrations run before this function. Reconcile generated read models whenever
+  // source content changes; the revision ledger makes this safe for existing databases.
   const { dataDir, dialect } = opts;
 
   const load = (rel: string) => JSON.parse(readFileSync(join(dataDir, "data", rel), "utf8"));
@@ -122,7 +122,7 @@ export async function seedIfEmpty(driver: DbDriver, opts: SeedOptions): Promise<
     "agriculture/agriculture.json", "infrastructure/infrastructure.json", "projects/projects.json",
     "procurement/procurement.json", "environment/environment.json", "governance/governance.json",
     "elections/elections_2022.json", "absorption/absorption.json", "tender-anomalies/tender-anomalies.json",
-    "debt/public-debt.json", "audit/audit-opinions.json", "audit/audit-findings.json", "pending-bills/pending-bills.json", "tender-anomalies/tender-anomalies.json",
+    "debt/public-debt.json", "audit/audit-opinions.json", "audit/audit-findings.json", "pending-bills/pending-bills.json",
     "verified-sources/verified-sources.json", "crosschecks/crosschecks.json", "gazette/gazette.json",
   ];
   const revision = createHash("sha256")
