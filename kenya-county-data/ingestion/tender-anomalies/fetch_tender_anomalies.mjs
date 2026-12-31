@@ -317,7 +317,7 @@ const records = SPECS.map((spec) => {
     reportingDate: spec.reportingDate,
     source: headers.source,
     sourceUrl: headers.url,
-    originalPublisher: /EACC/i.test(headers.source) ? "Ethics and Anti-Corruption Commission" : /PPRA/i.test(headers.source) ? "Public Procurement Regulatory Authority" : /PPARB/i.test(headers.source) ? "Public Procurement Administrative Review Board" : "Office of the Auditor-General",
+    originalPublisher: /EACC/i.test(headers.source) ? "Ethics and Anti-Corruption Commission" : /PPARB/i.test(headers.source) ? "Public Procurement Administrative Review Board" : /PPRA/i.test(headers.source) ? "Public Procurement Regulatory Authority" : "Office of the Auditor-General",
     sourceTier: "secondary",
     evidenceMode: "relayed",
     retrievalMethod: "media-relay",
