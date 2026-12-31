@@ -238,6 +238,11 @@ export interface CrossCheckSide {
   sourceUrl: string;
   reportDate: string;
   tier: SourceTier;
+  originalPublisher: string;
+  retrievalMethod: "direct-fetch" | "search-index" | "media-relay" | "via-published-report" | "verbatim-source-extract";
+  evidenceMode: "direct" | "relayed";
+  documentVersion: string;
+  retrievedAt: string | null;
 }
 
 /**
