@@ -2,6 +2,7 @@
 // on every API boot. Used identically by the sqlite,
 // pglite and pg drivers — kenya-county-data/data/** remains the source of truth.
 import { readFileSync, existsSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { join } from "node:path";
 import type { DbDriver, SqlParam } from "./database.service";
 
@@ -110,6 +111,21 @@ export async function seedIfEmpty(driver: DbDriver, opts: SeedOptions): Promise<
   const master = load("counties/county_master.json");
   const reps = load("counties/representatives.json");
   const fin = load("finance/finance.json");
+  const seedFiles = [
+    "counties/county_master.json", "counties/representatives.json", "finance/finance.json",
+    "demographics/demographics.json", "health/health.json", "education/education.json",
+    "agriculture/agriculture.json", "infrastructure/infrastructure.json", "projects/projects.json",
+    "procurement/procurement.json", "environment/environment.json", "governance/governance.json",
+    "elections/elections_2022.json", "absorption/absorption.json", "tender-anomalies/tender-anomalies.json",
+    "debt/public-debt.json", "audit/audit-opinions.json", "pending-bills/pending-bills.json",
+    "verified-sources/verified-sources.json", "crosschecks/crosschecks.json", "gazette/gazette.json",
+  ];
+  const revision = createHash("sha256")
+    .update(seedFiles.filter((rel) => existsSync(join(dataDir, "data", rel))).map((rel) => rel + "\\n" + readFileSync(join(dataDir, "data", rel), "utf8")).join("\\n"))
+    .digest("hex");
+  const priorSeed = await driver.query<{ revision: string }>("SELECT revision FROM data_seed_versions WHERE dataset = $1", ["read-models"]);
+  if (priorSeed[0]?.revision === revision) return;
+
   const domainFiles: Record<string, string> = {
     domain_health: "health/health.json",
     domain_education: "education/education.json",
@@ -442,6 +458,11 @@ export async function seedIfEmpty(driver: DbDriver, opts: SeedOptions): Promise<
       await driver.execute(sql, vals);
     }
   }
+
+  const seedSql = dialect === "postgres"
+    ? "INSERT INTO data_seed_versions (dataset,revision,applied_at) VALUES ($1,$2,$3) ON CONFLICT (dataset) DO UPDATE SET revision=EXCLUDED.revision,applied_at=EXCLUDED.applied_at"
+    : "INSERT OR REPLACE INTO data_seed_versions (dataset,revision,applied_at) VALUES ($1,$2,$3)";
+  await driver.execute(seedSql, ["read-models", revision, new Date().toISOString()]);
 }
 
 interface HistoricalOfficeholderRecord {
