@@ -952,7 +952,7 @@ const OVERSIGHT: Record<string, { title: string; body: string; rows: { label: st
     body: (() => {
       const n = { confirming: 0, discrepancy: 0, "different-basis": 0 };
       for (const r of CROSSCHECKS) n[r.status] += 1;
-      return `The same figure as published by two sources — primary Kenyan official sources against each other, and secondary international sources (World Bank / IMF) as independent verification: ${n.confirming} confirming (gap ≤ 1.0%), ${n.discrepancy} discrepancy (> 1.0% — cause recorded, no value preferred), ${n["different-basis"]} different-basis (not comparable as published — no gap computed, basis note explains). ${CROSSCHECKS.length} records, last updated ${CROSSCHECKS_META.lastUpdated}. Every side carries value, unit, source, source URL, reporting date and tier — ${CROSSCHECKS_META.notes[0]}`;
+      return `The same figure as published by two sources — primary Kenyan official sources against each other, and secondary international sources (World Bank / IMF) as independent verification: ${n.confirming} confirming (gap ≤ 1.0%), ${n.discrepancy} discrepancy (> 1.0% — cause recorded, no value preferred), ${n["different-basis"]} different-basis (not comparable as published — no gap computed, basis note explains). ${CROSSCHECKS.length} records, last updated ${CROSSCHECKS_META.lastUpdated}. Every side records original publisher, evidence tier, retrieval method, direct/relayed mode, document version and retrieval date (null when not captured) — ${CROSSCHECKS_META.notes[0]}`;
     })(),
     rows: CROSSCHECKS.map((r) => ({
       label: `${r.figure} · ${r.topic}`,
@@ -962,7 +962,7 @@ const OVERSIGHT: Record<string, { title: string; body: string; rows: { label: st
           : r.status === "discrepancy"
             ? `discrepancy · gap ${r.gapPct}%`
             : "different basis · no gap",
-      note: `${r.basisNote} — A [${r.sideA.tier}] ${r.sideA.source} (${r.sideA.reportDate}, ${r.sideA.value} ${r.sideA.unit}) vs B [${r.sideB.tier}] ${r.sideB.source} (${r.sideB.reportDate}, ${r.sideB.value} ${r.sideB.unit})`,
+      note: `${r.basisNote} — A [${r.sideA.tier}/${r.sideA.evidenceMode}] ${r.sideA.originalPublisher}; retrieved via ${r.sideA.retrievalMethod}; document ${r.sideA.documentVersion}; retrievedAt ${r.sideA.retrievedAt ?? "not recorded"}. ${r.sideA.source} (${r.sideA.reportDate}, ${r.sideA.value} ${r.sideA.unit}) vs B [${r.sideB.tier}/${r.sideB.evidenceMode}] ${r.sideB.originalPublisher}; retrieved via ${r.sideB.retrievalMethod}; document ${r.sideB.documentVersion}; retrievedAt ${r.sideB.retrievedAt ?? "not recorded"}. ${r.sideB.source} (${r.sideB.reportDate}, ${r.sideB.value} ${r.sideB.unit})`,
       href: r.sideA.sourceUrl,
     })),
   },
@@ -977,8 +977,8 @@ const OVERSIGHT: Record<string, { title: string; body: string; rows: { label: st
     })(),
     rows: VERIFIED_SOURCES.map((s) => ({
       label: `${s.publisher} · ${s.category}`,
-      value: `${s.tier === "primary" ? "PRIMARY (Kenya)" : "SECONDARY (intl)"} · ${s.status === "figures-ingested" ? "figures ingested" : "registered"}`,
-      note: `${s.retrieval} · used in: ${s.usedIn.length > 0 ? s.usedIn.join(", ") : "none yet — no figures asserted"} · ${s.notes}`,
+      value: `${s.tier === "primary" ? "PRIMARY (publisher)" : "SECONDARY (publisher)"} · ${s.evidenceMode} evidence · ${s.status === "figures-ingested" ? "figures ingested" : "registered"}`,
+      note: `original publisher: ${s.originalPublisher} · retrieval method: ${s.retrievalMethod} · document: ${s.documentVersion ?? "not versioned"} · retrievedAt: ${s.retrievedAt ?? "not recorded"} · used in: ${s.usedIn.length > 0 ? s.usedIn.join(", ") : "none yet — no figures asserted"} · ${s.notes}`,
       href: s.officialUrl,
     })),
   },
