@@ -1,7 +1,7 @@
 {
   "_meta": {
     "dataset": "crosschecks",
-    "description": "Pairwise cross-checks of the same figure as published by two sources: primary Kenyan sources against each other and against secondary international sources (World Bank, IMF). Discrepancies and non-comparable bases are recorded explicitly — no side is silently preferred.",
+    "description": "Pairwise source comparisons with separate original publisher, retrieval method, direct/relayed evidence mode, document version and recorded retrieval date. Media-relayed evidence is secondary even when the original publisher is a Kenyan public institution.",
     "lastUpdated": "2026-11-06",
     "sources": [
       {
@@ -38,7 +38,8 @@
     "notes": [
       "Status rules: confirming → gapPct <= 1.0; discrepancy → gapPct > 1.0; different-basis → gapPct null with basisNote explaining non-comparability.",
       "Secondary sources (World Bank, IMF) are verification-only: never preferred over primary Kenyan sources, never used to adjust them.",
-      "Figures are recorded exactly as published (units and dates kept per side); no conversion, interpolation or estimation is applied."
+      "Figures are recorded exactly as published (units and dates kept per side); no conversion, interpolation or estimation is applied.",
+      "Evidence tier describes the material actually retrieved; the original publisher is stored separately. Media relays are secondary evidence. retrievedAt is null when no timestamp was recorded."
     ]
   },
   "records": [
@@ -54,7 +55,12 @@
         "source": "The National Treasury Public Debt Bulletin, August 2026",
         "sourceUrl": "https://www.treasury.go.ke/sites/default/files/Debt%20Monthly%20Bulletins/August%202026%20Monthly%20Bulletin%20Approved.pdf",
         "reportDate": "2026-08-31",
-        "tier": "primary"
+        "tier": "primary",
+        "originalPublisher": "The National Treasury",
+        "retrievalMethod": "direct-fetch",
+        "evidenceMode": "direct",
+        "documentVersion": "The National Treasury Public Debt Bulletin, August 2026",
+        "retrievedAt": null
       },
       "sideB": {
         "value": 5800,
@@ -62,7 +68,12 @@
         "source": "Public Debt Management Office (PDMO), The National Treasury — External debt by creditor category (monthly), Jul 2025 – Aug 2026",
         "sourceUrl": "https://pdmo.treasury.go.ke/external-debt",
         "reportDate": "2026-10-30",
-        "tier": "primary"
+        "tier": "primary",
+        "originalPublisher": "Public Debt Management Office, The National Treasury",
+        "retrievalMethod": "search-index",
+        "evidenceMode": "direct",
+        "documentVersion": "Public Debt Management Office (PDMO), The National Treasury — External debt by creditor category (monthly), Jul 2025 – Aug 2026",
+        "retrievedAt": null
       },
       "gapPct": 0.015,
       "lastUpdated": "2026-11-06"
@@ -79,7 +90,12 @@
         "source": "The National Treasury Public Debt Bulletin, August 2026",
         "sourceUrl": "https://www.treasury.go.ke/sites/default/files/Debt%20Monthly%20Bulletins/August%202026%20Monthly%20Bulletin%20Approved.pdf",
         "reportDate": "2026-08-31",
-        "tier": "primary"
+        "tier": "primary",
+        "originalPublisher": "The National Treasury",
+        "retrievalMethod": "direct-fetch",
+        "evidenceMode": "direct",
+        "documentVersion": "The National Treasury Public Debt Bulletin, August 2026",
+        "retrievedAt": null
       },
       "sideB": {
         "value": 985.7,
@@ -87,7 +103,12 @@
         "source": "Public Debt Management Office (PDMO), The National Treasury — External debt by creditor category (monthly), Jul 2025 – Aug 2026",
         "sourceUrl": "https://pdmo.treasury.go.ke/external-debt",
         "reportDate": "2026-10-30",
-        "tier": "primary"
+        "tier": "primary",
+        "originalPublisher": "Public Debt Management Office, The National Treasury",
+        "retrievalMethod": "search-index",
+        "evidenceMode": "direct",
+        "documentVersion": "Public Debt Management Office (PDMO), The National Treasury — External debt by creditor category (monthly), Jul 2025 – Aug 2026",
+        "retrievedAt": null
       },
       "gapPct": 0.001,
       "lastUpdated": "2026-11-06"
@@ -104,7 +125,12 @@
         "source": "The National Treasury Public Debt Bulletin, August 2026",
         "sourceUrl": "https://www.treasury.go.ke/sites/default/files/Debt%20Monthly%20Bulletins/August%202026%20Monthly%20Bulletin%20Approved.pdf",
         "reportDate": "2026-08-31",
-        "tier": "primary"
+        "tier": "primary",
+        "originalPublisher": "The National Treasury",
+        "retrievalMethod": "direct-fetch",
+        "evidenceMode": "direct",
+        "documentVersion": "The National Treasury Public Debt Bulletin, August 2026",
+        "retrievedAt": null
       },
       "sideB": {
         "value": 3210,
@@ -112,7 +138,12 @@
         "source": "Public Debt Management Office (PDMO), The National Treasury — External debt by creditor category (monthly), Jul 2025 – Aug 2026",
         "sourceUrl": "https://pdmo.treasury.go.ke/external-debt",
         "reportDate": "2026-10-30",
-        "tier": "primary"
+        "tier": "primary",
+        "originalPublisher": "Public Debt Management Office, The National Treasury",
+        "retrievalMethod": "search-index",
+        "evidenceMode": "direct",
+        "documentVersion": "Public Debt Management Office (PDMO), The National Treasury — External debt by creditor category (monthly), Jul 2025 – Aug 2026",
+        "retrievedAt": null
       },
       "gapPct": 0.13,
       "lastUpdated": "2026-11-06"
@@ -129,7 +160,12 @@
         "source": "The National Treasury Public Debt Bulletin, August 2026",
         "sourceUrl": "https://www.treasury.go.ke/sites/default/files/Debt%20Monthly%20Bulletins/August%202026%20Monthly%20Bulletin%20Approved.pdf",
         "reportDate": "2026-08-31",
-        "tier": "primary"
+        "tier": "primary",
+        "originalPublisher": "The National Treasury",
+        "retrievalMethod": "direct-fetch",
+        "evidenceMode": "direct",
+        "documentVersion": "The National Treasury Public Debt Bulletin, August 2026",
+        "retrievedAt": null
       },
       "sideB": {
         "value": 161.8,
@@ -137,7 +173,12 @@
         "source": "Public Debt Management Office (PDMO), The National Treasury — External debt by creditor category (monthly), Jul 2025 – Aug 2026",
         "sourceUrl": "https://pdmo.treasury.go.ke/external-debt",
         "reportDate": "2026-10-30",
-        "tier": "primary"
+        "tier": "primary",
+        "originalPublisher": "Public Debt Management Office, The National Treasury",
+        "retrievalMethod": "search-index",
+        "evidenceMode": "direct",
+        "documentVersion": "Public Debt Management Office (PDMO), The National Treasury — External debt by creditor category (monthly), Jul 2025 – Aug 2026",
+        "retrievedAt": null
       },
       "gapPct": 0.012,
       "lastUpdated": "2026-11-06"
@@ -154,7 +195,12 @@
         "source": "The National Treasury Public Debt Bulletin, August 2026",
         "sourceUrl": "https://www.treasury.go.ke/sites/default/files/Debt%20Monthly%20Bulletins/August%202026%20Monthly%20Bulletin%20Approved.pdf",
         "reportDate": "2026-08-31",
-        "tier": "primary"
+        "tier": "primary",
+        "originalPublisher": "The National Treasury",
+        "retrievalMethod": "direct-fetch",
+        "evidenceMode": "direct",
+        "documentVersion": "The National Treasury Public Debt Bulletin, August 2026",
+        "retrievedAt": null
       },
       "sideB": {
         "value": 70.6,
@@ -162,7 +208,12 @@
         "source": "Public Debt Management Office (PDMO), The National Treasury — External debt by creditor category (monthly), Jul 2025 – Aug 2026",
         "sourceUrl": "https://pdmo.treasury.go.ke/external-debt",
         "reportDate": "2026-10-30",
-        "tier": "primary"
+        "tier": "primary",
+        "originalPublisher": "Public Debt Management Office, The National Treasury",
+        "retrievalMethod": "search-index",
+        "evidenceMode": "direct",
+        "documentVersion": "Public Debt Management Office (PDMO), The National Treasury — External debt by creditor category (monthly), Jul 2025 – Aug 2026",
+        "retrievedAt": null
       },
       "gapPct": 0.028,
       "lastUpdated": "2026-11-06"
@@ -179,7 +230,12 @@
         "source": "The National Treasury Public Debt Bulletin, August 2026",
         "sourceUrl": "https://www.treasury.go.ke/sites/default/files/Debt%20Monthly%20Bulletins/August%202026%20Monthly%20Bulletin%20Approved.pdf",
         "reportDate": "2026-08-31",
-        "tier": "primary"
+        "tier": "primary",
+        "originalPublisher": "The National Treasury",
+        "retrievalMethod": "direct-fetch",
+        "evidenceMode": "direct",
+        "documentVersion": "The National Treasury Public Debt Bulletin, August 2026",
+        "retrievedAt": null
       },
       "sideB": {
         "value": 604.8,
@@ -187,7 +243,12 @@
         "source": "Public Debt Management Office (PDMO), The National Treasury — External debt by creditor category (monthly), Jul 2025 – Aug 2026",
         "sourceUrl": "https://pdmo.treasury.go.ke/external-debt",
         "reportDate": "2026-10-30",
-        "tier": "primary"
+        "tier": "primary",
+        "originalPublisher": "Public Debt Management Office, The National Treasury",
+        "retrievalMethod": "search-index",
+        "evidenceMode": "direct",
+        "documentVersion": "Public Debt Management Office (PDMO), The National Treasury — External debt by creditor category (monthly), Jul 2025 – Aug 2026",
+        "retrievedAt": null
       },
       "gapPct": 0.002,
       "lastUpdated": "2026-11-06"
@@ -204,7 +265,12 @@
         "source": "The National Treasury Public Debt Bulletin, August 2026",
         "sourceUrl": "https://www.treasury.go.ke/sites/default/files/Debt%20Monthly%20Bulletins/August%202026%20Monthly%20Bulletin%20Approved.pdf",
         "reportDate": "2026-08-31",
-        "tier": "primary"
+        "tier": "primary",
+        "originalPublisher": "The National Treasury",
+        "retrievalMethod": "direct-fetch",
+        "evidenceMode": "direct",
+        "documentVersion": "The National Treasury Public Debt Bulletin, August 2026",
+        "retrievedAt": null
       },
       "sideB": {
         "value": 1360,
@@ -212,7 +278,12 @@
         "source": "Public Debt Management Office (PDMO), The National Treasury — External debt by creditor category (monthly), Jul 2025 – Aug 2026",
         "sourceUrl": "https://pdmo.treasury.go.ke/external-debt",
         "reportDate": "2026-10-30",
-        "tier": "primary"
+        "tier": "primary",
+        "originalPublisher": "Public Debt Management Office, The National Treasury",
+        "retrievalMethod": "search-index",
+        "evidenceMode": "direct",
+        "documentVersion": "Public Debt Management Office (PDMO), The National Treasury — External debt by creditor category (monthly), Jul 2025 – Aug 2026",
+        "retrievedAt": null
       },
       "gapPct": 0.066,
       "lastUpdated": "2026-11-06"
@@ -229,7 +300,12 @@
         "source": "The National Treasury Public Debt Bulletin, August 2026",
         "sourceUrl": "https://www.treasury.go.ke/sites/default/files/Debt%20Monthly%20Bulletins/August%202026%20Monthly%20Bulletin%20Approved.pdf",
         "reportDate": "2026-08-31",
-        "tier": "primary"
+        "tier": "primary",
+        "originalPublisher": "The National Treasury",
+        "retrievalMethod": "direct-fetch",
+        "evidenceMode": "direct",
+        "documentVersion": "The National Treasury Public Debt Bulletin, August 2026",
+        "retrievedAt": null
       },
       "sideB": {
         "value": 92.2,
@@ -237,7 +313,12 @@
         "source": "Public Debt Management Office (PDMO), The National Treasury — External debt by creditor category (monthly), Jul 2025 – Aug 2026",
         "sourceUrl": "https://pdmo.treasury.go.ke/external-debt",
         "reportDate": "2026-10-30",
-        "tier": "primary"
+        "tier": "primary",
+        "originalPublisher": "Public Debt Management Office, The National Treasury",
+        "retrievalMethod": "search-index",
+        "evidenceMode": "direct",
+        "documentVersion": "Public Debt Management Office (PDMO), The National Treasury — External debt by creditor category (monthly), Jul 2025 – Aug 2026",
+        "retrievedAt": null
       },
       "gapPct": 0.033,
       "lastUpdated": "2026-11-06"
@@ -254,7 +335,12 @@
         "source": "The National Treasury Public Debt Bulletin, August 2026",
         "sourceUrl": "https://www.treasury.go.ke/sites/default/files/Debt%20Monthly%20Bulletins/August%202026%20Monthly%20Bulletin%20Approved.pdf",
         "reportDate": "2026-08-31",
-        "tier": "primary"
+        "tier": "primary",
+        "originalPublisher": "The National Treasury",
+        "retrievalMethod": "direct-fetch",
+        "evidenceMode": "direct",
+        "documentVersion": "The National Treasury Public Debt Bulletin, August 2026",
+        "retrievedAt": null
       },
       "sideB": {
         "value": 447.3,
@@ -262,7 +348,12 @@
         "source": "Public Debt Management Office (PDMO), The National Treasury — External debt by creditor category (monthly), Jul 2025 – Aug 2026",
         "sourceUrl": "https://pdmo.treasury.go.ke/external-debt",
         "reportDate": "2026-10-30",
-        "tier": "primary"
+        "tier": "primary",
+        "originalPublisher": "Public Debt Management Office, The National Treasury",
+        "retrievalMethod": "search-index",
+        "evidenceMode": "direct",
+        "documentVersion": "Public Debt Management Office (PDMO), The National Treasury — External debt by creditor category (monthly), Jul 2025 – Aug 2026",
+        "retrievedAt": null
       },
       "gapPct": 0.007,
       "lastUpdated": "2026-11-06"
@@ -279,7 +370,12 @@
         "source": "The National Treasury Public Debt Bulletin, August 2026",
         "sourceUrl": "https://www.treasury.go.ke/sites/default/files/Debt%20Monthly%20Bulletins/August%202026%20Monthly%20Bulletin%20Approved.pdf",
         "reportDate": "2026-08-31",
-        "tier": "primary"
+        "tier": "primary",
+        "originalPublisher": "The National Treasury",
+        "retrievalMethod": "direct-fetch",
+        "evidenceMode": "direct",
+        "documentVersion": "The National Treasury Public Debt Bulletin, August 2026",
+        "retrievedAt": null
       },
       "sideB": {
         "value": 567.9,
@@ -287,7 +383,12 @@
         "source": "Public Debt Management Office (PDMO), The National Treasury — External debt by creditor category (monthly), Jul 2025 – Aug 2026",
         "sourceUrl": "https://pdmo.treasury.go.ke/external-debt",
         "reportDate": "2026-10-30",
-        "tier": "primary"
+        "tier": "primary",
+        "originalPublisher": "Public Debt Management Office, The National Treasury",
+        "retrievalMethod": "search-index",
+        "evidenceMode": "direct",
+        "documentVersion": "Public Debt Management Office (PDMO), The National Treasury — External debt by creditor category (monthly), Jul 2025 – Aug 2026",
+        "retrievedAt": null
       },
       "gapPct": 0.002,
       "lastUpdated": "2026-11-06"
@@ -304,7 +405,12 @@
         "source": "The National Treasury Public Debt Bulletin, August 2026",
         "sourceUrl": "https://www.treasury.go.ke/sites/default/files/Debt%20Monthly%20Bulletins/August%202026%20Monthly%20Bulletin%20Approved.pdf",
         "reportDate": "2026-08-31",
-        "tier": "primary"
+        "tier": "primary",
+        "originalPublisher": "The National Treasury",
+        "retrievalMethod": "direct-fetch",
+        "evidenceMode": "direct",
+        "documentVersion": "The National Treasury Public Debt Bulletin, August 2026",
+        "retrievedAt": null
       },
       "sideB": {
         "value": 2100,
@@ -312,7 +418,12 @@
         "source": "Public Debt Management Office (PDMO), The National Treasury — External debt by creditor category (monthly), Jul 2025 – Aug 2026",
         "sourceUrl": "https://pdmo.treasury.go.ke/external-debt",
         "reportDate": "2026-10-30",
-        "tier": "primary"
+        "tier": "primary",
+        "originalPublisher": "Public Debt Management Office, The National Treasury",
+        "retrievalMethod": "search-index",
+        "evidenceMode": "direct",
+        "documentVersion": "Public Debt Management Office (PDMO), The National Treasury — External debt by creditor category (monthly), Jul 2025 – Aug 2026",
+        "retrievedAt": null
       },
       "gapPct": null,
       "lastUpdated": "2026-11-06"
@@ -329,7 +440,12 @@
         "source": "The National Treasury Public Debt Bulletin, August 2026",
         "sourceUrl": "https://www.treasury.go.ke/sites/default/files/Debt%20Monthly%20Bulletins/August%202026%20Monthly%20Bulletin%20Approved.pdf",
         "reportDate": "2026-08-31",
-        "tier": "primary"
+        "tier": "primary",
+        "originalPublisher": "The National Treasury",
+        "retrievalMethod": "direct-fetch",
+        "evidenceMode": "direct",
+        "documentVersion": "The National Treasury Public Debt Bulletin, August 2026",
+        "retrievedAt": null
       },
       "sideB": {
         "value": 13480,
@@ -337,7 +453,12 @@
         "source": "Central Bank of Kenya Weekly Bulletin of 23 October 2026 — provisional public debt table (end-August 2026), as reported by The Rio Times",
         "sourceUrl": "https://www.riotimesonline.com/kenya-public-debt-nears-us104-billion-2026/",
         "reportDate": "2026-10-23",
-        "tier": "primary"
+        "tier": "secondary",
+        "originalPublisher": "Central Bank of Kenya",
+        "retrievalMethod": "media-relay",
+        "evidenceMode": "relayed",
+        "documentVersion": "Central Bank of Kenya Weekly Bulletin of 23 October 2026 — provisional public debt table (end-August 2026), as reported by The Rio Times",
+        "retrievedAt": null
       },
       "gapPct": 0.093,
       "lastUpdated": "2026-11-06"
@@ -354,7 +475,12 @@
         "source": "The National Treasury Public Debt Bulletin, August 2026",
         "sourceUrl": "https://www.treasury.go.ke/sites/default/files/Debt%20Monthly%20Bulletins/August%202026%20Monthly%20Bulletin%20Approved.pdf",
         "reportDate": "2026-08-31",
-        "tier": "primary"
+        "tier": "primary",
+        "originalPublisher": "The National Treasury",
+        "retrievalMethod": "direct-fetch",
+        "evidenceMode": "direct",
+        "documentVersion": "The National Treasury Public Debt Bulletin, August 2026",
+        "retrievedAt": null
       },
       "sideB": {
         "value": 7680,
@@ -362,7 +488,12 @@
         "source": "Central Bank of Kenya Weekly Bulletin of 23 October 2026 — provisional public debt table (end-August 2026), as reported by The Rio Times",
         "sourceUrl": "https://www.riotimesonline.com/kenya-public-debt-nears-us104-billion-2026/",
         "reportDate": "2026-10-23",
-        "tier": "primary"
+        "tier": "secondary",
+        "originalPublisher": "Central Bank of Kenya",
+        "retrievalMethod": "media-relay",
+        "evidenceMode": "relayed",
+        "documentVersion": "Central Bank of Kenya Weekly Bulletin of 23 October 2026 — provisional public debt table (end-August 2026), as reported by The Rio Times",
+        "retrievedAt": null
       },
       "gapPct": 0.151,
       "lastUpdated": "2026-11-06"
@@ -379,7 +510,12 @@
         "source": "The National Treasury Public Debt Bulletin, August 2026",
         "sourceUrl": "https://www.treasury.go.ke/sites/default/files/Debt%20Monthly%20Bulletins/August%202026%20Monthly%20Bulletin%20Approved.pdf",
         "reportDate": "2026-08-31",
-        "tier": "primary"
+        "tier": "primary",
+        "originalPublisher": "The National Treasury",
+        "retrievalMethod": "direct-fetch",
+        "evidenceMode": "direct",
+        "documentVersion": "The National Treasury Public Debt Bulletin, August 2026",
+        "retrievedAt": null
       },
       "sideB": {
         "value": 5800,
@@ -387,7 +523,12 @@
         "source": "Central Bank of Kenya Weekly Bulletin of 23 October 2026 — provisional public debt table (end-August 2026), as reported by The Rio Times",
         "sourceUrl": "https://www.riotimesonline.com/kenya-public-debt-nears-us104-billion-2026/",
         "reportDate": "2026-10-23",
-        "tier": "primary"
+        "tier": "secondary",
+        "originalPublisher": "Central Bank of Kenya",
+        "retrievalMethod": "media-relay",
+        "evidenceMode": "relayed",
+        "documentVersion": "Central Bank of Kenya Weekly Bulletin of 23 October 2026 — provisional public debt table (end-August 2026), as reported by The Rio Times",
+        "retrievedAt": null
       },
       "gapPct": 0.015,
       "lastUpdated": "2026-11-06"
@@ -404,7 +545,12 @@
         "source": "Public Debt Management Office (PDMO), The National Treasury — External debt by creditor category (monthly), Jul 2025 – Aug 2026",
         "sourceUrl": "https://pdmo.treasury.go.ke/external-debt",
         "reportDate": "2026-10-30",
-        "tier": "primary"
+        "tier": "primary",
+        "originalPublisher": "Public Debt Management Office, The National Treasury",
+        "retrievalMethod": "search-index",
+        "evidenceMode": "direct",
+        "documentVersion": "Public Debt Management Office (PDMO), The National Treasury — External debt by creditor category (monthly), Jul 2025 – Aug 2026",
+        "retrievedAt": null
       },
       "sideB": {
         "value": 44.8,
@@ -412,7 +558,12 @@
         "source": "Central Bank of Kenya Weekly Bulletin of 23 October 2026 — provisional public debt table (end-August 2026), as reported by The Rio Times",
         "sourceUrl": "https://www.riotimesonline.com/kenya-public-debt-nears-us104-billion-2026/",
         "reportDate": "2026-10-23",
-        "tier": "primary"
+        "tier": "secondary",
+        "originalPublisher": "Central Bank of Kenya",
+        "retrievalMethod": "media-relay",
+        "evidenceMode": "relayed",
+        "documentVersion": "Central Bank of Kenya Weekly Bulletin of 23 October 2026 — provisional public debt table (end-August 2026), as reported by The Rio Times",
+        "retrievedAt": null
       },
       "gapPct": 5.491,
       "lastUpdated": "2026-11-06"
@@ -429,7 +580,12 @@
         "source": "The National Treasury Public Debt Bulletin, August 2026",
         "sourceUrl": "https://www.treasury.go.ke/sites/default/files/Debt%20Monthly%20Bulletins/August%202026%20Monthly%20Bulletin%20Approved.pdf",
         "reportDate": "2026-08-31",
-        "tier": "primary"
+        "tier": "primary",
+        "originalPublisher": "The National Treasury",
+        "retrievalMethod": "direct-fetch",
+        "evidenceMode": "direct",
+        "documentVersion": "The National Treasury Public Debt Bulletin, August 2026",
+        "retrievedAt": null
       },
       "sideB": {
         "value": 7664,
@@ -437,7 +593,12 @@
         "source": "Central Bank of Kenya Government Finance Statistics — gross domestic debt as of 21 August 2026, published 28 August 2026, as reported by Tuko.co.ke",
         "sourceUrl": "https://www.tuko.co.ke/business-economy/economy/637978-kenyas-domestic-debt-hits-ksh-767t-govt-borrows-households-sources/",
         "reportDate": "2026-08-28",
-        "tier": "primary"
+        "tier": "secondary",
+        "originalPublisher": "Central Bank of Kenya",
+        "retrievalMethod": "media-relay",
+        "evidenceMode": "relayed",
+        "documentVersion": "Central Bank of Kenya Government Finance Statistics — gross domestic debt as of 21 August 2026, published 28 August 2026, as reported by Tuko.co.ke",
+        "retrievedAt": null
       },
       "gapPct": null,
       "lastUpdated": "2026-11-06"
@@ -454,7 +615,12 @@
         "source": "Controller of Budget national pending bills data for FY2023/24 and FY2022/23, as reported by Capital FM",
         "sourceUrl": "https://capitalfm.africa/pending-bills-drop-by-sh106-6bn-as-state-moves-to-clear-debt/",
         "reportDate": "2024-09-06",
-        "tier": "primary"
+        "tier": "secondary",
+        "originalPublisher": "Office of the Controller of Budget",
+        "retrievalMethod": "media-relay",
+        "evidenceMode": "relayed",
+        "documentVersion": "Controller of Budget national pending bills data for FY2023/24 and FY2022/23, as reported by Capital FM",
+        "retrievedAt": null
       },
       "sideB": {
         "value": 194700,
@@ -462,7 +628,12 @@
         "source": "Auditor-General's Popular Report on National Government 2023/2024 (audit opinion distribution), as reported by The Star",
         "sourceUrl": "https://www.the-star.co.ke/counties/2025-06-23-auditor-general-report-flags-ifmis-inadequacies",
         "reportDate": "2025-06-23",
-        "tier": "primary"
+        "tier": "secondary",
+        "originalPublisher": "Office of the Auditor-General",
+        "retrievalMethod": "media-relay",
+        "evidenceMode": "relayed",
+        "documentVersion": "Auditor-General's Popular Report on National Government 2023/2024 (audit opinion distribution), as reported by The Star",
+        "retrievedAt": null
       },
       "gapPct": null,
       "lastUpdated": "2026-11-06"
@@ -479,7 +650,12 @@
         "source": "The National Treasury Public Debt Bulletin, August 2026",
         "sourceUrl": "https://www.treasury.go.ke/sites/default/files/Debt%20Monthly%20Bulletins/August%202026%20Monthly%20Bulletin%20Approved.pdf",
         "reportDate": "2026-08-31",
-        "tier": "primary"
+        "tier": "primary",
+        "originalPublisher": "The National Treasury",
+        "retrievalMethod": "direct-fetch",
+        "evidenceMode": "direct",
+        "documentVersion": "The National Treasury Public Debt Bulletin, August 2026",
+        "retrievedAt": null
       },
       "sideB": {
         "value": 73.1,
@@ -487,7 +663,12 @@
         "source": "World Bank — Kenya public debt note (BOSIB), text tables on public debt at end-2023",
         "sourceUrl": "https://documents1.worldbank.org/curated/en/099110624111018208/pdf/BOSIB-8d64ed0e-a0b3-4ea6-ac91-82e5a88d3391.pdf",
         "reportDate": "2023-12-31",
-        "tier": "secondary"
+        "tier": "secondary",
+        "originalPublisher": "World Bank",
+        "retrievalMethod": "verbatim-source-extract",
+        "evidenceMode": "direct",
+        "documentVersion": "World Bank — Kenya public debt note (BOSIB), text tables on public debt at end-2023",
+        "retrievedAt": null
       },
       "gapPct": null,
       "lastUpdated": "2026-11-06"
@@ -504,7 +685,12 @@
         "source": "The National Treasury Public Debt Bulletin, August 2026",
         "sourceUrl": "https://www.treasury.go.ke/sites/default/files/Debt%20Monthly%20Bulletins/August%202026%20Monthly%20Bulletin%20Approved.pdf",
         "reportDate": "2026-08-31",
-        "tier": "primary"
+        "tier": "primary",
+        "originalPublisher": "The National Treasury",
+        "retrievalMethod": "direct-fetch",
+        "evidenceMode": "direct",
+        "documentVersion": "The National Treasury Public Debt Bulletin, August 2026",
+        "retrievedAt": null
       },
       "sideB": {
         "value": 38.995,
@@ -512,7 +698,12 @@
         "source": "World Bank — Kenya public debt note (BOSIB), text tables on public debt at end-2023",
         "sourceUrl": "https://documents1.worldbank.org/curated/en/099110624111018208/pdf/BOSIB-8d64ed0e-a0b3-4ea6-ac91-82e5a88d3391.pdf",
         "reportDate": "2023-12-31",
-        "tier": "secondary"
+        "tier": "secondary",
+        "originalPublisher": "World Bank",
+        "retrievalMethod": "verbatim-source-extract",
+        "evidenceMode": "direct",
+        "documentVersion": "World Bank — Kenya public debt note (BOSIB), text tables on public debt at end-2023",
+        "retrievedAt": null
       },
       "gapPct": null,
       "lastUpdated": "2026-11-06"
@@ -529,7 +720,12 @@
         "source": "The National Treasury Public Debt Bulletin, August 2026",
         "sourceUrl": "https://www.treasury.go.ke/sites/default/files/Debt%20Monthly%20Bulletins/August%202026%20Monthly%20Bulletin%20Approved.pdf",
         "reportDate": "2026-08-31",
-        "tier": "primary"
+        "tier": "primary",
+        "originalPublisher": "The National Treasury",
+        "retrievalMethod": "direct-fetch",
+        "evidenceMode": "direct",
+        "documentVersion": "The National Treasury Public Debt Bulletin, August 2026",
+        "retrievedAt": null
       },
       "sideB": {
         "value": 66,
@@ -537,7 +733,12 @@
         "source": "IMF Technical Assistance Report — Data Quality Assessment for Public Sector Debt Statistics, Kenya (mission 23–29 July 2025)",
         "sourceUrl": "https://www.imf.org/en/publications/technical-assistance-reports/issues/2026/04/09/kenya-technical-assistance-report-report-on-data-quality-assessment-for-public-sector-debt-575297",
         "reportDate": "2026-04-10",
-        "tier": "secondary"
+        "tier": "secondary",
+        "originalPublisher": "International Monetary Fund",
+        "retrievalMethod": "verbatim-source-extract",
+        "evidenceMode": "direct",
+        "documentVersion": "IMF Technical Assistance Report — Data Quality Assessment for Public Sector Debt Statistics, Kenya (mission 23–29 July 2025)",
+        "retrievedAt": null
       },
       "gapPct": null,
       "lastUpdated": "2026-11-06"
