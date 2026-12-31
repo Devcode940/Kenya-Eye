@@ -22,7 +22,7 @@ const FINANCE_TS = join(REPO, "src", "data", "finance.ts");
 const OUT_JSON = join(REPO, "kenya-county-data", "data", "audit", "audit-opinions.json");
 const OUT_TS = join(REPO, "src", "data", "audit-opinions.ts");
 
-const LAST_UPDATED = "2026-11-06";
+const LAST_UPDATED = "2026-12-31";
 const GENERATED_AT = "2026-11-06T00:00:00.000Z";
 const COB_REPORTS_URL = "https://cob.go.ke/reports/";
 const OAG_HOME_URL = "https://www.oagkenya.go.ke/";
@@ -367,8 +367,7 @@ const ts = `// kenya-county-data/data/audit/audit-opinions.json — Auditor-Gene
 // Last updated: ${LAST_UPDATED}
 //
 // Entity records carry an opinion; aggregate records carry published counts. Fields not
-// published by the source are null, never estimated. Every record carries source,
-// sourceUrl, sourceReportDate and lastUpdated.
+// published by the source are null, never estimated. Every record carries source and sourceUrl. sourceReportDate is null when the original report date is not known; lastUpdated is the dataset update timestamp.
 
 import type { AuditOpinion, AuditOpinionRecord } from "../lib/types";
 
@@ -382,7 +381,7 @@ export interface AuditOpinionsMeta {
   readonly command: string;
   readonly source: string;
   readonly sourceUrl: string;
-  readonly reportDate: string;
+  readonly reportDate: string | null;
   readonly sources: ReadonlyArray<{
     readonly publisher: string;
     readonly title: string;
