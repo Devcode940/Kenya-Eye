@@ -3,7 +3,7 @@
 // Run: npx tsx scripts/generate-county-data.mts
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { COUNTIES, flattenCounty } from "../src/data/counties";
+import { COUNTIES } from "../src/data/counties";
 import { ALL_COUNTY_FINANCE, COUNTY_FINANCE, NATIONAL_FINANCE, COUNTY_GOVERNMENT_AGGREGATE_FINANCE, AUDIT_SUMMARY, COUNTY_PENDING_TOTALS, DEVOLUTION_HISTORY } from "../src/data/finance";
 import { SENATE_LEADERSHIP, SENATE_ROSTER } from "../src/data/senate";
 
