@@ -21,8 +21,8 @@ import { join, resolve } from "node:path";
 function archiveDir(): string {
   // Resolve at request time: tests and serverless deployments may set the
   // archive directory after module evaluation but before the app is initialized.
-  return process.env.KYG_SOURCE_archiveDir() ??
-    process.env.KYG_PDF_archiveDir() ?? // legacy env name from the PDF-only era
+  return process.env.KYG_SOURCE_ARCHIVE_DIR ??
+    process.env.KYG_PDF_ARCHIVE_DIR ?? // legacy env name from the PDF-only era
     join(__dirname, "..", "..", "kenya-county-data", "sources", "media");
 }
 const PDF_ID_RE = /^[a-z0-9][a-z0-9-]*$/;
