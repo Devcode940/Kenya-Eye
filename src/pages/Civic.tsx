@@ -1013,7 +1013,7 @@ const OVERSIGHT: Record<string, { title: string; body: string; rows: { label: st
   },
   tenders: {
     title: "Tender anomalies & procurement red flags",
-    body: `${TENDER_ANOMALIES.length} cited findings from the Auditor-General, EACC/ODPP, the Public Procurement Administrative Review Board and the PPRA — each record carries its entity, anomaly type, KES amount where the source states one, case status, reporting date and source link. last updated ${TENDER_ANOMALIES_META.lastUpdated}.`,
+    body: `${TENDER_ANOMALIES.length} cited findings from the Auditor-General, EACC/ODPP, the Public Procurement Administrative Review Board and the PPRA — each record distinguishes original publisher from relayed media evidence and labels amount basis, qualifier and period. Missing amounts remain unpublished, not zero. last updated ${TENDER_ANOMALIES_META.lastUpdated}.`,
     rows: [],
   },
   constitution: {
@@ -1147,8 +1147,8 @@ export function OversightPage({ section }: { section: string }) {
     section === "tenders"
       ? taRecords.map((r) => ({
           label: r.tenderReference ? `${r.entity} · ${r.tenderReference}` : r.entity,
-          value: r.amountKes != null ? `KSh ${r.amountKes.toLocaleString("en-US", { maximumFractionDigits: 2 })}` : "N/A",
-          note: `${TENDER_ANOMALY_TYPE_LABELS[r.anomalyType]} · ${TENDER_ANOMALY_STATUS_LABELS[r.status]} · ${r.reportingDate} · ${r.source}`,
+          value: r.amountKes == null ? "Not published" : `${r.amountQualifier === "greater-than" ? "> " : ""}KSh ${r.amountKes.toLocaleString("en-US", { maximumFractionDigits: 2 })}`,
+          note: `${TENDER_ANOMALY_TYPE_LABELS[r.anomalyType]} · ${TENDER_ANOMALY_STATUS_LABELS[r.status]} · amount basis: ${r.amountBasis}${r.periodStart && r.periodEnd ? ` · period ${r.periodStart}–${r.periodEnd}` : ""} · evidence ${r.sourceTier}/${r.evidenceMode} · original publisher ${r.originalPublisher} · retrieved via ${r.retrievalMethod} · retrievedAt ${r.retrievedAt ?? "not recorded"} · ${r.reportingDate} · ${r.source}`,
           href: r.sourceUrl,
         }))
       : data.rows;
