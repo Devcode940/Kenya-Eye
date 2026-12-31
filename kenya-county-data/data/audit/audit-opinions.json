@@ -2,8 +2,8 @@
   "_meta": {
     "domain": "audit",
     "title": "Audit opinions — Auditor-General, national entities and county governments",
-    "generatedAt": "2026-11-06T00:00:00.000Z",
-    "lastUpdated": "2026-11-06",
+    "generatedAt": "2026-12-31T00:00:00.000Z",
+    "lastUpdated": "2026-12-31",
     "unit": "entities",
     "generatedBy": "kenya-county-data/ingestion/audit/fetch_audit_opinions.mjs",
     "command": "npm run data:audit-opinions",
@@ -38,7 +38,8 @@
       "Per-entity national MDA opinions are published only in the OAG Blue Book appendices, which were not retrievable from this ingest environment; the audited-entity distribution record is the published national aggregate and entity-level national rows are absent (N/A), never estimated.",
       "Per-entity county rows are the latest published OAG opinion carried per the repo finance dataset (see src/data/finance.ts); fiscalYear is the row's reporting year. sourceUrl for those rows cites the Controller of Budget reports index because the exact per-report PDF URL is not held per row.",
       "Opinions use the published OAG terms: Unmodified, Qualified, Adverse, Disclaimer (plus Not Audited where the finance dataset records it).",
-      "Per-entity rows inherit the finance dataset; exact source report dates are not recorded per row and remain null. lastUpdated is a dataset update timestamp, not a report publication date."
+      "Per-entity rows inherit the finance dataset; exact source report dates are not recorded per row and remain null. lastUpdated is a dataset update timestamp, not a report publication date.",
+      "lastUpdated is the dataset update timestamp only; sourceReportDate is the publication date of the underlying report and remains null when it is not recorded."
     ]
   },
   "records": [
@@ -56,7 +57,7 @@
       "source": "CoB Annual CG-BIRR FY 2022/23",
       "sourceUrl": "https://cob.go.ke/reports/",
       "sourceReportDate": null,
-      "lastUpdated": "2026-11-06",
+      "lastUpdated": "2026-12-31",
       "sourceDateStatus": "not-recorded"
     },
     {
@@ -73,7 +74,7 @@
       "source": "CoB Annual CG-BIRR FY 2022/23",
       "sourceUrl": "https://cob.go.ke/reports/",
       "sourceReportDate": null,
-      "lastUpdated": "2026-11-06",
+      "lastUpdated": "2026-12-31",
       "sourceDateStatus": "not-recorded"
     },
     {
@@ -90,7 +91,7 @@
       "source": "CoB Annual CG-BIRR FY 2022/23",
       "sourceUrl": "https://cob.go.ke/reports/",
       "sourceReportDate": null,
-      "lastUpdated": "2026-11-06",
+      "lastUpdated": "2026-12-31",
       "sourceDateStatus": "not-recorded"
     },
     {
@@ -107,7 +108,7 @@
       "source": "CoB Annual CG-BIRR FY 2022/23",
       "sourceUrl": "https://cob.go.ke/reports/",
       "sourceReportDate": null,
-      "lastUpdated": "2026-11-06",
+      "lastUpdated": "2026-12-31",
       "sourceDateStatus": "not-recorded"
     },
     {
@@ -124,7 +125,7 @@
       "source": "CoB Annual CG-BIRR FY 2022/23",
       "sourceUrl": "https://cob.go.ke/reports/",
       "sourceReportDate": null,
-      "lastUpdated": "2026-11-06",
+      "lastUpdated": "2026-12-31",
       "sourceDateStatus": "not-recorded"
     },
     {
@@ -141,7 +142,7 @@
       "source": "CoB Annual CG-BIRR FY 2022/23",
       "sourceUrl": "https://cob.go.ke/reports/",
       "sourceReportDate": null,
-      "lastUpdated": "2026-11-06",
+      "lastUpdated": "2026-12-31",
       "sourceDateStatus": "not-recorded"
     },
     {
@@ -158,7 +159,7 @@
       "source": "CoB Annual CG-BIRR FY 2022/23",
       "sourceUrl": "https://cob.go.ke/reports/",
       "sourceReportDate": null,
-      "lastUpdated": "2026-11-06",
+      "lastUpdated": "2026-12-31",
       "sourceDateStatus": "not-recorded"
     },
     {
@@ -175,7 +176,7 @@
       "source": "CoB Annual CG-BIRR FY 2022/23",
       "sourceUrl": "https://cob.go.ke/reports/",
       "sourceReportDate": null,
-      "lastUpdated": "2026-11-06",
+      "lastUpdated": "2026-12-31",
       "sourceDateStatus": "not-recorded"
     },
     {
@@ -192,7 +193,7 @@
       "source": "CoB Annual CG-BIRR FY 2022/23",
       "sourceUrl": "https://cob.go.ke/reports/",
       "sourceReportDate": null,
-      "lastUpdated": "2026-11-06",
+      "lastUpdated": "2026-12-31",
       "sourceDateStatus": "not-recorded"
     },
     {
@@ -209,7 +210,7 @@
       "source": "CoB Annual CG-BIRR FY 2021/22",
       "sourceUrl": "https://cob.go.ke/reports/",
       "sourceReportDate": null,
-      "lastUpdated": "2026-11-06",
+      "lastUpdated": "2026-12-31",
       "sourceDateStatus": "not-recorded"
     },
     {
@@ -226,7 +227,7 @@
       "source": "CoB Annual CG-BIRR FY 2021/22",
       "sourceUrl": "https://cob.go.ke/reports/",
       "sourceReportDate": null,
-      "lastUpdated": "2026-11-06",
+      "lastUpdated": "2026-12-31",
       "sourceDateStatus": "not-recorded"
     },
     {
@@ -243,7 +244,7 @@
       "source": "CoB Annual CG-BIRR FY 2021/22",
       "sourceUrl": "https://cob.go.ke/reports/",
       "sourceReportDate": null,
-      "lastUpdated": "2026-11-06",
+      "lastUpdated": "2026-12-31",
       "sourceDateStatus": "not-recorded"
     },
     {
@@ -260,7 +261,7 @@
       "source": "CoB Annual CG-BIRR FY 2021/22",
       "sourceUrl": "https://cob.go.ke/reports/",
       "sourceReportDate": null,
-      "lastUpdated": "2026-11-06",
+      "lastUpdated": "2026-12-31",
       "sourceDateStatus": "not-recorded"
     },
     {
@@ -277,7 +278,7 @@
       "source": "CoB Annual CG-BIRR FY 2021/22",
       "sourceUrl": "https://cob.go.ke/reports/",
       "sourceReportDate": null,
-      "lastUpdated": "2026-11-06",
+      "lastUpdated": "2026-12-31",
       "sourceDateStatus": "not-recorded"
     },
     {
@@ -294,7 +295,7 @@
       "source": "CoB Annual CG-BIRR FY 2021/22",
       "sourceUrl": "https://cob.go.ke/reports/",
       "sourceReportDate": null,
-      "lastUpdated": "2026-11-06",
+      "lastUpdated": "2026-12-31",
       "sourceDateStatus": "not-recorded"
     },
     {
@@ -311,7 +312,7 @@
       "source": "CoB Annual CG-BIRR FY 2021/22",
       "sourceUrl": "https://cob.go.ke/reports/",
       "sourceReportDate": null,
-      "lastUpdated": "2026-11-06",
+      "lastUpdated": "2026-12-31",
       "sourceDateStatus": "not-recorded"
     },
     {
@@ -328,7 +329,7 @@
       "source": "CoB Annual CG-BIRR FY 2021/22",
       "sourceUrl": "https://cob.go.ke/reports/",
       "sourceReportDate": null,
-      "lastUpdated": "2026-11-06",
+      "lastUpdated": "2026-12-31",
       "sourceDateStatus": "not-recorded"
     },
     {
@@ -345,7 +346,7 @@
       "source": "CoB Annual CG-BIRR FY 2021/22",
       "sourceUrl": "https://cob.go.ke/reports/",
       "sourceReportDate": null,
-      "lastUpdated": "2026-11-06",
+      "lastUpdated": "2026-12-31",
       "sourceDateStatus": "not-recorded"
     },
     {
@@ -362,7 +363,7 @@
       "source": "CoB Annual CG-BIRR FY 2023/24",
       "sourceUrl": "https://cob.go.ke/reports/",
       "sourceReportDate": null,
-      "lastUpdated": "2026-11-06",
+      "lastUpdated": "2026-12-31",
       "sourceDateStatus": "not-recorded"
     },
     {
@@ -379,7 +380,7 @@
       "source": "CoB Annual CG-BIRR FY 2023/24",
       "sourceUrl": "https://cob.go.ke/reports/",
       "sourceReportDate": null,
-      "lastUpdated": "2026-11-06",
+      "lastUpdated": "2026-12-31",
       "sourceDateStatus": "not-recorded"
     },
     {
@@ -396,7 +397,7 @@
       "source": "CoB Annual CG-BIRR FY 2023/24",
       "sourceUrl": "https://cob.go.ke/reports/",
       "sourceReportDate": null,
-      "lastUpdated": "2026-11-06",
+      "lastUpdated": "2026-12-31",
       "sourceDateStatus": "not-recorded"
     },
     {
@@ -413,7 +414,7 @@
       "source": "CoB Annual CG-BIRR FY 2023/24",
       "sourceUrl": "https://cob.go.ke/reports/",
       "sourceReportDate": null,
-      "lastUpdated": "2026-11-06",
+      "lastUpdated": "2026-12-31",
       "sourceDateStatus": "not-recorded"
     },
     {
@@ -430,7 +431,7 @@
       "source": "CoB Annual CG-BIRR FY 2023/24",
       "sourceUrl": "https://cob.go.ke/reports/",
       "sourceReportDate": null,
-      "lastUpdated": "2026-11-06",
+      "lastUpdated": "2026-12-31",
       "sourceDateStatus": "not-recorded"
     },
     {
@@ -447,7 +448,7 @@
       "source": "CoB Annual CG-BIRR FY 2023/24",
       "sourceUrl": "https://cob.go.ke/reports/",
       "sourceReportDate": null,
-      "lastUpdated": "2026-11-06",
+      "lastUpdated": "2026-12-31",
       "sourceDateStatus": "not-recorded"
     },
     {
@@ -464,7 +465,7 @@
       "source": "CoB Annual CG-BIRR FY 2023/24",
       "sourceUrl": "https://cob.go.ke/reports/",
       "sourceReportDate": null,
-      "lastUpdated": "2026-11-06",
+      "lastUpdated": "2026-12-31",
       "sourceDateStatus": "not-recorded"
     },
     {
@@ -481,7 +482,7 @@
       "source": "CoB Annual CG-BIRR FY 2023/24",
       "sourceUrl": "https://cob.go.ke/reports/",
       "sourceReportDate": null,
-      "lastUpdated": "2026-11-06",
+      "lastUpdated": "2026-12-31",
       "sourceDateStatus": "not-recorded"
     },
     {
@@ -498,7 +499,7 @@
       "source": "CoB Annual CG-BIRR FY 2023/24",
       "sourceUrl": "https://cob.go.ke/reports/",
       "sourceReportDate": null,
-      "lastUpdated": "2026-11-06",
+      "lastUpdated": "2026-12-31",
       "sourceDateStatus": "not-recorded"
     },
     {
@@ -515,7 +516,7 @@
       "source": "CoB Annual CG-BIRR FY 2023/24",
       "sourceUrl": "https://cob.go.ke/reports/",
       "sourceReportDate": null,
-      "lastUpdated": "2026-11-06",
+      "lastUpdated": "2026-12-31",
       "sourceDateStatus": "not-recorded"
     },
     {
@@ -532,7 +533,7 @@
       "source": "CoB Annual CG-BIRR FY 2023/24",
       "sourceUrl": "https://cob.go.ke/reports/",
       "sourceReportDate": null,
-      "lastUpdated": "2026-11-06",
+      "lastUpdated": "2026-12-31",
       "sourceDateStatus": "not-recorded"
     },
     {
@@ -549,7 +550,7 @@
       "source": "CoB Annual CG-BIRR FY 2023/24",
       "sourceUrl": "https://cob.go.ke/reports/",
       "sourceReportDate": null,
-      "lastUpdated": "2026-11-06",
+      "lastUpdated": "2026-12-31",
       "sourceDateStatus": "not-recorded"
     },
     {
@@ -566,7 +567,7 @@
       "source": "CoB Annual CG-BIRR FY 2023/24",
       "sourceUrl": "https://cob.go.ke/reports/",
       "sourceReportDate": null,
-      "lastUpdated": "2026-11-06",
+      "lastUpdated": "2026-12-31",
       "sourceDateStatus": "not-recorded"
     },
     {
@@ -583,7 +584,7 @@
       "source": "CoB Annual CG-BIRR FY 2023/24",
       "sourceUrl": "https://cob.go.ke/reports/",
       "sourceReportDate": null,
-      "lastUpdated": "2026-11-06",
+      "lastUpdated": "2026-12-31",
       "sourceDateStatus": "not-recorded"
     },
     {
@@ -600,7 +601,7 @@
       "source": "CoB Annual CG-BIRR FY 2023/24",
       "sourceUrl": "https://cob.go.ke/reports/",
       "sourceReportDate": null,
-      "lastUpdated": "2026-11-06",
+      "lastUpdated": "2026-12-31",
       "sourceDateStatus": "not-recorded"
     },
     {
@@ -617,7 +618,7 @@
       "source": "CoB Annual CG-BIRR FY 2023/24",
       "sourceUrl": "https://cob.go.ke/reports/",
       "sourceReportDate": null,
-      "lastUpdated": "2026-11-06",
+      "lastUpdated": "2026-12-31",
       "sourceDateStatus": "not-recorded"
     },
     {
@@ -634,7 +635,7 @@
       "source": "CoB Annual CG-BIRR FY 2023/24",
       "sourceUrl": "https://cob.go.ke/reports/",
       "sourceReportDate": null,
-      "lastUpdated": "2026-11-06",
+      "lastUpdated": "2026-12-31",
       "sourceDateStatus": "not-recorded"
     },
     {
@@ -651,7 +652,7 @@
       "source": "CoB Annual CG-BIRR FY 2023/24",
       "sourceUrl": "https://cob.go.ke/reports/",
       "sourceReportDate": null,
-      "lastUpdated": "2026-11-06",
+      "lastUpdated": "2026-12-31",
       "sourceDateStatus": "not-recorded"
     },
     {
@@ -668,7 +669,7 @@
       "source": "CoB Annual CG-BIRR FY 2023/24",
       "sourceUrl": "https://cob.go.ke/reports/",
       "sourceReportDate": null,
-      "lastUpdated": "2026-11-06",
+      "lastUpdated": "2026-12-31",
       "sourceDateStatus": "not-recorded"
     },
     {
@@ -685,7 +686,7 @@
       "source": "CoB Annual CG-BIRR FY 2023/24",
       "sourceUrl": "https://cob.go.ke/reports/",
       "sourceReportDate": null,
-      "lastUpdated": "2026-11-06",
+      "lastUpdated": "2026-12-31",
       "sourceDateStatus": "not-recorded"
     },
     {
@@ -702,7 +703,7 @@
       "source": "Kwale County Treasury C-BROP FY 2023/24; OAG County Executive report FY 2023/24",
       "sourceUrl": "https://cob.go.ke/reports/",
       "sourceReportDate": null,
-      "lastUpdated": "2026-11-06",
+      "lastUpdated": "2026-12-31",
       "sourceDateStatus": "not-recorded"
     },
     {
@@ -719,7 +720,7 @@
       "source": "OAG Audit Report FY 2023/24; National Treasury",
       "sourceUrl": "https://cob.go.ke/reports/",
       "sourceReportDate": null,
-      "lastUpdated": "2026-11-06",
+      "lastUpdated": "2026-12-31",
       "sourceDateStatus": "not-recorded"
     },
     {
@@ -736,7 +737,7 @@
       "source": "OAG Audit Report FY 2022/23; National Treasury",
       "sourceUrl": "https://cob.go.ke/reports/",
       "sourceReportDate": null,
-      "lastUpdated": "2026-11-06",
+      "lastUpdated": "2026-12-31",
       "sourceDateStatus": "not-recorded"
     },
     {
@@ -753,7 +754,7 @@
       "source": "OAG Audit Report FY 2021/22; National Treasury",
       "sourceUrl": "https://cob.go.ke/reports/",
       "sourceReportDate": null,
-      "lastUpdated": "2026-11-06",
+      "lastUpdated": "2026-12-31",
       "sourceDateStatus": "not-recorded"
     },
     {
@@ -770,7 +771,7 @@
       "source": "Auditor-General's Popular Report on National Government 2023/2024 (audit opinion distribution), as reported by The Star",
       "sourceUrl": "https://www.the-star.co.ke/counties/2025-06-23-auditor-general-report-flags-ifmis-inadequacies",
       "sourceReportDate": "2025-06-23",
-      "lastUpdated": "2026-11-06",
+      "lastUpdated": "2026-12-31",
       "sourceDateStatus": "verified"
     },
     {
@@ -787,7 +788,7 @@
       "source": "Auditor-General's Report on the County Governments 2023-2024 (Green Book), Volume 1 - County Executives, foreword",
       "sourceUrl": "https://www.oagkenya.go.ke/wp-content/uploads/2025/02/GREEN-BOOK-EXECUTIVES-2024-FINAL-5.3.2025-SIGNED.pdf",
       "sourceReportDate": "2025-05-03",
-      "lastUpdated": "2026-11-06",
+      "lastUpdated": "2026-12-31",
       "sourceDateStatus": "verified"
     },
     {
@@ -804,7 +805,7 @@
       "source": "Auditor-General's Report on the County Governments 2023-2024 (Green Book), Volume 1 - County Executives, foreword (assemblies statement)",
       "sourceUrl": "https://www.oagkenya.go.ke/wp-content/uploads/2025/02/GREEN-BOOK-EXECUTIVES-2024-FINAL-5.3.2025-SIGNED.pdf",
       "sourceReportDate": "2025-05-03",
-      "lastUpdated": "2026-11-06",
+      "lastUpdated": "2026-12-31",
       "sourceDateStatus": "verified"
     },
     {
@@ -821,7 +822,7 @@
       "source": "OAG Summary Report on County Governments Revenue Funds 2022-2023 (oagkenya.go.ke)",
       "sourceUrl": "https://www.oagkenya.go.ke/",
       "sourceReportDate": null,
-      "lastUpdated": "2026-11-06",
+      "lastUpdated": "2026-12-31",
       "sourceDateStatus": "not-recorded"
     },
     {
@@ -838,7 +839,7 @@
       "source": "CoB Annual CG-BIRR FY 2013/14 (budget 277.4B, spent 169.4B, absorption 64.9%; recurrent 82.7%, development 36.4%); CRA equitable share; OAG County Audit Fiduciary Risks Report (Parliament, 14 Nov 2018)",
       "sourceUrl": "https://www.oagkenya.go.ke/",
       "sourceReportDate": null,
-      "lastUpdated": "2026-11-06",
+      "lastUpdated": "2026-12-31",
       "sourceDateStatus": "not-recorded"
     },
     {
@@ -855,7 +856,7 @@
       "source": "CoB CG-BIRR FY 2014/15 via CRA/USIU analyses (budget 326.29B, spent 258.0B); CRA equitable share; OAG fiduciary report",
       "sourceUrl": "https://www.oagkenya.go.ke/",
       "sourceReportDate": null,
-      "lastUpdated": "2026-11-06",
+      "lastUpdated": "2026-12-31",
       "sourceDateStatus": "not-recorded"
     },
     {
@@ -872,7 +873,7 @@
       "source": "CoB CG-BIRR FY 2015/16 (budget 367.44B, spent 295.29B, absorption 80.4%); CRA; OAG fiduciary report",
       "sourceUrl": "https://www.oagkenya.go.ke/",
       "sourceReportDate": null,
-      "lastUpdated": "2026-11-06",
+      "lastUpdated": "2026-12-31",
       "sourceDateStatus": "not-recorded"
     },
     {
@@ -889,7 +890,7 @@
       "source": "CoB Annual CG-BIRR FY 2024/25 (spent 470.74B of 601.69B = 78%; dev 54.21% of 233.69B); DoRA (Amendment) Act 2024 (387.4B); CRA (OSR 67.3B); OAG Green Book FY 2024/25 Vol 1 (executives 1U/44Q/2A/0D; assemblies 9U/37Q)",
       "sourceUrl": "https://www.oagkenya.go.ke/",
       "sourceReportDate": null,
-      "lastUpdated": "2026-11-06",
+      "lastUpdated": "2026-12-31",
       "sourceDateStatus": "not-recorded"
     },
     {
@@ -906,7 +907,7 @@
       "source": "CoB Annual CG-BIRR FY 2024/25 (spent 470.74B of 601.69B = 78%; dev 54.21% of 233.69B); DoRA (Amendment) Act 2024 (387.4B); CRA (OSR 67.3B); OAG Green Book FY 2024/25 Vol 1 (executives 1U/44Q/2A/0D; assemblies 9U/37Q)",
       "sourceUrl": "https://www.oagkenya.go.ke/",
       "sourceReportDate": null,
-      "lastUpdated": "2026-11-06",
+      "lastUpdated": "2026-12-31",
       "sourceDateStatus": "not-recorded"
     }
   ]
