@@ -503,7 +503,7 @@ export function getCountyCecms(countyName: string): Person[] {
 // Replace legacy placeholder lists with the 116 source-backed county CECM records.
 for (const county of COUNTIES) county.cecms = getCountyCecms(county.name);
 
-function flattenCounty(c: County): Person[] {
+export function flattenCounty(c: County): Person[] {
   return [
     c.governor,
     c.deputyGovernor,
