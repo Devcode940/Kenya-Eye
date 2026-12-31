@@ -287,7 +287,7 @@ export function RepsPage() {
         <DataGap note={`Only ${mps} constituency MP records are attached against the 290-seat 2022 constituency baseline. The election archive is historical and includes by-elections and other election events; it is not used as a current officeholder roster. Missing seats remain unlisted until current official evidence is retrieved.`} />
       )}
       {!isCecms && (category === "All" || category === "Senators") && (
-        <DataGap note="Senate records without direct current-holder evidence remain labelled as 2022 declaration snapshots. Four current holders have direct IEBC/Parliament evidence and effective dates; the other 43 are secondary-mirror or unverified records with no asserted exact term dates. See the Senate roster for row-level evidence tiers." />
+        <DataGap note="Senate records without direct current-holder evidence remain labelled as 2022 declaration snapshots. Four current holders have direct IEBC/Parliament evidence; the three later replacements have recorded effective dates, while Isiolo’s exact effective date is not asserted. The other 43 rows remain secondary-mirror or unverified records with no asserted exact term dates. See the Senate roster for row-level evidence tiers." />
       )}
       {isCecms && CECM_COVERAGE_GAPS.length > 0 && (
         <div className="rounded-2xl border border-border bg-card p-4">
