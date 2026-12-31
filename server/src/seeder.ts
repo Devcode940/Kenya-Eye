@@ -250,7 +250,7 @@ export async function seedIfEmpty(driver: DbDriver, opts: SeedOptions): Promise<
       const sql =
         dialect === "postgres"
           ? `INSERT INTO tender_anomalies (id,entity,tender_reference,anomaly_type,amount_kes,status,reporting_date,source,source_url,last_updated)
-             VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) ON CONFLICT (id) DO NOTHING`
+             VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) ON CONFLICT (id) DO NOTHING`
           : `INSERT OR REPLACE INTO tender_anomalies (id,entity,tender_reference,anomaly_type,amount_kes,status,reporting_date,source,source_url,last_updated)
              VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)`;
       await driver.execute(sql, [
@@ -285,10 +285,10 @@ export async function seedIfEmpty(driver: DbDriver, opts: SeedOptions): Promise<
     for (const r of ao.records as Array<Record<string, unknown>>) {
       const sql =
         dialect === "postgres"
-          ? `INSERT INTO audit_opinions (id,level,entity,fiscal_year,opinion,audited_n,unmodified_n,qualified_n,adverse_n,disclaimer_n,source,source_url,source_report_date,last_updated)
+          ? `INSERT INTO audit_opinions (id,level,entity,fiscal_year,opinion,audited_n,unmodified_n,qualified_n,adverse_n,disclaimer_n,source,source_url,source_report_date,source_date_status,last_updated)
              VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15) ON CONFLICT (id) DO UPDATE SET level=EXCLUDED.level,entity=EXCLUDED.entity,fiscal_year=EXCLUDED.fiscal_year,opinion=EXCLUDED.opinion,audited_n=EXCLUDED.audited_n,unmodified_n=EXCLUDED.unmodified_n,qualified_n=EXCLUDED.qualified_n,adverse_n=EXCLUDED.adverse_n,disclaimer_n=EXCLUDED.disclaimer_n,source=EXCLUDED.source,source_url=EXCLUDED.source_url,source_report_date=EXCLUDED.source_report_date,source_date_status=EXCLUDED.source_date_status,last_updated=EXCLUDED.last_updated`
-          : `INSERT OR REPLACE INTO audit_opinions (id,level,entity,fiscal_year,opinion,audited_n,unmodified_n,qualified_n,adverse_n,disclaimer_n,source,source_url,source_report_date,last_updated)
-             VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14)`;
+          : `INSERT OR REPLACE INTO audit_opinions (id,level,entity,fiscal_year,opinion,audited_n,unmodified_n,qualified_n,adverse_n,disclaimer_n,source,source_url,source_report_date,source_date_status,last_updated)
+             VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15)`;
       await driver.execute(sql, [
         r.id as string, r.level as string, (r.entity as string | null) ?? null, r.fiscalYear as string,
         (r.opinion as string | null) ?? null, (r.auditedN as number | null) ?? null,
@@ -305,10 +305,10 @@ export async function seedIfEmpty(driver: DbDriver, opts: SeedOptions): Promise<
     for (const r of pb.records as Array<Record<string, unknown>>) {
       const sql =
         dialect === "postgres"
-          ? `INSERT INTO pending_bills (id,level,entity,fiscal_year,as_of,amount_m,state_corporations_m,mdas_m,executive_m,assembly_m,donor_funded_m,source,source_url,source_report_date,last_updated)
+          ? `INSERT INTO pending_bills (id,level,entity,fiscal_year,as_of,amount_m,state_corporations_m,mdas_m,executive_m,assembly_m,donor_funded_m,source,source_url,source_report_date,source_date_status,last_updated)
              VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16) ON CONFLICT (id) DO UPDATE SET level=EXCLUDED.level,entity=EXCLUDED.entity,fiscal_year=EXCLUDED.fiscal_year,as_of=EXCLUDED.as_of,amount_m=EXCLUDED.amount_m,state_corporations_m=EXCLUDED.state_corporations_m,mdas_m=EXCLUDED.mdas_m,executive_m=EXCLUDED.executive_m,assembly_m=EXCLUDED.assembly_m,donor_funded_m=EXCLUDED.donor_funded_m,source=EXCLUDED.source,source_url=EXCLUDED.source_url,source_report_date=EXCLUDED.source_report_date,source_date_status=EXCLUDED.source_date_status,last_updated=EXCLUDED.last_updated`
-          : `INSERT OR REPLACE INTO pending_bills (id,level,entity,fiscal_year,as_of,amount_m,state_corporations_m,mdas_m,executive_m,assembly_m,donor_funded_m,source,source_url,source_report_date,last_updated)
-             VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15)`;
+          : `INSERT OR REPLACE INTO pending_bills (id,level,entity,fiscal_year,as_of,amount_m,state_corporations_m,mdas_m,executive_m,assembly_m,donor_funded_m,source,source_url,source_report_date,source_date_status,last_updated)
+             VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16)`;
       await driver.execute(sql, [
         r.id as string, r.level as string, (r.entity as string | null) ?? null, r.fiscalYear as string,
         r.asOf as string, r.amountM as number, (r.stateCorporationsM as number | null) ?? null,
