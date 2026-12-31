@@ -4,7 +4,7 @@ import { DatabaseService } from "./database.service";
 /**
  * Summarized Auditor-General report findings — concise summaries of official
  * OAG report findings per county and at national/report level, with key issues
- * quoted verbatim from the report extracts (asserted at ingest). fiscalYear is
+ * quoted from cited report extracts (direct or relayed, with evidence tier recorded). fiscalYear is
  * null where the source does not state it; opinion types are not carried here
  * (they live in the audit-opinions dataset and are joined only at display).
  *
