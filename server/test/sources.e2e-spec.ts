@@ -66,6 +66,12 @@ process.env.KYG_DB_FILE = join(tmp, "test.db");
 process.env.KYG_SOURCE_ARCHIVE_DIR = archive;
 process.env.JWT_SECRET = "sources-test-secret";
 
+// Load environment-sensitive Nest modules only after their test configuration
+// and archive fixtures have been created.
+const { Test } = require("@nestjs/testing") as typeof import("@nestjs/testing");
+const { DatabaseService } = require("../src/database.service") as typeof import("../src/database.service");
+const { SourcesController } = require("../src/sources.controller") as typeof import("../src/sources.controller");
+
 import { Test } from "@nestjs/testing";
 import { INestApplication, ValidationPipe } from "@nestjs/common";
 import request from "supertest";
