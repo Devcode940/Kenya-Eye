@@ -81,7 +81,7 @@ function AuditFindingBlock({ finding }: { finding: AuditFindingRecord }) {
         ))}
       </ul>
       <p className="mt-2 text-[10px] text-muted-foreground">
-        Source attribution: {finding.source}. This extract may be relayed rather than a directly retrieved OAG document · report date {finding.sourceReportDate} · dataset updated {finding.lastUpdated}
+        Evidence: {finding.sourceTier}/{finding.evidenceMode} · original publisher {finding.originalPublisher} · retrieved via {finding.retrievalMethod} · document {finding.documentVersion} · report date {finding.sourceReportDate} · retrieved {finding.retrievedAt ?? "not recorded"} · dataset updated {finding.lastUpdated}
       </p>
     </div>
   );
