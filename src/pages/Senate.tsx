@@ -129,7 +129,7 @@ export function SenatePage() {
                   <td className="px-2 py-2">{r.county ?? "—"}</td>
                   <td className="px-2 py-2 font-medium">{r.name}</td>
                   <td className="px-2 py-2">{r.party}</td>
-                  <td className="px-2 py-2 text-xs">{r.sourceTier === "primary" && r.sourceUrl ? <span><a className="text-ke-green underline" href={r.sourceUrl} target="_blank" rel="noreferrer">Primary · Parliament</a><span className="block text-[10px] text-muted-foreground">Effective {r.effectiveDate ?? "not recorded"}</span></span> : <span><a className="text-muted-foreground underline" href={SENATE_ROSTER_META.url} target="_blank" rel="noreferrer">Secondary · OpenSanctions mirror</a><span className="block text-[10px] text-muted-foreground">Effective date not independently verified</span></span>}</td>
+                  <td className="px-2 py-2 text-xs">{r.sourceTier === "primary" && r.sourceUrl ? <span><a className="text-ke-green underline" href={r.sourceUrl} target="_blank" rel="noreferrer">Primary · Parliament</a><span className="block text-[10px] text-muted-foreground">Effective {r.effectiveDate ?? "not recorded"}</span><span className="block max-w-56 text-[10px] text-muted-foreground">{r.documentVersion}</span></span> : <span><a className="text-muted-foreground underline" href={SENATE_ROSTER_META.url} target="_blank" rel="noreferrer">Secondary · OpenSanctions mirror</a><span className="block text-[10px] text-muted-foreground">Effective date not independently verified</span></span>}</td>
                 </tr>
               ))}
               {filteredRoster.length === 0 && (
@@ -149,7 +149,7 @@ export function SenatePage() {
             <span className="font-mono">{SENATE_ROSTER_META.snapshotSha1.slice(0, 12)}…</span>
           </p>
           <p className="mt-1">
-            Upstream metadata status: {SENATE_ROSTER_META.upstreamMetadataStatus}. The 47 elected + 20 nominated totals are structural coverage checks, not independent confirmation of every holder. Four replacement/current holders have direct Parliament evidence links; the remaining rows are secondary mirror data and require individual verification.
+            Upstream metadata status: {SENATE_ROSTER_META.upstreamMetadataStatus}. The 47 elected + 20 nominated totals are structural coverage checks, not independent confirmation of every holder. Four replacement/current holders have direct Parliament evidence links; the remaining rows are secondary mirror data and require individual verification. The Baringo Hansard confirms the oath date; Gazette Notice 17611 has not been independently retrieved.
           </p>p>
         </div>
       </Card>
