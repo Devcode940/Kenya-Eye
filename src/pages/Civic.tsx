@@ -904,7 +904,7 @@ const OVERSIGHT: Record<string, { title: string; body: string; rows: { label: st
       ...effectiveCountyFinance()
         .slice()
         .sort((a, b) => (a.pendingBills ?? Number.POSITIVE_INFINITY) - (b.pendingBills ?? Number.POSITIVE_INFINITY))
-        .map((c) => ({ label: c.countyName, value: formatKesMillions(c.pendingBills), note: c.source })),
+        .map((c) => ({ label: c.countyName, value: c.pendingBills == null ? "Not published" : formatKesMillions(c.pendingBills), note: c.pendingBills == null ? "No published pending-bills value for this county and period." : c.source })),
     ],
   },
   "public-debt": {
