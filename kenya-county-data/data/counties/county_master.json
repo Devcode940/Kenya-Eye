@@ -1,9 +1,12 @@
 {
   "_meta": {
-    "generatedAt": "2026-11-06T20:42:25.222Z",
-    "source": "IEBC 2022 results; KNBS 2019 Census; county government publications",
+    "generatedAt": "2026-12-31T00:00:00.000Z",
+    "source": "IEBC 2022 declarations; KNBS 2019 Census Volume I Table 2.4; Parliament of Kenya profiles",
     "license": "CC-BY-4.0 data / MIT code",
-    "counties": 47
+    "counties": 47,
+    "populationTotal2019": 47564296,
+    "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content",
+    "demographicsSourcePageUrl": "https://repository.knbs.or.ke/entities/publication/2521aa6d-1c77-4929-b238-f2d4db65ceab"
   },
   "counties": [
     {
@@ -16,8 +19,8 @@
         39.67
       ],
       "population2019": 1208333,
-      "landAreaSqKm": 212.5,
-      "densityPerSqKm": 5686,
+      "landAreaSqKm": 219.9,
+      "densityPerSqKm": 5495,
       "governor": {
         "id": "gov-1-abdulswamad-shariff-nassir",
         "name": "Abdulswamad Shariff Nassir",
@@ -50,7 +53,10 @@
       "cecmVerified": 9,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 6
+      "mpCount": 6,
+      "demographicsReferenceYear": 2019,
+      "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
+      "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
     },
     {
       "code": 2,
@@ -61,8 +67,8 @@
         -4.18,
         39.45
       ],
-      "population2019": 866321,
-      "landAreaSqKm": 8247,
+      "population2019": 866820,
+      "landAreaSqKm": 8267.1,
       "densityPerSqKm": 105,
       "governor": {
         "id": "gov-2-fatuma-mohamed-achani",
@@ -90,7 +96,10 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0
+      "mpCount": 0,
+      "demographicsReferenceYear": 2019,
+      "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
+      "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
     },
     {
       "code": 3,
@@ -102,8 +111,8 @@
         39.85
       ],
       "population2019": 1453787,
-      "landAreaSqKm": 12245,
-      "densityPerSqKm": 119,
+      "landAreaSqKm": 12539.7,
+      "densityPerSqKm": 116,
       "governor": {
         "id": "gov-3-gideon-mung-aro",
         "name": "Gideon Mung'aro",
@@ -130,7 +139,10 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0
+      "mpCount": 0,
+      "demographicsReferenceYear": 2019,
+      "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
+      "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
     },
     {
       "code": 4,
@@ -142,7 +154,7 @@
         40
       ],
       "population2019": 315943,
-      "landAreaSqKm": 38437,
+      "landAreaSqKm": 37950.5,
       "densityPerSqKm": 8,
       "governor": {
         "id": "gov-4-dhadho-godhana",
@@ -170,7 +182,10 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0
+      "mpCount": 0,
+      "demographicsReferenceYear": 2019,
+      "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
+      "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
     },
     {
       "code": 5,
@@ -182,7 +197,7 @@
         40.9
       ],
       "population2019": 143920,
-      "landAreaSqKm": 6167,
+      "landAreaSqKm": 6253.3,
       "densityPerSqKm": 23,
       "governor": {
         "id": "gov-5-issa-abdalla-timamy",
@@ -210,7 +225,10 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0
+      "mpCount": 0,
+      "demographicsReferenceYear": 2019,
+      "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
+      "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
     },
     {
       "code": 6,
@@ -222,7 +240,7 @@
         38.35
       ],
       "population2019": 340671,
-      "landAreaSqKm": 17084,
+      "landAreaSqKm": 17152,
       "densityPerSqKm": 20,
       "governor": {
         "id": "gov-6-andrew-mwadime",
@@ -250,7 +268,10 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0
+      "mpCount": 0,
+      "demographicsReferenceYear": 2019,
+      "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
+      "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
     },
     {
       "code": 7,
@@ -262,7 +283,7 @@
         39.65
       ],
       "population2019": 841353,
-      "landAreaSqKm": 44164,
+      "landAreaSqKm": 44736,
       "densityPerSqKm": 19,
       "governor": {
         "id": "gov-7-nathif-jama-adam",
@@ -290,7 +311,10 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0
+      "mpCount": 0,
+      "demographicsReferenceYear": 2019,
+      "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
+      "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
     },
     {
       "code": 8,
@@ -302,7 +326,7 @@
         40.06
       ],
       "population2019": 781263,
-      "landAreaSqKm": 56503,
+      "landAreaSqKm": 56773.1,
       "densityPerSqKm": 14,
       "governor": {
         "id": "gov-8-ahmed-abdullahi",
@@ -330,7 +354,10 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0
+      "mpCount": 0,
+      "demographicsReferenceYear": 2019,
+      "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
+      "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
     },
     {
       "code": 9,
@@ -342,8 +369,8 @@
         41.86
       ],
       "population2019": 867457,
-      "landAreaSqKm": 25797,
-      "densityPerSqKm": 34,
+      "landAreaSqKm": 25939.8,
+      "densityPerSqKm": 33,
       "governor": {
         "id": "gov-9-mohamed-adan-khalif",
         "name": "Mohamed Adan Khalif",
@@ -370,7 +397,10 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0
+      "mpCount": 0,
+      "demographicsReferenceYear": 2019,
+      "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
+      "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
     },
     {
       "code": 10,
@@ -382,8 +412,8 @@
         37.98
       ],
       "population2019": 459785,
-      "landAreaSqKm": 65925,
-      "densityPerSqKm": 7,
+      "landAreaSqKm": 70944.1,
+      "densityPerSqKm": 6,
       "governor": {
         "id": "gov-10-mohamud-mohamed-ali",
         "name": "Mohamud Mohamed Ali",
@@ -410,7 +440,10 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0
+      "mpCount": 0,
+      "demographicsReferenceYear": 2019,
+      "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
+      "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
     },
     {
       "code": 11,
@@ -422,7 +455,7 @@
         37.62
       ],
       "population2019": 268002,
-      "landAreaSqKm": 25336,
+      "landAreaSqKm": 25350.6,
       "densityPerSqKm": 11,
       "governor": {
         "id": "gov-11-abdi-ibrahim-hassan-guyo",
@@ -436,8 +469,12 @@
         "id": "sen-11",
         "name": "Fatuma Adan Dullo",
         "title": "Senator, Isiolo County",
-        "party": "Jubilee",
-        "coalition": "Azimio"
+        "party": "JP",
+        "coalition": "Other",
+        "verified": true,
+        "sourceUrl": "https://www.parliament.go.ke/index.php/node/17468",
+        "termStart": "2022",
+        "termEnd": "2027"
       },
       "womanRepresentative": {
         "id": "wr-11",
@@ -450,7 +487,10 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0
+      "mpCount": 0,
+      "demographicsReferenceYear": 2019,
+      "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
+      "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
     },
     {
       "code": 12,
@@ -461,9 +501,9 @@
         -0.05,
         37.65
       ],
-      "population2019": 1545186,
-      "landAreaSqKm": 6936,
-      "densityPerSqKm": 223,
+      "population2019": 1545714,
+      "landAreaSqKm": 7006.3,
+      "densityPerSqKm": 221,
       "governor": {
         "id": "gov-12-kawira-mwangaza",
         "name": "Kawira Mwangaza",
@@ -490,7 +530,10 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 3
+      "mpCount": 3,
+      "demographicsReferenceYear": 2019,
+      "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
+      "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
     },
     {
       "code": 13,
@@ -502,7 +545,7 @@
         37.65
       ],
       "population2019": 393177,
-      "landAreaSqKm": 2570,
+      "landAreaSqKm": 2564.4,
       "densityPerSqKm": 153,
       "governor": {
         "id": "gov-13-muthomi-njuki",
@@ -530,7 +573,10 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0
+      "mpCount": 0,
+      "demographicsReferenceYear": 2019,
+      "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
+      "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
     },
     {
       "code": 14,
@@ -542,8 +588,8 @@
         37.45
       ],
       "population2019": 608599,
-      "landAreaSqKm": 2555,
-      "densityPerSqKm": 238,
+      "landAreaSqKm": 2820.7,
+      "densityPerSqKm": 216,
       "governor": {
         "id": "gov-14-cecily-mutitu-mbarire",
         "name": "Cecily Mutitu Mbarire",
@@ -570,7 +616,10 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0
+      "mpCount": 0,
+      "demographicsReferenceYear": 2019,
+      "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
+      "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
     },
     {
       "code": 15,
@@ -582,7 +631,7 @@
         38.01
       ],
       "population2019": 1136187,
-      "landAreaSqKm": 30562,
+      "landAreaSqKm": 30429.5,
       "densityPerSqKm": 37,
       "governor": {
         "id": "gov-15-julius-malombe",
@@ -610,7 +659,10 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0
+      "mpCount": 0,
+      "demographicsReferenceYear": 2019,
+      "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
+      "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
     },
     {
       "code": 16,
@@ -622,8 +674,8 @@
         37.26
       ],
       "population2019": 1421932,
-      "landAreaSqKm": 5953,
-      "densityPerSqKm": 239,
+      "landAreaSqKm": 6042.7,
+      "densityPerSqKm": 235,
       "governor": {
         "id": "gov-16-wavinya-ndeti",
         "name": "Wavinya Ndeti",
@@ -650,7 +702,10 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 3
+      "mpCount": 3,
+      "demographicsReferenceYear": 2019,
+      "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
+      "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
     },
     {
       "code": 17,
@@ -661,9 +716,9 @@
         -1.8,
         37.62
       ],
-      "population2019": 884527,
-      "landAreaSqKm": 7788,
-      "densityPerSqKm": 114,
+      "population2019": 987653,
+      "landAreaSqKm": 8169.8,
+      "densityPerSqKm": 121,
       "governor": {
         "id": "gov-17-mutula-kilonzo-junior",
         "name": "Mutula Kilonzo Junior",
@@ -690,7 +745,10 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0
+      "mpCount": 0,
+      "demographicsReferenceYear": 2019,
+      "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
+      "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
     },
     {
       "code": 18,
@@ -701,9 +759,9 @@
         -0.62,
         36.38
       ],
-      "population2019": 596608,
-      "landAreaSqKm": 3286,
-      "densityPerSqKm": 182,
+      "population2019": 638289,
+      "landAreaSqKm": 3285.7,
+      "densityPerSqKm": 194,
       "governor": {
         "id": "gov-18-moses-kiarie-badilisha",
         "name": "Moses Kiarie Badilisha",
@@ -730,7 +788,10 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0
+      "mpCount": 0,
+      "demographicsReferenceYear": 2019,
+      "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
+      "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
     },
     {
       "code": 19,
@@ -742,8 +803,8 @@
         36.95
       ],
       "population2019": 759164,
-      "landAreaSqKm": 3337,
-      "densityPerSqKm": 227,
+      "landAreaSqKm": 3325,
+      "densityPerSqKm": 228,
       "governor": {
         "id": "gov-19-mutahi-kahiga",
         "name": "Mutahi Kahiga",
@@ -770,7 +831,10 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0
+      "mpCount": 0,
+      "demographicsReferenceYear": 2019,
+      "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
+      "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
     },
     {
       "code": 20,
@@ -782,8 +846,8 @@
         37.35
       ],
       "population2019": 610411,
-      "landAreaSqKm": 1205,
-      "densityPerSqKm": 507,
+      "landAreaSqKm": 1478.3,
+      "densityPerSqKm": 413,
       "governor": {
         "id": "gov-20-anne-mumbi-waiguru",
         "name": "Anne Mumbi Waiguru",
@@ -810,7 +874,10 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0
+      "mpCount": 0,
+      "demographicsReferenceYear": 2019,
+      "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
+      "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
     },
     {
       "code": 21,
@@ -821,9 +888,9 @@
         -0.92,
         37.15
       ],
-      "population2019": 958620,
-      "landAreaSqKm": 2558,
-      "densityPerSqKm": 375,
+      "population2019": 1056640,
+      "landAreaSqKm": 2524.2,
+      "densityPerSqKm": 419,
       "governor": {
         "id": "gov-21-irungu-kang-ata",
         "name": "Irungu Kang'ata",
@@ -850,7 +917,10 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0
+      "mpCount": 0,
+      "demographicsReferenceYear": 2019,
+      "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
+      "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
     },
     {
       "code": 22,
@@ -862,8 +932,8 @@
         36.83
       ],
       "population2019": 2417735,
-      "landAreaSqKm": 2448,
-      "densityPerSqKm": 988,
+      "landAreaSqKm": 2538.6,
+      "densityPerSqKm": 952,
       "governor": {
         "id": "gov-22-james-kimani-wamatangi",
         "name": "James Kimani Wamatangi",
@@ -896,7 +966,10 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 5
+      "mpCount": 4,
+      "demographicsReferenceYear": 2019,
+      "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
+      "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
     },
     {
       "code": 23,
@@ -908,8 +981,8 @@
         35.6
       ],
       "population2019": 926976,
-      "landAreaSqKm": 71597,
-      "densityPerSqKm": 13,
+      "landAreaSqKm": 68232.9,
+      "densityPerSqKm": 14,
       "governor": {
         "id": "gov-23-jeremiah-lomurkai",
         "name": "Jeremiah Lomurkai",
@@ -936,7 +1009,10 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0
+      "mpCount": 0,
+      "demographicsReferenceYear": 2019,
+      "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
+      "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
     },
     {
       "code": 24,
@@ -948,7 +1024,7 @@
         35.1
       ],
       "population2019": 621241,
-      "landAreaSqKm": 9163,
+      "landAreaSqKm": 9123.2,
       "densityPerSqKm": 68,
       "governor": {
         "id": "gov-24-simon-kachapin",
@@ -976,7 +1052,10 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0
+      "mpCount": 0,
+      "demographicsReferenceYear": 2019,
+      "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
+      "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
     },
     {
       "code": 25,
@@ -988,7 +1067,7 @@
         36.7
       ],
       "population2019": 310327,
-      "landAreaSqKm": 21000,
+      "landAreaSqKm": 21065.1,
       "densityPerSqKm": 15,
       "governor": {
         "id": "gov-25-jonathan-lati-lelelit",
@@ -1016,7 +1095,10 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0
+      "mpCount": 0,
+      "demographicsReferenceYear": 2019,
+      "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
+      "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
     },
     {
       "code": 26,
@@ -1028,8 +1110,8 @@
         35
       ],
       "population2019": 990341,
-      "landAreaSqKm": 2475,
-      "densityPerSqKm": 400,
+      "landAreaSqKm": 2495.2,
+      "densityPerSqKm": 397,
       "governor": {
         "id": "gov-26-george-natembeya",
         "name": "George Natembeya",
@@ -1056,7 +1138,10 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0
+      "mpCount": 0,
+      "demographicsReferenceYear": 2019,
+      "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
+      "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
     },
     {
       "code": 27,
@@ -1068,8 +1153,8 @@
         35.3
       ],
       "population2019": 1163186,
-      "landAreaSqKm": 3328,
-      "densityPerSqKm": 350,
+      "landAreaSqKm": 3392.2,
+      "densityPerSqKm": 343,
       "governor": {
         "id": "gov-27-jonathan-bii",
         "name": "Jonathan Bii",
@@ -1096,7 +1181,10 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0
+      "mpCount": 0,
+      "demographicsReferenceYear": 2019,
+      "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
+      "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
     },
     {
       "code": 28,
@@ -1107,8 +1195,8 @@
         0.95,
         35.5
       ],
-      "population2019": 454173,
-      "landAreaSqKm": 3020,
+      "population2019": 454480,
+      "landAreaSqKm": 3032,
       "densityPerSqKm": 150,
       "governor": {
         "id": "gov-28-wisley-rotich",
@@ -1120,10 +1208,14 @@
       "deputyGovernor": null,
       "senator": {
         "id": "sen-28",
-        "name": "Kipchumba Murkomen",
+        "name": "William Kisang",
         "title": "Senator, Elgeyo-Marakwet County",
         "party": "UDA",
-        "coalition": "Kenya Kwanza"
+        "coalition": "Kenya Kwanza",
+        "verified": true,
+        "sourceUrl": "https://www.parliament.go.ke/index.php/the-senate/sen-kisang-william-kipkemoi-cbs",
+        "termStart": "2023-01-19",
+        "termEnd": "N/A"
       },
       "womanRepresentative": {
         "id": "wr-28",
@@ -1136,7 +1228,10 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0
+      "mpCount": 0,
+      "demographicsReferenceYear": 2019,
+      "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
+      "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
     },
     {
       "code": 29,
@@ -1147,9 +1242,9 @@
         0.2,
         35.1
       ],
-      "population2019": 862844,
-      "landAreaSqKm": 2884,
-      "densityPerSqKm": 299,
+      "population2019": 885711,
+      "landAreaSqKm": 2855.8,
+      "densityPerSqKm": 310,
       "governor": {
         "id": "gov-29-stephen-sang",
         "name": "Stephen Sang",
@@ -1176,7 +1271,10 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0
+      "mpCount": 0,
+      "demographicsReferenceYear": 2019,
+      "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
+      "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
     },
     {
       "code": 30,
@@ -1187,9 +1285,9 @@
         0.47,
         36.1
       ],
-      "population2019": 666762,
-      "landAreaSqKm": 11075,
-      "densityPerSqKm": 60,
+      "population2019": 666763,
+      "landAreaSqKm": 10976.4,
+      "densityPerSqKm": 61,
       "governor": {
         "id": "gov-30-benjamin-cheboi",
         "name": "Benjamin Cheboi",
@@ -1200,10 +1298,14 @@
       "deputyGovernor": null,
       "senator": {
         "id": "sen-30",
-        "name": "William Cheptumo",
+        "name": "Cheburet Kiprono Chemitei",
         "title": "Senator, Baringo County",
         "party": "UDA",
-        "coalition": "Kenya Kwanza"
+        "coalition": "Kenya Kwanza",
+        "verified": true,
+        "sourceUrl": "https://www.parliament.go.ke/index.php/node/24998",
+        "termStart": "2025-12-02",
+        "termEnd": "N/A"
       },
       "womanRepresentative": {
         "id": "wr-30",
@@ -1216,7 +1318,10 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0
+      "mpCount": 0,
+      "demographicsReferenceYear": 2019,
+      "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
+      "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
     },
     {
       "code": 31,
@@ -1228,8 +1333,8 @@
         37.07
       ],
       "population2019": 518560,
-      "landAreaSqKm": 9462,
-      "densityPerSqKm": 55,
+      "landAreaSqKm": 9532.2,
+      "densityPerSqKm": 54,
       "governor": {
         "id": "gov-31-joshua-irungu",
         "name": "Joshua Irungu",
@@ -1256,7 +1361,10 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0
+      "mpCount": 0,
+      "demographicsReferenceYear": 2019,
+      "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
+      "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
     },
     {
       "code": 32,
@@ -1268,8 +1376,8 @@
         36.08
       ],
       "population2019": 2162202,
-      "landAreaSqKm": 7232,
-      "densityPerSqKm": 299,
+      "landAreaSqKm": 7462.4,
+      "densityPerSqKm": 290,
       "governor": {
         "id": "gov-32-susan-kikwai-kihika",
         "name": "Susan Kikwai Kihika",
@@ -1302,7 +1410,10 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 3
+      "mpCount": 3,
+      "demographicsReferenceYear": 2019,
+      "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
+      "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
     },
     {
       "code": 33,
@@ -1313,9 +1424,9 @@
         -1.08,
         35.87
       ],
-      "population2019": 1065836,
-      "landAreaSqKm": 17944,
-      "densityPerSqKm": 59,
+      "population2019": 1157873,
+      "landAreaSqKm": 17950.3,
+      "densityPerSqKm": 65,
       "governor": {
         "id": "gov-33-patrick-keturet-ntutu",
         "name": "Patrick Keturet Ntutu",
@@ -1342,7 +1453,10 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0
+      "mpCount": 0,
+      "demographicsReferenceYear": 2019,
+      "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
+      "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
     },
     {
       "code": 34,
@@ -1353,8 +1467,8 @@
         -1.85,
         36.78
       ],
-      "population2019": 1117397,
-      "landAreaSqKm": 21901,
+      "population2019": 1117840,
+      "landAreaSqKm": 21871.1,
       "densityPerSqKm": 51,
       "governor": {
         "id": "gov-34-joseph-ole-lenku",
@@ -1394,7 +1508,10 @@
         "party": "",
         "coalition": "Other"
       },
-      "mpCount": 0
+      "mpCount": 0,
+      "demographicsReferenceYear": 2019,
+      "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
+      "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
     },
     {
       "code": 35,
@@ -1405,9 +1522,9 @@
         -0.37,
         35.28
       ],
-      "population2019": 901806,
-      "landAreaSqKm": 2534,
-      "densityPerSqKm": 356,
+      "population2019": 901777,
+      "landAreaSqKm": 2436.1,
+      "densityPerSqKm": 370,
       "governor": {
         "id": "gov-35-erick-mutai",
         "name": "Erick Mutai",
@@ -1434,7 +1551,10 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0
+      "mpCount": 0,
+      "demographicsReferenceYear": 2019,
+      "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
+      "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
     },
     {
       "code": 36,
@@ -1446,8 +1566,8 @@
         35.34
       ],
       "population2019": 875689,
-      "landAreaSqKm": 1597,
-      "densityPerSqKm": 548,
+      "landAreaSqKm": 2530.9,
+      "densityPerSqKm": 346,
       "governor": {
         "id": "gov-36-hillary-barchok",
         "name": "Hillary Barchok",
@@ -1474,7 +1594,10 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0
+      "mpCount": 0,
+      "demographicsReferenceYear": 2019,
+      "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
+      "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
     },
     {
       "code": 37,
@@ -1486,8 +1609,8 @@
         34.75
       ],
       "population2019": 1867579,
-      "landAreaSqKm": 3051,
-      "densityPerSqKm": 612,
+      "landAreaSqKm": 3020,
+      "densityPerSqKm": 618,
       "governor": {
         "id": "gov-37-fernandes-barasa",
         "name": "Fernandes Barasa",
@@ -1514,7 +1637,10 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 2
+      "mpCount": 2,
+      "demographicsReferenceYear": 2019,
+      "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
+      "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
     },
     {
       "code": 38,
@@ -1525,9 +1651,9 @@
         0.08,
         34.72
       ],
-      "population2019": 590671,
-      "landAreaSqKm": 531,
-      "densityPerSqKm": 1112,
+      "population2019": 590013,
+      "landAreaSqKm": 563.8,
+      "densityPerSqKm": 1047,
       "governor": {
         "id": "gov-38-wilber-ottichilo",
         "name": "Wilber Ottichilo",
@@ -1554,7 +1680,10 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0
+      "mpCount": 0,
+      "demographicsReferenceYear": 2019,
+      "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
+      "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
     },
     {
       "code": 39,
@@ -1565,9 +1694,9 @@
         0.57,
         34.56
       ],
-      "population2019": 1670575,
-      "landAreaSqKm": 3059,
-      "densityPerSqKm": 546,
+      "population2019": 1670570,
+      "landAreaSqKm": 3023.9,
+      "densityPerSqKm": 552,
       "governor": {
         "id": "gov-39-kenneth-lusaka",
         "name": "Kenneth Lusaka",
@@ -1578,10 +1707,14 @@
       "deputyGovernor": null,
       "senator": {
         "id": "sen-39",
-        "name": "Moses Wetangula",
+        "name": "David Wafula Wakoli",
         "title": "Senator, Bungoma County",
         "party": "FORD-Kenya",
-        "coalition": "Kenya Kwanza"
+        "coalition": "Kenya Kwanza",
+        "verified": true,
+        "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-david-wafula-wakoli-cbs-mp",
+        "termStart": "2022-12-30",
+        "termEnd": "N/A"
       },
       "womanRepresentative": {
         "id": "wr-39",
@@ -1594,7 +1727,10 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0
+      "mpCount": 0,
+      "demographicsReferenceYear": 2019,
+      "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
+      "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
     },
     {
       "code": 40,
@@ -1606,8 +1742,8 @@
         34.11
       ],
       "population2019": 893681,
-      "landAreaSqKm": 1628,
-      "densityPerSqKm": 549,
+      "landAreaSqKm": 1696.3,
+      "densityPerSqKm": 527,
       "governor": {
         "id": "gov-40-paul-otuoma",
         "name": "Paul Otuoma",
@@ -1634,7 +1770,10 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0
+      "mpCount": 0,
+      "demographicsReferenceYear": 2019,
+      "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
+      "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
     },
     {
       "code": 41,
@@ -1646,7 +1785,7 @@
         34.29
       ],
       "population2019": 993183,
-      "landAreaSqKm": 2530,
+      "landAreaSqKm": 2529.8,
       "densityPerSqKm": 393,
       "governor": {
         "id": "gov-41-james-orengo",
@@ -1674,7 +1813,10 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0
+      "mpCount": 0,
+      "demographicsReferenceYear": 2019,
+      "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
+      "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
     },
     {
       "code": 42,
@@ -1686,7 +1828,7 @@
         34.77
       ],
       "population2019": 1155574,
-      "landAreaSqKm": 2086,
+      "landAreaSqKm": 2085.4,
       "densityPerSqKm": 554,
       "governor": {
         "id": "gov-42-prof-peter-anyang-nyong-o",
@@ -1720,7 +1862,10 @@
       "cecmVerified": 2,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 3
+      "mpCount": 3,
+      "demographicsReferenceYear": 2019,
+      "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
+      "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
     },
     {
       "code": 43,
@@ -1732,7 +1877,7 @@
         34.46
       ],
       "population2019": 1131950,
-      "landAreaSqKm": 3154,
+      "landAreaSqKm": 3152.5,
       "densityPerSqKm": 359,
       "governor": {
         "id": "gov-43-gladys-atieno-nyasuna-wanga",
@@ -1760,7 +1905,10 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0
+      "mpCount": 0,
+      "demographicsReferenceYear": 2019,
+      "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
+      "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
     },
     {
       "code": 44,
@@ -1771,9 +1919,9 @@
         -1.06,
         34.47
       ],
-      "population2019": 1046232,
-      "landAreaSqKm": 2597,
-      "densityPerSqKm": 403,
+      "population2019": 1116436,
+      "landAreaSqKm": 2613.5,
+      "densityPerSqKm": 427,
       "governor": {
         "id": "gov-44-ochilo-ayacko",
         "name": "Ochilo Ayacko",
@@ -1800,7 +1948,10 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0
+      "mpCount": 0,
+      "demographicsReferenceYear": 2019,
+      "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
+      "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
     },
     {
       "code": 45,
@@ -1812,8 +1963,8 @@
         34.77
       ],
       "population2019": 1266860,
-      "landAreaSqKm": 1318,
-      "densityPerSqKm": 961,
+      "landAreaSqKm": 1323,
+      "densityPerSqKm": 958,
       "governor": {
         "id": "gov-45-simba-arati",
         "name": "Simba Arati",
@@ -1840,7 +1991,10 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0
+      "mpCount": 0,
+      "demographicsReferenceYear": 2019,
+      "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
+      "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
     },
     {
       "code": 46,
@@ -1851,9 +2005,9 @@
         -0.57,
         34.95
       ],
-      "population2019": 605184,
-      "landAreaSqKm": 912,
-      "densityPerSqKm": 664,
+      "population2019": 605576,
+      "landAreaSqKm": 897.3,
+      "densityPerSqKm": 675,
       "governor": {
         "id": "gov-46-amos-nyaribo",
         "name": "Amos Nyaribo",
@@ -1880,7 +2034,10 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0
+      "mpCount": 0,
+      "demographicsReferenceYear": 2019,
+      "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
+      "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
     },
     {
       "code": 47,
@@ -1892,8 +2049,8 @@
         36.82
       ],
       "population2019": 4397073,
-      "landAreaSqKm": 703,
-      "densityPerSqKm": 6255,
+      "landAreaSqKm": 703.9,
+      "densityPerSqKm": 6247,
       "governor": {
         "id": "gov-47-johnson-arthur-sakaja",
         "name": "Johnson Arthur Sakaja",
@@ -1926,7 +2083,10 @@
       "cecmVerified": 3,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 17
+      "mpCount": 17,
+      "demographicsReferenceYear": 2019,
+      "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
+      "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
     }
   ]
 }

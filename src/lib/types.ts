@@ -23,6 +23,8 @@ export interface Person {
   /** ISO dates for current records; historical year-only terms use YYYY. */
   termStart: string;
   termEnd: string;
+  /** Actual date the current officeholder took office; distinct from the 2022 election declaration date. */
+  effectiveDate?: string | null;
   bio?: string | null;
   bioSource?: string | null;
   email?: string | null;
@@ -36,6 +38,9 @@ export interface Person {
   image?: string | null;
   /** Optional URL for the source supporting the biography and term dates. */
   sourceUrl?: string | null;
+  /** Identity collision requiring manual source review before asserting the person is the same individual. */
+  identityReviewStatus?: "unresolved" | "resolved";
+  identityReviewNote?: string | null;
 }
 
 export interface County {
@@ -45,6 +50,10 @@ export interface County {
   population: number;
   area: number;
   density: number;
+  /** KNBS 2019 Census Volume I Table 2.4 provenance for population/area/density. */
+  demographicsReferenceYear: 2019;
+  demographicsSource: string;
+  demographicsSourceUrl: string;
   governor: Person;
   deputyGovernor?: Person;
   senator?: Person;
@@ -73,22 +82,41 @@ export interface CountyFinance {
   complianceScore?: number;
   notes?: string;
   source: string;
+  sourceUrl?: string | null;
+}
+
+export interface CountyGovernmentAggregateFinance {
+  fiscalYear: string;
+  scope: "county-government-aggregate";
+  approvedBudget: number | null;
+  actualExpenditure: number | null;
+  recurrentExpenditure: number | null;
+  developmentExpenditure: number | null;
+  overallAbsorption: number | null;
+  recurrentAbsorption: number | null;
+  developmentAbsorption: number | null;
+  pendingBills: number | null;
+  totalDebt: number | null;
+  source: string;
+  sourceUrl: string | null;
+  evidenceStatus: "secondary-relay-awaiting-direct-report";
 }
 
 export interface NationalFinance {
   fiscalYear: string;
-  approvedBudget: number;
-  actualExpenditure: number;
-  recurrentExpenditure: number;
-  developmentExpenditure: number;
-  overallAbsorption: number;
-  recurrentAbsorption: number;
-  developmentAbsorption: number;
-  pendingBills: number;
-  totalDebt: number;
+  approvedBudget: number | null;
+  actualExpenditure: number | null;
+  recurrentExpenditure: number | null;
+  developmentExpenditure: number | null;
+  overallAbsorption: number | null;
+  recurrentAbsorption: number | null;
+  developmentAbsorption: number | null;
+  pendingBills: number | null;
+  totalDebt: number | null;
   auditOpinion: AuditOpinion;
   notes?: string;
   source: string;
+  sourceUrl?: string | null;
 }
 
 export type PageId =
@@ -156,7 +184,8 @@ export interface AuditOpinionRecord {
   disclaimerN: number | null;
   source: string;
   sourceUrl: string;
-  sourceReportDate: string;
+  sourceReportDate: string | null;
+  sourceDateStatus: "verified" | "not-recorded";
   lastUpdated: string;
 }
 
@@ -175,7 +204,8 @@ export interface PendingBillRecord {
   donorFundedM: number | null;
   source: string;
   sourceUrl: string;
-  sourceReportDate: string;
+  sourceReportDate: string | null;
+  sourceDateStatus: "verified" | "not-recorded";
   lastUpdated: string;
 }
 
@@ -215,6 +245,11 @@ export interface CrossCheckSide {
   sourceUrl: string;
   reportDate: string;
   tier: SourceTier;
+  originalPublisher: string;
+  retrievalMethod: "direct-fetch" | "search-index" | "media-relay" | "via-published-report" | "verbatim-source-extract";
+  evidenceMode: "direct" | "relayed";
+  documentVersion: string;
+  retrievedAt: string | null;
 }
 
 /**

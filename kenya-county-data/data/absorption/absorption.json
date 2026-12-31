@@ -2,15 +2,15 @@
   "_meta": {
     "domain": "absorption",
     "title": "National and county budget absorption — Controller of Budget BIRR",
-    "generatedAt": "2026-11-06T00:00:00.000Z",
-    "lastUpdated": "2026-11-06",
+    "generatedAt": "2026-12-31T00:00:00.000Z",
+    "lastUpdated": "2026-12-31",
     "unit": "Ksh millions",
     "rateUnit": "percent",
     "generatedBy": "kenya-county-data/ingestion/treasury/fetch_cob_absorption.mjs",
     "command": "npm run data:absorption",
     "source": "Office of the Controller of Budget (Kenya) — National Government and County Governments Budget Implementation Review Reports (BIRR)",
     "sourceReportDateNote": "Official record date of the cited source: report cover month (YYYY-MM), official upload date, or parliamentary repository deposit date (YYYY-MM-DD).",
-    "recordCount": 45,
+    "recordCount": 44,
     "sources": [
       {
         "title": "National Government BIRR First Quarter FY 2022/23 (November 2022)",
@@ -58,7 +58,7 @@
         "published": "2022-09"
       }
     ],
-    "notes": "Ingested at build time from committed verbatim extracts (ingestion/treasury/cob-birr-sources/) and the verified per-county CoB CG-BIRR rows in data/finance/finance.json. No client-side fetches against government domains. Periods or figures not published by CoB are absent or null — never estimated."
+    "notes": "Ingested from committed report extracts and sourced per-county records. FY2024/25 annual county absorption is intentionally omitted until the direct CoB report table is retrieved and versioned; secondary comparative sentences are not treated as primary annual figures."
   },
   "records": [
     {
@@ -75,22 +75,6 @@
       "source": "NATIONAL GOVERNMENT BUDGET IMPLEMENTATION REVIEW REPORT FY 2024/25",
       "sourceUrl": "https://cob.go.ke/reports/national-government-budget-implementation-review-reports/",
       "sourceReportDate": "2025-09",
-      "lastUpdated": "2026-11-06"
-    },
-    {
-      "id": "county-fy2024-25-annual",
-      "level": "county",
-      "entity": null,
-      "fiscalYear": "2024/25",
-      "reportingPeriod": "annual",
-      "approvedBudget": 601690,
-      "actualExpenditure": 470740,
-      "overallAbsorption": 78.24,
-      "recurrentAbsorption": 90.6,
-      "developmentAbsorption": 57,
-      "source": "COUNTY GOVERNMENTS BUDGET IMPLEMENTATION REVIEW REPORT FY 2024/25",
-      "sourceUrl": "https://cob.go.ke/reports/consolidated-county-budget-implementation-review-reports/",
-      "sourceReportDate": "2025-08",
       "lastUpdated": "2026-11-06"
     },
     {

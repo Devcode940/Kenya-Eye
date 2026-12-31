@@ -3,8 +3,8 @@
 // Run: npx tsx scripts/generate-county-data.mts
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { COUNTIES, flattenCounty } from "../src/data/counties";
-import { ALL_COUNTY_FINANCE, COUNTY_FINANCE, NATIONAL_FINANCE, AUDIT_SUMMARY, COUNTY_PENDING_TOTALS, DEVOLUTION_HISTORY } from "../src/data/finance";
+import { COUNTIES } from "../src/data/counties";
+import { ALL_COUNTY_FINANCE, COUNTY_FINANCE, NATIONAL_FINANCE, COUNTY_GOVERNMENT_AGGREGATE_FINANCE, AUDIT_SUMMARY, COUNTY_PENDING_TOTALS, DEVOLUTION_HISTORY } from "../src/data/finance";
 import { SENATE_LEADERSHIP, SENATE_ROSTER } from "../src/data/senate";
 
 // Nominated senators come from the build-time OpenSanctions roster (the old
@@ -62,8 +62,10 @@ function write(rel: string, obj: unknown) {
   console.log("wrote", rel);
 }
 
-const brief = (p: { name: string; title: string; party: string; coalition: string; id: string }) => ({
+const brief = (p: { name: string; title: string; party: string; coalition: string; id: string; verified?: boolean; sourceUrl?: string | null; bioSource?: string | null; termStart?: string; termEnd?: string }) => ({
   id: p.id, name: p.name, title: p.title, party: p.party, coalition: p.coalition,
+  verified: p.verified ?? false, sourceUrl: p.sourceUrl ?? null, bioSource: p.bioSource ?? null,
+  termStart: p.termStart ?? null, termEnd: p.termEnd ?? null,
 });
 
 // ---------- counties ----------
@@ -131,10 +133,22 @@ write("elections/elections_2022.json", {
 });
 
 write("finance/finance.json", {
-  _meta: { generatedAt: NOW, source: "CoB County/National BIRRs; OAG Green Book; County Allocation of Revenue Act", url: "https://cob.go.ke/reports", countyRows: COUNTY_FINANCE.length, nationalRows: NATIONAL_FINANCE.length, auditSummary: AUDIT_SUMMARY, countyPendingTotals: COUNTY_PENDING_TOTALS, note: "County rows exist only where a published CoB extract is held; other counties are absent (N/A), not zero." },
-  national: NATIONAL_FINANCE,
-  counties: ALL_COUNTY_FINANCE,
-  devolution: DEVOLUTION_HISTORY,
+  _meta: {
+    generatedAt: NOW,
+    source: "CoB County/National BIRRs; OAG Green Book; County Allocation of Revenue Act",
+    url: "https://cob.go.ke/reports",
+    countyRows: COUNTY_FINANCE.length,
+    historicalCountyRows: ALL_COUNTY_FINANCE.length - COUNTY_FINANCE.length,
+    nationalRows: NATIONAL_FINANCE.length,
+    countyAggregateRows: 1,
+    auditSummary: AUDIT_SUMMARY,
+    countyPendingTotals: COUNTY_PENDING_TOTALS,
+    note: "National and county-government aggregates are separate scopes. County rows exist only where a published extract is held; unavailable values are null, not zero. sourceUrl is null where the exact report document has not been retrieved.",
+  },
+  national: NATIONAL_FINANCE.map((row) => ({ ...row, sourceUrl: row.sourceUrl ?? null })),
+  countyGovernmentAggregate: { ...COUNTY_GOVERNMENT_AGGREGATE_FINANCE },
+  counties: ALL_COUNTY_FINANCE.map((row) => ({ ...row, sourceUrl: row.sourceUrl ?? null })),
+  devolution: DEVOLUTION_HISTORY.map((row) => ({ ...row, sourceUrl: row.sourceUrl ?? null })),
 });
 
 write("governance/governance.json", {
@@ -243,9 +257,22 @@ write("environment/environment.json", {
 });
 
 // representatives flat export (for the directory/API)
+// Keep the elected/public representative export separate from CECM records;
+// the sourced CECM roster has its own file and database table.
+const representativeRows = COUNTIES.flatMap((c) => [
+  c.governor, c.deputyGovernor, c.senator, c.womanRep, ...c.mps, c.countySecretary, c.countyAttorney,
+].filter((p): p is NonNullable<typeof p> => Boolean(p)));
 write("counties/representatives.json", {
-  _meta: { generatedAt: NOW, source: "IEBC 2022; parliament.go.ke; county gazettes", total: COUNTIES.reduce((s, c) => s + flattenCounty(c).length, 0) + 2 },
-  representatives: [...COUNTIES.flatMap(flattenCounty)].map((p) => ({ ...p })),
+  _meta: {
+    generatedAt: NOW,
+    source: "IEBC 2022 declarations; Parliament of Kenya profiles; county gazettes",
+    scope: "county representatives only; national executive officeholders are maintained separately",
+    total: representativeRows.length,
+    verifiedRows: representativeRows.filter((p) => p.verified === true && Boolean(p.sourceUrl)).length,
+    rowsWithoutDirectSourceUrl: representativeRows.filter((p) => !p.sourceUrl).length,
+    note: "verified is an explicit row-level evidence assertion; absence of a direct sourceUrl must never be interpreted as verified.",
+  },
+  representatives: representativeRows.map((p) => ({ ...p, verified: p.verified === true && Boolean(p.sourceUrl), sourceUrl: p.sourceUrl ?? null })),
 });
 
 console.log("done. counties:", COUNTIES.length);

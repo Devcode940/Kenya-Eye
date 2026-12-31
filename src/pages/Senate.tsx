@@ -57,15 +57,14 @@ export function SenatePage() {
           <h1 className="font-display text-4xl">The Senate — 13th Parliament</h1>
           <p className="mt-1 max-w-2xl text-sm text-white/80">
             67 seats: 47 county constituencies + 20 nominated (16 women, 2 youth, 2 PWD). Allocates national revenue to
-            counties (Art. 217) and oversees county spending. Roster below is ingested from OpenSanctions{" "}
-            <span className="font-mono">ke_senate</span> at build time.
+            counties (Art. 217) and oversees county spending. The roster reconciles the OpenSanctions snapshot with the official Parliament profile for the omitted Isiolo seat.
           </p>
         </div>
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <Card className="p-4 text-center">
-          <p className="text-[11px] uppercase tracking-wider text-muted-foreground">Sitting senators</p>
+          <p className="text-[11px] uppercase tracking-wider text-muted-foreground">Listed seats</p>
           <p className="font-display text-3xl">{SENATE_ROSTER.length}</p>
         </Card>
         <Card className="p-4 text-center">
@@ -98,7 +97,7 @@ export function SenatePage() {
 
       <Card className="overflow-hidden">
         <div className="flex flex-wrap items-center justify-between gap-3 p-5 pb-0">
-          <SectionTitle kicker={`OpenSanctions ke_senate · v${SENATE_ROSTER_META.version}`} title={`Full roster — ${SENATE_ROSTER.length} sitting senators`} />
+          <SectionTitle kicker={`Mixed evidence · ${SENATE_ROSTER_META.upstreamMetadataStatus}` } title={`Reconciled roster — ${SENATE_ROSTER.length} listed senators`} />
           <label className="flex items-center gap-2 rounded-xl border border-border bg-background px-3">
             <Search className="h-4 w-4 text-muted-foreground" />
             <input
@@ -114,7 +113,7 @@ export function SenatePage() {
           <table className="w-full min-w-[640px] text-left text-sm">
             <thead className="text-[11px] uppercase tracking-wider text-muted-foreground">
               <tr>
-                {["Seat", "County", "Senator", "Party"].map((h) => (
+                {["Seat", "County", "Senator", "Party", "Evidence"].map((h) => (
                   <th key={h} className="px-2 py-2 font-medium">
                     {h}
                   </th>
@@ -130,11 +129,12 @@ export function SenatePage() {
                   <td className="px-2 py-2">{r.county ?? "—"}</td>
                   <td className="px-2 py-2 font-medium">{r.name}</td>
                   <td className="px-2 py-2">{r.party}</td>
+                  <td className="px-2 py-2 text-xs">{r.sourceTier === "primary" && r.sourceUrl ? <span><a className="text-ke-green underline" href={r.sourceUrl} target="_blank" rel="noreferrer">Primary · IEBC/Parliament</a><span className="block text-[10px] text-muted-foreground">Effective {r.effectiveDate ?? "not recorded"}</span><span className="block max-w-56 text-[10px] text-muted-foreground">{r.documentVersion}</span></span> : <span><a className="text-muted-foreground underline" href={SENATE_ROSTER_META.url} target="_blank" rel="noreferrer">Secondary · OpenSanctions mirror</a><span className="block text-[10px] text-muted-foreground">Effective date not independently verified</span></span>}</td>
                 </tr>
               ))}
               {filteredRoster.length === 0 && (
                 <tr className="border-t border-border">
-                  <td colSpan={4} className="px-2 py-6 text-center text-muted-foreground">
+                  <td colSpan={5} className="px-2 py-6 text-center text-muted-foreground">
                     No senators match “{rosterFilter}”.
                   </td>
                 </tr>
@@ -144,15 +144,13 @@ export function SenatePage() {
         </div>
         <div className="border-t border-border p-5 pt-3 text-[11px] leading-relaxed text-muted-foreground">
           <p>
-            Source: OpenSanctions <span className="font-mono">ke_senate</span> (scraped from parliament.go.ke/the-senate/senators)
-            · export {SENATE_ROSTER_META.exportedAt} · {SENATE_ROSTER_META.entityCount} entities · sha1{" "}
+            Source: OpenSanctions <span className="font-mono">ke_senate</span> offline snapshot (secondary mirror) plus four official primary-source supplements
+            · export {SENATE_ROSTER_META.exportedAt} · {SENATE_ROSTER_META.entityCount} observed entities · {SENATE_ROSTER_META.targetCount} observed target persons · SHA-1{" "}
             <span className="font-mono">{SENATE_ROSTER_META.snapshotSha1.slice(0, 12)}…</span>
           </p>
           <p className="mt-1">
-            The current export lists {elected.length} county seats (Isiolo is not present in this version) +{" "}
-            {nominated.length} nominated = {SENATE_ROSTER.length} sitting senators. Regenerate with{" "}
-            <span className="font-mono">npm run data:senate</span>.
-          </p>
+            Upstream metadata status: {SENATE_ROSTER_META.upstreamMetadataStatus}. The 47 elected + 20 nominated totals are structural coverage checks, not independent confirmation of every holder. Four replacement/current holders have direct Parliament evidence links; the remaining rows are secondary mirror data and require individual verification. IEBC Gazette Notice 17611 directly declares Cheburet Kiprono Chemitei elected with 55,246 votes; Parliament Hansard confirms the 2 December 2025 oath.
+          </p>p>
         </div>
       </Card>
 
@@ -248,7 +246,7 @@ export function SenatePage() {
         </div>
         <p className="mt-4 flex items-start gap-2 text-xs text-muted-foreground">
           <BookOpen className="mt-0.5 h-4 w-4 shrink-0 text-ke-green" />
-          Roster data is generated at build time from OpenSanctions ke_senate (npm run data:senate) — not hand-edited.
+          Roster data is generated from the OpenSanctions mirror and reconciled with the official Parliament profile for Isiolo; the generator enforces 47 unique elected county seats plus 20 nominated seats (npm run data:senate).
           Hansard content is served through this app’s GET /api/hansard proxy to the DSpace REST API, so the browser
           never talks to parliament.go.ke directly.
         </p>

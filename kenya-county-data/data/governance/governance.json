@@ -1,7 +1,7 @@
 {
   "_meta": {
-    "generatedAt": "2026-11-06T20:42:25.222Z",
-    "source": "IEBC 2022; parliament.go.ke; county government gazettes",
+    "generatedAt": "2026-12-31T00:00:00.000Z",
+    "source": "IEBC 2022 declarations; Parliament of Kenya current profiles; county government gazettes",
     "url": "https://www.parliament.go.ke/the-senate/senators",
     "senateLeadership": [
       {
@@ -122,7 +122,14 @@
         "party": "UDA"
       }
     ],
-    "note": "CECM names require a citable county gazette/portal page — unverified seats are listed with verified=false."
+    "note": "Senate current replacements are separate from the historical 2022 declaration archive. OpenSanctions is a secondary mirror; four current holders have direct primary-source links from IEBC Gazette notices or Parliament profiles/Hansard. Constituency MPs are unique by county + constituency; unresolved identity records remain unverified.",
+    "constituencyMpRows": 41,
+    "uniqueConstituencySeats": 41,
+    "senateRoster": {
+      "total": 67,
+      "elected": 47,
+      "nominated": 20
+    }
   },
   "counties": {
     "Mombasa": {
@@ -1028,8 +1035,12 @@
         "id": "sen-11",
         "name": "Fatuma Adan Dullo",
         "title": "Senator, Isiolo County",
-        "party": "Jubilee",
-        "coalition": "Azimio"
+        "party": "JP",
+        "coalition": "Other",
+        "verified": true,
+        "sourceUrl": "https://www.parliament.go.ke/index.php/node/17468",
+        "termStart": "2022",
+        "termEnd": "2027"
       },
       "womanRepresentative": {
         "id": "wr-11",
@@ -2072,13 +2083,6 @@
       ],
       "constituencyMPs": [
         {
-          "id": "mp-22-dagoretti-south",
-          "name": "John Kiarie",
-          "title": "MP, Dagoretti South",
-          "party": "UDA",
-          "coalition": "Kenya Kwanza"
-        },
-        {
           "id": "mp-22-githunguri",
           "name": "Gathoni Wamuchomba",
           "title": "MP, Githunguri",
@@ -2540,10 +2544,14 @@
       "deputyGovernor": null,
       "senator": {
         "id": "sen-28",
-        "name": "Kipchumba Murkomen",
+        "name": "William Kisang",
         "title": "Senator, Elgeyo-Marakwet County",
         "party": "UDA",
-        "coalition": "Kenya Kwanza"
+        "coalition": "Kenya Kwanza",
+        "verified": true,
+        "sourceUrl": "https://www.parliament.go.ke/index.php/the-senate/sen-kisang-william-kipkemoi-cbs",
+        "termStart": "2023-01-19",
+        "termEnd": "N/A"
       },
       "womanRepresentative": {
         "id": "wr-28",
@@ -2708,10 +2716,14 @@
       "deputyGovernor": null,
       "senator": {
         "id": "sen-30",
-        "name": "William Cheptumo",
+        "name": "Cheburet Kiprono Chemitei",
         "title": "Senator, Baringo County",
         "party": "UDA",
-        "coalition": "Kenya Kwanza"
+        "coalition": "Kenya Kwanza",
+        "verified": true,
+        "sourceUrl": "https://www.parliament.go.ke/index.php/node/24998",
+        "termStart": "2025-12-02",
+        "termEnd": "N/A"
       },
       "womanRepresentative": {
         "id": "wr-30",
@@ -3519,10 +3531,14 @@
       "deputyGovernor": null,
       "senator": {
         "id": "sen-39",
-        "name": "Moses Wetangula",
+        "name": "David Wafula Wakoli",
         "title": "Senator, Bungoma County",
         "party": "FORD-Kenya",
-        "coalition": "Kenya Kwanza"
+        "coalition": "Kenya Kwanza",
+        "verified": true,
+        "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-david-wafula-wakoli-cbs-mp",
+        "termStart": "2022-12-30",
+        "termEnd": "N/A"
       },
       "womanRepresentative": {
         "id": "wr-39",

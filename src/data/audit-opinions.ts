@@ -1,15 +1,8 @@
-// kenya-county-data/data/audit/audit-opinions.json — Auditor-General audit opinions.
-//
+// Generated from kenya-county-data/data/audit/audit-opinions.json.
 // GENERATED FILE — DO NOT EDIT BY HAND.
-// Regenerate with: npm run data:audit-opinions
-// Sources: Auditor-General's Popular Report on National Government 2023/2024 (audit opinion distribution), as reported by The Star; Auditor-General's Report on the County Governments 2023-2024 (Green Book), Volume 1 - County Executives, foreword
-// Last updated: 2026-11-06
-//
-// Entity records carry an opinion; aggregate records carry published counts. Fields not
-// published by the source are null, never estimated. Every record carries source,
-// sourceUrl, sourceReportDate and lastUpdated.
+// Regenerate with the corresponding data ingestion script.
 
-import type { AuditOpinion, AuditOpinionRecord } from "../lib/types";
+import type { AuditOpinionRecord, AuditOpinion } from "../lib/types";
 
 export interface AuditOpinionsMeta {
   readonly domain: string;
@@ -21,12 +14,12 @@ export interface AuditOpinionsMeta {
   readonly command: string;
   readonly source: string;
   readonly sourceUrl: string;
-  readonly reportDate: string;
+  readonly reportDate: string | null;
   readonly sources: ReadonlyArray<{
     readonly publisher: string;
     readonly title: string;
     readonly url: string;
-    readonly reportDate: string;
+    readonly reportDate: string | null;
     readonly retrieval: string;
   }>;
   readonly notes: readonly string[];
@@ -35,8 +28,8 @@ export interface AuditOpinionsMeta {
 export const AUDIT_OPINIONS_META: AuditOpinionsMeta = {
   "domain": "audit",
   "title": "Audit opinions — Auditor-General, national entities and county governments",
-  "generatedAt": "2026-11-06T00:00:00.000Z",
-  "lastUpdated": "2026-11-06",
+  "generatedAt": "2026-12-31T00:00:00.000Z",
+  "lastUpdated": "2026-12-31",
   "unit": "entities",
   "generatedBy": "kenya-county-data/ingestion/audit/fetch_audit_opinions.mjs",
   "command": "npm run data:audit-opinions",
@@ -62,7 +55,7 @@ export const AUDIT_OPINIONS_META: AuditOpinionsMeta = {
       "publisher": "Office of the Auditor-General (Kenya) / Controller of Budget (Kenya)",
       "title": "Per-entity opinions carried in the repo finance dataset (src/data/finance.ts)",
       "url": "https://cob.go.ke/reports/",
-      "reportDate": "2026-11-06",
+      "reportDate": null,
       "retrieval": "kenya-county-data/data/finance/finance.json (counties, national, devolution)"
     }
   ],
@@ -70,11 +63,13 @@ export const AUDIT_OPINIONS_META: AuditOpinionsMeta = {
     "Entity records carry an opinion and null counts; aggregate records carry counts and a null opinion. Every complete distribution is cross-checked: the four opinion counts must sum to the published audited-entity count.",
     "Per-entity national MDA opinions are published only in the OAG Blue Book appendices, which were not retrievable from this ingest environment; the audited-entity distribution record is the published national aggregate and entity-level national rows are absent (N/A), never estimated.",
     "Per-entity county rows are the latest published OAG opinion carried per the repo finance dataset (see src/data/finance.ts); fiscalYear is the row's reporting year. sourceUrl for those rows cites the Controller of Budget reports index because the exact per-report PDF URL is not held per row.",
-    "Opinions use the published OAG terms: Unmodified, Qualified, Adverse, Disclaimer (plus Not Audited where the finance dataset records it)."
+    "Opinions use the published OAG terms: Unmodified, Qualified, Adverse, Disclaimer (plus Not Audited where the finance dataset records it).",
+    "Per-entity rows inherit the finance dataset; exact source report dates are not recorded per row and remain null. lastUpdated is a dataset update timestamp, not a report publication date.",
+    "lastUpdated is the dataset update timestamp only; sourceReportDate is the publication date of the underlying report and remains null when it is not recorded."
   ]
 };
 
-export const AUDIT_OPINIONS_RECORDS: AuditOpinionRecord[] = [
+export const AUDIT_OPINIONS: AuditOpinionRecord[] = [
   {
     "id": "audit-county-nairobi-city-fy2022-23",
     "level": "county",
@@ -88,8 +83,9 @@ export const AUDIT_OPINIONS_RECORDS: AuditOpinionRecord[] = [
     "disclaimerN": null,
     "source": "CoB Annual CG-BIRR FY 2022/23",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "audit-county-kiambu-fy2022-23",
@@ -104,8 +100,9 @@ export const AUDIT_OPINIONS_RECORDS: AuditOpinionRecord[] = [
     "disclaimerN": null,
     "source": "CoB Annual CG-BIRR FY 2022/23",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "audit-county-nakuru-fy2022-23",
@@ -120,8 +117,9 @@ export const AUDIT_OPINIONS_RECORDS: AuditOpinionRecord[] = [
     "disclaimerN": null,
     "source": "CoB Annual CG-BIRR FY 2022/23",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "audit-county-kisumu-fy2022-23",
@@ -136,8 +134,9 @@ export const AUDIT_OPINIONS_RECORDS: AuditOpinionRecord[] = [
     "disclaimerN": null,
     "source": "CoB Annual CG-BIRR FY 2022/23",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "audit-county-mombasa-fy2022-23",
@@ -152,8 +151,9 @@ export const AUDIT_OPINIONS_RECORDS: AuditOpinionRecord[] = [
     "disclaimerN": null,
     "source": "CoB Annual CG-BIRR FY 2022/23",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "audit-county-meru-fy2022-23",
@@ -168,8 +168,9 @@ export const AUDIT_OPINIONS_RECORDS: AuditOpinionRecord[] = [
     "disclaimerN": null,
     "source": "CoB Annual CG-BIRR FY 2022/23",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "audit-county-nyeri-fy2022-23",
@@ -184,8 +185,9 @@ export const AUDIT_OPINIONS_RECORDS: AuditOpinionRecord[] = [
     "disclaimerN": null,
     "source": "CoB Annual CG-BIRR FY 2022/23",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "audit-county-kilifi-fy2022-23",
@@ -200,8 +202,9 @@ export const AUDIT_OPINIONS_RECORDS: AuditOpinionRecord[] = [
     "disclaimerN": null,
     "source": "CoB Annual CG-BIRR FY 2022/23",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "audit-county-garissa-fy2022-23",
@@ -216,8 +219,9 @@ export const AUDIT_OPINIONS_RECORDS: AuditOpinionRecord[] = [
     "disclaimerN": null,
     "source": "CoB Annual CG-BIRR FY 2022/23",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "audit-county-nairobi-city-fy2021-22",
@@ -232,8 +236,9 @@ export const AUDIT_OPINIONS_RECORDS: AuditOpinionRecord[] = [
     "disclaimerN": null,
     "source": "CoB Annual CG-BIRR FY 2021/22",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "audit-county-kiambu-fy2021-22",
@@ -248,8 +253,9 @@ export const AUDIT_OPINIONS_RECORDS: AuditOpinionRecord[] = [
     "disclaimerN": null,
     "source": "CoB Annual CG-BIRR FY 2021/22",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "audit-county-nakuru-fy2021-22",
@@ -264,8 +270,9 @@ export const AUDIT_OPINIONS_RECORDS: AuditOpinionRecord[] = [
     "disclaimerN": null,
     "source": "CoB Annual CG-BIRR FY 2021/22",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "audit-county-kisumu-fy2021-22",
@@ -280,8 +287,9 @@ export const AUDIT_OPINIONS_RECORDS: AuditOpinionRecord[] = [
     "disclaimerN": null,
     "source": "CoB Annual CG-BIRR FY 2021/22",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "audit-county-mombasa-fy2021-22",
@@ -296,8 +304,9 @@ export const AUDIT_OPINIONS_RECORDS: AuditOpinionRecord[] = [
     "disclaimerN": null,
     "source": "CoB Annual CG-BIRR FY 2021/22",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "audit-county-meru-fy2021-22",
@@ -312,8 +321,9 @@ export const AUDIT_OPINIONS_RECORDS: AuditOpinionRecord[] = [
     "disclaimerN": null,
     "source": "CoB Annual CG-BIRR FY 2021/22",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "audit-county-nyeri-fy2021-22",
@@ -328,8 +338,9 @@ export const AUDIT_OPINIONS_RECORDS: AuditOpinionRecord[] = [
     "disclaimerN": null,
     "source": "CoB Annual CG-BIRR FY 2021/22",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "audit-county-kilifi-fy2021-22",
@@ -344,8 +355,9 @@ export const AUDIT_OPINIONS_RECORDS: AuditOpinionRecord[] = [
     "disclaimerN": null,
     "source": "CoB Annual CG-BIRR FY 2021/22",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "audit-county-garissa-fy2021-22",
@@ -360,8 +372,9 @@ export const AUDIT_OPINIONS_RECORDS: AuditOpinionRecord[] = [
     "disclaimerN": null,
     "source": "CoB Annual CG-BIRR FY 2021/22",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "audit-county-nairobi-city-fy2023-24",
@@ -376,8 +389,9 @@ export const AUDIT_OPINIONS_RECORDS: AuditOpinionRecord[] = [
     "disclaimerN": null,
     "source": "CoB Annual CG-BIRR FY 2023/24",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "audit-county-kiambu-fy2023-24",
@@ -392,8 +406,9 @@ export const AUDIT_OPINIONS_RECORDS: AuditOpinionRecord[] = [
     "disclaimerN": null,
     "source": "CoB Annual CG-BIRR FY 2023/24",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "audit-county-nakuru-fy2023-24",
@@ -408,8 +423,9 @@ export const AUDIT_OPINIONS_RECORDS: AuditOpinionRecord[] = [
     "disclaimerN": null,
     "source": "CoB Annual CG-BIRR FY 2023/24",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "audit-county-kisumu-fy2023-24",
@@ -424,8 +440,9 @@ export const AUDIT_OPINIONS_RECORDS: AuditOpinionRecord[] = [
     "disclaimerN": null,
     "source": "CoB Annual CG-BIRR FY 2023/24",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "audit-county-mombasa-fy2023-24",
@@ -440,8 +457,9 @@ export const AUDIT_OPINIONS_RECORDS: AuditOpinionRecord[] = [
     "disclaimerN": null,
     "source": "CoB Annual CG-BIRR FY 2023/24",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "audit-county-machakos-fy2023-24",
@@ -456,8 +474,9 @@ export const AUDIT_OPINIONS_RECORDS: AuditOpinionRecord[] = [
     "disclaimerN": null,
     "source": "CoB Annual CG-BIRR FY 2023/24",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "audit-county-kakamega-fy2023-24",
@@ -472,8 +491,9 @@ export const AUDIT_OPINIONS_RECORDS: AuditOpinionRecord[] = [
     "disclaimerN": null,
     "source": "CoB Annual CG-BIRR FY 2023/24",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "audit-county-meru-fy2023-24",
@@ -488,8 +508,9 @@ export const AUDIT_OPINIONS_RECORDS: AuditOpinionRecord[] = [
     "disclaimerN": null,
     "source": "CoB Annual CG-BIRR FY 2023/24",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "audit-county-uasin-gishu-fy2023-24",
@@ -504,8 +525,9 @@ export const AUDIT_OPINIONS_RECORDS: AuditOpinionRecord[] = [
     "disclaimerN": null,
     "source": "CoB Annual CG-BIRR FY 2023/24",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "audit-county-nyeri-fy2023-24",
@@ -520,8 +542,9 @@ export const AUDIT_OPINIONS_RECORDS: AuditOpinionRecord[] = [
     "disclaimerN": null,
     "source": "CoB Annual CG-BIRR FY 2023/24",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "audit-county-kilifi-fy2023-24",
@@ -536,8 +559,9 @@ export const AUDIT_OPINIONS_RECORDS: AuditOpinionRecord[] = [
     "disclaimerN": null,
     "source": "CoB Annual CG-BIRR FY 2023/24",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "audit-county-garissa-fy2023-24",
@@ -552,8 +576,9 @@ export const AUDIT_OPINIONS_RECORDS: AuditOpinionRecord[] = [
     "disclaimerN": null,
     "source": "CoB Annual CG-BIRR FY 2023/24",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "audit-county-kajiado-fy2023-24",
@@ -568,8 +593,9 @@ export const AUDIT_OPINIONS_RECORDS: AuditOpinionRecord[] = [
     "disclaimerN": null,
     "source": "CoB Annual CG-BIRR FY 2023/24",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "audit-county-turkana-fy2023-24",
@@ -584,8 +610,9 @@ export const AUDIT_OPINIONS_RECORDS: AuditOpinionRecord[] = [
     "disclaimerN": null,
     "source": "CoB Annual CG-BIRR FY 2023/24",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "audit-county-west-pokot-fy2023-24",
@@ -600,8 +627,9 @@ export const AUDIT_OPINIONS_RECORDS: AuditOpinionRecord[] = [
     "disclaimerN": null,
     "source": "CoB Annual CG-BIRR FY 2023/24",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "audit-county-bungoma-fy2023-24",
@@ -616,8 +644,9 @@ export const AUDIT_OPINIONS_RECORDS: AuditOpinionRecord[] = [
     "disclaimerN": null,
     "source": "CoB Annual CG-BIRR FY 2023/24",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "audit-county-busia-fy2023-24",
@@ -632,8 +661,9 @@ export const AUDIT_OPINIONS_RECORDS: AuditOpinionRecord[] = [
     "disclaimerN": null,
     "source": "CoB Annual CG-BIRR FY 2023/24",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "audit-county-siaya-fy2023-24",
@@ -648,8 +678,9 @@ export const AUDIT_OPINIONS_RECORDS: AuditOpinionRecord[] = [
     "disclaimerN": null,
     "source": "CoB Annual CG-BIRR FY 2023/24",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "audit-county-kisii-fy2023-24",
@@ -664,8 +695,9 @@ export const AUDIT_OPINIONS_RECORDS: AuditOpinionRecord[] = [
     "disclaimerN": null,
     "source": "CoB Annual CG-BIRR FY 2023/24",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "audit-county-murang-a-fy2023-24",
@@ -680,8 +712,9 @@ export const AUDIT_OPINIONS_RECORDS: AuditOpinionRecord[] = [
     "disclaimerN": null,
     "source": "CoB Annual CG-BIRR FY 2023/24",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "audit-county-kwale-fy2023-24",
@@ -696,8 +729,9 @@ export const AUDIT_OPINIONS_RECORDS: AuditOpinionRecord[] = [
     "disclaimerN": null,
     "source": "Kwale County Treasury C-BROP FY 2023/24; OAG County Executive report FY 2023/24",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "audit-national-consolidated-fy2023-24",
@@ -712,8 +746,9 @@ export const AUDIT_OPINIONS_RECORDS: AuditOpinionRecord[] = [
     "disclaimerN": null,
     "source": "OAG Audit Report FY 2023/24; National Treasury",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "audit-national-consolidated-fy2022-23",
@@ -728,8 +763,9 @@ export const AUDIT_OPINIONS_RECORDS: AuditOpinionRecord[] = [
     "disclaimerN": null,
     "source": "OAG Audit Report FY 2022/23; National Treasury",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "audit-national-consolidated-fy2021-22",
@@ -744,8 +780,9 @@ export const AUDIT_OPINIONS_RECORDS: AuditOpinionRecord[] = [
     "disclaimerN": null,
     "source": "OAG Audit Report FY 2021/22; National Treasury",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "audit-national-distribution-fy2023-24",
@@ -761,7 +798,8 @@ export const AUDIT_OPINIONS_RECORDS: AuditOpinionRecord[] = [
     "source": "Auditor-General's Popular Report on National Government 2023/2024 (audit opinion distribution), as reported by The Star",
     "sourceUrl": "https://www.the-star.co.ke/counties/2025-06-23-auditor-general-report-flags-ifmis-inadequacies",
     "sourceReportDate": "2025-06-23",
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "verified"
   },
   {
     "id": "audit-county-executives-aggregate-fy2023-24",
@@ -777,7 +815,8 @@ export const AUDIT_OPINIONS_RECORDS: AuditOpinionRecord[] = [
     "source": "Auditor-General's Report on the County Governments 2023-2024 (Green Book), Volume 1 - County Executives, foreword",
     "sourceUrl": "https://www.oagkenya.go.ke/wp-content/uploads/2025/02/GREEN-BOOK-EXECUTIVES-2024-FINAL-5.3.2025-SIGNED.pdf",
     "sourceReportDate": "2025-05-03",
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "verified"
   },
   {
     "id": "audit-county-assemblies-aggregate-fy2023-24",
@@ -793,7 +832,8 @@ export const AUDIT_OPINIONS_RECORDS: AuditOpinionRecord[] = [
     "source": "Auditor-General's Report on the County Governments 2023-2024 (Green Book), Volume 1 - County Executives, foreword (assemblies statement)",
     "sourceUrl": "https://www.oagkenya.go.ke/wp-content/uploads/2025/02/GREEN-BOOK-EXECUTIVES-2024-FINAL-5.3.2025-SIGNED.pdf",
     "sourceReportDate": "2025-05-03",
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "verified"
   },
   {
     "id": "audit-county-revenue-funds-aggregate-fy2022-23",
@@ -808,8 +848,9 @@ export const AUDIT_OPINIONS_RECORDS: AuditOpinionRecord[] = [
     "disclaimerN": 0,
     "source": "OAG Summary Report on County Governments Revenue Funds 2022-2023 (oagkenya.go.ke)",
     "sourceUrl": "https://www.oagkenya.go.ke/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "audit-county-aggregate-fy2013-14",
@@ -824,8 +865,9 @@ export const AUDIT_OPINIONS_RECORDS: AuditOpinionRecord[] = [
     "disclaimerN": 39,
     "source": "CoB Annual CG-BIRR FY 2013/14 (budget 277.4B, spent 169.4B, absorption 64.9%; recurrent 82.7%, development 36.4%); CRA equitable share; OAG County Audit Fiduciary Risks Report (Parliament, 14 Nov 2018)",
     "sourceUrl": "https://www.oagkenya.go.ke/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "audit-county-aggregate-fy2014-15",
@@ -840,8 +882,9 @@ export const AUDIT_OPINIONS_RECORDS: AuditOpinionRecord[] = [
     "disclaimerN": 25,
     "source": "CoB CG-BIRR FY 2014/15 via CRA/USIU analyses (budget 326.29B, spent 258.0B); CRA equitable share; OAG fiduciary report",
     "sourceUrl": "https://www.oagkenya.go.ke/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "audit-county-aggregate-fy2015-16",
@@ -856,8 +899,9 @@ export const AUDIT_OPINIONS_RECORDS: AuditOpinionRecord[] = [
     "disclaimerN": 22,
     "source": "CoB CG-BIRR FY 2015/16 (budget 367.44B, spent 295.29B, absorption 80.4%); CRA; OAG fiduciary report",
     "sourceUrl": "https://www.oagkenya.go.ke/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "audit-county-aggregate-fy2024-25",
@@ -872,8 +916,9 @@ export const AUDIT_OPINIONS_RECORDS: AuditOpinionRecord[] = [
     "disclaimerN": 0,
     "source": "CoB Annual CG-BIRR FY 2024/25 (spent 470.74B of 601.69B = 78%; dev 54.21% of 233.69B); DoRA (Amendment) Act 2024 (387.4B); CRA (OSR 67.3B); OAG Green Book FY 2024/25 Vol 1 (executives 1U/44Q/2A/0D; assemblies 9U/37Q)",
     "sourceUrl": "https://www.oagkenya.go.ke/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "audit-county-assemblies-aggregate-fy2024-25",
@@ -888,21 +933,24 @@ export const AUDIT_OPINIONS_RECORDS: AuditOpinionRecord[] = [
     "disclaimerN": null,
     "source": "CoB Annual CG-BIRR FY 2024/25 (spent 470.74B of 601.69B = 78%; dev 54.21% of 233.69B); DoRA (Amendment) Act 2024 (387.4B); CRA (OSR 67.3B); OAG Green Book FY 2024/25 Vol 1 (executives 1U/44Q/2A/0D; assemblies 9U/37Q)",
     "sourceUrl": "https://www.oagkenya.go.ke/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   }
 ];
 
 /** Distinct governance levels in the dataset, sorted. */
-export const AUDIT_OPINION_LEVELS: readonly ("national" | "county")[] = ["county", "national"];
+export const AUDIT_OPINION_LEVELS: readonly ("national" | "county")[] = ["county","national"];
 
 /** Distinct fiscal years in the dataset, newest first. */
-export const AUDIT_OPINION_FISCAL_YEARS: string[] = ["2024/25", "2023/24", "2022/23", "2021/22", "2015/16", "2014/15", "2013/14"];
+export const AUDIT_OPINION_FISCAL_YEARS: string[] = ["2024/25","2023/24","2022/23","2021/22","2015/16","2014/15","2013/14"];
 
 /** Published opinion terms present in the dataset. */
 export const AUDIT_OPINION_TERMS: AuditOpinion[] = [
   "Adverse",
-  "Qualified",
-  "Unmodified",
   "Disclaimer",
+  "Qualified",
+  "Unmodified"
 ];
+
+export const AUDIT_OPINIONS_RECORDS = AUDIT_OPINIONS;

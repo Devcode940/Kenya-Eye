@@ -82,7 +82,7 @@ export function StatsPage() {
         <StatCard label="Counties" value="47" hint="CoK 2010, Sch. 4" />
         <StatCard label="Officials indexed" value={String(reps.length)} hint={`${senators} senators · ${wrs} women reps · 47 governors`} />
         <StatCard label="Finance snapshots FY23/24" value={String(eff.length)} hint="CoB CG-BIRR extract" />
-        <StatCard label="Avg CoG compliance" value={agg.avgCompliance.toFixed(1)} />
+        <StatCard label="Avg CoG compliance" value={agg.avgCompliance == null ? "N/A" : agg.avgCompliance.toFixed(1)} />
       </div>
       <div className="grid gap-4 lg:grid-cols-2">
         <Card className="p-5">
@@ -903,8 +903,8 @@ const OVERSIGHT: Record<string, { title: string; body: string; rows: { label: st
         })),
       ...effectiveCountyFinance()
         .slice()
-        .sort((a, b) => (b.pendingBills || 0) - (a.pendingBills || 0))
-        .map((c) => ({ label: c.countyName, value: formatKesMillions(c.pendingBills), note: c.source })),
+        .sort((a, b) => (a.pendingBills ?? Number.POSITIVE_INFINITY) - (b.pendingBills ?? Number.POSITIVE_INFINITY))
+        .map((c) => ({ label: c.countyName, value: c.pendingBills == null ? "Not published" : formatKesMillions(c.pendingBills), note: c.pendingBills == null ? "No published pending-bills value for this county and period." : c.source })),
     ],
   },
   "public-debt": {
@@ -952,7 +952,7 @@ const OVERSIGHT: Record<string, { title: string; body: string; rows: { label: st
     body: (() => {
       const n = { confirming: 0, discrepancy: 0, "different-basis": 0 };
       for (const r of CROSSCHECKS) n[r.status] += 1;
-      return `The same figure as published by two sources — primary Kenyan official sources against each other, and secondary international sources (World Bank / IMF) as independent verification: ${n.confirming} confirming (gap ≤ 1.0%), ${n.discrepancy} discrepancy (> 1.0% — cause recorded, no value preferred), ${n["different-basis"]} different-basis (not comparable as published — no gap computed, basis note explains). ${CROSSCHECKS.length} records, last updated ${CROSSCHECKS_META.lastUpdated}. Every side carries value, unit, source, source URL, reporting date and tier — ${CROSSCHECKS_META.notes[0]}`;
+      return `The same figure as published by two sources — primary Kenyan official sources against each other, and secondary international sources (World Bank / IMF) as independent verification: ${n.confirming} confirming (gap ≤ 1.0%), ${n.discrepancy} discrepancy (> 1.0% — cause recorded, no value preferred), ${n["different-basis"]} different-basis (not comparable as published — no gap computed, basis note explains). ${CROSSCHECKS.length} records, last updated ${CROSSCHECKS_META.lastUpdated}. Every side records original publisher, evidence tier, retrieval method, direct/relayed mode, document version and retrieval date (null when not captured) — ${CROSSCHECKS_META.notes[0]}`;
     })(),
     rows: CROSSCHECKS.map((r) => ({
       label: `${r.figure} · ${r.topic}`,
@@ -962,7 +962,7 @@ const OVERSIGHT: Record<string, { title: string; body: string; rows: { label: st
           : r.status === "discrepancy"
             ? `discrepancy · gap ${r.gapPct}%`
             : "different basis · no gap",
-      note: `${r.basisNote} — A [${r.sideA.tier}] ${r.sideA.source} (${r.sideA.reportDate}, ${r.sideA.value} ${r.sideA.unit}) vs B [${r.sideB.tier}] ${r.sideB.source} (${r.sideB.reportDate}, ${r.sideB.value} ${r.sideB.unit})`,
+      note: `${r.basisNote} — A [${r.sideA.tier}/${r.sideA.evidenceMode}] ${r.sideA.originalPublisher}; retrieved via ${r.sideA.retrievalMethod}; document ${r.sideA.documentVersion}; retrievedAt ${r.sideA.retrievedAt ?? "not recorded"}. ${r.sideA.source} (${r.sideA.reportDate}, ${r.sideA.value} ${r.sideA.unit}) vs B [${r.sideB.tier}/${r.sideB.evidenceMode}] ${r.sideB.originalPublisher}; retrieved via ${r.sideB.retrievalMethod}; document ${r.sideB.documentVersion}; retrievedAt ${r.sideB.retrievedAt ?? "not recorded"}. ${r.sideB.source} (${r.sideB.reportDate}, ${r.sideB.value} ${r.sideB.unit})`,
       href: r.sideA.sourceUrl,
     })),
   },
@@ -977,8 +977,8 @@ const OVERSIGHT: Record<string, { title: string; body: string; rows: { label: st
     })(),
     rows: VERIFIED_SOURCES.map((s) => ({
       label: `${s.publisher} · ${s.category}`,
-      value: `${s.tier === "primary" ? "PRIMARY (Kenya)" : "SECONDARY (intl)"} · ${s.status === "figures-ingested" ? "figures ingested" : "registered"}`,
-      note: `${s.retrieval} · used in: ${s.usedIn.length > 0 ? s.usedIn.join(", ") : "none yet — no figures asserted"} · ${s.notes}`,
+      value: `${s.tier === "primary" ? "PRIMARY (publisher)" : "SECONDARY (publisher)"} · ${s.evidenceMode} evidence · ${s.status === "figures-ingested" ? "figures ingested" : "registered"}`,
+      note: `original publisher: ${s.originalPublisher} · retrieval method: ${s.retrievalMethod} · document: ${s.documentVersion ?? "not versioned"} · retrievedAt: ${s.retrievedAt ?? "not recorded"} · used in: ${s.usedIn.length > 0 ? s.usedIn.join(", ") : "none yet — no figures asserted"} · ${s.notes}`,
       href: s.officialUrl,
     })),
   },
@@ -997,14 +997,14 @@ const OVERSIGHT: Record<string, { title: string; body: string; rows: { label: st
     body: "Development absorption is the published proxy for project delivery in CoB BIRRs. 9M FY 2024/25 leaders: " + HIGHLIGHTS_2425_9M.highestDev.map(([n, v]) => `${n} ${v}%`).join(", ") + ". Laggards: " + HIGHLIGHTS_2425_9M.lowestDev9M.map(([n, v]) => `${n} ${v}%`).join(", ") + ".",
     rows: effectiveCountyFinance()
       .slice()
-      .sort((a, b) => (a.developmentAbsorption || 0) - (b.developmentAbsorption || 0))
+      .sort((a, b) => (a.developmentAbsorption ?? Number.POSITIVE_INFINITY) - (b.developmentAbsorption ?? Number.POSITIVE_INFINITY))
       .map((c) => ({ label: c.countyName, value: formatPct(c.developmentAbsorption), note: "Development absorption FY 2023/24 · " + c.source })),
   },
   "red-flags": {
     title: "Red-flag scanner",
     body: "Heuristic flags from published metrics only — not findings of guilt.",
     rows: effectiveCountyFinance()
-      .filter((c) => c.auditOpinion === "Adverse" || c.auditOpinion === "Disclaimer" || (c.developmentAbsorption || 0) < 20 || (c.overallAbsorption || 100) < 60)
+      .filter((c) => c.auditOpinion === "Adverse" || c.auditOpinion === "Disclaimer" || (c.developmentAbsorption != null && c.developmentAbsorption < 20) || (c.overallAbsorption != null && c.overallAbsorption < 60))
       .map((c) => ({
         label: c.countyName,
         value: c.auditOpinion,
@@ -1013,7 +1013,7 @@ const OVERSIGHT: Record<string, { title: string; body: string; rows: { label: st
   },
   tenders: {
     title: "Tender anomalies & procurement red flags",
-    body: `${TENDER_ANOMALIES.length} cited findings from the Auditor-General, EACC/ODPP, the Public Procurement Administrative Review Board and the PPRA — each record carries its entity, anomaly type, KES amount where the source states one, case status, reporting date and source link. last updated ${TENDER_ANOMALIES_META.lastUpdated}.`,
+    body: `${TENDER_ANOMALIES.length} cited findings from the Auditor-General, EACC/ODPP, the Public Procurement Administrative Review Board and the PPRA — each record distinguishes original publisher from relayed media evidence and labels amount basis, qualifier and period. Missing amounts remain unpublished, not zero. last updated ${TENDER_ANOMALIES_META.lastUpdated}.`,
     rows: [],
   },
   constitution: {
@@ -1038,14 +1038,14 @@ const OVERSIGHT: Record<string, { title: string; body: string; rows: { label: st
   },
   datasets: {
     title: "kenya-county-data — open county dataset",
-    body: "Every county page in this app is backed by a structured JSON dataset under kenya-county-data/data/ (11 domains × 47 counties), with a SQLite schema, ingestion pipelines (KNBS, CoB/Treasury, CoG, county portals) and a zero-dependency Node API. Missing public data is null + source, never estimated.",
+    body: "Every county page in this app is backed by a structured JSON dataset under kenya-county-data/data/ (11 domains × 47 counties), with a SQLite/Postgres schema, ingestion pipelines (KNBS, CoB/Treasury, CoG, county portals) and the NestJS API. Missing public data is null + source, never estimated.",
     rows: [
       { label: "data/counties/county_master.json", value: "47 counties", note: "codes, county seats, centroids, population, leadership — IEBC 2022 + KNBS 2019" },
       { label: "data/counties/county_boundaries.geojson", value: "47 features", note: "centroid Points; swap in IEBC polygons via ingestion/knbs" },
       { label: "data/{demographics,health,education,agriculture,finance,infrastructure,projects,governance,procurement,environment,elections}", value: "11 domains", note: "per-county JSON; published fields filled, the rest null + source" },
       { label: "database/schema.sql + migrations/", value: "SQLite/Postgres", note: "counties, representatives, finance_snapshots, domain_* tables, civic tables" },
       { label: "ingestion/ (knbs, treasury, cog, county_portals, validation)", value: "5 pipelines", note: "node kenya-county-data/ingestion/validation/validate.mjs — exit 1 on errors" },
-      { label: "backend/server.mjs", value: "http://localhost:4000", note: "node kenya-county-data/backend/server.mjs → /api/counties/:code/:domain, /api/finance?format=csv, /api/search" },
+      { label: "server/ (NestJS API)", value: "http://localhost:4000", note: "cd server && npm run start:dev → /api/counties/:code/:domain, /api/finance?format=csv, /api/search" },
       { label: "Regenerate from app data", value: "npx tsx scripts/generate-county-data.mts", note: "writes all data/** JSON from verified in-app datasets" },
     ],
   },
@@ -1109,7 +1109,7 @@ export function ArchivePage() {
         })}
       </div>
       <Card className="p-4 text-xs text-muted-foreground">
-        Same data over the API: <code>node kenya-county-data/backend/seed.mjs && node kenya-county-data/backend/server.mjs</code> → <code>GET /api/devolution</code>, <code>GET /api/reports</code>, <code>GET /api/finance?fy=2016/17&format=csv</code>
+        Same data over the API: <code>npm --prefix server run start:dev</code> → <code>GET /api/devolution</code>, <code>GET /api/reports</code>, <code>GET /api/finance?fy=2016/17&format=csv</code>
       </Card>
     </div>
   );
@@ -1122,7 +1122,8 @@ export function OversightPage({ section }: { section: string }) {
   const [taQ, setTaQ] = useState("");
   const max = useMemo(() => {
     if (section !== "pending-bills") return 1;
-    return Math.max(...effectiveCountyFinance().map((c) => c.pendingBills || 0), 1);
+    const published = effectiveCountyFinance().map((c) => c.pendingBills).filter((value): value is number => value != null && Number.isFinite(value));
+    return Math.max(...published, 1);
   }, [section]);
   // Local archived copies of cited sources (empty until `npm run sources:fetch`
   // has run — the promise chain keeps this out of the effect body itself).
@@ -1146,8 +1147,8 @@ export function OversightPage({ section }: { section: string }) {
     section === "tenders"
       ? taRecords.map((r) => ({
           label: r.tenderReference ? `${r.entity} · ${r.tenderReference}` : r.entity,
-          value: r.amountKes != null ? `KSh ${r.amountKes.toLocaleString("en-US", { maximumFractionDigits: 2 })}` : "N/A",
-          note: `${TENDER_ANOMALY_TYPE_LABELS[r.anomalyType]} · ${TENDER_ANOMALY_STATUS_LABELS[r.status]} · ${r.reportingDate} · ${r.source}`,
+          value: r.amountKes == null ? "Not published" : `${r.amountQualifier === "greater-than" ? "> " : ""}KSh ${r.amountKes.toLocaleString("en-US", { maximumFractionDigits: 2 })}`,
+          note: `${TENDER_ANOMALY_TYPE_LABELS[r.anomalyType]} · ${TENDER_ANOMALY_STATUS_LABELS[r.status]} · amount basis: ${r.amountBasis}${r.periodStart && r.periodEnd ? ` · period ${r.periodStart}–${r.periodEnd}` : ""} · evidence ${r.sourceTier}/${r.evidenceMode} · original publisher ${r.originalPublisher} · retrieved via ${r.retrievalMethod} · retrievedAt ${r.retrievedAt ?? "not recorded"} · ${r.reportingDate} · ${r.source}`,
           href: r.sourceUrl,
         }))
       : data.rows;
@@ -1214,7 +1215,7 @@ export function OversightPage({ section }: { section: string }) {
             </div>
             {section === "pending-bills" && (
               <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-muted">
-                <div className="h-full bg-ke-red" style={{ width: `${((effectiveCountyFinance().find((c) => c.countyName === r.label)?.pendingBills || 0) / max) * 100}%` }} />
+                {(() => { const value = effectiveCountyFinance().find((c) => c.countyName === r.label)?.pendingBills; return value == null ? <span className="text-[10px] text-muted-foreground">No published value</span> : <div className="h-full bg-ke-red" style={{ width: `${(value / max) * 100}%` }} />; })()}
               </div>
             )}
             <p className="mt-1 text-[11px] text-muted-foreground">{r.note}</p>

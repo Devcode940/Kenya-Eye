@@ -29,6 +29,14 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const INDEX_URL = "https://data.opensanctions.org/datasets/latest/ke_senate/index.json";
 const ENTITIES_URL = "https://data.opensanctions.org/datasets/latest/ke_senate/entities.ftm.json";
 const OUT_PATH = join(ROOT, "src", "data", "senate-roster.ts");
+const PARLIAMENT_ISIOLO_PROFILE = "https://www.parliament.go.ke/index.php/node/17468";
+const PARLIAMENT_SENATE_ROSTER = "https://www.parliament.go.ke/the-senate/senators";
+const OFFICIAL_CURRENT_SENATE = new Map([
+  ["Fatuma Adan Dullo", { sourceUrl: PARLIAMENT_ISIOLO_PROFILE, sourceTier: "primary", evidenceMode: "direct", retrievalMethod: "Parliament of Kenya senator profile", documentVersion: "Parliament profile", effectiveDate: "2022" }],
+  ["Cheburet Kiprono Chemitei V.", { sourceUrl: "https://iebc.or.ke/uploads/resources/EHWTStffeC.pdf", sourceTier: "primary", evidenceMode: "direct", retrievalMethod: "IEBC Gazette Notice 17611; Parliament Hansard confirms oath", documentVersion: "Gazette Notice 17611 published 1 December 2025 declares Cheburet elected with 55,246 votes; Hansard confirms oath 2 December 2025", effectiveDate: "2025-12-02" }],
+  ["Kisang William Kipkemoi", { sourceUrl: "https://iebc.or.ke/uploads/resources/1I8vyxes9K.pdf", sourceTier: "primary", evidenceMode: "direct", retrievalMethod: "IEBC Gazette Notice 143; Parliament of Kenya profile/Hansard", documentVersion: "Gazette Notice 143 published 11 January 2023 declares Kisang elected with 41,378 votes; oath 19 January 2023", effectiveDate: "2023-01-19" }],
+  ["David Wafula Wakoli", { sourceUrl: "https://iebc.or.ke/uploads/resources/Tf9F34eDJZ.pdf", sourceTier: "primary", evidenceMode: "direct", retrievalMethod: "IEBC Gazette Notice 15569; Parliament of Kenya profile/Hansard", documentVersion: "Gazette Notice 15569 declares David Wafula Wakoli elected in Bungoma with 66,032 votes; oath 30 December 2022", effectiveDate: "2022-12-30" }],
+]);
 
 function fail(msg) {
   console.error(`[fetch-senate] ERROR: ${msg}`);
@@ -76,6 +84,7 @@ async function loadIndexMeta() {
     targetCount: Number(index.target_count),
     publishedSize: Number(entry.size),
     publishedSha1: String(entry.checksum ?? ""),
+    upstreamMetadataStatus: "checked-against-index",
   };
 }
 
@@ -101,10 +110,10 @@ function buildRoster(records, expected) {
   const occupancies = records.filter((r) => r.schema === "Occupancy");
   const positions = records.filter((r) => r.schema === "Position");
 
-  if (records.length !== expected.entityCount) {
+  if (expected.entityCount != null && records.length !== expected.entityCount) {
     fail(`entity count ${records.length} != index.json entity_count ${expected.entityCount}`);
   }
-  if (persons.length !== expected.targetCount) {
+  if (expected.targetCount != null && persons.length !== expected.targetCount) {
     fail(`target Person count ${persons.length} != index.json target_count ${expected.targetCount}`);
   }
   if (occupancies.length !== persons.length) {
@@ -147,6 +156,12 @@ function buildRoster(records, expected) {
       party,
       county: nominated ? null : constituency,
       seat: nominated ? "Nominated" : "Elected",
+      sourceTier: "secondary",
+      evidenceMode: "mirror",
+      retrievalMethod: "OpenSanctions mirror export",
+      documentVersion: expected.version ?? "unknown",
+      retrievedAt: null,
+      effectiveDate: null,
     });
   }
 
@@ -154,6 +169,21 @@ function buildRoster(records, expected) {
     if (!seenHolders.has(person.id)) fail(`person ${person.id} has no current occupancy`);
   }
 
+  // OpenSanctions currently omits Isiolo, although Parliament lists Sen. Fatuma Adan Dullo.
+  if (!rows.some((row) => row.seat === "Elected" && row.county?.toLowerCase().includes("isiolo"))) {
+    rows.push({ id: "parliament-senator-isiolo-fatuma-adan-dullo", name: "Fatuma Adan Dullo", party: "JP", county: "Isiolo", seat: "Elected", sourceUrl: PARLIAMENT_ISIOLO_PROFILE, sourceTier: "primary", evidenceMode: "direct", retrievalMethod: "Parliament of Kenya profile", documentVersion: "Parliament profile", retrievedAt: null });
+  }
+  const electedCount = rows.filter((row) => row.seat === "Elected").length;
+  const nominatedCount = rows.filter((row) => row.seat === "Nominated").length;
+  const electedCounties = rows.filter((row) => row.seat === "Elected").map((row) => row.county?.trim().toLowerCase());
+  if (electedCount !== 47 || nominatedCount !== 20 || new Set(electedCounties).size !== 47) {
+    fail(`reconciled roster must contain 47 unique elected counties + 20 nominated seats; got ${electedCount} elected / ${nominatedCount} nominated`);
+  }
+
+  for (const row of rows) {
+    const official = OFFICIAL_CURRENT_SENATE.get(row.name);
+    if (official) Object.assign(row, official);
+  }
   // Deterministic order: elected (county asc) first, then nominated (name asc).
   rows.sort((a, b) => {
     if (a.seat !== b.seat) return a.seat === "Elected" ? -1 : 1;
@@ -175,11 +205,12 @@ function renderModule({ rows, meta }) {
       (r) =>
         `  { id: ${ts(r.id)}, name: ${ts(r.name)}, party: ${ts(r.party)}, county: ${
           r.county === null ? "null" : ts(r.county)
-        }, seat: ${ts(r.seat)} },`,
+        }, seat: ${ts(r.seat)}, sourceTier: ${ts(r.sourceTier)}, evidenceMode: ${ts(r.evidenceMode)}, retrievalMethod: ${ts(r.retrievalMethod)}, documentVersion: ${ts(r.documentVersion)}, retrievedAt: ${r.retrievedAt === null ? "null" : ts(r.retrievedAt)}, effectiveDate: ${r.effectiveDate === null ? "null" : ts(r.effectiveDate)}${r.sourceUrl ? `, sourceUrl: ${ts(r.sourceUrl)}` : ""} },`,
     )
     .join("\n");
   return `// AUTO-GENERATED by scripts/fetch-senate.mjs — do not edit by hand.
-// Source: OpenSanctions ke_senate (scraped from parliament.go.ke/the-senate/senators).
+// Source: OpenSanctions ke_senate mirror (secondary) + official Parliament profile supplement.
+// Offline snapshots are not independently validated against the upstream index; see SENATE_ROSTER_META.
 // Regenerate: npm run data:senate   (or: node scripts/fetch-senate.mjs --input <snapshot>)
 
 export interface SenateRosterRow {
@@ -191,6 +222,13 @@ export interface SenateRosterRow {
   /** County for elected senators; null for nominated members. */
   county: string | null;
   seat: "Elected" | "Nominated";
+  sourceTier: "primary" | "secondary";
+  evidenceMode: "direct" | "mirror";
+  retrievalMethod: string;
+  documentVersion: string;
+  retrievedAt: string | null;
+  effectiveDate: string | null;
+  sourceUrl?: string;
 }
 
 export interface SenateRosterMeta {
@@ -204,16 +242,23 @@ export interface SenateRosterMeta {
   /** SHA-1 of the ingested bytes. */
   snapshotSha1: string;
   /** Checksum published by index.json (may differ from snapshotSha1 — upstream inconsistency). */
-  publishedSha1: string;
+  publishedSha1: string | null;
+  upstreamMetadataStatus: "checked-against-index" | "not-checked-offline";
+  upstreamEntityCount: number | null;
+  upstreamTargetCount: number | null;
+  rosterCount: number;
+  electedSeatCount: number;
+  nominatedSeatCount: number;
   /** Byte size of the ingested snapshot. */
-  size: number;
+  size: number | null;
   entityCount: number;
   targetCount: number;
+  supplementalSources?: string[];
 }
 
 export const SENATE_ROSTER_META: SenateRosterMeta = {
   source: ${ts(meta.source)},
-  dataset: "ke_senate",
+  dataset: "ke_senate + Parliament of Kenya supplement",
   url: ${ts(meta.url)},
   version: ${ts(meta.version)},
   exportedAt: ${ts(meta.exportedAt)},
@@ -222,6 +267,13 @@ export const SENATE_ROSTER_META: SenateRosterMeta = {
   size: ${meta.size},
   entityCount: ${meta.entityCount},
   targetCount: ${meta.targetCount},
+  upstreamMetadataStatus: ${ts(meta.upstreamMetadataStatus)},
+  upstreamEntityCount: ${meta.upstreamEntityCount === null ? "null" : meta.upstreamEntityCount},
+  upstreamTargetCount: ${meta.upstreamTargetCount === null ? "null" : meta.upstreamTargetCount},
+  rosterCount: ${meta.rosterCount},
+  electedSeatCount: ${meta.electedSeatCount},
+  nominatedSeatCount: ${meta.nominatedSeatCount},
+  supplementalSources: [${ts(PARLIAMENT_SENATE_ROSTER)}, ${ts(PARLIAMENT_ISIOLO_PROFILE)}, ${ts("https://iebc.or.ke/uploads/resources/EHWTStffeC.pdf")}, ${ts("https://www.parliament.go.ke/index.php/node/24998")}, ${ts("https://iebc.or.ke/uploads/resources/1I8vyxes9K.pdf")}, ${ts("https://www.parliament.go.ke/index.php/the-senate/sen-kisang-william-kipkemoi-cbs")}, ${ts("https://iebc.or.ke/uploads/resources/Tf9F34eDJZ.pdf")}, ${ts("https://www.parliament.go.ke/the-senate/sen-david-wafula-wakoli-cbs-mp")}],
 };
 
 /** ${rows.length} sitting senators: ${rows.filter((r) => r.seat === "Elected").length} elected + ${rows.filter((r) => r.seat === "Nominated").length} nominated. */
@@ -245,10 +297,11 @@ async function main() {
     indexMeta = {
       version: "local-snapshot",
       lastExport: args.generatedAt ?? "",
-      entityCount: 133,
-      targetCount: 66,
+      entityCount: null,
+      targetCount: null,
       publishedSize: bytes.byteLength,
-      publishedSha1: "",
+      publishedSha1: null,
+      upstreamMetadataStatus: "not-checked-offline",
     };
     console.log(`[fetch-senate] offline ingest: ${args.input} (${bytes.byteLength} bytes)`);
   } else {
@@ -280,15 +333,21 @@ async function main() {
   console.log(`[fetch-senate] ${records.length} records → ${rows.length} roster rows (validated)`);
 
   const meta = {
-    source: "OpenSanctions",
+    source: isOffline ? "OpenSanctions mirror (offline snapshot) + four official primary-source supplements" : "OpenSanctions mirror + four official primary-source supplements",
     url: ENTITIES_URL,
     version: indexMeta.version,
     exportedAt: indexMeta.lastExport || args.generatedAt || "",
     snapshotSha1: sha1,
-    publishedSha1: indexMeta.publishedSha1,
+    publishedSha1: indexMeta.publishedSha1 ?? null,
+    upstreamMetadataStatus: indexMeta.upstreamMetadataStatus ?? "not-checked-offline",
+    upstreamEntityCount: indexMeta.entityCount ?? null,
+    upstreamTargetCount: indexMeta.targetCount ?? null,
     size: bytes.byteLength,
     entityCount: records.length,
-    targetCount: rows.length,
+    targetCount: records.filter((r) => r.schema === "Person" && r.target === true).length,
+    rosterCount: rows.length,
+    electedSeatCount: rows.filter((r) => r.seat === "Elected").length,
+    nominatedSeatCount: rows.filter((r) => r.seat === "Nominated").length,
   };
 
   mkdirSync(dirname(OUT_PATH), { recursive: true });

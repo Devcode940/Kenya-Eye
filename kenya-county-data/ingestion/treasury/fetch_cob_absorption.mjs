@@ -28,7 +28,7 @@ const OUT_JSON = join(REPO, "kenya-county-data", "data", "absorption", "absorpti
 const OUT_TS = join(REPO, "src", "data", "absorption.ts");
 
 /** Date every record was last normalised (ingest run). */
-const LAST_UPDATED = "2026-11-06";
+const LAST_UPDATED = "2026-12-31";
 
 /* ---------------- helpers ---------------- */
 
@@ -200,37 +200,7 @@ const SPECS = [
       };
     },
   },
-  {
-    file: "cg-birr-fy2024-25.txt",
-    id: "county-fy2024-25-annual",
-    level: "county",
-    entity: null,
-    fiscalYear: "2024/25",
-    reportingPeriod: "annual",
-    extract: (b) => {
-      const approved = toMillions(mustMatch(b, /approved a combined national budget of Ksh([\d,.]+) billion/i, "cg-fy2425 approved")[1], "billion");
-      const devApproved = toMillions(mustMatch(b, /Ksh([\d,.]+) billion, representing 36 per cent, was designated for development/i, "cg-fy2425 dev approved")[1], "billion");
-      const recApproved = toMillions(mustMatch(b, /while Ksh([\d,.]+) billion \(64 per cent\) was allocated to recurrent/i, "cg-fy2425 rec approved")[1], "billion");
-      if (Math.abs(devApproved + recApproved - approved) > Math.max(10, approved * 0.0005)) {
-        throw new Error(`cg-fy2425 split ${devApproved}+${recApproved} != approved ${approved}`);
-      }
-      const rec = mustMatch(b, /counties spent KSh ?([\d,.]+) billion on recurrent expenditure at an absorption rate of ([\d.]+) percent/i, "cg-fy2425 rec");
-      const dev = mustMatch(b, /Kshs([\d,.]+) billion, demonstrating a ([\d.]+) per cent absorption rate of the annual development budget/i, "cg-fy2425 dev");
-      const recActual = toMillions(rec[1], "billion");
-      const devActual = toMillions(dev[1], "billion");
-      const overall = pctFrom(mustMatch(b, /down from ([\d.]+) per cent in FY 2024\/25/i, "cg-fy2425 overall"), 1, "cg-fy2425 overall");
-      return {
-        approvedBudget: approved,
-        // Total actual = published recurrent + development expenditure (sums to the
-        // report's Ksh470.74bn; the K24 report rounds it to Ksh470.7bn).
-        actualExpenditure: recActual + devActual,
-        quotedOverall: overall,
-        developmentAbsorption: pctFrom(dev, 2, "cg-fy2425 dev rate"),
-        recurrentAbsorption: pctFrom(rec, 2, "cg-fy2425 rec rate"),
-        crossCheck: { recActual, devActual },
-      };
-    },
-  },
+
 ];
 
 /** Per-fiscal-year source pointers for the per-county rows taken from finance.json. */
@@ -396,7 +366,7 @@ const meta = {
   recordCount: records.length,
   sources: SOURCES,
   notes:
-    "Ingested at build time from committed verbatim extracts (ingestion/treasury/cob-birr-sources/) and the verified per-county CoB CG-BIRR rows in data/finance/finance.json. No client-side fetches against government domains. Periods or figures not published by CoB are absent or null — never estimated.",
+    "Ingested at build time from committed extracts and sourced per-county rows in data/finance/finance.json. FY2024/25 annual county absorption is intentionally omitted because the committed extract relays a later comparative sentence rather than the direct CoB report table. No client-side fetches against government domains. Periods or figures not verified from the relevant report version are absent or null — never estimated.",
 };
 
 const dataset = { _meta: meta, records };

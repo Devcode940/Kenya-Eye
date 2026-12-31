@@ -10,7 +10,7 @@
 //
 // Provenance: nothing is estimated. Records are as published and must not be summed
 // across sources (CoB pending bills and OAG outstanding bills are different measures);
-// every record carries source, sourceUrl, sourceReportDate and lastUpdated.
+// every record carries source and sourceUrl; sourceReportDate is null when not recorded, and lastUpdated is a dataset timestamp.
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -25,7 +25,7 @@ const FINANCE_TS = join(REPO, "src", "data", "finance.ts");
 const OUT_JSON = join(REPO, "kenya-county-data", "data", "pending-bills", "pending-bills.json");
 const OUT_TS = join(REPO, "src", "data", "pending-bills.ts");
 
-const LAST_UPDATED = "2026-11-06";
+const LAST_UPDATED = "2026-12-31";
 const GENERATED_AT = "2026-11-06T00:00:00.000Z";
 const COB_REPORTS_URL = "https://cob.go.ke/reports/";
 
@@ -91,7 +91,9 @@ const record = (r) => {
   }
   if (!/^\d{4}\/\d{2}$/.test(r.fiscalYear)) fail(`${r.id}: bad fiscalYear ${r.fiscalYear}`);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(r.asOf)) fail(`${r.id}: bad asOf ${r.asOf}`);
-  if (!r.source || !r.sourceUrl || !r.sourceReportDate || !r.lastUpdated) fail(`${r.id}: missing provenance`);
+  if (!r.source || !r.sourceUrl || !r.lastUpdated) fail(`${r.id}: missing provenance`);
+  if (r.sourceReportDate != null && !/^\d{4}(-\d{2}){0,2}$/.test(r.sourceReportDate)) fail(`${r.id}: invalid source report date`);
+  if (r.sourceReportDate == null && r.sourceDateStatus !== "not-recorded") fail(`${r.id}: missing source date status`);
   records.push(r);
 };
 
@@ -110,6 +112,7 @@ const base = (id, level, entity, fiscalYear, asOf, amountM, source, sourceUrl, s
   source,
   sourceUrl,
   sourceReportDate,
+  sourceDateStatus: sourceReportDate ? "verified" : "not-recorded",
   lastUpdated: LAST_UPDATED,
   ...extra,
 });
@@ -130,7 +133,7 @@ for (const row of finance.counties) {
       row.pendingBills,
       row.source,
       COB_REPORTS_URL,
-      LAST_UPDATED,
+      null,
     ),
   );
   countyRows += 1;
@@ -156,7 +159,7 @@ record(
     mustNumber(payMatch[1].replaceAll("_", ""), "total trade payables"),
     paySource,
     COB_REPORTS_URL,
-    LAST_UPDATED,
+    null,
   ),
 );
 record(
@@ -169,7 +172,7 @@ record(
     mustNumber(payMatch[2].replaceAll("_", ""), "nairobi trade payables"),
     paySource,
     COB_REPORTS_URL,
-    LAST_UPDATED,
+    null,
   ),
 );
 
@@ -429,14 +432,14 @@ const meta = {
       publisher: "Controller of Budget (Kenya) / repo finance dataset",
       title: "Per-county pending bills (src/data/finance.ts) and county trade payables FY 2024/25",
       url: COB_REPORTS_URL,
-      reportDate: LAST_UPDATED,
-      retrieval: "kenya-county-data/data/finance/finance.json (counties) and COUNTY_PENDING_TOTALS",
+      reportDate: null,
+      retrieval: "kenya-county-data/data/finance/finance.json; exact per-row source report date not recorded",
     },
   ],
   notes: [
     "Records are as published and must not be summed across sources: CoB pending bills and OAG outstanding bills are different measures of arrears; county trade payables (CG-BIRR) are a different stock again. Filter by source before comparing.",
     "Cross-checks enforced where the source publishes both a total and its components: components must sum to the published total within the source's own rounding (0.1 Ksh bn;0.2 Ksh bn for the county FY2023/24 pair, which the source rounds differently).",
-    "Per-county rows carry sourceReportDate = dataset lastUpdated because the exact publication date is not held per row; the reports are listed at cob.go.ke/reports/. The fiscal-year asOf is the fiscal year end of the row's reporting year.",
+    "Per-county rows have sourceReportDate null because exact report dates are not recorded per row. lastUpdated is a dataset update timestamp; asOf is the fiscal-year stock date.",
     "Counties and years without a published figure in the held sources are absent (N/A), never estimated.",
   ],
 };
@@ -455,8 +458,7 @@ const ts = `// kenya-county-data/data/pending-bills/pending-bills.json — pendi
 //
 // Records are as published; do not sum across sources (CoB pending bills, OAG
 // outstanding bills and CG-BIRR trade payables are different measures). Fields not
-// published by the source are null, never estimated. Every record carries source,
-// sourceUrl, sourceReportDate and lastUpdated.
+// published by the source are null, never estimated. Every record carries source and sourceUrl. sourceReportDate is null when the original report date is not known; lastUpdated is the dataset update timestamp.
 
 import type { PendingBillRecord } from "../lib/types";
 
@@ -470,12 +472,12 @@ export interface PendingBillsMeta {
   readonly command: string;
   readonly source: string;
   readonly sourceUrl: string;
-  readonly reportDate: string;
+  readonly reportDate: string | null;
   readonly sources: ReadonlyArray<{
     readonly publisher: string;
     readonly title: string;
     readonly url: string;
-    readonly reportDate: string;
+    readonly reportDate: string | null;
     readonly retrieval: string;
   }>;
   readonly notes: readonly string[];

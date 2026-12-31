@@ -1,14 +1,6 @@
-// kenya-county-data/data/pending-bills/pending-bills.json — pending bills and outstanding payables.
-//
+// Generated from kenya-county-data/data/pending-bills/pending-bills.json.
 // GENERATED FILE — DO NOT EDIT BY HAND.
-// Regenerate with: npm run data:pending-bills
-// Sources: Controller of Budget national pending bills data for FY2023/24 and FY2022/23, as reported by Capital FM; Controller of Budget county pending bills data for FY2023/24 and FY2022/23, as reported by Metropol Digital
-// Last updated: 2026-11-06
-//
-// Records are as published; do not sum across sources (CoB pending bills, OAG
-// outstanding bills and CG-BIRR trade payables are different measures). Fields not
-// published by the source are null, never estimated. Every record carries source,
-// sourceUrl, sourceReportDate and lastUpdated.
+// Regenerate with the corresponding data ingestion script.
 
 import type { PendingBillRecord } from "../lib/types";
 
@@ -22,12 +14,12 @@ export interface PendingBillsMeta {
   readonly command: string;
   readonly source: string;
   readonly sourceUrl: string;
-  readonly reportDate: string;
+  readonly reportDate: string | null;
   readonly sources: ReadonlyArray<{
     readonly publisher: string;
     readonly title: string;
     readonly url: string;
-    readonly reportDate: string;
+    readonly reportDate: string | null;
     readonly retrieval: string;
   }>;
   readonly notes: readonly string[];
@@ -36,8 +28,8 @@ export interface PendingBillsMeta {
 export const PENDING_BILLS_META: PendingBillsMeta = {
   "domain": "pending-bills",
   "title": "Pending bills and outstanding payables — Controller of Budget and Auditor-General",
-  "generatedAt": "2026-11-06T00:00:00.000Z",
-  "lastUpdated": "2026-11-06",
+  "generatedAt": "2026-12-31T00:00:00.000Z",
+  "lastUpdated": "2026-12-31",
   "unit": "Ksh millions",
   "generatedBy": "kenya-county-data/ingestion/pending-bills/fetch_pending_bills.mjs",
   "command": "npm run data:pending-bills",
@@ -77,19 +69,20 @@ export const PENDING_BILLS_META: PendingBillsMeta = {
       "publisher": "Controller of Budget (Kenya) / repo finance dataset",
       "title": "Per-county pending bills (src/data/finance.ts) and county trade payables FY 2024/25",
       "url": "https://cob.go.ke/reports/",
-      "reportDate": "2026-11-06",
+      "reportDate": null,
       "retrieval": "kenya-county-data/data/finance/finance.json (counties) and COUNTY_PENDING_TOTALS"
     }
   ],
   "notes": [
     "Records are as published and must not be summed across sources: CoB pending bills and OAG outstanding bills are different measures of arrears; county trade payables (CG-BIRR) are a different stock again. Filter by source before comparing.",
     "Cross-checks enforced where the source publishes both a total and its components: components must sum to the published total within the source's own rounding (0.1 Ksh bn;0.2 Ksh bn for the county FY2023/24 pair, which the source rounds differently).",
-    "Per-county rows carry sourceReportDate = dataset lastUpdated because the exact publication date is not held per row; the reports are listed at cob.go.ke/reports/. The fiscal-year asOf is the fiscal year end of the row's reporting year.",
-    "Counties and years without a published figure in the held sources are absent (N/A), never estimated."
+    "Counties and years without a published figure in the held sources are absent (N/A), never estimated.",
+    "Per-county rows have sourceReportDate null because exact report dates are not recorded per row. lastUpdated is a dataset update timestamp; asOf is the fiscal-year stock date.",
+    "lastUpdated is the dataset update timestamp only; sourceReportDate is the publication date of the underlying report and remains null when it is not recorded."
   ]
 };
 
-export const PENDING_BILLS_RECORDS: PendingBillRecord[] = [
+export const PENDING_BILLS: PendingBillRecord[] = [
   {
     "id": "pb-county-nairobi-city-fy2022-23",
     "level": "county",
@@ -104,8 +97,9 @@ export const PENDING_BILLS_RECORDS: PendingBillRecord[] = [
     "donorFundedM": null,
     "source": "CoB Annual CG-BIRR FY 2022/23",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "pb-county-kiambu-fy2022-23",
@@ -121,8 +115,9 @@ export const PENDING_BILLS_RECORDS: PendingBillRecord[] = [
     "donorFundedM": null,
     "source": "CoB Annual CG-BIRR FY 2022/23",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "pb-county-nakuru-fy2022-23",
@@ -138,8 +133,9 @@ export const PENDING_BILLS_RECORDS: PendingBillRecord[] = [
     "donorFundedM": null,
     "source": "CoB Annual CG-BIRR FY 2022/23",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "pb-county-kisumu-fy2022-23",
@@ -155,8 +151,9 @@ export const PENDING_BILLS_RECORDS: PendingBillRecord[] = [
     "donorFundedM": null,
     "source": "CoB Annual CG-BIRR FY 2022/23",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "pb-county-mombasa-fy2022-23",
@@ -172,8 +169,9 @@ export const PENDING_BILLS_RECORDS: PendingBillRecord[] = [
     "donorFundedM": null,
     "source": "CoB Annual CG-BIRR FY 2022/23",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "pb-county-meru-fy2022-23",
@@ -189,8 +187,9 @@ export const PENDING_BILLS_RECORDS: PendingBillRecord[] = [
     "donorFundedM": null,
     "source": "CoB Annual CG-BIRR FY 2022/23",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "pb-county-nyeri-fy2022-23",
@@ -206,8 +205,9 @@ export const PENDING_BILLS_RECORDS: PendingBillRecord[] = [
     "donorFundedM": null,
     "source": "CoB Annual CG-BIRR FY 2022/23",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "pb-county-kilifi-fy2022-23",
@@ -223,8 +223,9 @@ export const PENDING_BILLS_RECORDS: PendingBillRecord[] = [
     "donorFundedM": null,
     "source": "CoB Annual CG-BIRR FY 2022/23",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "pb-county-garissa-fy2022-23",
@@ -240,8 +241,9 @@ export const PENDING_BILLS_RECORDS: PendingBillRecord[] = [
     "donorFundedM": null,
     "source": "CoB Annual CG-BIRR FY 2022/23",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "pb-county-nairobi-city-fy2021-22",
@@ -257,8 +259,9 @@ export const PENDING_BILLS_RECORDS: PendingBillRecord[] = [
     "donorFundedM": null,
     "source": "CoB Annual CG-BIRR FY 2021/22",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "pb-county-kiambu-fy2021-22",
@@ -274,8 +277,9 @@ export const PENDING_BILLS_RECORDS: PendingBillRecord[] = [
     "donorFundedM": null,
     "source": "CoB Annual CG-BIRR FY 2021/22",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "pb-county-nakuru-fy2021-22",
@@ -291,8 +295,9 @@ export const PENDING_BILLS_RECORDS: PendingBillRecord[] = [
     "donorFundedM": null,
     "source": "CoB Annual CG-BIRR FY 2021/22",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "pb-county-kisumu-fy2021-22",
@@ -308,8 +313,9 @@ export const PENDING_BILLS_RECORDS: PendingBillRecord[] = [
     "donorFundedM": null,
     "source": "CoB Annual CG-BIRR FY 2021/22",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "pb-county-mombasa-fy2021-22",
@@ -325,8 +331,9 @@ export const PENDING_BILLS_RECORDS: PendingBillRecord[] = [
     "donorFundedM": null,
     "source": "CoB Annual CG-BIRR FY 2021/22",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "pb-county-meru-fy2021-22",
@@ -342,8 +349,9 @@ export const PENDING_BILLS_RECORDS: PendingBillRecord[] = [
     "donorFundedM": null,
     "source": "CoB Annual CG-BIRR FY 2021/22",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "pb-county-nyeri-fy2021-22",
@@ -359,8 +367,9 @@ export const PENDING_BILLS_RECORDS: PendingBillRecord[] = [
     "donorFundedM": null,
     "source": "CoB Annual CG-BIRR FY 2021/22",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "pb-county-kilifi-fy2021-22",
@@ -376,8 +385,9 @@ export const PENDING_BILLS_RECORDS: PendingBillRecord[] = [
     "donorFundedM": null,
     "source": "CoB Annual CG-BIRR FY 2021/22",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "pb-county-garissa-fy2021-22",
@@ -393,8 +403,9 @@ export const PENDING_BILLS_RECORDS: PendingBillRecord[] = [
     "donorFundedM": null,
     "source": "CoB Annual CG-BIRR FY 2021/22",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "pb-county-nairobi-city-fy2023-24",
@@ -410,8 +421,9 @@ export const PENDING_BILLS_RECORDS: PendingBillRecord[] = [
     "donorFundedM": null,
     "source": "CoB Annual CG-BIRR FY 2023/24",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "pb-county-kiambu-fy2023-24",
@@ -427,8 +439,9 @@ export const PENDING_BILLS_RECORDS: PendingBillRecord[] = [
     "donorFundedM": null,
     "source": "CoB Annual CG-BIRR FY 2023/24",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "pb-county-nakuru-fy2023-24",
@@ -444,8 +457,9 @@ export const PENDING_BILLS_RECORDS: PendingBillRecord[] = [
     "donorFundedM": null,
     "source": "CoB Annual CG-BIRR FY 2023/24",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "pb-county-kisumu-fy2023-24",
@@ -461,8 +475,9 @@ export const PENDING_BILLS_RECORDS: PendingBillRecord[] = [
     "donorFundedM": null,
     "source": "CoB Annual CG-BIRR FY 2023/24",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "pb-county-mombasa-fy2023-24",
@@ -478,8 +493,9 @@ export const PENDING_BILLS_RECORDS: PendingBillRecord[] = [
     "donorFundedM": null,
     "source": "CoB Annual CG-BIRR FY 2023/24",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "pb-county-machakos-fy2023-24",
@@ -495,8 +511,9 @@ export const PENDING_BILLS_RECORDS: PendingBillRecord[] = [
     "donorFundedM": null,
     "source": "CoB Annual CG-BIRR FY 2023/24",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "pb-county-kakamega-fy2023-24",
@@ -512,8 +529,9 @@ export const PENDING_BILLS_RECORDS: PendingBillRecord[] = [
     "donorFundedM": null,
     "source": "CoB Annual CG-BIRR FY 2023/24",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "pb-county-meru-fy2023-24",
@@ -529,8 +547,9 @@ export const PENDING_BILLS_RECORDS: PendingBillRecord[] = [
     "donorFundedM": null,
     "source": "CoB Annual CG-BIRR FY 2023/24",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "pb-county-uasin-gishu-fy2023-24",
@@ -546,8 +565,9 @@ export const PENDING_BILLS_RECORDS: PendingBillRecord[] = [
     "donorFundedM": null,
     "source": "CoB Annual CG-BIRR FY 2023/24",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "pb-county-nyeri-fy2023-24",
@@ -563,8 +583,9 @@ export const PENDING_BILLS_RECORDS: PendingBillRecord[] = [
     "donorFundedM": null,
     "source": "CoB Annual CG-BIRR FY 2023/24",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "pb-county-kilifi-fy2023-24",
@@ -580,8 +601,9 @@ export const PENDING_BILLS_RECORDS: PendingBillRecord[] = [
     "donorFundedM": null,
     "source": "CoB Annual CG-BIRR FY 2023/24",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "pb-county-garissa-fy2023-24",
@@ -597,8 +619,9 @@ export const PENDING_BILLS_RECORDS: PendingBillRecord[] = [
     "donorFundedM": null,
     "source": "CoB Annual CG-BIRR FY 2023/24",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "pb-county-kajiado-fy2023-24",
@@ -614,8 +637,9 @@ export const PENDING_BILLS_RECORDS: PendingBillRecord[] = [
     "donorFundedM": null,
     "source": "CoB Annual CG-BIRR FY 2023/24",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "pb-county-turkana-fy2023-24",
@@ -631,8 +655,9 @@ export const PENDING_BILLS_RECORDS: PendingBillRecord[] = [
     "donorFundedM": null,
     "source": "CoB Annual CG-BIRR FY 2023/24",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "pb-county-west-pokot-fy2023-24",
@@ -648,8 +673,9 @@ export const PENDING_BILLS_RECORDS: PendingBillRecord[] = [
     "donorFundedM": null,
     "source": "CoB Annual CG-BIRR FY 2023/24",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "pb-county-bungoma-fy2023-24",
@@ -665,8 +691,9 @@ export const PENDING_BILLS_RECORDS: PendingBillRecord[] = [
     "donorFundedM": null,
     "source": "CoB Annual CG-BIRR FY 2023/24",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "pb-county-busia-fy2023-24",
@@ -682,8 +709,9 @@ export const PENDING_BILLS_RECORDS: PendingBillRecord[] = [
     "donorFundedM": null,
     "source": "CoB Annual CG-BIRR FY 2023/24",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "pb-county-siaya-fy2023-24",
@@ -699,8 +727,9 @@ export const PENDING_BILLS_RECORDS: PendingBillRecord[] = [
     "donorFundedM": null,
     "source": "CoB Annual CG-BIRR FY 2023/24",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "pb-county-kisii-fy2023-24",
@@ -716,8 +745,9 @@ export const PENDING_BILLS_RECORDS: PendingBillRecord[] = [
     "donorFundedM": null,
     "source": "CoB Annual CG-BIRR FY 2023/24",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "pb-county-murang-a-fy2023-24",
@@ -733,8 +763,9 @@ export const PENDING_BILLS_RECORDS: PendingBillRecord[] = [
     "donorFundedM": null,
     "source": "CoB Annual CG-BIRR FY 2023/24",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "pb-county-total-trade-payables-fy2024-25",
@@ -750,8 +781,9 @@ export const PENDING_BILLS_RECORDS: PendingBillRecord[] = [
     "donorFundedM": null,
     "source": "CoB CG-BIRR — outstanding county trade payables Kshs 172.53B; Nairobi City Kshs 86.90B (~50%) (People Daily, 25 Sep 2026)",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "pb-county-nairobi-trade-payables-fy2024-25",
@@ -767,8 +799,9 @@ export const PENDING_BILLS_RECORDS: PendingBillRecord[] = [
     "donorFundedM": null,
     "source": "CoB CG-BIRR — outstanding county trade payables Kshs 172.53B; Nairobi City Kshs 86.90B (~50%) (People Daily, 25 Sep 2026)",
     "sourceUrl": "https://cob.go.ke/reports/",
-    "sourceReportDate": "2026-11-06",
-    "lastUpdated": "2026-11-06"
+    "sourceReportDate": null,
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "not-recorded"
   },
   {
     "id": "pb-national-fy2023-24",
@@ -785,7 +818,8 @@ export const PENDING_BILLS_RECORDS: PendingBillRecord[] = [
     "source": "Controller of Budget national pending bills data for FY2023/24 and FY2022/23, as reported by Capital FM",
     "sourceUrl": "https://capitalfm.africa/pending-bills-drop-by-sh106-6bn-as-state-moves-to-clear-debt/",
     "sourceReportDate": "2024-09-06",
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "verified"
   },
   {
     "id": "pb-national-fy2022-23",
@@ -802,7 +836,8 @@ export const PENDING_BILLS_RECORDS: PendingBillRecord[] = [
     "source": "Controller of Budget national pending bills data for FY2023/24 and FY2022/23, as reported by Capital FM",
     "sourceUrl": "https://capitalfm.africa/pending-bills-drop-by-sh106-6bn-as-state-moves-to-clear-debt/",
     "sourceReportDate": "2024-09-06",
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "verified"
   },
   {
     "id": "pb-county-aggregate-fy2023-24",
@@ -819,7 +854,8 @@ export const PENDING_BILLS_RECORDS: PendingBillRecord[] = [
     "source": "Controller of Budget county pending bills data for FY2023/24 and FY2022/23, as reported by Metropol Digital",
     "sourceUrl": "https://metropoltv.co.ke/expert-take-pending-bills-slowing-kenyas-economy/",
     "sourceReportDate": "2024-09-23",
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "verified"
   },
   {
     "id": "pb-county-aggregate-fy2022-23",
@@ -836,7 +872,8 @@ export const PENDING_BILLS_RECORDS: PendingBillRecord[] = [
     "source": "Controller of Budget county pending bills data for FY2023/24 and FY2022/23, as reported by Metropol Digital",
     "sourceUrl": "https://metropoltv.co.ke/expert-take-pending-bills-slowing-kenyas-economy/",
     "sourceReportDate": "2024-09-23",
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "verified"
   },
   {
     "id": "pb-national-q1-fy2024-25",
@@ -853,7 +890,8 @@ export const PENDING_BILLS_RECORDS: PendingBillRecord[] = [
     "source": "Controller of Budget pending bills stock at national and county level as at 30 September 2024, as reported by Bajeti Hub",
     "sourceUrl": "https://bajetihub.org/resources/less-than-half-eligible-addressing-kenyas-persistent-pending-bills-challenge/",
     "sourceReportDate": "2024-06-19",
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "verified"
   },
   {
     "id": "pb-county-aggregate-q1-fy2024-25",
@@ -870,7 +908,8 @@ export const PENDING_BILLS_RECORDS: PendingBillRecord[] = [
     "source": "Controller of Budget pending bills stock at national and county level as at 30 September 2024, as reported by Bajeti Hub",
     "sourceUrl": "https://bajetihub.org/resources/less-than-half-eligible-addressing-kenyas-persistent-pending-bills-challenge/",
     "sourceReportDate": "2024-06-19",
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "verified"
   },
   {
     "id": "pb-national-oag-outstanding-fy2023-24",
@@ -887,7 +926,8 @@ export const PENDING_BILLS_RECORDS: PendingBillRecord[] = [
     "source": "Auditor-General's Popular Report on National Government 2023/2024 (audit opinion distribution), as reported by The Star",
     "sourceUrl": "https://www.the-star.co.ke/counties/2025-06-23-auditor-general-report-flags-ifmis-inadequacies",
     "sourceReportDate": "2025-06-23",
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "verified"
   },
   {
     "id": "pb-national-mod-defence-fy2023-24",
@@ -904,7 +944,8 @@ export const PENDING_BILLS_RECORDS: PendingBillRecord[] = [
     "source": "Auditor-General's Popular Report on National Government 2023/2024 (audit opinion distribution), as reported by The Star",
     "sourceUrl": "https://www.the-star.co.ke/counties/2025-06-23-auditor-general-report-flags-ifmis-inadequacies",
     "sourceReportDate": "2025-06-23",
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "verified"
   },
   {
     "id": "pb-national-kenha-fy2023-24",
@@ -921,12 +962,15 @@ export const PENDING_BILLS_RECORDS: PendingBillRecord[] = [
     "source": "Auditor-General's Popular Report on National Government 2023/2024 (audit opinion distribution), as reported by The Star",
     "sourceUrl": "https://www.the-star.co.ke/counties/2025-06-23-auditor-general-report-flags-ifmis-inadequacies",
     "sourceReportDate": "2025-06-23",
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2026-12-31",
+    "sourceDateStatus": "verified"
   }
 ];
 
 /** Distinct governance levels in the dataset, sorted. */
-export const PENDING_BILLS_LEVELS: readonly ("national" | "county")[] = ["county", "national"];
+export const PENDING_BILLS_LEVELS: readonly ("national" | "county")[] = ["county","national"];
 
 /** Distinct fiscal years in the dataset, newest first. */
-export const PENDING_BILLS_FISCAL_YEARS: string[] = ["2024/25", "2023/24", "2022/23", "2021/22"];
+export const PENDING_BILLS_FISCAL_YEARS: string[] = ["2024/25","2023/24","2022/23","2021/22"];
+
+export const PENDING_BILLS_RECORDS = PENDING_BILLS;

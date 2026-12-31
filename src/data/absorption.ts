@@ -132,22 +132,7 @@ export const BUDGET_ABSORPTION: BudgetAbsorptionRecord[] = [
     "sourceReportDate": "2025-09",
     "lastUpdated": "2026-11-06"
   },
-  {
-    "id": "county-fy2024-25-annual",
-    "level": "county",
-    "entity": null,
-    "fiscalYear": "2024/25",
-    "reportingPeriod": "annual",
-    "approvedBudget": 601690,
-    "actualExpenditure": 470740,
-    "overallAbsorption": 78.24,
-    "recurrentAbsorption": 90.6,
-    "developmentAbsorption": 57,
-    "source": "COUNTY GOVERNMENTS BUDGET IMPLEMENTATION REVIEW REPORT FY 2024/25",
-    "sourceUrl": "https://cob.go.ke/reports/consolidated-county-budget-implementation-review-reports/",
-    "sourceReportDate": "2025-08",
-    "lastUpdated": "2026-11-06"
-  },
+
   {
     "id": "county-h1-fy2024-25",
     "level": "county",
