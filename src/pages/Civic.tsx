@@ -1147,7 +1147,7 @@ export function OversightPage({ section }: { section: string }) {
     section === "tenders"
       ? taRecords.map((r) => ({
           label: r.tenderReference ? `${r.entity} · ${r.tenderReference}` : r.entity,
-          value: r.amountKes == null ? "Not published" : `${r.amountQualifier === "greater-than" ? "> " : ""}KSh ${r.amountKes.toLocaleString("en-US", { maximumFractionDigits: 2 })}`,
+          value: r.amountKes == null ? "Not published" : `${r.amountQualifier === "greater-than" ? "More than " : r.amountQualifier === "multi-year" ? "Multi-year total: " : r.amountQualifier === "unverified-basis" || r.amountQualifier === "unverified" ? "Reported amount (unverified): " : ""}KSh ${r.amountKes.toLocaleString("en-US", { maximumFractionDigits: 2 })}`,
           note: `${TENDER_ANOMALY_TYPE_LABELS[r.anomalyType]} · ${TENDER_ANOMALY_STATUS_LABELS[r.status]} · amount basis: ${r.amountBasis}${r.periodStart && r.periodEnd ? ` · period ${r.periodStart}–${r.periodEnd}` : ""} · evidence ${r.sourceTier}/${r.evidenceMode} · original publisher ${r.originalPublisher} · retrieved via ${r.retrievalMethod} · retrievedAt ${r.retrievedAt ?? "not recorded"} · ${r.reportingDate} · ${r.source}`,
           href: r.sourceUrl,
         }))
