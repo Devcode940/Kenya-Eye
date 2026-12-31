@@ -1,0 +1,300 @@
+{
+  "_meta": {
+    "publisher": "Kenya National Bureau of Statistics",
+    "title": "2019 Kenya Population and Housing Census, Volume I, Table 2.4: Distribution of Population, Land Area and Population Density by County",
+    "referenceYear": 2019,
+    "reportDate": "2019-11",
+    "pdfPage": 10,
+    "pdfPageIndex": 19,
+    "sourcePageUrl": "https://repository.knbs.or.ke/entities/publication/2521aa6d-1c77-4929-b238-f2d4db65ceab",
+    "sourcePdfUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content",
+    "populationTotal": 47564296,
+    "landAreaTotalSqKm": 580876.3,
+    "nationalDensityPerSqKm": 82,
+    "transcriptionNote": "Manually transcribed from the official KNBS Volume I Table 2.4 PDF; validated by the KNBS ingestion script against the downloaded PDF text when pdftotext is available."
+  },
+  "counties": [
+    {
+      "county": "Mombasa",
+      "population2019": 1208333,
+      "landAreaSqKm": 219.9,
+      "densityPerSqKm": 5495
+    },
+    {
+      "county": "Kwale",
+      "population2019": 866820,
+      "landAreaSqKm": 8267.1,
+      "densityPerSqKm": 105
+    },
+    {
+      "county": "Kilifi",
+      "population2019": 1453787,
+      "landAreaSqKm": 12539.7,
+      "densityPerSqKm": 116
+    },
+    {
+      "county": "Tana River",
+      "population2019": 315943,
+      "landAreaSqKm": 37950.5,
+      "densityPerSqKm": 8
+    },
+    {
+      "county": "Lamu",
+      "population2019": 143920,
+      "landAreaSqKm": 6253.3,
+      "densityPerSqKm": 23
+    },
+    {
+      "county": "Taita/Taveta",
+      "population2019": 340671,
+      "landAreaSqKm": 17152,
+      "densityPerSqKm": 20
+    },
+    {
+      "county": "Garissa",
+      "population2019": 841353,
+      "landAreaSqKm": 44736,
+      "densityPerSqKm": 19
+    },
+    {
+      "county": "Wajir",
+      "population2019": 781263,
+      "landAreaSqKm": 56773.1,
+      "densityPerSqKm": 14
+    },
+    {
+      "county": "Mandera",
+      "population2019": 867457,
+      "landAreaSqKm": 25939.8,
+      "densityPerSqKm": 33
+    },
+    {
+      "county": "Marsabit",
+      "population2019": 459785,
+      "landAreaSqKm": 70944.1,
+      "densityPerSqKm": 6
+    },
+    {
+      "county": "Isiolo",
+      "population2019": 268002,
+      "landAreaSqKm": 25350.6,
+      "densityPerSqKm": 11
+    },
+    {
+      "county": "Meru",
+      "population2019": 1545714,
+      "landAreaSqKm": 7006.3,
+      "densityPerSqKm": 221
+    },
+    {
+      "county": "Tharaka-Nithi",
+      "population2019": 393177,
+      "landAreaSqKm": 2564.4,
+      "densityPerSqKm": 153
+    },
+    {
+      "county": "Embu",
+      "population2019": 608599,
+      "landAreaSqKm": 2820.7,
+      "densityPerSqKm": 216
+    },
+    {
+      "county": "Kitui",
+      "population2019": 1136187,
+      "landAreaSqKm": 30429.5,
+      "densityPerSqKm": 37
+    },
+    {
+      "county": "Machakos",
+      "population2019": 1421932,
+      "landAreaSqKm": 6042.7,
+      "densityPerSqKm": 235
+    },
+    {
+      "county": "Makueni",
+      "population2019": 987653,
+      "landAreaSqKm": 8169.8,
+      "densityPerSqKm": 121
+    },
+    {
+      "county": "Nyandarua",
+      "population2019": 638289,
+      "landAreaSqKm": 3285.7,
+      "densityPerSqKm": 194
+    },
+    {
+      "county": "Nyeri",
+      "population2019": 759164,
+      "landAreaSqKm": 3325,
+      "densityPerSqKm": 228
+    },
+    {
+      "county": "Kirinyaga",
+      "population2019": 610411,
+      "landAreaSqKm": 1478.3,
+      "densityPerSqKm": 413
+    },
+    {
+      "county": "Murang'a",
+      "population2019": 1056640,
+      "landAreaSqKm": 2524.2,
+      "densityPerSqKm": 419
+    },
+    {
+      "county": "Kiambu",
+      "population2019": 2417735,
+      "landAreaSqKm": 2538.6,
+      "densityPerSqKm": 952
+    },
+    {
+      "county": "Turkana",
+      "population2019": 926976,
+      "landAreaSqKm": 68232.9,
+      "densityPerSqKm": 14
+    },
+    {
+      "county": "West Pokot",
+      "population2019": 621241,
+      "landAreaSqKm": 9123.2,
+      "densityPerSqKm": 68
+    },
+    {
+      "county": "Samburu",
+      "population2019": 310327,
+      "landAreaSqKm": 21065.1,
+      "densityPerSqKm": 15
+    },
+    {
+      "county": "Trans Nzoia",
+      "population2019": 990341,
+      "landAreaSqKm": 2495.2,
+      "densityPerSqKm": 397
+    },
+    {
+      "county": "Uasin Gishu",
+      "population2019": 1163186,
+      "landAreaSqKm": 3392.2,
+      "densityPerSqKm": 343
+    },
+    {
+      "county": "Elgeyo/Marakwet",
+      "population2019": 454480,
+      "landAreaSqKm": 3032,
+      "densityPerSqKm": 150
+    },
+    {
+      "county": "Nandi",
+      "population2019": 885711,
+      "landAreaSqKm": 2855.8,
+      "densityPerSqKm": 310
+    },
+    {
+      "county": "Baringo",
+      "population2019": 666763,
+      "landAreaSqKm": 10976.4,
+      "densityPerSqKm": 61
+    },
+    {
+      "county": "Laikipia",
+      "population2019": 518560,
+      "landAreaSqKm": 9532.2,
+      "densityPerSqKm": 54
+    },
+    {
+      "county": "Nakuru",
+      "population2019": 2162202,
+      "landAreaSqKm": 7462.4,
+      "densityPerSqKm": 290
+    },
+    {
+      "county": "Narok",
+      "population2019": 1157873,
+      "landAreaSqKm": 17950.3,
+      "densityPerSqKm": 65
+    },
+    {
+      "county": "Kajiado",
+      "population2019": 1117840,
+      "landAreaSqKm": 21871.1,
+      "densityPerSqKm": 51
+    },
+    {
+      "county": "Kericho",
+      "population2019": 901777,
+      "landAreaSqKm": 2436.1,
+      "densityPerSqKm": 370
+    },
+    {
+      "county": "Bomet",
+      "population2019": 875689,
+      "landAreaSqKm": 2530.9,
+      "densityPerSqKm": 346
+    },
+    {
+      "county": "Kakamega",
+      "population2019": 1867579,
+      "landAreaSqKm": 3020,
+      "densityPerSqKm": 618
+    },
+    {
+      "county": "Vihiga",
+      "population2019": 590013,
+      "landAreaSqKm": 563.8,
+      "densityPerSqKm": 1047
+    },
+    {
+      "county": "Bungoma",
+      "population2019": 1670570,
+      "landAreaSqKm": 3023.9,
+      "densityPerSqKm": 552
+    },
+    {
+      "county": "Busia",
+      "population2019": 893681,
+      "landAreaSqKm": 1696.3,
+      "densityPerSqKm": 527
+    },
+    {
+      "county": "Siaya",
+      "population2019": 993183,
+      "landAreaSqKm": 2529.8,
+      "densityPerSqKm": 393
+    },
+    {
+      "county": "Kisumu",
+      "population2019": 1155574,
+      "landAreaSqKm": 2085.4,
+      "densityPerSqKm": 554
+    },
+    {
+      "county": "Homa Bay",
+      "population2019": 1131950,
+      "landAreaSqKm": 3152.5,
+      "densityPerSqKm": 359
+    },
+    {
+      "county": "Migori",
+      "population2019": 1116436,
+      "landAreaSqKm": 2613.5,
+      "densityPerSqKm": 427
+    },
+    {
+      "county": "Kisii",
+      "population2019": 1266860,
+      "landAreaSqKm": 1323,
+      "densityPerSqKm": 958
+    },
+    {
+      "county": "Nyamira",
+      "population2019": 605576,
+      "landAreaSqKm": 897.3,
+      "densityPerSqKm": 675
+    },
+    {
+      "county": "Nairobi City",
+      "population2019": 4397073,
+      "landAreaSqKm": 703.9,
+      "densityPerSqKm": 6247
+    }
+  ]
+}
