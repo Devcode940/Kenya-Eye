@@ -497,7 +497,7 @@ export const NATIONAL_HISTORY: Person[] = [...PREVIOUS_PRESIDENTS, ...PREVIOUS_D
 
 export const REGIONS: Region[] = ["Coast", "North Eastern", "Eastern", "Central", "Rift Valley", "Western", "Nyanza", "Nairobi"];
 
-export export function getCountyCecms(countyName: string): Person[] {
+export function getCountyCecms(countyName: string): Person[] {
   return COUNTIES.find((county) => county.name === countyName)?.cecms ?? [];
 }
 // Replace legacy placeholder lists with the 116 source-backed county CECM records.
