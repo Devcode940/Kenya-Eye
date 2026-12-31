@@ -280,7 +280,7 @@ export function RepsPage() {
         </div>
       </div>
       <p className="text-xs text-muted-foreground">
-        {filtered.length} {isCecms ? "sourced CECMs" : "representatives"} · page {page + 1} / {pages}
+        {filtered.length} {isCecms ? "sourced CECMs" : "county officeholders"} · page {page + 1} / {pages}
         {isCecms && ` · ${CECM_META.countiesCovered} of ${CECM_META.countiesTotal} counties covered · last updated ${CECM_META.lastUpdated}`}
       </p>
       {isCecms && CECM_COVERAGE_GAPS.length > 0 && (
