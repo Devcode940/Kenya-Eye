@@ -1,5 +1,5 @@
-// Seeds the database from the structured JSON dataset (kenya-county-data/data/**)
-// when the counties table is missing or empty. Used identically by the sqlite,
+// Reconciles the database from the structured JSON dataset (kenya-county-data/data/**)
+// on every API boot. Used identically by the sqlite,
 // pglite and pg drivers — kenya-county-data/data/** remains the source of truth.
 import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
@@ -102,17 +102,8 @@ export async function seedIfEmpty(driver: DbDriver, opts: SeedOptions): Promise<
   // guard so updated CECM records reach databases that already contain counties.
   await seedCecmRecords(driver, opts.dataDir, opts.dialect);
 
-  let hasCounties: boolean;
-  try {
-    const rows = await driver.query<{ n: number }>("SELECT COUNT(*) AS n FROM counties");
-    hasCounties = (rows[0]?.n ?? 0) > 0;
-  } catch {
-    hasCounties = false; // table missing → seed below
-  }
-  if (hasCounties) return;
-
-  // Schema is owned by ensureMigrations() (baseline + forward migrations), which
-  // DatabaseService runs before seeding — this function only inserts row data.
+  // Migrations run before this function. Reconcile every generated read model on
+  // every boot so existing databases receive corrected sources, nulls and rows.
   const { dataDir, dialect } = opts;
 
   const load = (rel: string) => JSON.parse(readFileSync(join(dataDir, "data", rel), "utf8"));
@@ -127,6 +118,10 @@ export async function seedIfEmpty(driver: DbDriver, opts: SeedOptions): Promise<
     domain_projects: "projects/projects.json",
     domain_procurement: "procurement/procurement.json",
     domain_environment: "environment/environment.json",
+    domain_demographics: "demographics/demographics.json",
+    domain_finance: "finance/finance.json",
+    domain_governance: "governance/governance.json",
+    domain_elections: "elections/elections_2022.json",
   };
 
   const codeByName = new Map<string, number>(master.counties.map((c: { name: string; code: number }) => [c.name, c.code]));
@@ -137,7 +132,7 @@ export async function seedIfEmpty(driver: DbDriver, opts: SeedOptions): Promise<
       dialect === "postgres"
         ? `INSERT INTO counties (code,name,region,county_seat,centroid_lat,centroid_lon,population_2019,land_area_sq_km,density_per_sq_km)
            VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)
-           ON CONFLICT (code) DO UPDATE SET name = EXCLUDED.name`
+           ON CONFLICT (code) DO UPDATE SET name=EXCLUDED.name,region=EXCLUDED.region,county_seat=EXCLUDED.county_seat,centroid_lat=EXCLUDED.centroid_lat,centroid_lon=EXCLUDED.centroid_lon,population_2019=EXCLUDED.population_2019,land_area_sq_km=EXCLUDED.land_area_sq_km,density_per_sq_km=EXCLUDED.density_per_sq_km`
         : "INSERT OR REPLACE INTO counties (code,name,region,county_seat,centroid_lat,centroid_lon,population_2019,land_area_sq_km,density_per_sq_km) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)";
     await driver.execute(sql, [
       c.code,
@@ -155,14 +150,14 @@ export async function seedIfEmpty(driver: DbDriver, opts: SeedOptions): Promise<
   for (const r of reps.representatives) {
     const sql =
       dialect === "postgres"
-        ? `INSERT INTO representatives (id,full_name,title,party,coalition,level,jurisdiction,county_code,term_start,term_end,verified,bio,bio_source,email,phone,twitter,website)
-           VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17)
-           ON CONFLICT (id) DO NOTHING`
-        : "INSERT OR REPLACE INTO representatives (id,full_name,title,party,coalition,level,jurisdiction,county_code,term_start,term_end,verified,bio,bio_source,email,phone,twitter,website) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17)";
+        ? `INSERT INTO representatives (id,full_name,title,party,coalition,level,jurisdiction,county_code,term_start,term_end,verified,bio,bio_source,email,phone,twitter,website,source_url)
+           VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18)
+           ON CONFLICT (id) DO UPDATE SET full_name=EXCLUDED.full_name,title=EXCLUDED.title,party=EXCLUDED.party,coalition=EXCLUDED.coalition,level=EXCLUDED.level,jurisdiction=EXCLUDED.jurisdiction,county_code=EXCLUDED.county_code,term_start=EXCLUDED.term_start,term_end=EXCLUDED.term_end,verified=EXCLUDED.verified,bio=EXCLUDED.bio,bio_source=EXCLUDED.bio_source,email=EXCLUDED.email,phone=EXCLUDED.phone,twitter=EXCLUDED.twitter,website=EXCLUDED.website,source_url=EXCLUDED.source_url`
+        : "INSERT OR REPLACE INTO representatives (id,full_name,title,party,coalition,level,jurisdiction,county_code,term_start,term_end,verified,bio,bio_source,email,phone,twitter,website,source_url) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18)";
     await driver.execute(sql, [
       r.id, r.name, r.title, r.party ?? "", r.coalition, r.level, r.jurisdiction, r.countyCode ?? null,
       r.termStart, r.termEnd, r.verified ? 1 : 0, r.bio ?? null, r.bioSource ?? null,
-      r.email ?? null, r.phone ?? null, r.twitter ?? null, r.website ?? null,
+      r.email ?? null, r.phone ?? null, r.twitter ?? null, r.website ?? null, r.sourceUrl ?? null,
     ]);
   }
 
@@ -171,7 +166,7 @@ export async function seedIfEmpty(driver: DbDriver, opts: SeedOptions): Promise<
       dialect === "postgres"
         ? `INSERT INTO finance_snapshots (county_code,fiscal_year,level,approved_budget_m,equitable_share_m,osr_target_m,osr_collected_m,actual_expenditure_m,recurrent_expenditure_m,development_expenditure_m,overall_absorption_pct,recurrent_absorption_pct,development_absorption_pct,audit_opinion,pending_bills_m,compliance_score,notes,source)
            VALUES ($1,$2,'county',$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17)
-           ON CONFLICT (county_code, fiscal_year) DO NOTHING`
+           ON CONFLICT (county_code, fiscal_year) DO UPDATE SET approved_budget_m=EXCLUDED.approved_budget_m,equitable_share_m=EXCLUDED.equitable_share_m,osr_target_m=EXCLUDED.osr_target_m,osr_collected_m=EXCLUDED.osr_collected_m,actual_expenditure_m=EXCLUDED.actual_expenditure_m,recurrent_expenditure_m=EXCLUDED.recurrent_expenditure_m,development_expenditure_m=EXCLUDED.development_expenditure_m,overall_absorption_pct=EXCLUDED.overall_absorption_pct,recurrent_absorption_pct=EXCLUDED.recurrent_absorption_pct,development_absorption_pct=EXCLUDED.development_absorption_pct,audit_opinion=EXCLUDED.audit_opinion,pending_bills_m=EXCLUDED.pending_bills_m,compliance_score=EXCLUDED.compliance_score,notes=EXCLUDED.notes,source=EXCLUDED.source`
         : "INSERT OR REPLACE INTO finance_snapshots (county_code,fiscal_year,level,approved_budget_m,equitable_share_m,osr_target_m,osr_collected_m,actual_expenditure_m,recurrent_expenditure_m,development_expenditure_m,overall_absorption_pct,recurrent_absorption_pct,development_absorption_pct,audit_opinion,pending_bills_m,compliance_score,notes,source) VALUES ($1,$2,'county',$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17)";
     await driver.execute(sql, [
       codeByName.get(r.countyName) ?? null, r.fiscalYear, r.approvedBudget, r.equitableShare, r.osrTarget,
@@ -185,7 +180,7 @@ export async function seedIfEmpty(driver: DbDriver, opts: SeedOptions): Promise<
     const sql =
       dialect === "postgres"
         ? `INSERT INTO national_finance (fiscal_year,approved_budget_m,actual_expenditure_m,recurrent_expenditure_m,development_expenditure_m,overall_absorption_pct,recurrent_absorption_pct,development_absorption_pct,pending_bills_m,total_debt_m,audit_opinion,notes,source)
-           VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13) ON CONFLICT (fiscal_year) DO NOTHING`
+           VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13) ON CONFLICT (fiscal_year) DO UPDATE SET approved_budget_m=EXCLUDED.approved_budget_m,actual_expenditure_m=EXCLUDED.actual_expenditure_m,recurrent_expenditure_m=EXCLUDED.recurrent_expenditure_m,development_expenditure_m=EXCLUDED.development_expenditure_m,overall_absorption_pct=EXCLUDED.overall_absorption_pct,recurrent_absorption_pct=EXCLUDED.recurrent_absorption_pct,development_absorption_pct=EXCLUDED.development_absorption_pct,pending_bills_m=EXCLUDED.pending_bills_m,total_debt_m=EXCLUDED.total_debt_m,audit_opinion=EXCLUDED.audit_opinion,notes=EXCLUDED.notes,source=EXCLUDED.source`
         : "INSERT OR REPLACE INTO national_finance (fiscal_year,approved_budget_m,actual_expenditure_m,recurrent_expenditure_m,development_expenditure_m,overall_absorption_pct,recurrent_absorption_pct,development_absorption_pct,pending_bills_m,total_debt_m,audit_opinion,notes,source) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13)";
     await driver.execute(sql, [
       n.fiscalYear, n.approvedBudget, n.actualExpenditure, n.recurrentExpenditure, n.developmentExpenditure,
@@ -198,7 +193,7 @@ export async function seedIfEmpty(driver: DbDriver, opts: SeedOptions): Promise<
     const sql =
       dialect === "postgres"
         ? `INSERT INTO devolution_history (fiscal_year,equitable_share_b,county_budget_b,expenditure_b,overall_absorption_pct,development_absorption_pct,osr_collected_b,osr_target_b,audit_unmodified,audit_qualified,audit_adverse,audit_disclaimer,source)
-           VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13) ON CONFLICT (fiscal_year) DO NOTHING`
+           VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13) ON CONFLICT (fiscal_year) DO UPDATE SET equitable_share_b=EXCLUDED.equitable_share_b,county_budget_b=EXCLUDED.county_budget_b,expenditure_b=EXCLUDED.expenditure_b,overall_absorption_pct=EXCLUDED.overall_absorption_pct,development_absorption_pct=EXCLUDED.development_absorption_pct,osr_collected_b=EXCLUDED.osr_collected_b,osr_target_b=EXCLUDED.osr_target_b,audit_unmodified=EXCLUDED.audit_unmodified,audit_qualified=EXCLUDED.audit_qualified,audit_adverse=EXCLUDED.audit_adverse,audit_disclaimer=EXCLUDED.audit_disclaimer,source=EXCLUDED.source`
         : "INSERT OR REPLACE INTO devolution_history VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13)";
     await driver.execute(sql, [
       d.fiscalYear, d.equitableShareB, d.countyBudgetB, d.expenditureB, d.overallAbsorptionPct,
