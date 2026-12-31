@@ -136,7 +136,7 @@ function CountyAuditSummary({ countyName }: { countyName: string }) {
 
         {findings.length === 0 ? (
           <DataGap
-            note={`No summarized Auditor-General report findings for ${countyName} in the retrieved official report extracts — N/A, not estimated. Findings appear only where the official report text was retrieved and asserted verbatim.`}
+            note={`No sourced Auditor-General findings are currently available for ${countyName} — N/A, not estimated. Findings appear only where a sourced record exists; each record is labelled as direct or relayed evidence and is not automatically an official verbatim extract.`}
           />
         ) : (
           findings.map((f) => <AuditFindingBlock key={f.id} finding={f} />)
@@ -224,7 +224,7 @@ function CountyOversight({ countyName }: { countyName: string }) {
                   key={r.id}
                   label={`FY ${r.fiscalYear} · ${r.reportingPeriod}`}
                   value={`${formatPct(r.overallAbsorption)}${r.developmentAbsorption != null ? ` · dev ${formatPct(r.developmentAbsorption)}` : ""}`}
-                  note={`${r.source} · ${formatKesMillions(r.approvedBudget)} approved → ${formatKesMillions(r.actualExpenditure)} actual · reported ${r.sourceReportDate} · updated ${r.lastUpdated}`}
+                  note={`${r.source} · ${formatKesMillions(r.approvedBudget)} approved → ${formatKesMillions(r.actualExpenditure)} actual · report date ${r.sourceReportDate ?? "not recorded"} · dataset updated ${r.lastUpdated}`}
                   href={r.sourceUrl}
                 />
               ))}
@@ -246,7 +246,7 @@ function CountyOversight({ countyName }: { countyName: string }) {
                   key={r.id}
                   label={`FY ${r.fiscalYear} · county entities`}
                   value={r.opinion ? <AuditBadge opinion={r.opinion} /> : <span className="text-xs text-muted-foreground">N/A</span>}
-                  note={`${r.source} · reported ${r.sourceReportDate} · updated ${r.lastUpdated}`}
+                  note={`${r.source} · report date ${r.sourceReportDate ?? "not recorded"} · dataset updated ${r.lastUpdated}`}
                   href={r.sourceUrl}
                 />
               ))}
@@ -268,7 +268,7 @@ function CountyOversight({ countyName }: { countyName: string }) {
                   key={r.id}
                   label={`FY ${r.fiscalYear} · as of ${r.asOf}`}
                   value={formatKesMillions(r.amountM)}
-                  note={`${r.source} · reported ${r.sourceReportDate} · updated ${r.lastUpdated}`}
+                  note={`${r.source} · report date ${r.sourceReportDate ?? "not recorded"} · dataset updated ${r.lastUpdated}`}
                   href={r.sourceUrl}
                 />
               ))}
