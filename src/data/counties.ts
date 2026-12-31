@@ -22,8 +22,8 @@ function person(
     level,
     jurisdiction,
     countyCode,
-    termStart: extra?.termStart ?? "2022-08-09",
-    termEnd: extra?.termEnd ?? "2027-08-09",
+    termStart: extra && "termStart" in extra ? extra.termStart ?? null : "2022-08-09",
+    termEnd: extra && "termEnd" in extra ? extra.termEnd ?? null : "2027-08-09",
     effectiveDate: extra?.effectiveDate ?? null,
     bio: extra?.bio ?? null,
     bioSource: extra?.bioSource ?? null,
@@ -352,8 +352,8 @@ function buildCounty(s: Seed): County {
   if (sen) {
     const currentEvidence = CURRENT_SENATOR_EVIDENCE[s.code];
     county.senator = person(`sen-${s.code}`, sen[0], `Senator, ${s.name} County`, sen[1], sen[2], "County", `${s.name} County`, s.code, {
-      termStart: currentEvidence?.effectiveDate ?? "2022-08-09",
-      termEnd: "2027-08-09",
+      termStart: currentEvidence?.effectiveDate ?? null,
+      termEnd: currentEvidence ? "2027-08-09" : null,
       effectiveDate: currentEvidence?.effectiveDate ?? null,
       bio: currentEvidence
         ? `Current Senator for ${s.name} County. Effective record date: ${currentEvidence.effectiveDate}. The 2022 general-election declaration and subsequent by-election/replacement history are retained separately.`
