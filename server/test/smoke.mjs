@@ -89,8 +89,14 @@ try {
   const county = await (await fetch(`${BASE}/counties/47`)).json();
   check("county 47 = Nairobi City with representatives", county.name === "Nairobi City" && county.representatives.length > 0);
 
-  const domain = await (await fetch(`${BASE}/counties/32/projects`)).json();
-  check("domain projects 32 has a row", domain.row !== null);
+  const countyDomains = ["health", "education", "agriculture", "infrastructure", "projects", "procurement", "environment", "demographics", "finance", "governance", "elections"];
+  for (const domainName of countyDomains) {
+    const response = await fetch(`${BASE}/counties/47/${domainName}`);
+    const body = await response.json();
+    check(`county domain ${domainName} is exposed with a row`, response.status === 200 && body.domain === domainName && body.row !== null);
+  }
+  const demographicsDomain = await (await fetch(`${BASE}/counties/47/demographics`)).json();
+  check("demographics domain carries the official KNBS PDF URL", demographicsDomain.source_url?.startsWith("https://repository.knbs.or.ke/"));
 
   const bogus = await fetch(`${BASE}/counties/1/definitely-not-a-domain`);
   check("unknown domain → 404", bogus.status === 404);
@@ -141,6 +147,15 @@ try {
   const representativesPath = join(here, "..", "..", "kenya-county-data", "data", "counties", "representatives.json");
   const representativesDataset = JSON.parse(readFileSync(representativesPath, "utf8"));
   const expectedRepresentativeCount = representativesDataset.representatives.length;
+  const representativeRows = representativesDataset.representatives;
+  const dagorettiRows = representativeRows.filter((r) => String(r.id).includes("dagoretti-south"));
+  check("Dagoretti South appears once under Nairobi City", dagorettiRows.length === 1 && dagorettiRows[0].countyCode === 47 && dagorettiRows[0].name === "Waweru John Kiarie");
+  const cynthiaRows = representativeRows.filter((r) => r.name === "Cynthia Muge");
+  check("Cynthia Muge cross-role identity collision is explicit and unverified", cynthiaRows.length === 2 && cynthiaRows.every((r) => r.identityReviewStatus === "unresolved" && r.verified === false));
+  const currentSenators = representativeRows.filter((r) => r.title?.startsWith("Senator"));
+  check("current county Senate directory has 47 rows", currentSenators.length === 47);
+  const senatorDates = new Map([["Fatuma Adan Dullo", "2022-08-09"], ["David Wafula Wakoli", "2022-12-30"], ["William Kisang", "2023-01-19"], ["Cheburet Kiprono Chemitei V.", "2025-12-02"]]);
+  check("four reconciled senators have effective dates and primary source URLs", [...senatorDates].every(([name, date]) => currentSenators.some((r) => r.name === name && r.effectiveDate === date && r.termEnd === "2027-08-09" && r.sourceUrl?.startsWith("https://") && r.verified === true)));
   check(
     "public-stats is public and reports source-backed counts",
     statsRes.status === 200 &&
