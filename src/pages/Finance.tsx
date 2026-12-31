@@ -243,6 +243,7 @@ export function FinancePage() {
 
       <Card className="p-5">
         <SectionTitle kicker="Pending bills" title="County pending bills — FY 2023/24 extract (top 10)" />
+        <p className="mb-3 text-xs text-muted-foreground">Showing published amounts only ({pendingValues.length} of {eff.length} county rows). Missing values are omitted, not plotted as zero.</p>
         <div className="space-y-2">
           {eff
             .slice()
@@ -253,7 +254,7 @@ export function FinancePage() {
               <div key={r.countyName} className="flex items-center gap-3 text-sm">
                 <span className="w-32 truncate">{r.countyName}</span>
                 <div className="h-2 flex-1 overflow-hidden rounded-full bg-muted">
-                  <div className="h-full bg-ke-red" style={{ width: `${((r.pendingBills ?? 0) / pendingMax) * 100}%` }} />
+                  <div className="h-full bg-ke-red" style={{ width: `${((r.pendingBills as number) / pendingMax) * 100}%` }} />
                 </div>
                 <span className="w-24 text-right">{formatKesMillions(r.pendingBills)}</span>
               </div>
