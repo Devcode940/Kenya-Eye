@@ -3,14 +3,17 @@
     "generatedAt": "2026-12-31T00:00:00.000Z",
     "source": "IEBC 2022 declarations; Parliament of Kenya current profiles; county gazettes",
     "total": 189,
-    "note": "County representatives only; national executive officeholders are separate. verified=true requires a row-level direct sourceUrl. Constituency MP seats are deduplicated by county + constituency; unresolved identity flags remain unverified.",
+    "note": "verified is an explicit row-level evidence assertion; absence of a direct sourceUrl must never be interpreted as verified. The 2022 election archive is historical and is not treated as a current MP officeholder roster.",
     "verifiedRows": 4,
     "rowsWithoutDirectSourceUrl": 185,
     "identityReviewCount": 2,
     "notes": [
-      "Two Cynthia Muge records are flagged for identity review; do not merge or bulk-replace without primary-source identity and effective-date evidence.",
-      "Current Senate replacements are separate current records with effective dates and direct IEBC Gazette sources: Notice 15569 (Bungoma), Notice 143 (Elgeyo-Marakwet), and Notice 17611 (Baringo); Parliament profile/Hansard evidence supports current status and oath dates."
-    ]
+      "Only 41 constituency MP records are attached against the 290-seat 2022 constituency baseline. The 2022 declaration archive is historical and includes by-elections and other election events; it is not used as a current officeholder roster.",
+      "Two Cynthia Muge records remain flagged for identity review; do not merge or bulk-replace without primary-source identity and effective-date evidence."
+    ],
+    "mpRows": 41,
+    "mpSeatsIn2022Archive": 290,
+    "mpCoverageStatus": "partial"
   },
   "representatives": [
     {
