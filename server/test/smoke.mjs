@@ -97,6 +97,9 @@ try {
   }
   const demographicsDomain = await (await fetch(`${BASE}/counties/47/demographics`)).json();
   check("demographics domain carries the official KNBS PDF URL", demographicsDomain.source_url?.startsWith("https://repository.knbs.or.ke/"));
+  const healthDomain = await (await fetch(`${BASE}/counties/47/health`)).json();
+  check("legacy domain API preserves data availability, partial fields, notes and source URL", Object.hasOwn(healthDomain.row, "data_available") && Array.isArray(healthDomain.row.partial_fields) && Object.hasOwn(healthDomain.row, "note") && Object.hasOwn(healthDomain.row, "source_url"));
+  check("generic domain API preserves row coverage fields and dataset note", demographicsDomain.row.dataAvailable === true && Array.isArray(demographicsDomain.row.partialFields) && typeof demographicsDomain.row.datasetNote === "string");
 
   const bogus = await fetch(`${BASE}/counties/1/definitely-not-a-domain`);
   check("unknown domain → 404", bogus.status === 404);
