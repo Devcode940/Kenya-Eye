@@ -179,7 +179,8 @@ export interface AuditOpinionRecord {
   disclaimerN: number | null;
   source: string;
   sourceUrl: string;
-  sourceReportDate: string;
+  sourceReportDate: string | null;
+  sourceDateStatus: "verified" | "not-recorded";
   lastUpdated: string;
 }
 
@@ -198,7 +199,8 @@ export interface PendingBillRecord {
   donorFundedM: number | null;
   source: string;
   sourceUrl: string;
-  sourceReportDate: string;
+  sourceReportDate: string | null;
+  sourceDateStatus: "verified" | "not-recorded";
   lastUpdated: string;
 }
 
