@@ -256,7 +256,63 @@ const SEEDS: Seed[] = [
   { code: 47, name: "Nairobi City", region: "Nairobi", population: 4397073, area: 703, governor: "Johnson Arthur Sakaja", party: "UDA", coalition: "Kenya Kwanza", dg: ["Polycarp Igathe", "UDA", "Kenya Kwanza"], sen: ["Edwin Watenya Sifuna", "ODM", "Azimio"], wr: ["Esther Muthoni Passaris", "ODM", "Azimio"], mps: [["Tim Wanyonyi", "Westlands", "ODM", "Azimio"], ["Beatrice Elachi", "Dagoretti North", "ODM", "Azimio"], ["John Kiarie", "Dagoretti South", "UDA", "Kenya Kwanza"], ["Phelix Odiwuor Jalang'o", "Lang'ata", "ODM", "Azimio"], ["Peter Orero", "Kibra", "ODM", "Azimio"], ["Augustino Neto", "Roysambu", "UDA", "Kenya Kwanza"], ["John Njuguna Wanjiku", "Kasarani", "UDA", "Kenya Kwanza"], ["T.J. Kajwang", "Ruaraka", "ODM", "Azimio"], ["Julius Mawathe", "Embakasi South", "Wiper", "Azimio"], ["James Gakuya", "Embakasi North", "UDA", "Kenya Kwanza"], ["Benjamin Gathiru Mwangi", "Embakasi Central", "UDA", "Kenya Kwanza"], ["Babu Owino", "Embakasi East", "ODM", "Azimio"], ["Mark Mwenje", "Embakasi West", "ODM", "Azimio"], ["George Aladwa", "Makadara", "ODM", "Azimio"], ["Yusuf Hassan", "Kamukunji", "ODM", "Azimio"], ["Charles Njagua", "Starehe", "UDA", "Kenya Kwanza"], ["Anthony Oluoch", "Mathare", "ODM", "Azimio"]], bio: "Former Nairobi Senator; elected Governor of Nairobi City County in 2022 on a UDA ticket.", cecms: { "Finance & Economic Planning": "Charles Kerich", "Health Services": "Suzanne Gakii", "Education, Vocational Training, Youth & Sports": "Babu Owino (advisory / county programmes)" } },
 ];
 
+// Authoritative 2019 census county totals from KNBS Volume I, Table 2.4.
+// Tuple: population, land area km², published population density per km².
+const KNBS_2019: Record<number, { population: number; area: number; density: number }> = {
+  1: { population: 1208333, area: 219.9, density: 5495 },
+  2: { population: 866820, area: 8267.1, density: 105 },
+  3: { population: 1453787, area: 12539.7, density: 116 },
+  4: { population: 315943, area: 37950.5, density: 8 },
+  5: { population: 143920, area: 6253.3, density: 23 },
+  6: { population: 340671, area: 17152.0, density: 20 },
+  7: { population: 841353, area: 44736.0, density: 19 },
+  8: { population: 781263, area: 56773.1, density: 14 },
+  9: { population: 867457, area: 25939.8, density: 33 },
+  10: { population: 459785, area: 70944.1, density: 6 },
+  11: { population: 268002, area: 25350.6, density: 11 },
+  12: { population: 1545714, area: 7006.3, density: 221 },
+  13: { population: 393177, area: 2564.4, density: 153 },
+  14: { population: 608599, area: 2820.7, density: 216 },
+  15: { population: 1136187, area: 30429.5, density: 37 },
+  16: { population: 1421932, area: 6042.7, density: 235 },
+  17: { population: 987653, area: 8169.8, density: 121 },
+  18: { population: 638289, area: 3285.7, density: 194 },
+  19: { population: 759164, area: 3325.0, density: 228 },
+  20: { population: 610411, area: 1478.3, density: 413 },
+  21: { population: 1056640, area: 2524.2, density: 419 },
+  22: { population: 2417735, area: 2538.6, density: 952 },
+  23: { population: 926976, area: 68232.9, density: 14 },
+  24: { population: 621241, area: 9123.2, density: 68 },
+  25: { population: 310327, area: 21065.1, density: 15 },
+  26: { population: 990341, area: 2495.2, density: 397 },
+  27: { population: 1163186, area: 3392.2, density: 343 },
+  28: { population: 454480, area: 3032.0, density: 150 },
+  29: { population: 885711, area: 2855.8, density: 310 },
+  30: { population: 666763, area: 10976.4, density: 61 },
+  31: { population: 518560, area: 9532.2, density: 54 },
+  32: { population: 2162202, area: 7462.4, density: 290 },
+  33: { population: 1157873, area: 17950.3, density: 65 },
+  34: { population: 1117840, area: 21871.1, density: 51 },
+  35: { population: 901777, area: 2436.1, density: 370 },
+  36: { population: 875689, area: 2530.9, density: 346 },
+  37: { population: 1867579, area: 3020.0, density: 618 },
+  38: { population: 590013, area: 563.8, density: 1047 },
+  39: { population: 1670570, area: 3023.9, density: 552 },
+  40: { population: 893681, area: 1696.3, density: 527 },
+  41: { population: 993183, area: 2529.8, density: 393 },
+  42: { population: 1155574, area: 2085.4, density: 554 },
+  43: { population: 1131950, area: 3152.5, density: 359 },
+  44: { population: 1116436, area: 2613.5, density: 427 },
+  45: { population: 1266860, area: 1323.0, density: 958 },
+  46: { population: 605576, area: 897.3, density: 675 },
+  47: { population: 4397073, area: 703.9, density: 6247 },
+};
+const KNBS_2019_SOURCE = "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4";
+const KNBS_2019_URL = "https://www.knbs.or.ke/wp-content/uploads/2023/09/2019-Kenya-population-and-Housing-Census-Volume-1-Population-By-County-And-Sub-County.pdf";
+
 function buildCounty(s: Seed): County {
+  const census = KNBS_2019[s.code];
+  if (!census) throw new Error(`Missing KNBS 2019 census row for county code ${s.code}`);
   const g = person(
     `gov-${s.code}-${slugify(s.governor)}`,
     s.governor,
@@ -272,9 +328,12 @@ function buildCounty(s: Seed): County {
     code: s.code,
     name: s.name,
     region: s.region,
-    population: s.population,
-    area: s.area,
-    density: Math.round(s.population / s.area),
+    population: census.population,
+    area: census.area,
+    density: census.density,
+    demographicsReferenceYear: 2019,
+    demographicsSource: KNBS_2019_SOURCE,
+    demographicsSourceUrl: KNBS_2019_URL,
     governor: g,
     mps: (s.mps ?? []).map(([name, consti, party, coal]) =>
       person(`mp-${s.code}-${slugify(consti)}`, name, `MP, ${consti}`, party, coal, "Constituency", consti, s.code),
