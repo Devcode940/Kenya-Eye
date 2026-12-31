@@ -1,5 +1,5 @@
 import { Mail, Phone, Globe, ArrowLeft, MapPin, AtSign, Bot } from "lucide-react";
-import { COUNTIES, getCounty, flattenCounty, getPerson } from "../data/counties";
+import { COUNTIES, getCounty, flattenCounty, getPerson, getCountyCecms } from "../data/counties";
 import { getCountyFinance, getCountyTimeSeries } from "../data/finance";
 import { formatKesMillions, formatPct, formatPopulation, formatTermRange } from "../lib/format";
 import { useLanguage } from "../lib/i18n";
@@ -404,6 +404,7 @@ export function CountyPage({ code }: { code: string }) {
   const fin = getCountyFinance(county.name);
   const series = getCountyTimeSeries(county.name);
   const people = flattenCounty(county);
+  const countyCecms = getCountyCecms(county.name);
   const leaders = [county.governor, county.deputyGovernor, county.senator, county.womanRep].filter(Boolean);
   const openCitizenSection = () => {
     document.getElementById("county-citizen")?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -559,17 +560,17 @@ export function CountyPage({ code }: { code: string }) {
           )}
         </Card>
         <Card className="min-w-0 p-5">
-          <SectionTitle kicker="County executive" title={`CECMs (${county.cecms.filter((c) => c.verified).length} verified / ${county.cecms.length})`} />
+          <SectionTitle kicker="County executive" title={`CECMs (${countyCecms.length} sourced)`} />
           <div className="max-h-[420px] overflow-y-auto">
-            {county.cecms.length === 0 ? (
+            {countyCecms.length === 0 ? (
               <DataGap note={CECM_COVERAGE_GAPS.includes(county.name) ? `No official CECM roster has been retrieved and verified for ${county.name}. ${CECM_META.countiesCovered} of ${CECM_META.countiesTotal} county rosters are currently sourced. Names are not guessed.` : `No CECM records are published in the current official roster for ${county.name}.`} />
             ) : (
-              county.cecms.map((c) => (
+              countyCecms.map((c) => (
                 <PersonRow
                   key={c.id}
                   person={c}
                   onClick={() => navigate("rep", { id: c.id })}
-                  extra={c.verified ? <span className="text-[10px] text-emerald-600">Verified</span> : <span className="text-[10px] text-muted-foreground">Unverified</span>}
+                  extra={<span className="text-[10px] text-emerald-600">Official county source</span>}
                 />
               ))
             )}
