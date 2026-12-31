@@ -2,8 +2,10 @@
   "_meta": {
     "generatedAt": "2026-11-06T20:42:25.222Z",
     "source": "IEBC 2022; parliament.go.ke; county gazettes",
-    "total": 190,
-    "note": "Elected/public representatives only. CECMs are maintained separately in data/cecm/cecm.json with per-record official source attribution; no generic or unverified CECM placeholders belong in this roster."
+    "total": 189,
+    "note": "County representatives only; national executive officeholders are separate. verified=true requires a row-level direct sourceUrl. Constituency MP seats are deduplicated by county + constituency; unresolved identity flags remain unverified.",
+    "verifiedRows": 4,
+    "rowsWithoutDirectSourceUrl": 185
   },
   "representatives": [
     {
@@ -23,7 +25,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "dg-1",
@@ -42,7 +44,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "sen-1",
@@ -61,7 +63,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "wr-1",
@@ -80,7 +82,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "mp-1-changamwe",
@@ -99,7 +101,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "mp-1-jomvu",
@@ -118,7 +120,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "mp-1-kisauni",
@@ -137,7 +139,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "mp-1-nyali",
@@ -156,7 +158,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "mp-1-likoni",
@@ -175,7 +177,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "mp-1-mvita",
@@ -194,7 +196,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "gov-2-fatuma-mohamed-achani",
@@ -213,7 +215,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "sen-2",
@@ -232,7 +234,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "wr-2",
@@ -251,7 +253,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "gov-3-gideon-mung-aro",
@@ -270,7 +272,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "sen-3",
@@ -289,7 +291,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "wr-3",
@@ -308,7 +310,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "gov-4-dhadho-godhana",
@@ -327,7 +329,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "sen-4",
@@ -346,7 +348,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "wr-4",
@@ -365,7 +367,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "gov-5-issa-abdalla-timamy",
@@ -384,7 +386,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "sen-5",
@@ -403,7 +405,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "wr-5",
@@ -422,7 +424,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "gov-6-andrew-mwadime",
@@ -441,7 +443,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "sen-6",
@@ -460,7 +462,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "wr-6",
@@ -479,7 +481,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "gov-7-nathif-jama-adam",
@@ -498,7 +500,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "sen-7",
@@ -517,7 +519,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "wr-7",
@@ -536,7 +538,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "gov-8-ahmed-abdullahi",
@@ -555,7 +557,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "sen-8",
@@ -574,7 +576,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "wr-8",
@@ -593,7 +595,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "gov-9-mohamed-adan-khalif",
@@ -612,7 +614,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "sen-9",
@@ -631,7 +633,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "wr-9",
@@ -650,7 +652,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "gov-10-mohamud-mohamed-ali",
@@ -669,7 +671,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "sen-10",
@@ -688,7 +690,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "wr-10",
@@ -707,7 +709,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "gov-11-abdi-ibrahim-hassan-guyo",
@@ -726,7 +728,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "sen-11",
@@ -737,15 +739,16 @@
       "level": "County",
       "jurisdiction": "Isiolo County",
       "countyCode": 11,
-      "termStart": "2022-08-09",
-      "termEnd": "2027-08-09",
-      "bio": "Elected Senator for Isiolo County in the 9 August 2022 general election.",
-      "bioSource": "IEBC 2022 senatorial results",
+      "termStart": "2022",
+      "termEnd": "2027",
+      "bio": "Current Senator for Isiolo County. Historical 2022 election declaration retained separately.",
+      "bioSource": "Parliament of Kenya senator profile; current Isiolo representation",
       "email": null,
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": true,
+      "sourceUrl": "https://www.parliament.go.ke/index.php/node/17468"
     },
     {
       "id": "wr-11",
@@ -764,7 +767,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "gov-12-kawira-mwangaza",
@@ -783,7 +786,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "sen-12",
@@ -802,7 +805,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "wr-12",
@@ -821,7 +824,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "mp-12-north-imenti",
@@ -840,7 +843,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "mp-12-igembe-south",
@@ -859,7 +862,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "mp-12-buuri",
@@ -878,7 +881,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "gov-13-muthomi-njuki",
@@ -897,7 +900,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "sen-13",
@@ -916,7 +919,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "wr-13",
@@ -935,7 +938,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "gov-14-cecily-mutitu-mbarire",
@@ -954,7 +957,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "sen-14",
@@ -973,7 +976,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "wr-14",
@@ -992,7 +995,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "gov-15-julius-malombe",
@@ -1011,7 +1014,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "sen-15",
@@ -1030,7 +1033,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "wr-15",
@@ -1049,7 +1052,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "gov-16-wavinya-ndeti",
@@ -1068,7 +1071,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "sen-16",
@@ -1087,7 +1090,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "wr-16",
@@ -1106,7 +1109,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "mp-16-mavoko",
@@ -1125,7 +1128,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "mp-16-kathiani",
@@ -1144,7 +1147,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "mp-16-machakos-town",
@@ -1163,7 +1166,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "gov-17-mutula-kilonzo-junior",
@@ -1182,7 +1185,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "sen-17",
@@ -1201,7 +1204,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "wr-17",
@@ -1220,7 +1223,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "gov-18-moses-kiarie-badilisha",
@@ -1239,7 +1242,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "sen-18",
@@ -1258,7 +1261,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "wr-18",
@@ -1277,7 +1280,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "gov-19-mutahi-kahiga",
@@ -1296,7 +1299,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "sen-19",
@@ -1315,7 +1318,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "wr-19",
@@ -1334,7 +1337,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "gov-20-anne-mumbi-waiguru",
@@ -1353,7 +1356,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "sen-20",
@@ -1372,7 +1375,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "wr-20",
@@ -1391,7 +1394,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "gov-21-irungu-kang-ata",
@@ -1410,7 +1413,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "sen-21",
@@ -1429,7 +1432,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "wr-21",
@@ -1448,7 +1451,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "gov-22-james-kimani-wamatangi",
@@ -1467,7 +1470,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "dg-22",
@@ -1486,7 +1489,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "sen-22",
@@ -1505,7 +1508,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "wr-22",
@@ -1524,26 +1527,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
-    },
-    {
-      "id": "mp-22-dagoretti-south",
-      "name": "John Kiarie",
-      "title": "MP, Dagoretti South",
-      "party": "UDA",
-      "coalition": "Kenya Kwanza",
-      "level": "Constituency",
-      "jurisdiction": "Dagoretti South",
-      "countyCode": 22,
-      "termStart": "2022-08-09",
-      "termEnd": "2027-08-09",
-      "bio": null,
-      "bioSource": null,
-      "email": null,
-      "phone": null,
-      "twitter": null,
-      "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "mp-22-githunguri",
@@ -1562,7 +1546,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "mp-22-kiambu-town",
@@ -1581,7 +1565,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "mp-22-thika-town",
@@ -1600,7 +1584,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "mp-22-kikuyu",
@@ -1619,7 +1603,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "gov-23-jeremiah-lomurkai",
@@ -1638,7 +1622,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "sen-23",
@@ -1657,7 +1641,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "wr-23",
@@ -1676,7 +1660,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "gov-24-simon-kachapin",
@@ -1695,7 +1679,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "sen-24",
@@ -1714,7 +1698,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "wr-24",
@@ -1733,7 +1717,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "gov-25-jonathan-lati-lelelit",
@@ -1752,7 +1736,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "sen-25",
@@ -1771,7 +1755,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "wr-25",
@@ -1790,7 +1774,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "gov-26-george-natembeya",
@@ -1809,7 +1793,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "sen-26",
@@ -1828,7 +1812,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "wr-26",
@@ -1847,7 +1831,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "gov-27-jonathan-bii",
@@ -1866,7 +1850,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "sen-27",
@@ -1885,7 +1869,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "wr-27",
@@ -1904,7 +1888,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "gov-28-wisley-rotich",
@@ -1923,26 +1907,27 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "sen-28",
-      "name": "Kipchumba Murkomen",
+      "name": "William Kisang",
       "title": "Senator, Elgeyo-Marakwet County",
       "party": "UDA",
       "coalition": "Kenya Kwanza",
       "level": "County",
       "jurisdiction": "Elgeyo-Marakwet County",
       "countyCode": 28,
-      "termStart": "2022-08-09",
-      "termEnd": "2027-08-09",
-      "bio": "Elected Senator for Elgeyo-Marakwet County in the 9 August 2022 general election.",
-      "bioSource": "IEBC 2022 senatorial results",
+      "termStart": "2023-01-11",
+      "termEnd": "N/A",
+      "bio": "Current Senator for Elgeyo-Marakwet. Historical 2022 declaration retained separately; this record reflects the by-election replacement.",
+      "bioSource": "Parliament of Kenya senator profile; IEBC Notice 143 published 11 January 2023",
       "email": null,
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": true,
+      "sourceUrl": "https://parliament.go.ke/the-senate/sen-kisang-william-kipkemoi-cbs"
     },
     {
       "id": "wr-28",
@@ -1961,7 +1946,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "gov-29-stephen-sang",
@@ -1980,7 +1965,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "sen-29",
@@ -1999,7 +1984,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "wr-29",
@@ -2018,7 +2003,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "gov-30-benjamin-cheboi",
@@ -2037,26 +2022,27 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "sen-30",
-      "name": "William Cheptumo",
+      "name": "Cheburet Kiprono Chemitei",
       "title": "Senator, Baringo County",
       "party": "UDA",
       "coalition": "Kenya Kwanza",
       "level": "County",
       "jurisdiction": "Baringo County",
       "countyCode": 30,
-      "termStart": "2022-08-09",
-      "termEnd": "2027-08-09",
-      "bio": "Elected Senator for Baringo County in the 9 August 2022 general election.",
-      "bioSource": "IEBC 2022 senatorial results",
+      "termStart": "2025-12-02",
+      "termEnd": "N/A",
+      "bio": "Current Senator for Baringo. Historical 2022 declaration retained separately; this record reflects the replacement after the vacancy.",
+      "bioSource": "Parliament of Kenya Senate Hansard; oath administered 2 December 2025",
       "email": null,
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": true,
+      "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-cheburet-kiprono-chemitei-v"
     },
     {
       "id": "wr-30",
@@ -2075,7 +2061,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "gov-31-joshua-irungu",
@@ -2094,7 +2080,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "sen-31",
@@ -2113,7 +2099,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "wr-31",
@@ -2132,7 +2118,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "gov-32-susan-kikwai-kihika",
@@ -2151,7 +2137,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "dg-32",
@@ -2170,7 +2156,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "sen-32",
@@ -2189,7 +2175,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "wr-32",
@@ -2208,7 +2194,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "mp-32-nakuru-town-east",
@@ -2227,7 +2213,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "mp-32-nakuru-town-west",
@@ -2246,7 +2232,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "mp-32-kuresoi-south",
@@ -2265,7 +2251,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "gov-33-patrick-keturet-ntutu",
@@ -2284,7 +2270,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "sen-33",
@@ -2303,7 +2289,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "wr-33",
@@ -2322,7 +2308,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "gov-34-joseph-ole-lenku",
@@ -2341,7 +2327,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "sen-34",
@@ -2360,7 +2346,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "wr-34",
@@ -2379,7 +2365,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "cs-34",
@@ -2398,7 +2384,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "ca-34",
@@ -2417,7 +2403,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "gov-35-erick-mutai",
@@ -2436,7 +2422,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "sen-35",
@@ -2455,7 +2441,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "wr-35",
@@ -2474,7 +2460,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "gov-36-hillary-barchok",
@@ -2493,7 +2479,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "sen-36",
@@ -2512,7 +2498,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "wr-36",
@@ -2531,7 +2517,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "gov-37-fernandes-barasa",
@@ -2550,7 +2536,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "sen-37",
@@ -2569,7 +2555,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "wr-37",
@@ -2588,7 +2574,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "mp-37-butere",
@@ -2607,7 +2593,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "mp-37-mumias-east",
@@ -2626,7 +2612,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "gov-38-wilber-ottichilo",
@@ -2645,7 +2631,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "sen-38",
@@ -2664,7 +2650,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "wr-38",
@@ -2683,7 +2669,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "gov-39-kenneth-lusaka",
@@ -2702,26 +2688,27 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "sen-39",
-      "name": "Moses Wetangula",
+      "name": "David Wafula Wakoli",
       "title": "Senator, Bungoma County",
       "party": "FORD-Kenya",
       "coalition": "Kenya Kwanza",
       "level": "County",
       "jurisdiction": "Bungoma County",
       "countyCode": 39,
-      "termStart": "2022-08-09",
-      "termEnd": "2027-08-09",
-      "bio": "Elected Senator for Bungoma County in the 9 August 2022 general election.",
-      "bioSource": "IEBC 2022 senatorial results",
+      "termStart": "2022-12-30",
+      "termEnd": "N/A",
+      "bio": "Current Senator for Bungoma. Historical 2022 declaration retained separately; this record reflects the by-election replacement.",
+      "bioSource": "Parliament of Kenya Senate Hansard; oath administered 30 December 2022; IEBC Bungoma by-election",
       "email": null,
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": true,
+      "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-david-wafula-wakoli-cbs-mp"
     },
     {
       "id": "wr-39",
@@ -2740,7 +2727,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "gov-40-paul-otuoma",
@@ -2759,7 +2746,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "sen-40",
@@ -2778,7 +2765,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "wr-40",
@@ -2797,7 +2784,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "gov-41-james-orengo",
@@ -2816,7 +2803,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "sen-41",
@@ -2835,7 +2822,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "wr-41",
@@ -2854,7 +2841,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "gov-42-prof-peter-anyang-nyong-o",
@@ -2873,7 +2860,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "dg-42",
@@ -2892,7 +2879,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "sen-42",
@@ -2911,7 +2898,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "wr-42",
@@ -2930,7 +2917,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "mp-42-kisumu-east",
@@ -2949,7 +2936,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "mp-42-kisumu-central",
@@ -2968,7 +2955,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "mp-42-kisumu-west",
@@ -2987,7 +2974,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "gov-43-gladys-atieno-nyasuna-wanga",
@@ -3006,7 +2993,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "sen-43",
@@ -3025,7 +3012,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "wr-43",
@@ -3044,7 +3031,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "gov-44-ochilo-ayacko",
@@ -3063,7 +3050,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "sen-44",
@@ -3082,7 +3069,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "wr-44",
@@ -3101,7 +3088,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "gov-45-simba-arati",
@@ -3120,7 +3107,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "sen-45",
@@ -3139,7 +3126,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "wr-45",
@@ -3158,7 +3145,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "gov-46-amos-nyaribo",
@@ -3177,7 +3164,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "sen-46",
@@ -3196,7 +3183,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "wr-46",
@@ -3215,7 +3202,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "gov-47-johnson-arthur-sakaja",
@@ -3234,7 +3221,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "dg-47",
@@ -3253,7 +3240,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "sen-47",
@@ -3272,7 +3259,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "wr-47",
@@ -3291,7 +3278,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "mp-47-westlands",
@@ -3310,7 +3297,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "mp-47-dagoretti-north",
@@ -3329,7 +3316,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "mp-47-dagoretti-south",
@@ -3348,7 +3335,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "mp-47-lang-ata",
@@ -3367,7 +3354,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "mp-47-kibra",
@@ -3386,7 +3373,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "mp-47-roysambu",
@@ -3405,7 +3392,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "mp-47-kasarani",
@@ -3424,7 +3411,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "mp-47-ruaraka",
@@ -3443,7 +3430,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "mp-47-embakasi-south",
@@ -3462,7 +3449,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "mp-47-embakasi-north",
@@ -3481,7 +3468,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "mp-47-embakasi-central",
@@ -3500,7 +3487,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "mp-47-embakasi-east",
@@ -3519,7 +3506,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "mp-47-embakasi-west",
@@ -3538,7 +3525,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "mp-47-makadara",
@@ -3557,7 +3544,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "mp-47-kamukunji",
@@ -3576,7 +3563,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "mp-47-starehe",
@@ -3595,7 +3582,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     },
     {
       "id": "mp-47-mathare",
@@ -3614,7 +3601,7 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": true
+      "verified": false
     }
   ]
 }
