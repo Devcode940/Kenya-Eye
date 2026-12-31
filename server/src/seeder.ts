@@ -117,7 +117,7 @@ export async function seedIfEmpty(driver: DbDriver, opts: SeedOptions): Promise<
     "agriculture/agriculture.json", "infrastructure/infrastructure.json", "projects/projects.json",
     "procurement/procurement.json", "environment/environment.json", "governance/governance.json",
     "elections/elections_2022.json", "absorption/absorption.json", "tender-anomalies/tender-anomalies.json",
-    "debt/public-debt.json", "audit/audit-opinions.json", "pending-bills/pending-bills.json",
+    "debt/public-debt.json", "audit/audit-opinions.json", "audit/audit-findings.json", "pending-bills/pending-bills.json", "tender-anomalies/tender-anomalies.json",
     "verified-sources/verified-sources.json", "crosschecks/crosschecks.json", "gazette/gazette.json",
   ];
   const revision = createHash("sha256")
