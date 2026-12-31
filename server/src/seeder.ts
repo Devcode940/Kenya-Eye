@@ -268,7 +268,7 @@ export async function seedIfEmpty(driver: DbDriver, opts: SeedOptions): Promise<
       const sql =
         dialect === "postgres"
           ? `INSERT INTO public_debt (id,kind,section,label,as_of,amount_b,share_pct,source,source_url,source_report_date,last_updated)
-             VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) ON CONFLICT (id) DO NOTHING`
+             VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) ON CONFLICT (id) DO NOTHING`
           : `INSERT OR REPLACE INTO public_debt (id,kind,section,label,as_of,amount_b,share_pct,source,source_url,source_report_date,last_updated)
              VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)`;
       await driver.execute(sql, [
