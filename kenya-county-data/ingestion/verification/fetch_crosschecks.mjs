@@ -205,6 +205,9 @@ function add({ id, topic, figure, status, basisNote, sideA, sideB }) {
   for (const side of [sideA, sideB]) {
     if (!["primary", "secondary"].includes(side.tier)) fail(`${id}: bad tier`);
     if (!side.sourceUrl.startsWith("https://")) fail(`${id}: side sourceUrl must be https`);
+    if (!side.originalPublisher || !side.retrievalMethod || !["direct", "relayed"].includes(side.evidenceMode)) fail(`${id}: missing evidence provenance`);
+    if (side.evidenceMode === "relayed" && side.tier !== "secondary") fail(`${id}: relayed evidence must use secondary tier`);
+    if (side.retrievedAt !== null && !/^\d{4}-\d{2}-\d{2}$/.test(side.retrievedAt)) fail(`${id}: invalid retrieval date`);
     if (!/^\d{4}(-\d{2}){0,2}$/.test(side.reportDate)) fail(`${id}: bad side reportDate ${side.reportDate}`);
   }
   records.push({
