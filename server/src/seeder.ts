@@ -274,7 +274,7 @@ export async function seedIfEmpty(driver: DbDriver, opts: SeedOptions): Promise<
       await driver.execute(sql, [
         r.id as string, r.kind as string, (r.group as string | null) ?? null, (r.label as string | null) ?? null,
         r.asOf as string, r.amountB as number, (r.sharePct as number | null) ?? null, r.source as string,
-        r.sourceUrl as string, r.sourceReportDate as string, r.lastUpdated as string,
+        r.sourceUrl as string, r.sourceReportDate as string, r.lastUpdated as string, r.originalPublisher as string, r.sourceTier as string, r.evidenceMode as string, r.retrievalMethod as string, r.documentVersion as string, (r.retrievedAt as string | null) ?? null,
       ]);
     }
   }
@@ -324,10 +324,10 @@ export async function seedIfEmpty(driver: DbDriver, opts: SeedOptions): Promise<
     for (const r of af.records as Array<Record<string, unknown>>) {
       const sql =
         dialect === "postgres"
-          ? `INSERT INTO audit_findings (id,level,entity,fiscal_year,summary,key_issues,source,source_url,source_report_date,last_updated)
-             VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) ON CONFLICT (id) DO NOTHING`
-          : `INSERT OR REPLACE INTO audit_findings (id,level,entity,fiscal_year,summary,key_issues,source,source_url,source_report_date,last_updated)
-             VALUES (?,?,?,?,?,?,?,?,?,?)`;
+          ? `INSERT INTO audit_findings (id,level,entity,fiscal_year,summary,key_issues,source,source_url,source_report_date,last_updated,original_publisher,source_tier,evidence_mode,retrieval_method,document_version,retrieved_at)
+             VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16) ON CONFLICT (id) DO UPDATE SET level=EXCLUDED.level,entity=EXCLUDED.entity,fiscal_year=EXCLUDED.fiscal_year,summary=EXCLUDED.summary,key_issues=EXCLUDED.key_issues,source=EXCLUDED.source,source_url=EXCLUDED.source_url,source_report_date=EXCLUDED.source_report_date,last_updated=EXCLUDED.last_updated,original_publisher=EXCLUDED.original_publisher,source_tier=EXCLUDED.source_tier,evidence_mode=EXCLUDED.evidence_mode,retrieval_method=EXCLUDED.retrieval_method,document_version=EXCLUDED.document_version,retrieved_at=EXCLUDED.retrieved_at`
+          : `INSERT OR REPLACE INTO audit_findings (id,level,entity,fiscal_year,summary,key_issues,source,source_url,source_report_date,last_updated,original_publisher,source_tier,evidence_mode,retrieval_method,document_version,retrieved_at)
+             VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`;
       await driver.execute(sql, [
         r.id as string, r.level as string, (r.entity as string | null) ?? null,
         (r.fiscalYear as string | null) ?? null, r.summary as string,
