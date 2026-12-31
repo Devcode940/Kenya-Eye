@@ -1,5 +1,8 @@
 -- Reconcile all 11 declared county domains and preserve per-row source URLs.
 ALTER TABLE representatives ADD COLUMN IF NOT EXISTS source_url TEXT;
+ALTER TABLE finance_snapshots ADD COLUMN IF NOT EXISTS source_url TEXT;
+ALTER TABLE national_finance ADD COLUMN IF NOT EXISTS source_url TEXT;
+ALTER TABLE devolution_history ADD COLUMN IF NOT EXISTS source_url TEXT;
 
 DELETE FROM representatives WHERE id = 'mp-22-dagoretti-south';
 
