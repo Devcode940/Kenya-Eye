@@ -53,8 +53,11 @@ try {
     report.errors.push(`pdftotext failed: ${extracted.stderr || extracted.status}`);
   } else {
     const text = extracted.stdout ?? "";
-    const start = text.indexOf("Table 2. 4:");
-    const end = text.indexOf("Table 2.5", start);
+    const startMatch = /Table\s*2\.\s*4:/i.exec(text);
+    const start = startMatch?.index ?? -1;
+    const remainder = start >= 0 ? text.slice(start + startMatch[0].length) : "";
+    const endMatch = /Table\s*2\.\s*5/i.exec(remainder);
+    const end = endMatch ? start + startMatch[0].length + endMatch.index : -1;
     if (start < 0 || end < 0) {
       report.errors.push("Could not isolate KNBS Table 2.4 from the downloaded PDF");
     } else {
