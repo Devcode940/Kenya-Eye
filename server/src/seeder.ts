@@ -400,32 +400,32 @@ export async function seedIfEmpty(driver: DbDriver, opts: SeedOptions): Promise<
 
   const domainBuilders: Record<string, (d: Record<string, unknown>, c: number | null) => { cols: string[]; vals: SqlParam[] }> = {
     domain_health: (d, c) => ({
-      cols: ["county_code", "referral_hospital", "total_facilities", "hospital_beds", "health_workers", "under5_mortality", "source", "updated_at"],
-      vals: [c, d.referralHospital as string ?? null, d.totalFacilities as number ?? null, d.hospitalBeds as number ?? null, d.healthWorkers as number ?? null, d.under5Mortality as number ?? null, "KHIS/MoH", now],
+      cols: ["county_code", "referral_hospital", "total_facilities", "hospital_beds", "health_workers", "under5_mortality", "source", "updated_at", "data_available", "partial_fields_json", "note", "source_url"],
+      vals: [c, d.referralHospital as string ?? null, d.totalFacilities as number ?? null, d.hospitalBeds as number ?? null, d.healthWorkers as number ?? null, d.under5Mortality as number ?? null, "KHIS/MoH", now, d.dataAvailable as boolean ?? null, JSON.stringify(d.partialFields ?? []), JSON.stringify(d.note ?? d.__metaNote ?? null), d.sourceUrl as string ?? null],
     }),
     domain_education: (d, c) => ({
-      cols: ["county_code", "primary_schools", "secondary_schools", "enrolment_primary", "enrolment_secondary", "literacy_rate_pct", "kcse_mean_grade", "source", "updated_at"],
-      vals: [c, d.primarySchools as number ?? null, d.secondarySchools as number ?? null, d.enrolmentPrimary as number ?? null, d.enrolmentSecondary as number ?? null, d.literacyRatePct as number ?? null, d.kcseMeanGrade as string ?? null, "KNBS/KNEC", now],
+      cols: ["county_code", "primary_schools", "secondary_schools", "enrolment_primary", "enrolment_secondary", "literacy_rate_pct", "kcse_mean_grade", "source", "updated_at", "data_available", "partial_fields_json", "note", "source_url"],
+      vals: [c, d.primarySchools as number ?? null, d.secondarySchools as number ?? null, d.enrolmentPrimary as number ?? null, d.enrolmentSecondary as number ?? null, d.literacyRatePct as number ?? null, d.kcseMeanGrade as string ?? null, "KNBS/KNEC", now, d.dataAvailable as boolean ?? null, JSON.stringify(d.partialFields ?? []), JSON.stringify(d.note ?? d.__metaNote ?? null), d.sourceUrl as string ?? null],
     }),
     domain_agriculture: (d, c) => ({
-      cols: ["county_code", "main_crops", "livestock_head", "agriculture_gva_share_pct", "source", "updated_at"],
-      vals: [c, d.mainCrops as string ?? null, d.livestockHead as number ?? null, d.agricultureGvaSharePct as number ?? null, "KNBS Economic Survey", now],
+      cols: ["county_code", "main_crops", "livestock_head", "agriculture_gva_share_pct", "source", "updated_at", "data_available", "partial_fields_json", "note", "source_url"],
+      vals: [c, d.mainCrops as string ?? null, d.livestockHead as number ?? null, d.agricultureGvaSharePct as number ?? null, "KNBS Economic Survey", now, d.dataAvailable as boolean ?? null, JSON.stringify(d.partialFields ?? []), JSON.stringify(d.note ?? d.__metaNote ?? null), d.sourceUrl as string ?? null],
     }),
     domain_infrastructure: (d, c) => ({
-      cols: ["county_code", "paved_road_km", "electrification_pct", "water_coverage_pct", "source", "updated_at"],
-      vals: [c, d.pavedRoadKm as number ?? null, d.electrificationPct as number ?? null, d.waterCoveragePct as number ?? null, "KeRRA/KPLC/CIDP", now],
+      cols: ["county_code", "paved_road_km", "electrification_pct", "water_coverage_pct", "source", "updated_at", "data_available", "partial_fields_json", "note", "source_url"],
+      vals: [c, d.pavedRoadKm as number ?? null, d.electrificationPct as number ?? null, d.waterCoveragePct as number ?? null, "KeRRA/KPLC/CIDP", now, d.dataAvailable as boolean ?? null, JSON.stringify(d.partialFields ?? []), JSON.stringify(d.note ?? d.__metaNote ?? null), d.sourceUrl as string ?? null],
     }),
     domain_projects: (d, c) => ({
-      cols: ["county_code", "active_projects", "stalled_projects", "development_absorption_pct", "source", "updated_at"],
-      vals: [c, d.activeProjects as number ?? null, d.stalledProjects as number ?? null, d.developmentAbsorptionPct as number ?? null, "CoB CG-BIRR", now],
+      cols: ["county_code", "active_projects", "stalled_projects", "development_absorption_pct", "source", "updated_at", "data_available", "partial_fields_json", "note", "source_url"],
+      vals: [c, d.activeProjects as number ?? null, d.stalledProjects as number ?? null, d.developmentAbsorptionPct as number ?? null, "CoB CG-BIRR", now, d.dataAvailable as boolean ?? null, JSON.stringify(d.partialFields ?? []), JSON.stringify(d.note ?? d.__metaNote ?? null), d.sourceUrl as string ?? null],
     }),
     domain_procurement: (d, c) => ({
-      cols: ["county_code", "tenders_awarded", "tender_value_kshs_m", "single_sourced_pct", "source", "updated_at"],
-      vals: [c, d.tendersAwarded as number ?? null, d.tenderValueKshsM as number ?? null, d.singleSourcedPct as number ?? null, "PPRA", now],
+      cols: ["county_code", "tenders_awarded", "tender_value_kshs_m", "single_sourced_pct", "source", "updated_at", "data_available", "partial_fields_json", "note", "source_url"],
+      vals: [c, d.tendersAwarded as number ?? null, d.tenderValueKshsM as number ?? null, d.singleSourcedPct as number ?? null, "PPRA", now, d.dataAvailable as boolean ?? null, JSON.stringify(d.partialFields ?? []), JSON.stringify(d.note ?? d.__metaNote ?? null), d.sourceUrl as string ?? null],
     }),
     domain_environment: (d, c) => ({
-      cols: ["county_code", "forest_cover_pct", "protected_area_sq_km", "source", "updated_at"],
-      vals: [c, d.forestCoverPct as number ?? null, d.protectedAreaSqKm as number ?? null, "KNBS/NEMA", now],
+      cols: ["county_code", "forest_cover_pct", "protected_area_sq_km", "source", "updated_at", "data_available", "partial_fields_json", "note", "source_url"],
+      vals: [c, d.forestCoverPct as number ?? null, d.protectedAreaSqKm as number ?? null, "KNBS/NEMA", now, d.dataAvailable as boolean ?? null, JSON.stringify(d.partialFields ?? []), JSON.stringify(d.note ?? d.__metaNote ?? null), d.sourceUrl as string ?? null],
     }),
     domain_demographics: (d, c) => ({ cols: ["county_code", "payload_json", "source", "source_url", "updated_at"], vals: [c, JSON.stringify(d.payload), d.__source as string ?? null, d.__sourceUrl as string ?? null, now] }),
     domain_finance: (d, c) => ({ cols: ["county_code", "payload_json", "source", "source_url", "updated_at"], vals: [c, JSON.stringify(d.payload), d.__source as string ?? null, d.__sourceUrl as string ?? null, now] }),
@@ -450,8 +450,8 @@ export async function seedIfEmpty(driver: DbDriver, opts: SeedOptions): Promise<
     for (const [countyName, raw] of Object.entries(countyRows as Record<string, Record<string, unknown>>)) {
       const builder = domainBuilders[table];
       const d = ["domain_demographics", "domain_finance", "domain_governance", "domain_elections"].includes(table)
-        ? { payload: raw, __source: file._meta?.source ?? null, __sourceUrl: raw.sourceUrl ?? null }
-        : raw;
+        ? { payload: raw, __source: file._meta?.source ?? null, __sourceUrl: table === "domain_demographics" ? file._meta?.url ?? null : raw.sourceUrl ?? null }
+        : { ...raw, __metaNote: file._meta?.note ?? file._meta?.notes ?? null };
       const { cols, vals } = builder(d, codeByName.get(countyName) ?? codeByName.get(normalizeCountyName(countyName)) ?? null);
       const placeholders = cols.map((_, i) => "$" + (i + 1)).join(",");
       const updates = cols.slice(1).map((column) => `${column}=EXCLUDED.${column}`).join(",");
