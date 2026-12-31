@@ -21,10 +21,10 @@ internal object MediaUrlPolicy {
         } catch (error: Exception) {
             throw IllegalArgumentException("Invalid API base URL", error)
         }
-        val localHttp = debug && parsed.protocol == "http:" &&
+        val localHttp = debug && parsed.protocol == "http" &&
             parsed.host.lowercase() in debugHttpHosts
 
-        if (parsed.protocol != "https:" && !localHttp) {
+        if (parsed.protocol != "https" && !localHttp) {
             throw IllegalArgumentException("API URL must use HTTPS")
         }
         if (
@@ -61,10 +61,10 @@ internal object MediaUrlPolicy {
             }
             val parsed = URL(resolved)
             val configured = URL(normalized)
-            val localHttp = debug && parsed.protocol == "http:" &&
+            val localHttp = debug && parsed.protocol == "http" &&
                 parsed.host.lowercase() in debugHttpHosts
 
-            if (parsed.protocol != "https:" && !localHttp) {
+            if (parsed.protocol != "https" && !localHttp) {
                 throw IllegalArgumentException("Insecure media URL rejected")
             }
             if (
