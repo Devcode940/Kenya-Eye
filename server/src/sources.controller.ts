@@ -18,10 +18,13 @@ import { join, resolve } from "node:path";
  * path is built, so traversal is impossible.
  */
 
-const ARCHIVE_DIR =
-  process.env.KYG_SOURCE_ARCHIVE_DIR ??
-  process.env.KYG_PDF_ARCHIVE_DIR ?? // legacy env name from the PDF-only era
-  join(__dirname, "..", "..", "kenya-county-data", "sources", "media");
+function archiveDir(): string {
+  // Resolve at request time: tests and serverless deployments may set the
+  // archive directory after module evaluation but before the app is initialized.
+  return process.env.KYG_SOURCE_archiveDir() ??
+    process.env.KYG_PDF_archiveDir() ?? // legacy env name from the PDF-only era
+    join(__dirname, "..", "..", "kenya-county-data", "sources", "media");
+}
 const PDF_ID_RE = /^[a-z0-9][a-z0-9-]*$/;
 const ARCHIVE_EXTS = [".pdf", ".mp4", ".webm", ".mkv"];
 const CONTENT_BY_EXT: Record<string, string> = {
@@ -57,12 +60,12 @@ export class SourcesController {
   /** Archived sources with provenance — drives the "local copy" chips in the UI. */
   @Get(["media", "pdfs"])
   list() {
-    if (!existsSync(ARCHIVE_DIR)) return { count: 0, files: [] };
-    const files = readdirSync(ARCHIVE_DIR)
+    if (!existsSync(archiveDir())) return { count: 0, files: [] };
+    const files = readdirSync(archiveDir())
       .filter((name) => name.endsWith(".meta.json"))
       .map((name) => {
         try {
-          const parsed: unknown = JSON.parse(readFileSync(join(ARCHIVE_DIR, name), "utf8"));
+          const parsed: unknown = JSON.parse(readFileSync(join(archiveDir(), name), "utf8"));
           return isSidecar(parsed) ? parsed : null;
         } catch {
           return null; // corrupt sidecar → skip, never crash the listing
@@ -93,7 +96,7 @@ export class SourcesController {
   @Get(["media/:id", "pdfs/:id"])
   serve(@Param("id") id: string, @Res() res: Response) {
     if (!id || !PDF_ID_RE.test(id)) throw new NotFoundException("not in local archive");
-    const root = resolve(ARCHIVE_DIR);
+    const root = resolve(archiveDir());
     let path: string | null = null;
     let ext = "";
     for (const e of ARCHIVE_EXTS) {
