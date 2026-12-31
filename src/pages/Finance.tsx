@@ -18,7 +18,7 @@ import {
   YAxis,
 } from "recharts";
 import { Bell, Download } from "lucide-react";
-import { NATIONAL_FINANCE, getCountyFinance, getCountyTimeSeries, linearForecast, SOURCES, AUDIT_SUMMARY, COUNTY_PENDING_TOTALS, HIGHLIGHTS_2425_9M, getAggregateFrom, DEVOLUTION_HISTORY } from "../data/finance";
+import { NATIONAL_FINANCE, COUNTY_GOVERNMENT_AGGREGATE_FINANCE, getCountyFinance, getCountyTimeSeries, linearForecast, SOURCES, AUDIT_SUMMARY, COUNTY_PENDING_TOTALS, HIGHLIGHTS_2425_9M, getAggregateFrom, DEVOLUTION_HISTORY } from "../data/finance";
 import { BUDGET_ABSORPTION, ABSORPTION_FISCAL_YEARS } from "../data/absorption";
 import { COUNTIES } from "../data/counties";
 import { effectiveCountyFinance, addAlert, getAlerts } from "../data/store";
@@ -83,7 +83,7 @@ export function FinancePage() {
   const eff = effectiveCountyFinance();
   const agg = getAggregateFrom(eff);
   const national = NATIONAL_FINANCE.find((n) => n.fiscalYear === "2023/24")!;
-  const latest = NATIONAL_FINANCE[0];
+  const countyAggregate = COUNTY_GOVERNMENT_AGGREGATE_FINANCE;
   const [email, setEmail] = useState("");
   const [alertCounty, setAlertCounty] = useState("Nairobi City");
   const [threshold, setThreshold] = useState("70");
@@ -185,7 +185,7 @@ export function FinancePage() {
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <StatCard label={`County spend FY ${latest.fiscalYear}`} value={formatKesMillions(latest.actualExpenditure)} hint={`of ${formatKesMillions(latest.approvedBudget)} approved · ${formatPct(latest.overallAbsorption)} absorbed · dev ${formatPct(latest.developmentAbsorption)}`} />
+        <StatCard label={`County-government aggregate FY ${countyAggregate.fiscalYear}`} value={countyAggregate.actualExpenditure == null ? "N/A" : formatKesMillions(countyAggregate.actualExpenditure)} hint={`${countyAggregate.approvedBudget == null ? "Budget N/A" : `${formatKesMillions(countyAggregate.approvedBudget)} approved`} · absorption ${countyAggregate.overallAbsorption == null ? "not verified" : formatPct(countyAggregate.overallAbsorption)} · recurrent/debt not published`} />
         <StatCard label="National budget FY23/24" value={formatKesMillions(national.approvedBudget)} hint={`Spent ${formatKesMillions(national.actualExpenditure)} · linear forecast ${forecast ?? "N/A"}%`} tone="green" />
         <StatCard label="Public debt FY23/24" value={formatKesMillions(national.totalDebt)} hint="National Treasury / OAG" tone="gold" />
         <StatCard label="County trade payables" value={formatKesMillions(COUNTY_PENDING_TOTALS.totalTradePayables)} hint={`Nairobi ${formatKesMillions(COUNTY_PENDING_TOTALS.nairobiShare)} (~50%) · CoB`} tone="red" />
