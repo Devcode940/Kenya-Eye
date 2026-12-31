@@ -2,7 +2,7 @@
   "_meta": {
     "dataset": "crosschecks",
     "description": "Pairwise source comparisons with separate original publisher, retrieval method, direct/relayed evidence mode, document version and recorded retrieval date. Media-relayed evidence is secondary even when the original publisher is a Kenyan public institution.",
-    "lastUpdated": "2026-11-06",
+    "lastUpdated": "2026-12-31",
     "sources": [
       {
         "name": "Public Debt Management Office (PDMO), The National Treasury — External debt by creditor category (monthly), Jul 2025 – Aug 2026",
@@ -40,7 +40,8 @@
       "Secondary sources (World Bank, IMF) are verification-only: never preferred over primary Kenyan sources, never used to adjust them.",
       "Figures are recorded exactly as published (units and dates kept per side); no conversion, interpolation or estimation is applied.",
       "Evidence tier describes the material actually retrieved; the original publisher is stored separately. Media relays are secondary evidence. retrievedAt is null when no timestamp was recorded."
-    ]
+    ],
+    "generatedAt": "2026-12-31T00:00:00.000Z"
   },
   "records": [
     {
