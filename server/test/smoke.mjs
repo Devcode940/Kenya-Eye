@@ -291,7 +291,7 @@ try {
   const TA_STATUS = new Set(["under_investigation", "charged", "resolved", "flagged_in_audit"]);
   check("tender-anomalies.json has >= 25 records", Array.isArray(ta.records) && ta.records.length >= 25);
   check("tender evidence tiers and amount bases are explicit", ta.records.every((r) => r.sourceTier === "secondary" && r.evidenceMode === "relayed" && r.originalPublisher && r.retrievalMethod && r.documentVersion && r.amountBasis && r.amountQualifier));
-  check("tender amounts preserve unknown, multi-year and lower-bound semantics", ta.records.filter((r) => r.amountKes === null).length === 7 && ta.records.some((r) => r.id === "oag-fafi-ngcdf-2025" && r.amountQualifier === "multi-year" && r.periodStart === "2013/14" && r.periodEnd === "2015/16") && ta.records.some((r) => r.id === "oag-mombasa-covid-2021" && r.amountQualifier === "greater-than" && r.amountKes === 177000000) && ta.records.filter((r) => r.id.startsWith("eacc-kitui-")).every((r) => r.amountQualifier === "unverified-basis")),
+  check("tender amounts preserve unknown, multi-year and lower-bound semantics", ta.records.filter((r) => r.amountKes === null).length === 7 && ta.records.some((r) => r.id === "oag-fafi-ngcdf-2025" && r.amountQualifier === "multi-year" && r.periodStart === "2013/14" && r.periodEnd === "2015/16") && ta.records.some((r) => r.id === "oag-mombasa-covid-2021" && r.amountQualifier === "greater-than" && r.amountKes === 177000000) && ta.records.filter((r) => r.id.startsWith("eacc-kitui-")).every((r) => r.amountQualifier === "unverified-basis"));
   check(
     "every tender-anomaly record cites source + status + reportingDate + lastUpdated",
     Array.isArray(ta.records) &&
