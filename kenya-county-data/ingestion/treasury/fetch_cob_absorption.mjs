@@ -28,7 +28,7 @@ const OUT_JSON = join(REPO, "kenya-county-data", "data", "absorption", "absorpti
 const OUT_TS = join(REPO, "src", "data", "absorption.ts");
 
 /** Date every record was last normalised (ingest run). */
-const LAST_UPDATED = "2026-11-06";
+const LAST_UPDATED = "2026-12-31";
 
 /* ---------------- helpers ---------------- */
 
