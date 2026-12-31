@@ -124,7 +124,7 @@ function CountyAuditSummary({ countyName }: { countyName: string }) {
                 <span className="text-xs text-muted-foreground">FY {opinionRec.fiscalYear}</span>
               </div>
               <a href={opinionRec.sourceUrl} target="_blank" rel="noreferrer" className="text-[11px] text-ke-green underline">
-                {opinionRec.source} · reported {opinionRec.sourceReportDate} · updated {opinionRec.lastUpdated}
+                {opinionRec.source} · report date {opinionRec.sourceReportDate ?? "not recorded"} · dataset updated {opinionRec.lastUpdated}
               </a>
             </div>
           ) : (
