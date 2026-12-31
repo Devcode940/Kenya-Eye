@@ -87,6 +87,26 @@ export class CountiesController {
         updated_at: raw.updated_at ?? null,
       };
     }
+    if (raw && "partial_fields_json" in raw) {
+      let partialFields: unknown[] = [];
+      try {
+        const parsed = JSON.parse(String(raw.partial_fields_json ?? "[]"));
+        partialFields = Array.isArray(parsed) ? parsed : [];
+      } catch {
+        partialFields = [];
+      }
+      let note: unknown = raw.note ?? null;
+      try {
+        note = JSON.parse(String(raw.note ?? "null"));
+      } catch {
+        // Preserve legacy plain-text notes as-is.
+      }
+      return {
+        county_code: code,
+        domain,
+        row: { ...raw, partial_fields: partialFields, note, source_url: raw.source_url ?? null },
+      };
+    }
     return { county_code: code, domain, row: raw };
   }
 }
