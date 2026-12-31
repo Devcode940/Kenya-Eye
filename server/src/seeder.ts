@@ -469,7 +469,7 @@ export async function seedIfEmpty(driver: DbDriver, opts: SeedOptions): Promise<
     for (const [countyName, raw] of Object.entries(countyRows as Record<string, Record<string, unknown>>)) {
       const builder = domainBuilders[table];
       const d = ["domain_demographics", "domain_finance", "domain_governance", "domain_elections"].includes(table)
-        ? { payload: raw, __source: file._meta?.source ?? null, __sourceUrl: table === "domain_demographics" ? file._meta?.url ?? null : raw.sourceUrl ?? null }
+        ? { payload: { ...raw, datasetNote: file._meta?.note ?? file._meta?.notes ?? null }, __source: file._meta?.source ?? null, __sourceUrl: table === "domain_demographics" ? file._meta?.url ?? null : raw.sourceUrl ?? null }
         : { ...raw, __metaNote: file._meta?.note ?? file._meta?.notes ?? null };
       const { cols, vals } = builder(d, codeByName.get(countyName) ?? codeByName.get(normalizeCountyName(countyName)) ?? null);
       const placeholders = cols.map((_, i) => "$" + (i + 1)).join(",");
