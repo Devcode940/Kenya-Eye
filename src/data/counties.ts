@@ -24,6 +24,7 @@ function person(
     countyCode,
     termStart: extra?.termStart ?? "2022-08-09",
     termEnd: extra?.termEnd ?? "2027-08-09",
+    effectiveDate: extra?.effectiveDate ?? null,
     bio: extra?.bio ?? null,
     bioSource: extra?.bioSource ?? null,
     email: extra?.email ?? null,
@@ -133,7 +134,7 @@ const CURRENT_SENATOR_OVERRIDES: Record<number, [string, string, Coalition]> = {
   39: ["David Wafula Wakoli", "FORD-Kenya", "Kenya Kwanza"],
 };
 const CURRENT_SENATOR_EVIDENCE: Record<number, { effectiveDate: string; sourceUrl: string; source: string }> = {
-  11: { effectiveDate: "2022", sourceUrl: "https://www.parliament.go.ke/index.php/node/17468", source: "Parliament of Kenya senator profile; current Isiolo representation" },
+  11: { effectiveDate: "2022-08-09", sourceUrl: "https://www.parliament.go.ke/index.php/node/17468", source: "Parliament of Kenya senator profile; current Isiolo representation" },
   30: { effectiveDate: "2025-12-02", sourceUrl: "https://www.parliament.go.ke/index.php/node/24998", source: "Parliament of Kenya Senate Hansard, oath administered 2 December 2025" },
   28: { effectiveDate: "2023-01-19", sourceUrl: "https://www.parliament.go.ke/index.php/the-senate/sen-kisang-william-kipkemoi-cbs", source: "Parliament of Kenya Senate Hansard, oath administered 19 January 2023; IEBC Notice 143 published 11 January 2023" },
   39: { effectiveDate: "2022-12-30", sourceUrl: "https://www.parliament.go.ke/the-senate/sen-david-wafula-wakoli-cbs-mp", source: "Parliament of Kenya Senate Hansard, oath administered 30 December 2022; IEBC Bungoma by-election" },
@@ -352,7 +353,8 @@ function buildCounty(s: Seed): County {
     const currentEvidence = CURRENT_SENATOR_EVIDENCE[s.code];
     county.senator = person(`sen-${s.code}`, sen[0], `Senator, ${s.name} County`, sen[1], sen[2], "County", `${s.name} County`, s.code, {
       termStart: currentEvidence?.effectiveDate ?? "2022-08-09",
-      termEnd: currentEvidence ? "N/A" : "2027-08-09",
+      termEnd: "2027-08-09",
+      effectiveDate: currentEvidence?.effectiveDate ?? null,
       bio: currentEvidence
         ? `Current Senator for ${s.name} County. Effective record date: ${currentEvidence.effectiveDate}. The 2022 general-election declaration and subsequent by-election/replacement history are retained separately.`
         : `2022 election snapshot; current tenure has not been independently re-verified in this directory.`,
