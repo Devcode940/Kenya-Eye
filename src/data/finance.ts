@@ -344,7 +344,7 @@ export function getAggregate(fy = "2023/24") {
     },
     {} as Record<AuditOpinion, number>,
   );
-  const sorted = [...records].sort((a, b) => (b.complianceScore ?? -Infinity) - (a.complianceScore ?? -Infinity));
+  const sorted = [...records].filter((r) => r.complianceScore != null).sort((a, b) => (b.complianceScore as number) - (a.complianceScore as number));
   return {
     count: records.length,
     totalApprovedBudget: records.reduce((s, r) => s + r.approvedBudget, 0),
@@ -356,7 +356,7 @@ export function getAggregate(fy = "2023/24") {
     avgOverallAbsorption: meanPresent(records.map((r) => r.overallAbsorption)),
     avgDevelopmentAbsorption: meanPresent(records.map((r) => r.developmentAbsorption)),
     avgCompliance: meanPresent(records.map((r) => r.complianceScore)),
-    coverage: { totalRows: records.length, overallAbsorptionRows: records.filter((r) => r.overallAbsorption != null).length, developmentAbsorptionRows: records.filter((r) => r.developmentAbsorption != null).length, complianceRows: records.filter((r) => r.complianceScore != null).length },
+    coverage: { totalRows: records.length, overallAbsorptionRows: records.filter((r) => r.overallAbsorption != null).length, developmentAbsorptionRows: records.filter((r) => r.developmentAbsorption != null).length, complianceRows: records.filter((r) => r.complianceScore != null).length, pendingBillsRows: records.filter((r) => r.pendingBills != null).length, actualExpenditureRows: records.filter((r) => r.actualExpenditure != null).length, osrCollectedRows: records.filter((r) => r.ownSourceRevenue != null).length },
     auditOpinionCounts,
     topPerformers: sorted.slice(0, 5),
     bottomPerformers: sorted.slice(-5).reverse(),
