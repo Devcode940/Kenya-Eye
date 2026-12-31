@@ -1038,14 +1038,14 @@ const OVERSIGHT: Record<string, { title: string; body: string; rows: { label: st
   },
   datasets: {
     title: "kenya-county-data — open county dataset",
-    body: "Every county page in this app is backed by a structured JSON dataset under kenya-county-data/data/ (11 domains × 47 counties), with a SQLite schema, ingestion pipelines (KNBS, CoB/Treasury, CoG, county portals) and a zero-dependency Node API. Missing public data is null + source, never estimated.",
+    body: "Every county page in this app is backed by a structured JSON dataset under kenya-county-data/data/ (11 domains × 47 counties), with a SQLite/Postgres schema, ingestion pipelines (KNBS, CoB/Treasury, CoG, county portals) and the NestJS API. Missing public data is null + source, never estimated.",
     rows: [
       { label: "data/counties/county_master.json", value: "47 counties", note: "codes, county seats, centroids, population, leadership — IEBC 2022 + KNBS 2019" },
       { label: "data/counties/county_boundaries.geojson", value: "47 features", note: "centroid Points; swap in IEBC polygons via ingestion/knbs" },
       { label: "data/{demographics,health,education,agriculture,finance,infrastructure,projects,governance,procurement,environment,elections}", value: "11 domains", note: "per-county JSON; published fields filled, the rest null + source" },
       { label: "database/schema.sql + migrations/", value: "SQLite/Postgres", note: "counties, representatives, finance_snapshots, domain_* tables, civic tables" },
       { label: "ingestion/ (knbs, treasury, cog, county_portals, validation)", value: "5 pipelines", note: "node kenya-county-data/ingestion/validation/validate.mjs — exit 1 on errors" },
-      { label: "backend/server.mjs", value: "http://localhost:4000", note: "node kenya-county-data/backend/server.mjs → /api/counties/:code/:domain, /api/finance?format=csv, /api/search" },
+      { label: "server/ (NestJS API)", value: "http://localhost:4000", note: "cd server && npm run start:dev → /api/counties/:code/:domain, /api/finance?format=csv, /api/search" },
       { label: "Regenerate from app data", value: "npx tsx scripts/generate-county-data.mts", note: "writes all data/** JSON from verified in-app datasets" },
     ],
   },
