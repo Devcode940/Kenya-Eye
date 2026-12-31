@@ -123,11 +123,13 @@ const SENATORS_2022: Record<number, [string, string, Coalition]> = {
 // Effective dates below are the first directly evidenced public parliamentary dates; they are not
 // substituted into the historical IEBC declaration archive.
 const CURRENT_SENATOR_OVERRIDES: Record<number, [string, string, Coalition]> = {
+  11: ["Fatuma Adan Dullo", "Jubilee", "Azimio"],
   30: ["Cheburet Kiprono Chemitei", "UDA", "Kenya Kwanza"],
   28: ["William Kisang", "UDA", "Kenya Kwanza"],
   39: ["David Wafula Wakoli", "FORD-Kenya", "Kenya Kwanza"],
 };
 const CURRENT_SENATOR_EVIDENCE: Record<number, { effectiveDate: string; sourceUrl: string; source: string }> = {
+  11: { effectiveDate: "2022", sourceUrl: "https://www.parliament.go.ke/index.php/node/17468", source: "Parliament of Kenya senator profile; current Isiolo representation" },
   30: { effectiveDate: "2025-12-02", sourceUrl: "https://www.parliament.go.ke/the-senate/sen-cheburet-kiprono-chemitei-v", source: "Parliament of Kenya Senate Hansard, oath administered 2 December 2025" },
   28: { effectiveDate: "2023-01-11", sourceUrl: "https://parliament.go.ke/the-senate/sen-kisang-william-kipkemoi-cbs", source: "Parliament of Kenya senator profile; IEBC Notice 143 (published 11 January 2023)" },
   39: { effectiveDate: "2022-12-30", sourceUrl: "https://www.parliament.go.ke/the-senate/sen-david-wafula-wakoli-cbs-mp", source: "Parliament of Kenya Senate Hansard, oath administered 30 December 2022; IEBC Bungoma by-election" },
