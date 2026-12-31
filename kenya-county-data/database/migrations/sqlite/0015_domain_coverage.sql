@@ -56,14 +56,6 @@ ALTER TABLE crosschecks ADD COLUMN evidence_mode_b TEXT;
 ALTER TABLE crosschecks ADD COLUMN document_version_b TEXT;
 ALTER TABLE crosschecks ADD COLUMN retrieved_at_b TEXT;
 
--- Preserve publisher and retrieval provenance for public-debt records.
-ALTER TABLE public_debt ADD COLUMN original_publisher TEXT;
-ALTER TABLE public_debt ADD COLUMN source_tier TEXT;
-ALTER TABLE public_debt ADD COLUMN evidence_mode TEXT;
-ALTER TABLE public_debt ADD COLUMN retrieval_method TEXT;
-ALTER TABLE public_debt ADD COLUMN document_version TEXT;
-ALTER TABLE public_debt ADD COLUMN retrieved_at TEXT;
-
 -- Preserve per-county availability, partial-field, note and source metadata on legacy domain tables.
 ALTER TABLE domain_health ADD COLUMN data_available INTEGER;
 ALTER TABLE domain_health ADD COLUMN partial_fields_json TEXT NOT NULL DEFAULT '[]';
