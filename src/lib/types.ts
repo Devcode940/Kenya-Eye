@@ -99,15 +99,15 @@ export interface CountyGovernmentAggregateFinance {
 
 export interface NationalFinance {
   fiscalYear: string;
-  approvedBudget: number;
-  actualExpenditure: number;
-  recurrentExpenditure: number;
-  developmentExpenditure: number;
-  overallAbsorption: number;
-  recurrentAbsorption: number;
-  developmentAbsorption: number;
-  pendingBills: number;
-  totalDebt: number;
+  approvedBudget: number | null;
+  actualExpenditure: number | null;
+  recurrentExpenditure: number | null;
+  developmentExpenditure: number | null;
+  overallAbsorption: number | null;
+  recurrentAbsorption: number | null;
+  developmentAbsorption: number | null;
+  pendingBills: number | null;
+  totalDebt: number | null;
   auditOpinion: AuditOpinion;
   notes?: string;
   source: string;
