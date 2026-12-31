@@ -197,13 +197,13 @@ export async function seedIfEmpty(driver: DbDriver, opts: SeedOptions): Promise<
   for (const d of fin.devolution ?? []) {
     const sql =
       dialect === "postgres"
-        ? `INSERT INTO devolution_history (fiscal_year,equitable_share_b,county_budget_b,expenditure_b,overall_absorption_pct,development_absorption_pct,osr_collected_b,osr_target_b,audit_unmodified,audit_qualified,audit_adverse,audit_disclaimer,source)
-           VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13) ON CONFLICT (fiscal_year) DO UPDATE SET equitable_share_b=EXCLUDED.equitable_share_b,county_budget_b=EXCLUDED.county_budget_b,expenditure_b=EXCLUDED.expenditure_b,overall_absorption_pct=EXCLUDED.overall_absorption_pct,development_absorption_pct=EXCLUDED.development_absorption_pct,osr_collected_b=EXCLUDED.osr_collected_b,osr_target_b=EXCLUDED.osr_target_b,audit_unmodified=EXCLUDED.audit_unmodified,audit_qualified=EXCLUDED.audit_qualified,audit_adverse=EXCLUDED.audit_adverse,audit_disclaimer=EXCLUDED.audit_disclaimer,source=EXCLUDED.source`
-        : "INSERT OR REPLACE INTO devolution_history VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13)";
+        ? `INSERT INTO devolution_history (fiscal_year,equitable_share_b,county_budget_b,expenditure_b,overall_absorption_pct,development_absorption_pct,osr_collected_b,osr_target_b,audit_unmodified,audit_qualified,audit_adverse,audit_disclaimer,source,source_url)
+           VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14) ON CONFLICT (fiscal_year) DO UPDATE SET equitable_share_b=EXCLUDED.equitable_share_b,county_budget_b=EXCLUDED.county_budget_b,expenditure_b=EXCLUDED.expenditure_b,overall_absorption_pct=EXCLUDED.overall_absorption_pct,development_absorption_pct=EXCLUDED.development_absorption_pct,osr_collected_b=EXCLUDED.osr_collected_b,osr_target_b=EXCLUDED.osr_target_b,audit_unmodified=EXCLUDED.audit_unmodified,audit_qualified=EXCLUDED.audit_qualified,audit_adverse=EXCLUDED.audit_adverse,audit_disclaimer=EXCLUDED.audit_disclaimer,source=EXCLUDED.source,source_url=EXCLUDED.source_url`
+        : "INSERT OR REPLACE INTO devolution_history (fiscal_year,equitable_share_b,county_budget_b,expenditure_b,overall_absorption_pct,development_absorption_pct,osr_collected_b,osr_target_b,audit_unmodified,audit_qualified,audit_adverse,audit_disclaimer,source,source_url) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14)";
     await driver.execute(sql, [
       d.fiscalYear, d.equitableShareB, d.countyBudgetB, d.expenditureB, d.overallAbsorptionPct,
       d.developmentAbsorptionPct, d.osrCollectedB, d.osrTargetB, d.auditUnmodified, d.auditQualified,
-      d.auditAdverse, d.auditDisclaimer, d.source,
+      d.auditAdverse, d.auditDisclaimer, d.source, d.sourceUrl ?? null,
     ]);
   }
 
