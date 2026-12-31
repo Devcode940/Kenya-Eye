@@ -903,7 +903,7 @@ const OVERSIGHT: Record<string, { title: string; body: string; rows: { label: st
         })),
       ...effectiveCountyFinance()
         .slice()
-        .sort((a, b) => (b.pendingBills || 0) - (a.pendingBills || 0))
+        .sort((a, b) => (a.pendingBills ?? Number.POSITIVE_INFINITY) - (b.pendingBills ?? Number.POSITIVE_INFINITY))
         .map((c) => ({ label: c.countyName, value: formatKesMillions(c.pendingBills), note: c.source })),
     ],
   },
@@ -997,14 +997,14 @@ const OVERSIGHT: Record<string, { title: string; body: string; rows: { label: st
     body: "Development absorption is the published proxy for project delivery in CoB BIRRs. 9M FY 2024/25 leaders: " + HIGHLIGHTS_2425_9M.highestDev.map(([n, v]) => `${n} ${v}%`).join(", ") + ". Laggards: " + HIGHLIGHTS_2425_9M.lowestDev9M.map(([n, v]) => `${n} ${v}%`).join(", ") + ".",
     rows: effectiveCountyFinance()
       .slice()
-      .sort((a, b) => (a.developmentAbsorption || 0) - (b.developmentAbsorption || 0))
+      .sort((a, b) => (a.developmentAbsorption ?? Number.POSITIVE_INFINITY) - (b.developmentAbsorption ?? Number.POSITIVE_INFINITY))
       .map((c) => ({ label: c.countyName, value: formatPct(c.developmentAbsorption), note: "Development absorption FY 2023/24 · " + c.source })),
   },
   "red-flags": {
     title: "Red-flag scanner",
     body: "Heuristic flags from published metrics only — not findings of guilt.",
     rows: effectiveCountyFinance()
-      .filter((c) => c.auditOpinion === "Adverse" || c.auditOpinion === "Disclaimer" || (c.developmentAbsorption || 0) < 20 || (c.overallAbsorption || 100) < 60)
+      .filter((c) => c.auditOpinion === "Adverse" || c.auditOpinion === "Disclaimer" || (c.developmentAbsorption != null && c.developmentAbsorption < 20) || (c.overallAbsorption != null && c.overallAbsorption < 60))
       .map((c) => ({
         label: c.countyName,
         value: c.auditOpinion,
@@ -1109,7 +1109,7 @@ export function ArchivePage() {
         })}
       </div>
       <Card className="p-4 text-xs text-muted-foreground">
-        Same data over the API: <code>node kenya-county-data/backend/seed.mjs && node kenya-county-data/backend/server.mjs</code> → <code>GET /api/devolution</code>, <code>GET /api/reports</code>, <code>GET /api/finance?fy=2016/17&format=csv</code>
+        Same data over the API: <code>npm --prefix server run start:dev</code> → <code>GET /api/devolution</code>, <code>GET /api/reports</code>, <code>GET /api/finance?fy=2016/17&format=csv</code>
       </Card>
     </div>
   );
@@ -1122,7 +1122,8 @@ export function OversightPage({ section }: { section: string }) {
   const [taQ, setTaQ] = useState("");
   const max = useMemo(() => {
     if (section !== "pending-bills") return 1;
-    return Math.max(...effectiveCountyFinance().map((c) => c.pendingBills || 0), 1);
+    const published = effectiveCountyFinance().map((c) => c.pendingBills).filter((value): value is number => value != null && Number.isFinite(value));
+    return Math.max(...published, 1);
   }, [section]);
   // Local archived copies of cited sources (empty until `npm run sources:fetch`
   // has run — the promise chain keeps this out of the effect body itself).
@@ -1214,7 +1215,7 @@ export function OversightPage({ section }: { section: string }) {
             </div>
             {section === "pending-bills" && (
               <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-muted">
-                <div className="h-full bg-ke-red" style={{ width: `${((effectiveCountyFinance().find((c) => c.countyName === r.label)?.pendingBills || 0) / max) * 100}%` }} />
+                {(() => { const value = effectiveCountyFinance().find((c) => c.countyName === r.label)?.pendingBills; return value == null ? <span className="text-[10px] text-muted-foreground">No published value</span> : <div className="h-full bg-ke-red" style={{ width: `${(value / max) * 100}%` }} />; })()}
               </div>
             )}
             <p className="mt-1 text-[11px] text-muted-foreground">{r.note}</p>
