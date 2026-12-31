@@ -24,8 +24,8 @@ const TA_SOURCES = join(REPO, "kenya-county-data", "ingestion", "tender-anomalie
 const OUT_JSON = join(REPO, "kenya-county-data", "data", "audit", "audit-findings.json");
 const OUT_TS = join(REPO, "src", "data", "audit-findings.ts");
 
-const LAST_UPDATED = "2026-11-06";
-const GENERATED_AT = "2026-11-06T00:00:00.000Z";
+const LAST_UPDATED = "2026-12-31";
+const GENERATED_AT = "2026-12-31T00:00:00.000Z";
 
 const fail = (msg) => {
   console.error(`FAIL: ${msg}`);
@@ -282,6 +282,12 @@ for (const spec of SPECS) {
     source: spec.extract.headers.source,
     sourceUrl: spec.extract.headers.url,
     sourceReportDate: spec.extract.headers.reportDate,
+    originalPublisher: spec.extract.headers.url.includes("nairobiassembly.go.ke") ? "Nairobi City County Assembly" : "Office of the Auditor-General",
+    sourceTier: /oagkenya\\.go\\.ke|nairobiassembly\\.go\\.ke/i.test(spec.extract.headers.url) ? "primary" : "secondary",
+    evidenceMode: /oagkenya\\.go\\.ke|nairobiassembly\\.go\\.ke/i.test(spec.extract.headers.url) ? "direct" : "relayed",
+    retrievalMethod: /oagkenya\\.go\\.ke|nairobiassembly\\.go\\.ke/i.test(spec.extract.headers.url) ? "official-document" : "media-relay",
+    documentVersion: spec.extract.headers.source,
+    retrievedAt: null,
     lastUpdated: LAST_UPDATED,
   });
 }
@@ -327,6 +333,12 @@ export interface AuditFindingRecord {
   source: string;
   sourceUrl: string;
   sourceReportDate: string;
+  originalPublisher: string;
+  sourceTier: "primary" | "secondary";
+  evidenceMode: "direct" | "relayed";
+  retrievalMethod: string;
+  documentVersion: string;
+  retrievedAt: string | null;
   lastUpdated: string;
 }
 
