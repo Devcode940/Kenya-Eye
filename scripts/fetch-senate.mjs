@@ -258,7 +258,7 @@ export interface SenateRosterMeta {
 
 export const SENATE_ROSTER_META: SenateRosterMeta = {
   source: ${ts(meta.source)},
-  dataset: "ke_senate + Parliament of Kenya supplement",
+  dataset: "ke_senate + IEBC and Parliament supplements",
   url: ${ts(meta.url)},
   version: ${ts(meta.version)},
   exportedAt: ${ts(meta.exportedAt)},
