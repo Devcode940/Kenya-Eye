@@ -283,6 +283,9 @@ export function RepsPage() {
         {filtered.length} {isCecms ? "sourced CECMs" : "county officeholders"} · page {page + 1} / {pages}
         {isCecms && ` · ${CECM_META.countiesCovered} of ${CECM_META.countiesTotal} counties covered · last updated ${CECM_META.lastUpdated}`}
       </p>
+      {!isCecms && (category === "All" || category === "MPs") && (
+        <DataGap note={`Only ${mps} constituency MP records are attached against the 290-seat 2022 constituency baseline. The election archive is historical and includes by-elections and other election events; it is not used as a current officeholder roster. Missing seats remain unlisted until current official evidence is retrieved.`} />
+      )}
       {isCecms && CECM_COVERAGE_GAPS.length > 0 && (
         <div className="rounded-2xl border border-border bg-card p-4">
           <p className="text-xs font-medium">
