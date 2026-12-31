@@ -279,6 +279,12 @@ write("counties/representatives.json", {
     verifiedRows: representativeRows.filter((p) => p.verified === true && Boolean(p.sourceUrl)).length,
     rowsWithoutDirectSourceUrl: representativeRows.filter((p) => !p.sourceUrl).length,
     note: "verified is an explicit row-level evidence assertion; absence of a direct sourceUrl must never be interpreted as verified. The 2022 election archive is historical and is not treated as a current MP officeholder roster. Senate rows without direct current-holder evidence have null term dates.",
+    notes: [
+      `Only ${mpRows} constituency MP records are attached against the 290-seat 2022 constituency baseline; the declaration archive is historical and is not a current roster.`,
+      `${senateRowsWithoutCurrentEvidence} Senate records remain 2022 declaration snapshots without direct current-holder evidence; exact term boundaries remain null.`,
+      "Two Cynthia Muge records remain flagged for identity review; do not merge or bulk-replace without primary-source identity and effective-date evidence.",
+      "Baringo current-holder status is supported by Parliament Hansard; the IEBC Gazette Notice 17611 PDF contents remain unverified.",
+    ],
   },
   representatives: representativeRows.map((p) => ({ ...p, verified: p.verified === true && Boolean(p.sourceUrl), sourceUrl: p.sourceUrl ?? null })),
 });
