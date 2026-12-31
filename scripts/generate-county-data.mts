@@ -62,7 +62,7 @@ function write(rel: string, obj: unknown) {
   console.log("wrote", rel);
 }
 
-const brief = (p: { name: string; title: string; party: string; coalition: string; id: string; verified?: boolean; sourceUrl?: string | null; bioSource?: string | null; termStart?: string; termEnd?: string }) => ({
+const brief = (p: { name: string; title: string; party: string; coalition: string; id: string; verified?: boolean; sourceUrl?: string | null; bioSource?: string | null; termStart?: string | null; termEnd?: string | null }) => ({
   id: p.id, name: p.name, title: p.title, party: p.party, coalition: p.coalition,
   verified: p.verified ?? false, sourceUrl: p.sourceUrl ?? null, bioSource: p.bioSource ?? null,
   termStart: p.termStart ?? null, termEnd: p.termEnd ?? null,
