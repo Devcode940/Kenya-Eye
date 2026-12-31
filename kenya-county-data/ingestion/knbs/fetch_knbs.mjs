@@ -53,7 +53,8 @@ try {
     report.errors.push(`pdftotext failed: ${extracted.stderr || extracted.status}`);
   } else {
     const text = extracted.stdout ?? "";
-    const startMatch = /Table\s*2\.\s*4:/i.exec(text);
+    const startMatches = [...text.matchAll(/Table\s*2\.\s*4:/gi)];
+    const startMatch = startMatches[startMatches.length - 1];
     const start = startMatch?.index ?? -1;
     const remainder = start >= 0 ? text.slice(start + startMatch[0].length) : "";
     const endMatch = /Table\s*2\.\s*5/i.exec(remainder);
