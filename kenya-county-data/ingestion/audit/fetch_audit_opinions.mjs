@@ -279,7 +279,7 @@ for (const row of finance.devolution) {
       row.fiscalYear,
       row.source,
       OAG_HOME_URL,
-      LAST_UPDATED,
+      null,
       {
         // The published distribution accounts for all 47 county governments (the four
         // counts each sum to 47); auditedN states that published universe.
@@ -303,7 +303,7 @@ if (assemblyLatest) {
       assemblyLatest.fy,
       assemblyLatest.source,
       OAG_HOME_URL,
-      LAST_UPDATED,
+      null,
       { unmodifiedN: assemblyLatest.u, qualifiedN: assemblyLatest.q },
     ),
   );
