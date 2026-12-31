@@ -972,3 +972,5 @@ export const PENDING_BILLS_LEVELS: readonly ("national" | "county")[] = ["county
 
 /** Distinct fiscal years in the dataset, newest first. */
 export const PENDING_BILLS_FISCAL_YEARS: string[] = ["2024/25","2023/24","2022/23","2021/22"];
+
+export const PENDING_BILLS_RECORDS = PENDING_BILLS;
