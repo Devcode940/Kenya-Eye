@@ -497,14 +497,35 @@ export const NATIONAL_HISTORY: Person[] = [...PREVIOUS_PRESIDENTS, ...PREVIOUS_D
 
 export const REGIONS: Region[] = ["Coast", "North Eastern", "Eastern", "Central", "Rift Valley", "Western", "Nyanza", "Nairobi"];
 
-export function flattenCounty(c: County): Person[] {
+export export function getCountyCecms(countyName: string): Person[] {
+  const county = COUNTIES.find((c) => c.name === countyName);
+  return CECM_RECORDS.filter((r) => r.county === countyName).map((r) => ({
+    id: r.id,
+    name: r.name,
+    title: `CECM — ${r.portfolio}`,
+    party: "—",
+    coalition: "Other",
+    level: "County",
+    jurisdiction: `${r.county} County`,
+    countyCode: county?.code,
+    termStart: r.appointmentDate ?? "Not recorded",
+    termEnd: "Not recorded",
+    effectiveDate: r.appointmentDate,
+    bioSource: r.source,
+    verified: true,
+    isFormer: false,
+    sourceUrl: r.sourceUrl,
+  }));
+}
+
+function flattenCounty(c: County): Person[] {
   return [
     c.governor,
     c.deputyGovernor,
     c.senator,
     c.womanRep,
     ...c.mps,
-    ...c.cecms,
+    ...getCountyCecms(c.name),
     c.countySecretary,
     c.countyAttorney,
   ].filter((p): p is Person => Boolean(p));
