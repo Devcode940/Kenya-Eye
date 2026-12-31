@@ -64,9 +64,7 @@ try {
       const tableText = text.slice(start, end);
       for (const row of expected) {
         const nameParts = row.county.split(/[^A-Za-z0-9]+/).filter(Boolean);
-        const namePattern = nameParts
-          .map((part) => part.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\$&"))
-          .join("[^A-Za-z0-9]*");
+        const namePattern = nameParts.join("[^A-Za-z0-9]*");
         const rowPattern = new RegExp(
           `${namePattern}[^0-9]{0,160}([0-9,]+)[\\s]+([0-9,]+(?:\\.[0-9]+)?)[\\s]+([0-9,]+)`,
           "i",
