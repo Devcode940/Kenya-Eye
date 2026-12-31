@@ -273,6 +273,7 @@ export const SENATE_ROSTER_META: SenateRosterMeta = {
   rosterCount: ${meta.rosterCount},
   electedSeatCount: ${meta.electedSeatCount},
   nominatedSeatCount: ${meta.nominatedSeatCount},
+  unverifiedSupplementalSources: ["https://iebc.or.ke/uploads/resources/EHWTStffeC.pdf"],
   supplementalSources: [${ts(PARLIAMENT_SENATE_ROSTER)}, ${ts(PARLIAMENT_ISIOLO_PROFILE)}, ${ts("https://iebc.or.ke/uploads/resources/EHWTStffeC.pdf")}, ${ts("https://www.parliament.go.ke/index.php/node/24998")}, ${ts("https://iebc.or.ke/uploads/resources/1I8vyxes9K.pdf")}, ${ts("https://www.parliament.go.ke/index.php/the-senate/sen-kisang-william-kipkemoi-cbs")}, ${ts("https://iebc.or.ke/uploads/resources/Tf9F34eDJZ.pdf")}, ${ts("https://www.parliament.go.ke/the-senate/sen-david-wafula-wakoli-cbs-mp")}],
 };
 
