@@ -159,7 +159,7 @@ for (const row of finance.national) {
       row.fiscalYear,
       row.source,
       COB_REPORTS_URL,
-      LAST_UPDATED,
+      null,
       { opinion: row.auditOpinion },
     ),
   );
