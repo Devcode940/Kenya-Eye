@@ -150,7 +150,7 @@ export function SenatePage() {
           </p>
           <p className="mt-1">
             Upstream metadata status: {SENATE_ROSTER_META.upstreamMetadataStatus}. The 47 elected + 20 nominated totals are structural coverage checks, not independent confirmation of every holder. Four replacement/current holders have direct Parliament evidence links; the remaining rows are secondary mirror data and require individual verification. IEBC Gazette Notice 17611 directly declares Cheburet Kiprono Chemitei elected with 55,246 votes; Parliament Hansard confirms the 2 December 2025 oath.
-          </p>p>
+          </p>
         </div>
       </Card>
 
