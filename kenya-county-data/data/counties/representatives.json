@@ -5,7 +5,11 @@
     "total": 189,
     "note": "County representatives only; national executive officeholders are separate. verified=true requires a row-level direct sourceUrl. Constituency MP seats are deduplicated by county + constituency; unresolved identity flags remain unverified.",
     "verifiedRows": 4,
-    "rowsWithoutDirectSourceUrl": 185
+    "rowsWithoutDirectSourceUrl": 185,
+    "identityReviewCount": 2,
+    "notes": [
+      "Two Cynthia Muge records are flagged for identity review; do not merge or bulk-replace without primary-source identity and effective-date evidence."
+    ]
   },
   "representatives": [
     {
@@ -881,7 +885,9 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": false
+      "verified": false,
+      "identityReviewStatus": "unresolved",
+      "identityReviewNote": "Same name appears as Buuri MP and Nandi Woman Representative. The 2022 IEBC archive lists Murwithania Rindikiri Mugambi for Buuri; verify identity and effective dates before merging or replacing either record."
     },
     {
       "id": "gov-13-muthomi-njuki",
@@ -2003,7 +2009,9 @@
       "phone": null,
       "twitter": null,
       "website": null,
-      "verified": false
+      "verified": false,
+      "identityReviewStatus": "unresolved",
+      "identityReviewNote": "Same name appears as Buuri MP and Nandi Woman Representative. The 2022 IEBC archive lists Murwithania Rindikiri Mugambi for Buuri; verify identity and effective dates before merging or replacing either record."
     },
     {
       "id": "gov-30-benjamin-cheboi",
