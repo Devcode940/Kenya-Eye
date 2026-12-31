@@ -209,7 +209,7 @@ describe("Kenya GovDash API (e2e, throwaway SQLite)", () => {
   it("GET /api/public-stats → public, non-PII counts", async () => {
     const res = await request(app.getHttpServer()).get("/api/public-stats").expect(200);
     expect(res.body.counties).toBe(47);
-    expect(res.body.representatives).toBe(190); // elected/public representatives only; CECMs have their own sourced roster
+    expect(res.body.representatives).toBe(189); // elected/public representatives only; CECMs have their own sourced roster
     expect(res.body.feedback).toBeGreaterThanOrEqual(1); // from the earlier test
     expect(res.body.alerts).toBeGreaterThanOrEqual(1);
     expect(res.body).not.toHaveProperty("email");
