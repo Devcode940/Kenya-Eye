@@ -203,9 +203,7 @@ development+recurrent budget splits, and writes **both** storage layers in one r
   the `budget_absorption` table (schema.sql + forward migration `0002_budget_absorption`)
 - `src/data/absorption.ts` — typed module imported directly by the Finance page
 
-Every record carries `source`, `sourceUrl`, `sourceReportDate` (report cover month,
-official upload date, or parliamentary repository deposit date) and `lastUpdated`.
-Periods or rates the CoB has not published stay absent or `null` — never estimated.
+Every record carries `source`, `sourceUrl`, `sourceReportDate` (nullable when the underlying report publication date is not recorded) and `lastUpdated` (dataset update timestamp, never a substitute for the report date). Periods or rates the CoB has not published stay absent or `null` — never estimated.
 Structural checks live in `node kenya-county-data/ingestion/validation/validate.mjs`.
 
 ### Data ingest — Tender anomalies
