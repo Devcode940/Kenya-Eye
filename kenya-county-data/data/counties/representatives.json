@@ -752,7 +752,8 @@
       "twitter": null,
       "website": null,
       "verified": true,
-      "sourceUrl": "https://www.parliament.go.ke/index.php/node/17468"
+      "sourceUrl": "https://www.parliament.go.ke/index.php/node/17468",
+      "effectiveDate": "2022-08-09"
     },
     {
       "id": "wr-11",
@@ -1933,7 +1934,8 @@
       "twitter": null,
       "website": null,
       "verified": true,
-      "sourceUrl": "https://www.parliament.go.ke/index.php/the-senate/sen-kisang-william-kipkemoi-cbs"
+      "sourceUrl": "https://www.parliament.go.ke/index.php/the-senate/sen-kisang-william-kipkemoi-cbs",
+      "effectiveDate": "2023-01-19"
     },
     {
       "id": "wr-28",
@@ -2716,7 +2718,8 @@
       "twitter": null,
       "website": null,
       "verified": true,
-      "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-david-wafula-wakoli-cbs-mp"
+      "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-david-wafula-wakoli-cbs-mp",
+      "effectiveDate": "2022-12-30"
     },
     {
       "id": "wr-39",
