@@ -90,13 +90,14 @@ export class CountiesController {
       };
     }
     if (raw && "partial_fields_json" in raw) {
-      let partialFields: unknown[] = [];
-      try {
-        const parsed = JSON.parse(String(raw.partial_fields_json ?? "[]"));
-        partialFields = Array.isArray(parsed) ? parsed : [];
-      } catch {
-        partialFields = [];
-      }
+      const partialFields: unknown[] = (() => {
+        try {
+          const parsed = JSON.parse(String(raw.partial_fields_json ?? "[]"));
+          return Array.isArray(parsed) ? parsed : [];
+        } catch {
+          return [];
+        }
+      })();
       let note: unknown = raw.note ?? null;
       try {
         note = JSON.parse(String(raw.note ?? "null"));
