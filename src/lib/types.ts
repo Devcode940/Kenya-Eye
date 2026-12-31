@@ -45,6 +45,10 @@ export interface County {
   population: number;
   area: number;
   density: number;
+  /** KNBS 2019 Census Volume I Table 2.4 provenance for population/area/density. */
+  demographicsReferenceYear: 2019;
+  demographicsSource: string;
+  demographicsSourceUrl: string;
   governor: Person;
   deputyGovernor?: Person;
   senator?: Person;
