@@ -136,7 +136,7 @@ function CountyAuditSummary({ countyName }: { countyName: string }) {
 
         {findings.length === 0 ? (
           <DataGap
-            note={`No sourced Auditor-General findings are currently available for ${countyName} — N/A, not estimated. Findings appear only where a sourced record exists; each record is labelled as direct or relayed evidence and is not automatically an official verbatim extract.`}
+            note={`No sourced Auditor-General findings are currently available for ${countyName} — N/A, not estimated. Findings appear only where a sourced record exists; each record is labelled as direct or relayed evidence and is not automatically an official verbatim extract. Repeated issue phrases are shared themes, not independent county-specific confirmation.`}
           />
         ) : (
           findings.map((f) => <AuditFindingBlock key={f.id} finding={f} />)
