@@ -165,6 +165,9 @@ try {
       expectedRepresentativeCount > 0 &&
       stats.representatives === expectedRepresentativeCount,
   );
+  const representativesApi = await (await fetch(`${BASE}/representatives?limit=500`)).json();
+  check("representatives database read model matches the 189-row export and removes the duplicate seat", Array.isArray(representativesApi) && representativesApi.length === expectedRepresentativeCount && !representativesApi.some((r) => r.id === "mp-22-dagoretti-south") && representativesApi.some((r) => r.id === "mp-47-dagoretti-south"));
+  check("representatives API exposes effective date and identity review columns", representativesApi.some((r) => r.full_name === "David Wafula Wakoli" && r.effective_date === "2022-12-30" && r.source_url) && representativesApi.filter((r) => r.full_name === "Cynthia Muge").every((r) => r.identity_review_status === "unresolved"));
 
   // --- current/history contract and bounded public reads ---
   const historyRes = await fetch(`${BASE}/historical-officeholders`);
