@@ -249,14 +249,14 @@ export async function seedIfEmpty(driver: DbDriver, opts: SeedOptions): Promise<
     for (const r of ta.records as Array<Record<string, unknown>>) {
       const sql =
         dialect === "postgres"
-          ? `INSERT INTO tender_anomalies (id,entity,tender_reference,anomaly_type,amount_kes,status,reporting_date,source,source_url,last_updated)
-             VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) ON CONFLICT (id) DO NOTHING`
-          : `INSERT OR REPLACE INTO tender_anomalies (id,entity,tender_reference,anomaly_type,amount_kes,status,reporting_date,source,source_url,last_updated)
-             VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)`;
+          ? `INSERT INTO tender_anomalies (id,entity,tender_reference,anomaly_type,amount_kes,status,reporting_date,source,source_url,last_updated,original_publisher,source_tier,evidence_mode,retrieval_method,document_version,retrieved_at,amount_basis,amount_qualifier,period_start,period_end)
+             VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20) ON CONFLICT (id) DO UPDATE SET entity=EXCLUDED.entity,tender_reference=EXCLUDED.tender_reference,anomaly_type=EXCLUDED.anomaly_type,amount_kes=EXCLUDED.amount_kes,status=EXCLUDED.status,reporting_date=EXCLUDED.reporting_date,source=EXCLUDED.source,source_url=EXCLUDED.source_url,last_updated=EXCLUDED.last_updated,original_publisher=EXCLUDED.original_publisher,source_tier=EXCLUDED.source_tier,evidence_mode=EXCLUDED.evidence_mode,retrieval_method=EXCLUDED.retrieval_method,document_version=EXCLUDED.document_version,retrieved_at=EXCLUDED.retrieved_at,amount_basis=EXCLUDED.amount_basis,amount_qualifier=EXCLUDED.amount_qualifier,period_start=EXCLUDED.period_start,period_end=EXCLUDED.period_end`
+          : `INSERT OR REPLACE INTO tender_anomalies (id,entity,tender_reference,anomaly_type,amount_kes,status,reporting_date,source,source_url,last_updated,original_publisher,source_tier,evidence_mode,retrieval_method,document_version,retrieved_at,amount_basis,amount_qualifier,period_start,period_end)
+             VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20)`;
       await driver.execute(sql, [
         r.id as string, r.entity as string, (r.tenderReference as string | null) ?? null,
         r.anomalyType as string, (r.amountKes as number | null) ?? null, r.status as string,
-        r.reportingDate as string, r.source as string, r.sourceUrl as string, r.lastUpdated as string,
+        r.reportingDate as string, r.source as string, r.sourceUrl as string, r.lastUpdated as string, r.originalPublisher as string, r.sourceTier as string, r.evidenceMode as string, r.retrievalMethod as string, r.documentVersion as string, (r.retrievedAt as string | null) ?? null, r.amountBasis as string, r.amountQualifier as string, (r.periodStart as string | null) ?? null, (r.periodEnd as string | null) ?? null,
       ]);
     }
   }
