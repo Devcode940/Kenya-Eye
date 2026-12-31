@@ -131,7 +131,7 @@ const CURRENT_SENATOR_OVERRIDES: Record<number, [string, string, Coalition]> = {
   11: ["Fatuma Adan Dullo", "Jubilee", "Azimio"],
   30: ["Cheburet Kiprono Chemitei", "UDA", "Kenya Kwanza"],
   28: ["William Kisang", "UDA", "Kenya Kwanza"],
-  39: ["David Wafula Wakoli", "FORD-Kenya", "Kenya Kwanza"],
+  39: ["David Wafula Wakoli", "FORD-KENYA", "Kenya Kwanza"],
 };
 const CURRENT_SENATOR_EVIDENCE: Record<number, { effectiveDate: string; sourceUrl: string; source: string }> = {
   11: { effectiveDate: "2022-08-09", sourceUrl: "https://www.parliament.go.ke/index.php/node/17468", source: "Parliament of Kenya senator profile; current Isiolo representation" },
