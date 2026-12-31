@@ -77,6 +77,7 @@ export interface CountyFinance {
   complianceScore?: number;
   notes?: string;
   source: string;
+  sourceUrl?: string | null;
 }
 
 export interface CountyGovernmentAggregateFinance {
@@ -110,6 +111,7 @@ export interface NationalFinance {
   auditOpinion: AuditOpinion;
   notes?: string;
   source: string;
+  sourceUrl?: string | null;
 }
 
 export type PageId =
