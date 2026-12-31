@@ -122,7 +122,7 @@
         "party": "UDA"
       }
     ],
-    "note": "Senate current replacements are separate from the historical 2022 declaration archive. OpenSanctions is a mirror and the Isiolo seat is supplemented from the official Parliament profile. Constituency MPs are unique by county + constituency; unresolved identity records remain unverified.",
+    "note": "Senate current replacements are separate from the historical 2022 declaration archive. OpenSanctions is a secondary mirror; four current holders have direct primary-source links from IEBC Gazette notices or Parliament profiles/Hansard. Constituency MPs are unique by county + constituency; unresolved identity records remain unverified.",
     "constituencyMpRows": 41,
     "uniqueConstituencySeats": 41,
     "senateRoster": {
