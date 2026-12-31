@@ -238,7 +238,7 @@ export interface SenateRosterMeta {
   electedSeatCount: number;
   nominatedSeatCount: number;
   /** Byte size of the ingested snapshot. */
-  size: number;
+  size: number | null;
   entityCount: number;
   targetCount: number;
   supplementalSources?: string[];
