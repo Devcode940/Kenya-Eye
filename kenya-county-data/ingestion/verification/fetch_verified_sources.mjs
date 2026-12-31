@@ -271,9 +271,9 @@ const meta = {
   lastUpdatedMeaning: "Dataset metadata update timestamp only; not a report publication date or source retrieval date.",
   categories: REQUIRED_CATEGORIES,
   notes: [
-    "Tier rule: primary = official Kenyan sources; secondary = World Bank / IMF — cross-check only, never preferred over primary Kenyan sources.",
-    "Status rule: figures-ingested requires verified verbatim figures; registered means no figure has been asserted yet (explicit gap — never estimated).",
-    "Retrieval: direct-fetch (fetched from the source domain), search-index (published page via its search index when direct fetch failed), via-published-report (asserted from verbatim published reports of the agency's statements), registered-only (onboarded, no figures asserted).",
+    "Publisher tier identifies the institution; it does not prove direct retrieval.",
+    "Evidence mode is separate: direct, relayed, mixed or registered. Cross-check sides carry their own evidence mode and tier.",
+    "retrievedAt is null where the actual retrieval timestamp was not captured; lastUpdated is only the dataset update timestamp.",
   ],
 };
 
