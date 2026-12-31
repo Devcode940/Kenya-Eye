@@ -75,6 +75,23 @@ export interface CountyFinance {
   source: string;
 }
 
+export interface CountyGovernmentAggregateFinance {
+  fiscalYear: string;
+  scope: "county-government-aggregate";
+  approvedBudget: number | null;
+  actualExpenditure: number | null;
+  recurrentExpenditure: number | null;
+  developmentExpenditure: number | null;
+  overallAbsorption: number | null;
+  recurrentAbsorption: number | null;
+  developmentAbsorption: number | null;
+  pendingBills: number | null;
+  totalDebt: number | null;
+  source: string;
+  sourceUrl: string | null;
+  evidenceStatus: "secondary-relay-awaiting-direct-report";
+}
+
 export interface NationalFinance {
   fiscalYear: string;
   approvedBudget: number;
