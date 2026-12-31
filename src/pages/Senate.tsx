@@ -57,8 +57,7 @@ export function SenatePage() {
           <h1 className="font-display text-4xl">The Senate — 13th Parliament</h1>
           <p className="mt-1 max-w-2xl text-sm text-white/80">
             67 seats: 47 county constituencies + 20 nominated (16 women, 2 youth, 2 PWD). Allocates national revenue to
-            counties (Art. 217) and oversees county spending. Roster below is ingested from OpenSanctions{" "}
-            <span className="font-mono">ke_senate</span> at build time.
+            counties (Art. 217) and oversees county spending. The roster reconciles the OpenSanctions snapshot with the official Parliament profile for the omitted Isiolo seat.
           </p>
         </div>
       </div>
@@ -98,7 +97,7 @@ export function SenatePage() {
 
       <Card className="overflow-hidden">
         <div className="flex flex-wrap items-center justify-between gap-3 p-5 pb-0">
-          <SectionTitle kicker={`OpenSanctions ke_senate · v${SENATE_ROSTER_META.version}`} title={`Full roster — ${SENATE_ROSTER.length} sitting senators`} />
+          <SectionTitle kicker={`OpenSanctions ke_senate · v${SENATE_ROSTER_META.version}`} title={`Reconciled roster — ${SENATE_ROSTER.length} listed senators`} />
           <label className="flex items-center gap-2 rounded-xl border border-border bg-background px-3">
             <Search className="h-4 w-4 text-muted-foreground" />
             <input
@@ -144,14 +143,12 @@ export function SenatePage() {
         </div>
         <div className="border-t border-border p-5 pt-3 text-[11px] leading-relaxed text-muted-foreground">
           <p>
-            Source: OpenSanctions <span className="font-mono">ke_senate</span> (scraped from parliament.go.ke/the-senate/senators)
+            Source: OpenSanctions <span className="font-mono">ke_senate</span> snapshot, supplemented by the official Parliament of Kenya Isiolo senator profile
             · export {SENATE_ROSTER_META.exportedAt} · {SENATE_ROSTER_META.entityCount} entities · sha1{" "}
             <span className="font-mono">{SENATE_ROSTER_META.snapshotSha1.slice(0, 12)}…</span>
           </p>
           <p className="mt-1">
-            The current export lists {elected.length} county seats (Isiolo is not present in this version) +{" "}
-            {nominated.length} nominated = {SENATE_ROSTER.length} sitting senators. Regenerate with{" "}
-            <span className="font-mono">npm run data:senate</span>.
+            The upstream snapshot omits Isiolo. The 47th elected county seat is supplemented from the official Parliament profile for Sen. Fatuma Adan Dullo; {nominated.length} nominated seats are retained. The upstream snapshot remains separately identified in metadata.
           </p>
         </div>
       </Card>
