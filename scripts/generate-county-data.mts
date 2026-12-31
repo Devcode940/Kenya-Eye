@@ -262,15 +262,21 @@ write("environment/environment.json", {
 const representativeRows = COUNTIES.flatMap((c) => [
   c.governor, c.deputyGovernor, c.senator, c.womanRep, ...c.mps, c.countySecretary, c.countyAttorney,
 ].filter((p): p is NonNullable<typeof p> => Boolean(p)));
+const mpRows = representativeRows.filter((p) => p.title.startsWith("MP,")).length;
+const identityReviewCount = representativeRows.filter((p) => p.identityReviewStatus === "unresolved").length;
 write("counties/representatives.json", {
   _meta: {
     generatedAt: NOW,
     source: "IEBC 2022 declarations; Parliament of Kenya profiles; county gazettes",
     scope: "county representatives only; national executive officeholders are maintained separately",
     total: representativeRows.length,
+    mpRows,
+    mpSeatsIn2022Archive: 290,
+    mpCoverageStatus: mpRows < 290 ? "partial" : "complete",
+    identityReviewCount,
     verifiedRows: representativeRows.filter((p) => p.verified === true && Boolean(p.sourceUrl)).length,
     rowsWithoutDirectSourceUrl: representativeRows.filter((p) => !p.sourceUrl).length,
-    note: "verified is an explicit row-level evidence assertion; absence of a direct sourceUrl must never be interpreted as verified.",
+    note: "verified is an explicit row-level evidence assertion; absence of a direct sourceUrl must never be interpreted as verified. The 2022 election archive is historical and is not treated as a current MP officeholder roster.",
   },
   representatives: representativeRows.map((p) => ({ ...p, verified: p.verified === true && Boolean(p.sourceUrl), sourceUrl: p.sourceUrl ?? null })),
 });
