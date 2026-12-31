@@ -16,6 +16,7 @@ export interface SenateRosterRow {
   retrievalMethod: string;
   documentVersion: string;
   retrievedAt: string | null;
+  effectiveDate: string | null;
   /** Direct official source for manually reconciled rows. */
   sourceUrl?: string;
 }
@@ -46,7 +47,7 @@ export interface SenateRosterMeta {
 }
 
 export const SENATE_ROSTER_META: SenateRosterMeta = {
-  source: "OpenSanctions mirror (offline snapshot) + official Parliament profile supplement",
+  source: "OpenSanctions mirror (offline snapshot) + four official Parliament profile supplements",
   dataset: "ke_senate + Parliament of Kenya supplement",
   url: "https://data.opensanctions.org/datasets/latest/ke_senate/entities.ftm.json",
   version: "local-snapshot",
@@ -68,11 +69,11 @@ export const SENATE_ROSTER_META: SenateRosterMeta = {
 /** 67 seats: 47 elected county seats + 20 nominated. One missing upstream county row is supplemented from Parliament. */
 export const SENATE_ROSTER: SenateRosterRow[] = [
   { id: "parliament-senator-isiolo-fatuma-adan-dullo", name: "Fatuma Adan Dullo", party: "JP", county: "Isiolo", seat: "Elected", sourceTier: "primary", evidenceMode: "direct", retrievalMethod: "Parliament of Kenya profile", documentVersion: "Parliament profile", retrievedAt: null, sourceUrl: "https://www.parliament.go.ke/index.php/node/17468" },
-  { id: "ke-senate-senator-sen-cheburet-kiprono-chemitei-v", name: "Cheburet Kiprono Chemitei V.", party: "UDA", county: "Baringo", seat: "Elected", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
+  { id: "ke-senate-senator-sen-cheburet-kiprono-chemitei-v", name: "Cheburet Kiprono Chemitei V.", party: "UDA", county: "Baringo", seat: "Elected", sourceTier: "primary", evidenceMode: "direct", retrievalMethod: "Parliament of Kenya Senate Hansard", documentVersion: "Hansard: oath administered 2 December 2025", retrievedAt: null, effectiveDate: "2025-12-02", sourceUrl: "https://www.parliament.go.ke/index.php/node/24998" },
   { id: "ke-senate-senator-sen-wakili-hillary-kiprotich-sigei-cbs-mp", name: "Wakili Hillary Kiprotich Sigei", party: "UDA", county: "Bomet", seat: "Elected", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
-  { id: "ke-senate-senator-sen-david-wafula-wakoli-cbs-mp", name: "David Wafula Wakoli", party: "(Ford K)", county: "Bungoma County", seat: "Elected", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
+  { id: "ke-senate-senator-sen-david-wafula-wakoli-cbs-mp", name: "David Wafula Wakoli", party: "(Ford K)", county: "Bungoma County", seat: "Elected", sourceTier: "primary", evidenceMode: "direct", retrievalMethod: "Parliament of Kenya Senate profile/Hansard; IEBC Bungoma by-election", documentVersion: "Oath administered 30 December 2022", retrievedAt: null, effectiveDate: "2022-12-30", sourceUrl: "https://www.parliament.go.ke/the-senate/sen-david-wafula-wakoli-cbs-mp" },
   { id: "ke-senate-senator-sen-okoiti-andrew-omtatah", name: "Okoiti Andrew Omtatah", party: "NRA", county: "Busia", seat: "Elected", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
-  { id: "Q47494748", name: "Kisang William Kipkemoi", party: "UDA", county: "Elgeyo Marakwet", seat: "Elected", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
+  { id: "Q47494748", name: "Kisang William Kipkemoi", party: "UDA", county: "Elgeyo Marakwet", seat: "Elected", sourceTier: "primary", evidenceMode: "direct", retrievalMethod: "Parliament of Kenya Senate profile/Hansard; IEBC Notice 143", documentVersion: "IEBC Notice 143 published 11 January 2023; oath 19 January 2023", retrievedAt: null, effectiveDate: "2023-01-19", sourceUrl: "https://www.parliament.go.ke/index.php/the-senate/sen-kisang-william-kipkemoi-cbs" },
   { id: "ke-senate-senator-sen-munyi-alexander-mundigi", name: "Munyi Alexander Mundigi", party: "DP", county: "Embu", seat: "Elected", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
   { id: "ke-senate-senator-sen-haji-abdul-mohammed", name: "Haji Abdul Mohammed", party: "JP", county: "Garissa", seat: "Elected", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
   { id: "Q27893074", name: "Kajwang' Moses Otieno", party: "ODM", county: "Homa Bay", seat: "Elected", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null },
