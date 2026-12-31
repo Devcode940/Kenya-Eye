@@ -35,7 +35,7 @@ export interface SenateRosterMeta {
 }
 
 export const SENATE_ROSTER_META: SenateRosterMeta = {
-  source: "OpenSanctions snapshot with official Parliament reconciliation",
+  source: "OpenSanctions snapshot + official Parliament of Kenya reconciliation",
   dataset: "ke_senate + Parliament of Kenya",
   url: "https://data.opensanctions.org/datasets/latest/ke_senate/entities.ftm.json",
   version: "local-snapshot",
