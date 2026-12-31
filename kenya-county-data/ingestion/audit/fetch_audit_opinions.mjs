@@ -96,7 +96,9 @@ const record = (r) => {
     }
   }
   if (!r.fiscalYear || !/^\d{4}\/\d{2}$/.test(r.fiscalYear)) fail(`${r.id}: bad fiscalYear ${r.fiscalYear}`);
-  if (!r.source || !r.sourceUrl || !r.sourceReportDate || !r.lastUpdated) fail(`${r.id}: missing provenance`);
+  if (!r.source || !r.sourceUrl || !r.lastUpdated) fail(`${r.id}: missing provenance`);
+  if (r.sourceReportDate != null && !/^\d{4}(-\d{2}){0,2}$/.test(r.sourceReportDate)) fail(`${r.id}: invalid source report date`);
+  if (r.sourceReportDate == null && r.sourceDateStatus !== "not-recorded") fail(`${r.id}: missing source date status`);
   records.push(r);
 };
 
@@ -114,6 +116,7 @@ const base = (id, level, entity, fiscalYear, source, sourceUrl, sourceReportDate
   source,
   sourceUrl,
   sourceReportDate,
+  sourceDateStatus: sourceReportDate ? "verified" : "not-recorded",
   lastUpdated: LAST_UPDATED,
   ...extra,
 });
@@ -132,7 +135,7 @@ for (const row of finance.counties) {
       row.fiscalYear,
       row.source,
       COB_REPORTS_URL,
-      LAST_UPDATED,
+      null,
       { opinion: row.auditOpinion },
     ),
   );
@@ -339,8 +342,8 @@ const meta = {
       publisher: "Office of the Auditor-General (Kenya) / Controller of Budget (Kenya)",
       title: "Per-entity opinions carried in the repo finance dataset (src/data/finance.ts)",
       url: COB_REPORTS_URL,
-      reportDate: LAST_UPDATED,
-      retrieval: "kenya-county-data/data/finance/finance.json (counties, national, devolution)",
+      reportDate: null,
+      retrieval: "kenya-county-data/data/finance/finance.json; exact per-row source report date not recorded",
     },
   ],
   notes: [
