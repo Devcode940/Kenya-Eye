@@ -124,7 +124,12 @@ export async function seedIfEmpty(driver: DbDriver, opts: SeedOptions): Promise<
     domain_elections: "elections/elections_2022.json",
   };
 
-  const codeByName = new Map<string, number>(master.counties.map((c: { name: string; code: number }) => [c.name, c.code]));
+  const normalizeCountyName = (value: string) => value.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const codeByName = new Map<string, number>();
+  for (const county of master.counties as Array<{ name: string; code: number }>) {
+    codeByName.set(county.name, county.code);
+    codeByName.set(normalizeCountyName(county.name), county.code);
+  }
   const now = new Date().toISOString();
 
   for (const c of master.counties) {
@@ -402,18 +407,37 @@ export async function seedIfEmpty(driver: DbDriver, opts: SeedOptions): Promise<
       cols: ["county_code", "forest_cover_pct", "protected_area_sq_km", "source", "updated_at"],
       vals: [c, d.forestCoverPct as number ?? null, d.protectedAreaSqKm as number ?? null, "KNBS/NEMA", now],
     }),
+    domain_demographics: (d, c) => ({ cols: ["county_code", "payload_json", "source", "source_url", "updated_at"], vals: [c, JSON.stringify(d.payload), d.__source as string ?? null, d.__sourceUrl as string ?? null, now] }),
+    domain_finance: (d, c) => ({ cols: ["county_code", "payload_json", "source", "source_url", "updated_at"], vals: [c, JSON.stringify(d.payload), d.__source as string ?? null, d.__sourceUrl as string ?? null, now] }),
+    domain_governance: (d, c) => ({ cols: ["county_code", "payload_json", "source", "source_url", "updated_at"], vals: [c, JSON.stringify(d.payload), d.__source as string ?? null, d.__sourceUrl as string ?? null, now] }),
+    domain_elections: (d, c) => ({ cols: ["county_code", "payload_json", "source", "source_url", "updated_at"], vals: [c, JSON.stringify(d.payload), d.__source as string ?? null, d.__sourceUrl as string ?? null, now] }),
   };
 
   for (const [table, rel] of Object.entries(domainFiles)) {
     if (!existsSync(join(dataDir, "data", rel))) continue;
     const file = load(rel);
-    for (const [countyName, d] of Object.entries(file.counties as Record<string, Record<string, unknown>>)) {
+    let countyRows = file.counties as Record<string, Record<string, unknown>> | Array<Record<string, unknown>>;
+    if (table === "domain_finance" && Array.isArray(countyRows)) {
+      const currentRows = countyRows.filter((row) => row.fiscalYear === "2023/24");
+      const byName = new Map(currentRows.map((row) => [normalizeCountyName(String(row.countyName)), row]));
+      countyRows = Object.fromEntries((master.counties as Array<{ name: string }>).map((county) => {
+        const found = byName.get(normalizeCountyName(county.name));
+        if (!found) return [county.name, { countyName: county.name, fiscalYear: "2023/24", dataAvailable: false, partialFields: ["approvedBudget", "actualExpenditure", "overallAbsorption", "developmentAbsorption", "pendingBills"], approvedBudget: null, actualExpenditure: null, overallAbsorption: null, developmentAbsorption: null, pendingBills: null }];
+        const partialFields = ["approvedBudget", "actualExpenditure", "overallAbsorption", "developmentAbsorption", "pendingBills"].filter((key) => found[key] == null);
+        return [county.name, { ...found, dataAvailable: true, partialFields }];
+      }));
+    }
+    for (const [countyName, raw] of Object.entries(countyRows as Record<string, Record<string, unknown>>)) {
       const builder = domainBuilders[table];
-      const { cols, vals } = builder(d, codeByName.get(countyName) ?? null);
-      const placeholders = cols.map((_, i) => `$${i + 1}`).join(",");
+      const d = ["domain_demographics", "domain_finance", "domain_governance", "domain_elections"].includes(table)
+        ? { payload: raw, __source: file._meta?.source ?? null, __sourceUrl: file._meta?.url ?? null }
+        : raw;
+      const { cols, vals } = builder(d, codeByName.get(countyName) ?? codeByName.get(normalizeCountyName(countyName)) ?? null);
+      const placeholders = cols.map((_, i) => `${i + 1}`).join(",");
+      const updates = cols.slice(1).map((column) => `${column}=EXCLUDED.${column}`).join(",");
       const sql =
         dialect === "postgres"
-          ? `INSERT INTO ${table} (${cols.join(",")}) VALUES (${placeholders}) ON CONFLICT (county_code) DO NOTHING`
+          ? `INSERT INTO ${table} (${cols.join(",")}) VALUES (${placeholders}) ON CONFLICT (county_code) DO UPDATE SET ${updates}`
           : `INSERT OR REPLACE INTO ${table} (${cols.join(",")}) VALUES (${placeholders})`;
       await driver.execute(sql, vals);
     }
