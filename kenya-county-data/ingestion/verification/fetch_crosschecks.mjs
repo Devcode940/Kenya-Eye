@@ -121,9 +121,9 @@ const dsTotal = pdRecord("pd-stock-2026-08-total");
 if (dsTotal.amountB !== trTotalBn) fail(`treasury extract total ${trTotalBn} != dataset ${dsTotal.amountB}`);
 
 function inferPublisher(source) {
-  if (/Central Bank of Kenya|\\bCBK\\b/i.test(source)) return "Central Bank of Kenya";
-  if (/Controller of Budget|\\bCoB\\b/i.test(source)) return "Office of the Controller of Budget";
-  if (/Auditor-General|Office of the Auditor-General|\\bOAG\\b/i.test(source)) return "Office of the Auditor-General";
+  if (/Central Bank of Kenya|\bCBK\b/i.test(source)) return "Central Bank of Kenya";
+  if (/Controller of Budget|\bCoB\b/i.test(source)) return "Office of the Controller of Budget";
+  if (/Auditor-General|Office of the Auditor-General|\bOAG\b/i.test(source)) return "Office of the Auditor-General";
   if (/PDMO|Public Debt Management Office/i.test(source)) return "Public Debt Management Office, The National Treasury";
   if (/National Treasury|Treasury/i.test(source)) return "The National Treasury";
   if (/World Bank/i.test(source)) return "World Bank";
@@ -132,7 +132,7 @@ function inferPublisher(source) {
 }
 function provenance(source, sourceUrl, reportDate, defaultTier, retrievalMethod) {
   const relayed = /as reported by|reported by/i.test(source) ||
-    /riotimesonline\\.com|tuko\\.co\\.ke|capitalfm\\.africa|the-star\\.co\\.ke/i.test(sourceUrl);
+    /riotimesonline\.com|tuko\.co\.ke|capitalfm\.africa|the-star\.co\.ke/i.test(sourceUrl);
   return {
     originalPublisher: inferPublisher(source),
     retrievalMethod: relayed ? "media-relay" : retrievalMethod,
