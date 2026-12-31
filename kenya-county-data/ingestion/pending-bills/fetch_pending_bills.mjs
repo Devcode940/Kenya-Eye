@@ -25,7 +25,7 @@ const FINANCE_TS = join(REPO, "src", "data", "finance.ts");
 const OUT_JSON = join(REPO, "kenya-county-data", "data", "pending-bills", "pending-bills.json");
 const OUT_TS = join(REPO, "src", "data", "pending-bills.ts");
 
-const LAST_UPDATED = "2026-11-06";
+const LAST_UPDATED = "2026-12-31";
 const GENERATED_AT = "2026-11-06T00:00:00.000Z";
 const COB_REPORTS_URL = "https://cob.go.ke/reports/";
 
@@ -458,8 +458,7 @@ const ts = `// kenya-county-data/data/pending-bills/pending-bills.json — pendi
 //
 // Records are as published; do not sum across sources (CoB pending bills, OAG
 // outstanding bills and CG-BIRR trade payables are different measures). Fields not
-// published by the source are null, never estimated. Every record carries source,
-// sourceUrl, sourceReportDate and lastUpdated.
+// published by the source are null, never estimated. Every record carries source and sourceUrl. sourceReportDate is null when the original report date is not known; lastUpdated is the dataset update timestamp.
 
 import type { PendingBillRecord } from "../lib/types";
 
@@ -473,7 +472,7 @@ export interface PendingBillsMeta {
   readonly command: string;
   readonly source: string;
   readonly sourceUrl: string;
-  readonly reportDate: string;
+  readonly reportDate: string | null;
   readonly sources: ReadonlyArray<{
     readonly publisher: string;
     readonly title: string;
