@@ -61,6 +61,7 @@ function makeCecms(countyName: string, code: number): Person[] {
           bio: null,
           bioSource: `${record.source}; roster last updated ${record.lastUpdated}`,
           website: record.sourceUrl,
+          sourceUrl: record.sourceUrl,
           verified: true,
         },
       ),
