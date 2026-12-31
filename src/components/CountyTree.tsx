@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from "react";
 import { ChevronDown, GitBranch, MessageSquare } from "lucide-react";
 import { repImage } from "../data/rep-images";
+import { getCountyCecms } from "../data/counties";
 import { formatPct, formatPopulation } from "../lib/format";
 import type { County, CountyFinance, Person } from "../lib/types";
 import { cn } from "../utils/cn";
@@ -94,7 +95,7 @@ export function CountyTree({
   const [expanded, setExpanded] = useState(defaultExpanded);
   const displayCountyName = countyName(county.name);
   const treeId = `county-tree-${county.code}`;
-  const verifiedCecms = county.cecms.filter((cecm) => cecm.verified).length;
+  const sourcedCecms = getCountyCecms(county.name);
   const countyAssembly = [county.womanRep, county.senator].filter((person): person is Person => Boolean(person));
   const metrics = [
     { label: "Population", value: formatPopulation(county.population) },
@@ -227,7 +228,7 @@ export function CountyTree({
 
             <TreeBranchGroup
               title="County executive · CECM twigs"
-              countLabel={`${verifiedCecms} verified / ${county.cecms.length} records`}
+              countLabel={`${sourcedCecms.length} sourced records`}
               className="sm:grid-cols-2"
             >
               {county.deputyGovernor && (
@@ -238,8 +239,8 @@ export function CountyTree({
                   detail={county.deputyGovernor.title}
                 />
               )}
-              {county.cecms.length > 0 ? (
-                county.cecms.map((cecm) => (
+              {sourcedCecms.length > 0 ? (
+                sourcedCecms.map((cecm) => (
                   <TreePerson
                     key={cecm.id}
                     person={cecm}
@@ -249,7 +250,7 @@ export function CountyTree({
                   />
                 ))
               ) : (
-                <DataGap note={`No CECM records attached for ${county.name}.`} />
+                <DataGap note={`No sourced CECM roster is currently available for ${county.name}. The 12-county sourced directory is shown without placeholder names; no roster is inferred.`} />
               )}
             </TreeBranchGroup>
           </div>
