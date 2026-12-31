@@ -6,7 +6,7 @@ import type { CrossCheckRecord } from "../lib/types";
 export const CROSSCHECKS_META = {
   "dataset": "crosschecks",
   "description": "Pairwise source comparisons with separate original publisher, retrieval method, direct/relayed evidence mode, document version and recorded retrieval date. Media-relayed evidence is secondary even when the original publisher is a Kenyan public institution.",
-  "lastUpdated": "2026-11-06",
+  "lastUpdated": "2026-12-31",
   "sources": [
     {
       "name": "Public Debt Management Office (PDMO), The National Treasury — External debt by creditor category (monthly), Jul 2025 – Aug 2026",
@@ -81,7 +81,7 @@ export const CROSSCHECKS: CrossCheckRecord[] = [
       "retrievedAt": null
     },
     "gapPct": 0.015,
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2026-12-31"
   },
   {
     "id": "xk-ext-bilateral-pdmo-2026-08",
@@ -116,7 +116,7 @@ export const CROSSCHECKS: CrossCheckRecord[] = [
       "retrievedAt": null
     },
     "gapPct": 0.001,
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2026-12-31"
   },
   {
     "id": "xk-ext-multilateral-pdmo-2026-08",
@@ -151,7 +151,7 @@ export const CROSSCHECKS: CrossCheckRecord[] = [
       "retrievedAt": null
     },
     "gapPct": 0.13,
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2026-12-31"
   },
   {
     "id": "xk-ext-commercial-bank-pdmo-2026-08",
@@ -186,7 +186,7 @@ export const CROSSCHECKS: CrossCheckRecord[] = [
       "retrievedAt": null
     },
     "gapPct": 0.012,
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2026-12-31"
   },
   {
     "id": "xk-ext-guaranteed-pdmo-2026-08",
@@ -221,7 +221,7 @@ export const CROSSCHECKS: CrossCheckRecord[] = [
       "retrievedAt": null
     },
     "gapPct": 0.028,
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2026-12-31"
   },
   {
     "id": "xk-ext-china-pdmo-2026-08",
@@ -256,7 +256,7 @@ export const CROSSCHECKS: CrossCheckRecord[] = [
       "retrievedAt": null
     },
     "gapPct": 0.002,
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2026-12-31"
   },
   {
     "id": "xk-ext-isb-pdmo-2026-08",
@@ -291,7 +291,7 @@ export const CROSSCHECKS: CrossCheckRecord[] = [
       "retrievedAt": null
     },
     "gapPct": 0.066,
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2026-12-31"
   },
   {
     "id": "xk-ext-japan-pdmo-2026-08",
@@ -326,7 +326,7 @@ export const CROSSCHECKS: CrossCheckRecord[] = [
       "retrievedAt": null
     },
     "gapPct": 0.033,
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2026-12-31"
   },
   {
     "id": "xk-ext-imf-pdmo-2026-08",
@@ -361,7 +361,7 @@ export const CROSSCHECKS: CrossCheckRecord[] = [
       "retrievedAt": null
     },
     "gapPct": 0.007,
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2026-12-31"
   },
   {
     "id": "xk-ext-afdb-pdmo-2026-08",
@@ -396,7 +396,7 @@ export const CROSSCHECKS: CrossCheckRecord[] = [
       "retrievedAt": null
     },
     "gapPct": 0.002,
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2026-12-31"
   },
   {
     "id": "xk-wb-scope-pdmo-2026-08",
@@ -431,7 +431,7 @@ export const CROSSCHECKS: CrossCheckRecord[] = [
       "retrievedAt": null
     },
     "gapPct": null,
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2026-12-31"
   },
   {
     "id": "xk-total-debt-cbk-2026-08",
@@ -466,7 +466,7 @@ export const CROSSCHECKS: CrossCheckRecord[] = [
       "retrievedAt": null
     },
     "gapPct": 0.093,
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2026-12-31"
   },
   {
     "id": "xk-domestic-debt-cbk-2026-08",
@@ -501,7 +501,7 @@ export const CROSSCHECKS: CrossCheckRecord[] = [
       "retrievedAt": null
     },
     "gapPct": 0.151,
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2026-12-31"
   },
   {
     "id": "xk-external-debt-cbk-2026-08",
@@ -536,7 +536,7 @@ export const CROSSCHECKS: CrossCheckRecord[] = [
       "retrievedAt": null
     },
     "gapPct": 0.015,
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2026-12-31"
   },
   {
     "id": "xk-ext-usd-pdmo-cbk-2026-08",
@@ -571,7 +571,7 @@ export const CROSSCHECKS: CrossCheckRecord[] = [
       "retrievedAt": null
     },
     "gapPct": 5.491,
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2026-12-31"
   },
   {
     "id": "xk-domestic-gfs-cbk-2026-08",
@@ -606,7 +606,7 @@ export const CROSSCHECKS: CrossCheckRecord[] = [
       "retrievedAt": null
     },
     "gapPct": null,
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2026-12-31"
   },
   {
     "id": "xk-pending-vs-outstanding-fy2023-24",
@@ -641,7 +641,7 @@ export const CROSSCHECKS: CrossCheckRecord[] = [
       "retrievedAt": null
     },
     "gapPct": null,
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2026-12-31"
   },
   {
     "id": "xk-debt-gdp-wb-end2023",
@@ -676,7 +676,7 @@ export const CROSSCHECKS: CrossCheckRecord[] = [
       "retrievedAt": null
     },
     "gapPct": null,
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2026-12-31"
   },
   {
     "id": "xk-ext-stock-wb-end2023",
@@ -711,7 +711,7 @@ export const CROSSCHECKS: CrossCheckRecord[] = [
       "retrievedAt": null
     },
     "gapPct": null,
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2026-12-31"
   },
   {
     "id": "xk-debt-gdp-imf-fy2023-24",
@@ -746,6 +746,6 @@ export const CROSSCHECKS: CrossCheckRecord[] = [
       "retrievedAt": null
     },
     "gapPct": null,
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2026-12-31"
   }
 ];
