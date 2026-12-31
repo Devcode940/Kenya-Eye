@@ -82,7 +82,7 @@ export function StatsPage() {
         <StatCard label="Counties" value="47" hint="CoK 2010, Sch. 4" />
         <StatCard label="Officials indexed" value={String(reps.length)} hint={`${senators} senators · ${wrs} women reps · 47 governors`} />
         <StatCard label="Finance snapshots FY23/24" value={String(eff.length)} hint="CoB CG-BIRR extract" />
-        <StatCard label="Avg CoG compliance" value={agg.avgCompliance.toFixed(1)} />
+        <StatCard label="Avg CoG compliance" value={agg.avgCompliance == null ? "N/A" : agg.avgCompliance.toFixed(1)} />
       </div>
       <div className="grid gap-4 lg:grid-cols-2">
         <Card className="p-5">
