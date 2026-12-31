@@ -257,7 +257,11 @@ write("environment/environment.json", {
 });
 
 // representatives flat export (for the directory/API)
-const representativeRows = COUNTIES.flatMap(flattenCounty);
+// Keep the elected/public representative export separate from CECM records;
+// the sourced CECM roster has its own file and database table.
+const representativeRows = COUNTIES.flatMap((c) => [
+  c.governor, c.deputyGovernor, c.senator, c.womanRep, ...c.mps, c.countySecretary, c.countyAttorney,
+].filter((p): p is NonNullable<typeof p> => Boolean(p)));
 write("counties/representatives.json", {
   _meta: {
     generatedAt: NOW,
