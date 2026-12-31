@@ -23,28 +23,36 @@ import { TENDER_ANOMALIES, TENDER_ANOMALIES_META, TENDER_ANOMALY_STATUS_LABELS, 
 function DomainPanel({ countyName, domainKey }: { countyName: string; domainKey: DomainKey }) {
   const data = getDomain<Record<string, unknown>>(domainKey, countyName);
   const meta = domainMeta(domainKey);
-  const entries = data ? Object.entries(data).filter(([k, v]) => k !== "countyCode" && v !== null && v !== false) : [];
+  const entries = data
+    ? Object.entries(data).filter(([key]) => !["countyCode", "dataAvailable", "partialFields", "_meta"].includes(key))
+    : [];
+  const publishedCount = entries.filter(([, value]) => value !== null && value !== undefined).length;
+  const missingCount = entries.length - publishedCount;
+  const status = data?.dataAvailable === false
+    ? "pending ingest"
+    : publishedCount === 0
+      ? "not published"
+      : missingCount > 0 || (Array.isArray(data?.partialFields) && data.partialFields.length > 0)
+        ? "partially published"
+        : "published";
   return (
     <Card className="p-4">
       <div className="flex items-center justify-between gap-2">
         <p className="font-medium">{DOMAIN_LABELS[domainKey]}</p>
-        {data?.dataAvailable === false ? (
-          <Badge className="border-amber-300 bg-amber-50 text-amber-800">pending ingest</Badge>
-        ) : entries.length === 0 ? (
-          <Badge className="border-amber-300 bg-amber-50 text-amber-800">not published</Badge>
-        ) : (
-          <Badge className="border-emerald-300 bg-emerald-50 text-emerald-800">published</Badge>
-        )}
+        <Badge className={status === "published" ? "border-emerald-300 bg-emerald-50 text-emerald-800" : "border-amber-300 bg-amber-50 text-amber-800"}>{status}</Badge>
       </div>
       {entries.length > 0 ? (
-        <dl className="mt-2 space-y-1 text-xs">
-          {entries.slice(0, 4).map(([k, v]) => (
-            <div key={k} className="flex justify-between gap-2">
-              <dt className="text-muted-foreground">{k}</dt>
-              <dd className="text-right font-medium">{typeof v === "object" ? (v as { name?: string }).name ?? JSON.stringify(v) : String(v)}</dd>
-            </div>
-          ))}
-        </dl>
+        <>
+          <dl className="mt-2 space-y-1 text-xs">
+            {entries.slice(0, 6).map(([k, v]) => (
+              <div key={k} className="flex justify-between gap-2">
+                <dt className="text-muted-foreground">{k}</dt>
+                <dd className="text-right font-medium">{v === null || v === undefined ? "Not published" : v === false ? "No" : typeof v === "object" ? (v as { name?: string }).name ?? JSON.stringify(v) : String(v)}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-2 text-[10px] text-muted-foreground">{publishedCount} of {entries.length} fields published; {missingCount} unavailable.</p>
+        </>
       ) : (
         <p className="mt-2 text-xs text-muted-foreground">No published fields in this extract — N/A, not estimated.</p>
       )}
@@ -73,7 +81,7 @@ function AuditFindingBlock({ finding }: { finding: AuditFindingRecord }) {
         ))}
       </ul>
       <p className="mt-2 text-[10px] text-muted-foreground">
-        verbatim from the official report extract · reported {finding.sourceReportDate} · updated {finding.lastUpdated}
+        Source attribution: {finding.source}. This extract may be relayed rather than a directly retrieved OAG document · report date {finding.sourceReportDate} · dataset updated {finding.lastUpdated}
       </p>
     </div>
   );
