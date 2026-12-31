@@ -62,7 +62,9 @@ try {
       report.errors.push("Could not isolate KNBS Table 2.4 from the downloaded PDF");
     } else {
       const tableText = text.slice(start, end);
-      const lines = tableText.split(/\r?\n/);
+      for (const row of expected) {
+        const nameParts = row.county.split(/[^A-Za-z0-9]+/).filter(Boolean);
+        const namePattern = nameParts.map((part) => part.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\      const lines = tableText.split(/\r?\n/);
       for (const row of expected) {
         const line = lines.find((candidate) => normalize(candidate).includes(normalize(row.county)) && /\d/.test(candidate));
         if (!line) {
@@ -76,7 +78,16 @@ try {
         }
         const population = Number(values[0].replace(/,/g, ""));
         const area = Number(values[1].replace(/,/g, ""));
-        const density = Number(values[2].replace(/,/g, ""));
+        const density = Number(values[2].replace(/,/g, ""));")).join("[^A-Za-z0-9]+");
+        const rowPattern = new RegExp(`${namePattern}[^\\\\d]*([\\\\d,]+)\\\\s+([\\\\d,]+(?:\\\\.\\\\d+)?)\\\\s+([\\\\d,]+)`, "i");
+        const match = rowPattern.exec(tableText);
+        if (!match) {
+          report.errors.push(`PDF Table 2.4 row missing: ${row.county}`);
+          continue;
+        }
+        const population = Number(match[1].replace(/,/g, ""));
+        const area = Number(match[2].replace(/,/g, ""));
+        const density = Number(match[3].replace(/,/g, ""));
         if (population !== row.population2019 || Math.round(area * 10) / 10 !== row.landAreaSqKm || density !== row.densityPerSqKm) {
           report.errors.push(`PDF Table 2.4 mismatch for ${row.county}: ${population}, ${area}, ${density}`);
         } else {
