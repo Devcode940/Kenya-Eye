@@ -92,7 +92,7 @@ export function HomePage() {
         <StatCard label="Counties" value="47" hint="Devolved units · CoK 2010" icon={<MapPin className="h-5 w-5" />} tone="green" />
         <StatCard label="Population (2019)" value={formatPopulation(COUNTIES.reduce((s, c) => s + c.population, 0))} hint="KNBS Census" icon={<Users className="h-5 w-5" />} />
         <StatCard label="Mean county absorption FY23/24" value={agg.avgOverallAbsorption == null ? "N/A" : `${agg.avgOverallAbsorption.toFixed(1)}%`} hint={`${agg.coverage.overallAbsorptionRows}/47 available county rows · unweighted mean, not national`} icon={<Landmark className="h-5 w-5" />} tone="gold" />
-        <StatCard label="Pending bills (sample)" value={formatKesMillions(agg.totalPendingBills)} hint={`${agg.count} counties with published CoB data`} icon={<Scale className="h-5 w-5" />} tone="red" />
+        <StatCard label="Pending bills (sample)" value={formatKesMillions(agg.totalPendingBills)} hint={`${agg.coverage.pendingBillsRows}/47 counties with a published value · reported sum only`} icon={<Scale className="h-5 w-5" />} tone="red" />
       </div>
 
       <NationalUpdates />
