@@ -510,14 +510,14 @@ function flattenCounty(c: County): Person[] {
     c.senator,
     c.womanRep,
     ...c.mps,
-    ...getCountyCecms(c.name),
     c.countySecretary,
     c.countyAttorney,
   ].filter((p): p is Person => Boolean(p));
 }
 
+/** County officeholders only. National officeholders and CECMs have separate datasets. */
 export function allRepresentatives(): Person[] {
-  return [...NATIONAL, ...COUNTIES.flatMap(flattenCounty)];
+  return COUNTIES.flatMap(flattenCounty);
 }
 
 export function getCounty(code: number): County | undefined {
@@ -540,7 +540,7 @@ export function searchAll(q: string): { counties: County[]; people: Person[] } {
   if (!s) return { counties: [], people: [] };
   return {
     counties: COUNTIES.filter((c) => `${c.name} ${c.region} ${c.governor.name}`.toLowerCase().includes(s)),
-    people: allRepresentatives().filter((p) =>
+    people: [...NATIONAL, ...allRepresentatives()].filter((p) =>
       `${p.name} ${p.title} ${p.party} ${p.coalition} ${p.jurisdiction}`.toLowerCase().includes(s),
     ),
   };
