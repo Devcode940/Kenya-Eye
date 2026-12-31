@@ -92,7 +92,7 @@ async function seedCecmRecords(driver: DbDriver, dataDir: string, dialect: "sqli
 
   const cecmIds = validated.map((r) => r.id);
   if (cecmIds.length) {
-    const placeholders = cecmIds.map((_, i) => `${i + 1}`).join(",");
+    const placeholders = cecmIds.map((_, i) => `$${i + 1}`).join(",");
     await driver.execute(`DELETE FROM cecm_records WHERE id NOT IN (${placeholders})`, cecmIds);
   }
   for (const r of validated) {
