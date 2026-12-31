@@ -91,7 +91,9 @@ const record = (r) => {
   }
   if (!/^\d{4}\/\d{2}$/.test(r.fiscalYear)) fail(`${r.id}: bad fiscalYear ${r.fiscalYear}`);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(r.asOf)) fail(`${r.id}: bad asOf ${r.asOf}`);
-  if (!r.source || !r.sourceUrl || !r.sourceReportDate || !r.lastUpdated) fail(`${r.id}: missing provenance`);
+  if (!r.source || !r.sourceUrl || !r.lastUpdated) fail(`${r.id}: missing provenance`);
+  if (r.sourceReportDate != null && !/^\d{4}(-\d{2}){0,2}$/.test(r.sourceReportDate)) fail(`${r.id}: invalid source report date`);
+  if (r.sourceReportDate == null && r.sourceDateStatus !== "not-recorded") fail(`${r.id}: missing source date status`);
   records.push(r);
 };
 
@@ -110,6 +112,7 @@ const base = (id, level, entity, fiscalYear, asOf, amountM, source, sourceUrl, s
   source,
   sourceUrl,
   sourceReportDate,
+  sourceDateStatus: sourceReportDate ? "verified" : "not-recorded",
   lastUpdated: LAST_UPDATED,
   ...extra,
 });
@@ -130,7 +133,7 @@ for (const row of finance.counties) {
       row.pendingBills,
       row.source,
       COB_REPORTS_URL,
-      LAST_UPDATED,
+      null,
     ),
   );
   countyRows += 1;
@@ -429,8 +432,8 @@ const meta = {
       publisher: "Controller of Budget (Kenya) / repo finance dataset",
       title: "Per-county pending bills (src/data/finance.ts) and county trade payables FY 2024/25",
       url: COB_REPORTS_URL,
-      reportDate: LAST_UPDATED,
-      retrieval: "kenya-county-data/data/finance/finance.json (counties) and COUNTY_PENDING_TOTALS",
+      reportDate: null,
+      retrieval: "kenya-county-data/data/finance/finance.json; exact per-row source report date not recorded",
     },
   ],
   notes: [
