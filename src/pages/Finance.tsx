@@ -127,7 +127,7 @@ export function FinancePage() {
     return row;
   });
 
-  const forecast = linearForecast(NATIONAL_FINANCE.slice().reverse().map((n) => n.overallAbsorption));
+  const forecast = linearForecast(NATIONAL_FINANCE.slice().reverse().map((n) => n.overallAbsorption).filter((v): v is number => v != null));
 
   function exportCsv() {
     const header = "county,fy,approvedBudget,absorption,audit,compliance,pendingBills\n";
