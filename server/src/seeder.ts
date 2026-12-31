@@ -215,7 +215,7 @@ export async function seedIfEmpty(driver: DbDriver, opts: SeedOptions): Promise<
       dialect === "postgres"
         ? `INSERT INTO devolution_history (fiscal_year,equitable_share_b,county_budget_b,expenditure_b,overall_absorption_pct,development_absorption_pct,osr_collected_b,osr_target_b,audit_unmodified,audit_qualified,audit_adverse,audit_disclaimer,source,source_url)
            VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14) ON CONFLICT (fiscal_year) DO UPDATE SET equitable_share_b=EXCLUDED.equitable_share_b,county_budget_b=EXCLUDED.county_budget_b,expenditure_b=EXCLUDED.expenditure_b,overall_absorption_pct=EXCLUDED.overall_absorption_pct,development_absorption_pct=EXCLUDED.development_absorption_pct,osr_collected_b=EXCLUDED.osr_collected_b,osr_target_b=EXCLUDED.osr_target_b,audit_unmodified=EXCLUDED.audit_unmodified,audit_qualified=EXCLUDED.audit_qualified,audit_adverse=EXCLUDED.audit_adverse,audit_disclaimer=EXCLUDED.audit_disclaimer,source=EXCLUDED.source,source_url=EXCLUDED.source_url`
-        : "INSERT OR REPLACE INTO devolution_history (fiscal_year,equitable_share_b,county_budget_b,expenditure_b,overall_absorption_pct,development_absorption_pct,osr_collected_b,osr_target_b,audit_unmodified,audit_qualified,audit_adverse,audit_disclaimer,source,source_url) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14)";
+        : "INSERT OR REPLACE INTO devolution_history (fiscal_year,equitable_share_b,county_budget_b,expenditure_b,overall_absorption_pct,development_absorption_pct,osr_collected_b,osr_target_b,audit_unmodified,audit_qualified,audit_adverse,audit_disclaimer,source,source_url) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16)";
     await driver.execute(sql, [
       d.fiscalYear, d.equitableShareB, d.countyBudgetB, d.expenditureB, d.overallAbsorptionPct,
       d.developmentAbsorptionPct, d.osrCollectedB, d.osrTargetB, d.auditUnmodified, d.auditQualified,
@@ -229,9 +229,9 @@ export async function seedIfEmpty(driver: DbDriver, opts: SeedOptions): Promise<
     for (const r of abs.records as Array<Record<string, unknown>>) {
       const sql =
         dialect === "postgres"
-          ? `INSERT INTO budget_absorption (id,level,entity,fiscal_year,reporting_period,approved_budget_m,actual_expenditure_m,overall_absorption_pct,recurrent_absorption_pct,development_absorption_pct,source,source_url,source_report_date,source_date_status,last_updated)
-             VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15) ON CONFLICT (id) DO UPDATE SET level=EXCLUDED.level,entity=EXCLUDED.entity,fiscal_year=EXCLUDED.fiscal_year,opinion=EXCLUDED.opinion,audited_n=EXCLUDED.audited_n,unmodified_n=EXCLUDED.unmodified_n,qualified_n=EXCLUDED.qualified_n,adverse_n=EXCLUDED.adverse_n,disclaimer_n=EXCLUDED.disclaimer_n,source=EXCLUDED.source,source_url=EXCLUDED.source_url,source_report_date=EXCLUDED.source_report_date,source_date_status=EXCLUDED.source_date_status,last_updated=EXCLUDED.last_updated`
-          : `INSERT OR REPLACE INTO budget_absorption (id,level,entity,fiscal_year,reporting_period,approved_budget_m,actual_expenditure_m,overall_absorption_pct,recurrent_absorption_pct,development_absorption_pct,source,source_url,source_report_date,source_date_status,last_updated)
+          ? `INSERT INTO budget_absorption (id,level,entity,fiscal_year,reporting_period,approved_budget_m,actual_expenditure_m,overall_absorption_pct,recurrent_absorption_pct,development_absorption_pct,source,source_url,source_report_date,last_updated)
+             VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14) ON CONFLICT (id) DO UPDATE SET level=EXCLUDED.level,entity=EXCLUDED.entity,fiscal_year=EXCLUDED.fiscal_year,reporting_period=EXCLUDED.reporting_period,approved_budget_m=EXCLUDED.approved_budget_m,actual_expenditure_m=EXCLUDED.actual_expenditure_m,overall_absorption_pct=EXCLUDED.overall_absorption_pct,recurrent_absorption_pct=EXCLUDED.recurrent_absorption_pct,development_absorption_pct=EXCLUDED.development_absorption_pct,source=EXCLUDED.source,source_url=EXCLUDED.source_url,source_report_date=EXCLUDED.source_report_date,last_updated=EXCLUDED.last_updated`
+          : `INSERT OR REPLACE INTO budget_absorption (id,level,entity,fiscal_year,reporting_period,approved_budget_m,actual_expenditure_m,overall_absorption_pct,recurrent_absorption_pct,development_absorption_pct,source,source_url,source_report_date,last_updated)
              VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14)`;
       await driver.execute(sql, [
         r.id as string, r.level as string, (r.entity as string | null) ?? null, r.fiscalYear as string,
@@ -267,9 +267,9 @@ export async function seedIfEmpty(driver: DbDriver, opts: SeedOptions): Promise<
     for (const r of pd.records as Array<Record<string, unknown>>) {
       const sql =
         dialect === "postgres"
-          ? `INSERT INTO public_debt (id,kind,section,label,as_of,amount_b,share_pct,source,source_url,source_report_date,source_date_status,last_updated)
-             VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) ON CONFLICT (id) DO NOTHING`
-          : `INSERT OR REPLACE INTO public_debt (id,kind,section,label,as_of,amount_b,share_pct,source,source_url,source_report_date,source_date_status,last_updated)
+          ? `INSERT INTO public_debt (id,kind,section,label,as_of,amount_b,share_pct,source,source_url,source_report_date,last_updated)
+             VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) ON CONFLICT (id) DO NOTHING`
+          : `INSERT OR REPLACE INTO public_debt (id,kind,section,label,as_of,amount_b,share_pct,source,source_url,source_report_date,last_updated)
              VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)`;
       await driver.execute(sql, [
         r.id as string, r.kind as string, (r.group as string | null) ?? null, (r.label as string | null) ?? null,
@@ -285,9 +285,9 @@ export async function seedIfEmpty(driver: DbDriver, opts: SeedOptions): Promise<
     for (const r of ao.records as Array<Record<string, unknown>>) {
       const sql =
         dialect === "postgres"
-          ? `INSERT INTO audit_opinions (id,level,entity,fiscal_year,opinion,audited_n,unmodified_n,qualified_n,adverse_n,disclaimer_n,source,source_url,source_report_date,source_date_status,last_updated)
-             VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14) ON CONFLICT (id) DO NOTHING`
-          : `INSERT OR REPLACE INTO audit_opinions (id,level,entity,fiscal_year,opinion,audited_n,unmodified_n,qualified_n,adverse_n,disclaimer_n,source,source_url,source_report_date,source_date_status,last_updated)
+          ? `INSERT INTO audit_opinions (id,level,entity,fiscal_year,opinion,audited_n,unmodified_n,qualified_n,adverse_n,disclaimer_n,source,source_url,source_report_date,last_updated)
+             VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15) ON CONFLICT (id) DO UPDATE SET level=EXCLUDED.level,entity=EXCLUDED.entity,fiscal_year=EXCLUDED.fiscal_year,opinion=EXCLUDED.opinion,audited_n=EXCLUDED.audited_n,unmodified_n=EXCLUDED.unmodified_n,qualified_n=EXCLUDED.qualified_n,adverse_n=EXCLUDED.adverse_n,disclaimer_n=EXCLUDED.disclaimer_n,source=EXCLUDED.source,source_url=EXCLUDED.source_url,source_report_date=EXCLUDED.source_report_date,source_date_status=EXCLUDED.source_date_status,last_updated=EXCLUDED.last_updated`
+          : `INSERT OR REPLACE INTO audit_opinions (id,level,entity,fiscal_year,opinion,audited_n,unmodified_n,qualified_n,adverse_n,disclaimer_n,source,source_url,source_report_date,last_updated)
              VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14)`;
       await driver.execute(sql, [
         r.id as string, r.level as string, (r.entity as string | null) ?? null, r.fiscalYear as string,
@@ -305,16 +305,16 @@ export async function seedIfEmpty(driver: DbDriver, opts: SeedOptions): Promise<
     for (const r of pb.records as Array<Record<string, unknown>>) {
       const sql =
         dialect === "postgres"
-          ? `INSERT INTO pending_bills (id,level,entity,fiscal_year,as_of,amount_m,state_corporations_m,mdas_m,executive_m,assembly_m,donor_funded_m,source,source_url,source_report_date,source_date_status,last_updated)
+          ? `INSERT INTO pending_bills (id,level,entity,fiscal_year,as_of,amount_m,state_corporations_m,mdas_m,executive_m,assembly_m,donor_funded_m,source,source_url,source_report_date,last_updated)
              VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16) ON CONFLICT (id) DO UPDATE SET level=EXCLUDED.level,entity=EXCLUDED.entity,fiscal_year=EXCLUDED.fiscal_year,as_of=EXCLUDED.as_of,amount_m=EXCLUDED.amount_m,state_corporations_m=EXCLUDED.state_corporations_m,mdas_m=EXCLUDED.mdas_m,executive_m=EXCLUDED.executive_m,assembly_m=EXCLUDED.assembly_m,donor_funded_m=EXCLUDED.donor_funded_m,source=EXCLUDED.source,source_url=EXCLUDED.source_url,source_report_date=EXCLUDED.source_report_date,source_date_status=EXCLUDED.source_date_status,last_updated=EXCLUDED.last_updated`
-          : `INSERT OR REPLACE INTO pending_bills (id,level,entity,fiscal_year,as_of,amount_m,state_corporations_m,mdas_m,executive_m,assembly_m,donor_funded_m,source,source_url,source_report_date,source_date_status,last_updated)
+          : `INSERT OR REPLACE INTO pending_bills (id,level,entity,fiscal_year,as_of,amount_m,state_corporations_m,mdas_m,executive_m,assembly_m,donor_funded_m,source,source_url,source_report_date,last_updated)
              VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15)`;
       await driver.execute(sql, [
         r.id as string, r.level as string, (r.entity as string | null) ?? null, r.fiscalYear as string,
         r.asOf as string, r.amountM as number, (r.stateCorporationsM as number | null) ?? null,
         (r.mdasM as number | null) ?? null, (r.executiveM as number | null) ?? null,
         (r.assemblyM as number | null) ?? null, (r.donorFundedM as number | null) ?? null,
-        r.source as string, r.sourceUrl as string, r.sourceReportDate as string, r.lastUpdated as string,
+        r.source as string, r.sourceUrl as string, (r.sourceReportDate as string | null) ?? null, r.sourceDateStatus as string, r.lastUpdated as string,
       ]);
     }
   }
@@ -324,9 +324,9 @@ export async function seedIfEmpty(driver: DbDriver, opts: SeedOptions): Promise<
     for (const r of af.records as Array<Record<string, unknown>>) {
       const sql =
         dialect === "postgres"
-          ? `INSERT INTO audit_findings (id,level,entity,fiscal_year,summary,key_issues,source,source_url,source_report_date,source_date_status,last_updated)
+          ? `INSERT INTO audit_findings (id,level,entity,fiscal_year,summary,key_issues,source,source_url,source_report_date,last_updated)
              VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) ON CONFLICT (id) DO NOTHING`
-          : `INSERT OR REPLACE INTO audit_findings (id,level,entity,fiscal_year,summary,key_issues,source,source_url,source_report_date,source_date_status,last_updated)
+          : `INSERT OR REPLACE INTO audit_findings (id,level,entity,fiscal_year,summary,key_issues,source,source_url,source_report_date,last_updated)
              VALUES (?,?,?,?,?,?,?,?,?,?)`;
       await driver.execute(sql, [
         r.id as string, r.level as string, (r.entity as string | null) ?? null,
@@ -385,9 +385,9 @@ export async function seedIfEmpty(driver: DbDriver, opts: SeedOptions): Promise<
     for (const r of gz.records as Array<Record<string, unknown>>) {
       const sql =
         dialect === "postgres"
-          ? `INSERT INTO gazette_notices (id,appointee,position,instrument,notice_number,appointment_date,gazette_date,term,source,source_url,source_report_date,source_date_status,last_updated)
+          ? `INSERT INTO gazette_notices (id,appointee,position,instrument,notice_number,appointment_date,gazette_date,term,source,source_url,source_report_date,last_updated)
              VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) ON CONFLICT (id) DO NOTHING`
-          : `INSERT OR REPLACE INTO gazette_notices (id,appointee,position,instrument,notice_number,appointment_date,gazette_date,term,source,source_url,source_report_date,source_date_status,last_updated)
+          : `INSERT OR REPLACE INTO gazette_notices (id,appointee,position,instrument,notice_number,appointment_date,gazette_date,term,source,source_url,source_report_date,last_updated)
              VALUES (?,?,?,?,?,?,?,?,?,?,?,?)`;
       await driver.execute(sql, [
         r.id as string, r.appointee as string, r.position as string, r.instrument as string,
