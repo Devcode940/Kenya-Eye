@@ -322,6 +322,7 @@ export function RepsPage() {
               <div className="min-w-0 flex-1">
                 <p className="truncate font-medium">{p.name}</p>
                 <p className="truncate text-xs text-muted-foreground">{p.title}</p>
+                {p.identityReviewStatus === "unresolved" && <p className="mt-0.5 text-[10px] text-amber-700 dark:text-amber-400">Identity review pending</p>}
               </div>
               <span className="hidden truncate text-xs text-muted-foreground sm:block">{p.jurisdiction}</span>
               <CoalitionBadge coalition={p.coalition} />
@@ -340,6 +341,7 @@ export function RepsPage() {
               <div className="min-w-0 flex-1">
                 <p className="truncate font-medium">{p.name}</p>
                 <p className="truncate text-xs text-muted-foreground">{p.title}</p>
+                {p.identityReviewStatus === "unresolved" && <p className="mt-0.5 text-[10px] text-amber-700 dark:text-amber-400">Identity review pending</p>}
                 <div className="mt-1">
                   <CoalitionBadge coalition={p.coalition} />
                 </div>
