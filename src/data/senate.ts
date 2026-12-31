@@ -1,9 +1,9 @@
 // Senate of Kenya — 13th Parliament (2022–2027).
 //
-// The roster is NOT hand-maintained: it is generated at build time from the
-// OpenSanctions `ke_senate` dataset (scraped from parliament.go.ke/the-senate/senators)
-// by scripts/fetch-senate.mjs → src/data/senate-roster.ts. Run `npm run data:senate`
-// to refresh. Leadership roles and curated source pointers live here.
+// The roster is generated from the OpenSanctions `ke_senate` mirror, then reconciled against
+// the official Parliament of Kenya roster. The mirror currently omits Isiolo, so the
+// Parliament profile for Sen. Fatuma Adan Dullo is added as a separately attributed row.
+// The generator enforces 47 unique elected counties + 20 nominated seats.
 
 import type { SenateRosterMeta, SenateRosterRow } from "./senate-roster";
 
