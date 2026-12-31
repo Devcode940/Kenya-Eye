@@ -169,28 +169,28 @@ export async function seedIfEmpty(driver: DbDriver, opts: SeedOptions): Promise<
   for (const r of fin.counties) {
     const sql =
       dialect === "postgres"
-        ? `INSERT INTO finance_snapshots (county_code,fiscal_year,level,approved_budget_m,equitable_share_m,osr_target_m,osr_collected_m,actual_expenditure_m,recurrent_expenditure_m,development_expenditure_m,overall_absorption_pct,recurrent_absorption_pct,development_absorption_pct,audit_opinion,pending_bills_m,compliance_score,notes,source)
-           VALUES ($1,$2,'county',$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17)
-           ON CONFLICT (county_code, fiscal_year) DO UPDATE SET approved_budget_m=EXCLUDED.approved_budget_m,equitable_share_m=EXCLUDED.equitable_share_m,osr_target_m=EXCLUDED.osr_target_m,osr_collected_m=EXCLUDED.osr_collected_m,actual_expenditure_m=EXCLUDED.actual_expenditure_m,recurrent_expenditure_m=EXCLUDED.recurrent_expenditure_m,development_expenditure_m=EXCLUDED.development_expenditure_m,overall_absorption_pct=EXCLUDED.overall_absorption_pct,recurrent_absorption_pct=EXCLUDED.recurrent_absorption_pct,development_absorption_pct=EXCLUDED.development_absorption_pct,audit_opinion=EXCLUDED.audit_opinion,pending_bills_m=EXCLUDED.pending_bills_m,compliance_score=EXCLUDED.compliance_score,notes=EXCLUDED.notes,source=EXCLUDED.source`
-        : "INSERT OR REPLACE INTO finance_snapshots (county_code,fiscal_year,level,approved_budget_m,equitable_share_m,osr_target_m,osr_collected_m,actual_expenditure_m,recurrent_expenditure_m,development_expenditure_m,overall_absorption_pct,recurrent_absorption_pct,development_absorption_pct,audit_opinion,pending_bills_m,compliance_score,notes,source) VALUES ($1,$2,'county',$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17)";
+        ? `INSERT INTO finance_snapshots (county_code,fiscal_year,level,approved_budget_m,equitable_share_m,osr_target_m,osr_collected_m,actual_expenditure_m,recurrent_expenditure_m,development_expenditure_m,overall_absorption_pct,recurrent_absorption_pct,development_absorption_pct,audit_opinion,pending_bills_m,compliance_score,notes,source,source_url)
+           VALUES ($1,$2,'county',$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18)
+           ON CONFLICT (county_code, fiscal_year) DO UPDATE SET approved_budget_m=EXCLUDED.approved_budget_m,equitable_share_m=EXCLUDED.equitable_share_m,osr_target_m=EXCLUDED.osr_target_m,osr_collected_m=EXCLUDED.osr_collected_m,actual_expenditure_m=EXCLUDED.actual_expenditure_m,recurrent_expenditure_m=EXCLUDED.recurrent_expenditure_m,development_expenditure_m=EXCLUDED.development_expenditure_m,overall_absorption_pct=EXCLUDED.overall_absorption_pct,recurrent_absorption_pct=EXCLUDED.recurrent_absorption_pct,development_absorption_pct=EXCLUDED.development_absorption_pct,audit_opinion=EXCLUDED.audit_opinion,pending_bills_m=EXCLUDED.pending_bills_m,compliance_score=EXCLUDED.compliance_score,notes=EXCLUDED.notes,source=EXCLUDED.source,source_url=EXCLUDED.source_url`
+        : "INSERT OR REPLACE INTO finance_snapshots (county_code,fiscal_year,level,approved_budget_m,equitable_share_m,osr_target_m,osr_collected_m,actual_expenditure_m,recurrent_expenditure_m,development_expenditure_m,overall_absorption_pct,recurrent_absorption_pct,development_absorption_pct,audit_opinion,pending_bills_m,compliance_score,notes,source,source_url) VALUES ($1,$2,'county',$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18)";
     await driver.execute(sql, [
       codeByName.get(r.countyName) ?? null, r.fiscalYear, r.approvedBudget, r.equitableShare, r.osrTarget,
       r.ownSourceRevenue ?? null, r.actualExpenditure ?? null, r.recurrentExpenditure ?? null, r.developmentExpenditure ?? null,
       r.overallAbsorption ?? null, r.recurrentAbsorption ?? null, r.developmentAbsorption ?? null,
-      r.auditOpinion, r.pendingBills ?? null, r.complianceScore ?? null, r.notes ?? null, r.source,
+      r.auditOpinion, r.pendingBills ?? null, r.complianceScore ?? null, r.notes ?? null, r.source, r.sourceUrl ?? null,
     ]);
   }
 
   for (const n of fin.national) {
     const sql =
       dialect === "postgres"
-        ? `INSERT INTO national_finance (fiscal_year,approved_budget_m,actual_expenditure_m,recurrent_expenditure_m,development_expenditure_m,overall_absorption_pct,recurrent_absorption_pct,development_absorption_pct,pending_bills_m,total_debt_m,audit_opinion,notes,source)
-           VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13) ON CONFLICT (fiscal_year) DO UPDATE SET approved_budget_m=EXCLUDED.approved_budget_m,actual_expenditure_m=EXCLUDED.actual_expenditure_m,recurrent_expenditure_m=EXCLUDED.recurrent_expenditure_m,development_expenditure_m=EXCLUDED.development_expenditure_m,overall_absorption_pct=EXCLUDED.overall_absorption_pct,recurrent_absorption_pct=EXCLUDED.recurrent_absorption_pct,development_absorption_pct=EXCLUDED.development_absorption_pct,pending_bills_m=EXCLUDED.pending_bills_m,total_debt_m=EXCLUDED.total_debt_m,audit_opinion=EXCLUDED.audit_opinion,notes=EXCLUDED.notes,source=EXCLUDED.source`
-        : "INSERT OR REPLACE INTO national_finance (fiscal_year,approved_budget_m,actual_expenditure_m,recurrent_expenditure_m,development_expenditure_m,overall_absorption_pct,recurrent_absorption_pct,development_absorption_pct,pending_bills_m,total_debt_m,audit_opinion,notes,source) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13)";
+        ? `INSERT INTO national_finance (fiscal_year,approved_budget_m,actual_expenditure_m,recurrent_expenditure_m,development_expenditure_m,overall_absorption_pct,recurrent_absorption_pct,development_absorption_pct,pending_bills_m,total_debt_m,audit_opinion,notes,source,source_url)
+           VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14) ON CONFLICT (fiscal_year) DO UPDATE SET approved_budget_m=EXCLUDED.approved_budget_m,actual_expenditure_m=EXCLUDED.actual_expenditure_m,recurrent_expenditure_m=EXCLUDED.recurrent_expenditure_m,development_expenditure_m=EXCLUDED.development_expenditure_m,overall_absorption_pct=EXCLUDED.overall_absorption_pct,recurrent_absorption_pct=EXCLUDED.recurrent_absorption_pct,development_absorption_pct=EXCLUDED.development_absorption_pct,pending_bills_m=EXCLUDED.pending_bills_m,total_debt_m=EXCLUDED.total_debt_m,audit_opinion=EXCLUDED.audit_opinion,notes=EXCLUDED.notes,source=EXCLUDED.source`
+        : "INSERT OR REPLACE INTO national_finance (fiscal_year,approved_budget_m,actual_expenditure_m,recurrent_expenditure_m,development_expenditure_m,overall_absorption_pct,recurrent_absorption_pct,development_absorption_pct,pending_bills_m,total_debt_m,audit_opinion,notes,source,source_url) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14)";
     await driver.execute(sql, [
       n.fiscalYear, n.approvedBudget, n.actualExpenditure, n.recurrentExpenditure, n.developmentExpenditure,
       n.overallAbsorption, n.recurrentAbsorption, n.developmentAbsorption, n.pendingBills, n.totalDebt,
-      n.auditOpinion, n.notes ?? null, n.source,
+      n.auditOpinion, n.notes ?? null, n.source, n.sourceUrl ?? null,
     ]);
   }
 
