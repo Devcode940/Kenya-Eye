@@ -4,7 +4,7 @@
     "source": "CoB County/National BIRRs; OAG Green Book; County Allocation of Revenue Act",
     "url": "https://cob.go.ke/reports",
     "countyRows": 21,
-    "nationalRows": 3,
+    "nationalRows": 4,
     "auditSummary": {
       "countyExecutivesFY2324": {
         "unmodified": 0,
@@ -36,6 +36,22 @@
     "historicalCountyRows": 18
   },
   "national": [
+    {
+      "fiscalYear": "2024/25",
+      "approvedBudget": 4370000,
+      "actualExpenditure": 4030000,
+      "recurrentExpenditure": null,
+      "developmentExpenditure": null,
+      "overallAbsorption": 92.2,
+      "recurrentAbsorption": null,
+      "developmentAbsorption": null,
+      "pendingBills": null,
+      "totalDebt": null,
+      "auditOpinion": "Not Audited",
+      "notes": "National-government budget execution; different scope from the 47 county-government aggregate stored separately.",
+      "source": "National Treasury FY 2024/25 national budget outturn figures (KSh millions); source document URL pending direct retrieval",
+      "sourceUrl": null
+    },
     {
       "fiscalYear": "2023/24",
       "approvedBudget": 3959464,
