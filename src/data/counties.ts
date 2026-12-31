@@ -80,7 +80,7 @@ const SENATORS_2022: Record<number, [string, string, Coalition]> = {
   8: ["Abass Sheikh Mohamed", "UDM", "Kenya Kwanza"],
   9: ["Ali Ibrahim Roba", "UDM", "Kenya Kwanza"],
   10: ["Mohamed Said Chute", "UDA", "Kenya Kwanza"],
-  11: ["Fatuma Adan Dullo", "Jubilee", "Azimio"],
+  11: ["Fatuma Adan Dullo", "JP", "Other"],
   12: ["Kathuri Murungi", "UDA", "Kenya Kwanza"],
   13: ["Mwenda Gataya", "UDA", "Kenya Kwanza"],
   14: ["Alexander Mundigi", "DP", "Kenya Kwanza"],
@@ -130,8 +130,8 @@ const CURRENT_SENATOR_OVERRIDES: Record<number, [string, string, Coalition]> = {
 };
 const CURRENT_SENATOR_EVIDENCE: Record<number, { effectiveDate: string; sourceUrl: string; source: string }> = {
   11: { effectiveDate: "2022", sourceUrl: "https://www.parliament.go.ke/index.php/node/17468", source: "Parliament of Kenya senator profile; current Isiolo representation" },
-  30: { effectiveDate: "2025-12-02", sourceUrl: "https://www.parliament.go.ke/the-senate/sen-cheburet-kiprono-chemitei-v", source: "Parliament of Kenya Senate Hansard, oath administered 2 December 2025" },
-  28: { effectiveDate: "2023-01-11", sourceUrl: "https://parliament.go.ke/the-senate/sen-kisang-william-kipkemoi-cbs", source: "Parliament of Kenya senator profile; IEBC Notice 143 (published 11 January 2023)" },
+  30: { effectiveDate: "2025-12-02", sourceUrl: "https://www.parliament.go.ke/index.php/node/24998", source: "Parliament of Kenya Senate Hansard, oath administered 2 December 2025" },
+  28: { effectiveDate: "2023-01-19", sourceUrl: "https://www.parliament.go.ke/index.php/the-senate/sen-kisang-william-kipkemoi-cbs", source: "Parliament of Kenya Senate Hansard, oath administered 19 January 2023; IEBC Notice 143 published 11 January 2023" },
   39: { effectiveDate: "2022-12-30", sourceUrl: "https://www.parliament.go.ke/the-senate/sen-david-wafula-wakoli-cbs-mp", source: "Parliament of Kenya Senate Hansard, oath administered 30 December 2022; IEBC Bungoma by-election" },
 };
 
