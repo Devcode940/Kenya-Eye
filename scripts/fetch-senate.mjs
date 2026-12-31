@@ -333,7 +333,7 @@ async function main() {
   console.log(`[fetch-senate] ${records.length} records → ${rows.length} roster rows (validated)`);
 
   const meta = {
-    source: isOffline ? "OpenSanctions mirror (offline snapshot) + four official Parliament profile supplements" : "OpenSanctions mirror + four official Parliament profile supplements",
+    source: isOffline ? "OpenSanctions mirror (offline snapshot) + four official primary-source supplements" : "OpenSanctions mirror + four official primary-source supplements",
     url: ENTITIES_URL,
     version: indexMeta.version,
     exportedAt: indexMeta.lastExport || args.generatedAt || "",
