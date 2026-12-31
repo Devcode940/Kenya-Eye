@@ -159,7 +159,7 @@ record(
     mustNumber(payMatch[1].replaceAll("_", ""), "total trade payables"),
     paySource,
     COB_REPORTS_URL,
-    LAST_UPDATED,
+    null,
   ),
 );
 record(
@@ -172,7 +172,7 @@ record(
     mustNumber(payMatch[2].replaceAll("_", ""), "nairobi trade payables"),
     paySource,
     COB_REPORTS_URL,
-    LAST_UPDATED,
+    null,
   ),
 );
 
