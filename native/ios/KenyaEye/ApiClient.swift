@@ -1,7 +1,9 @@
 import Foundation
 import Combine
 
-private final class NoRedirectDelegate: NSObject, URLSessionTaskDelegate {
+private final class NoRedirectDelegate: NSObject, URLSessionTaskDelegate, URLSessionDownloadDelegate {
+    private let maxDownloadBytes: Int64 = 512 * 1024 * 1024
+
     func urlSession(
         _ session: URLSession,
         task: URLSessionTask,
@@ -11,6 +13,18 @@ private final class NoRedirectDelegate: NSObject, URLSessionTaskDelegate {
     ) {
         // API and authenticated media endpoints must never silently change origin.
         completionHandler(nil)
+    }
+
+    func urlSession(
+        _ session: URLSession,
+        downloadTask: URLSessionDownloadTask,
+        didWriteData bytesWritten: Int64,
+        totalBytesWritten: Int64,
+        totalBytesExpectedToWrite: Int64
+    ) {
+        if totalBytesWritten > maxDownloadBytes || totalBytesExpectedToWrite > maxDownloadBytes {
+            downloadTask.cancel()
+        }
     }
 }
 
@@ -191,6 +205,8 @@ final class ApiClient: ObservableObject {
         let response: URLResponse
         do {
             (temporary, response) = try await session.download(for: request)
+        } catch let error as URLError where error.code == .cancelled {
+            throw APIError("Media file exceeds the permitted download size")
         } catch {
             throw APIError("Could not download media. Check your connection.")
         }
