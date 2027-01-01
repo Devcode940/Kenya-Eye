@@ -31,7 +31,7 @@
       "nairobiShare": 86900,
       "source": "CoB CG-BIRR — outstanding county trade payables Kshs 172.53B; Nairobi City Kshs 86.90B (~50%) (People Daily, 25 Sep 2026)"
     },
-    "note": "National and county-government aggregates are separate scopes. FY2024/25 county-government aggregate figures are from National Treasury 2025 BROP Table 9, explicitly attributed to CoB; the underlying CoB PDF is not bundled. County pending bills remain separately sourced. County rows exist only where a published extract is held; unavailable values are null, not zero.",
+    "note": "National and county-government aggregates are separate scopes. FY2024/25 county-government aggregate figures are from National Treasury 2026 Budget Policy Statement Table 4.1, hosted by Parliament and explicitly attributed to CoB; the original CoB PDF is not bundled. County pending bills remain separately sourced. County rows exist only where a published extract is held; unavailable values are null, not zero.",
     "countyAggregateRows": 1,
     "historicalCountyRows": 18,
     "lastUpdated": "2026-12-31",
@@ -1040,22 +1040,22 @@
   "countyGovernmentAggregate": {
     "fiscalYear": "2024/25",
     "scope": "county-government-aggregate",
-    "approvedBudget": 601700,
-    "actualExpenditure": 470700,
-    "recurrentExpenditure": 347000,
-    "developmentExpenditure": 123800,
+    "approvedBudget": 601689.11,
+    "actualExpenditure": 470735.36,
+    "recurrentExpenditure": 346978.14,
+    "developmentExpenditure": 123757.19,
     "overallAbsorption": 78.2,
     "recurrentAbsorption": 90.7,
     "developmentAbsorption": 56.5,
     "pendingBills": null,
     "totalDebt": null,
-    "source": "National Treasury, 2025 Budget Review and Outlook Paper, Table 9 (FY 2024/25 County Governments' Fiscal Performance; source of data: Controller of Budget)",
-    "sourceUrl": "https://www.treasury.go.ke/wp-content/uploads/2025/10/2025-Budget-Review-and-Outlook-Paper.pdf",
+    "source": "National Treasury, 2026 Budget Policy Statement, Table 4.1 (FY 2024/25 County Governments Overall Expenditure; source of data: Controller of Budget)",
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-02/The%202026%20Budget%20Policy%20Statement_0.pdf#page=79",
     "evidenceStatus": "official-publication-relay",
     "lastUpdated": "2027-01-01",
     "originalPublisher": "Controller of Budget (Kenya)",
-    "retrievalMethod": "official National Treasury BROP table relaying CoB figures",
-    "sourceReportDate": "2025-09",
-    "documentVersion": "2025 Budget Review and Outlook Paper, Table 9"
+    "retrievalMethod": "official National Treasury 2026 Budget Policy Statement, Table 4.1, hosted by Parliament",
+    "sourceReportDate": "2026-02",
+    "documentVersion": "2026 Budget Policy Statement, Table 4.1, PDF page 79"
   }
 }
