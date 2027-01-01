@@ -1,0 +1,8 @@
+# source: National Treasury 2026 Budget Policy Statement, Table 4.1 — County Governments Overall Expenditure for FY 2024/25 (source data: Controller of Budget)
+# url: https://parliament.go.ke/sites/default/files/2026-02/The%202026%20Budget%20Policy%20Statement_0.pdf#page=79
+# reportDate: 2026-02
+Table 4.1: County Governments Overall Expenditure for FY 2024/25
+Total Expenditures | 601,689,110,000 | 470,735,360,000 | 78.2
+Total Development Expenditures | 218,989,610,000 | 123,757,190,000 | 56.5
+Total Recurrent Expenditures | 382,699,520,000 | 346,978,140,000 | 90.7
+Source of Data: Controller of Budget
