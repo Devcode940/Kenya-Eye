@@ -30,7 +30,7 @@ export interface DbDriver {
 
 /* ---------------- SQLite (sql.js) ---------------- */
 
-class SqliteDriver implements DbDriver {
+export class SqliteDriver implements DbDriver {
   private constructor(
     private readonly db: SqlJsDatabase,
     private readonly file: string,
