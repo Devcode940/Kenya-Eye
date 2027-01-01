@@ -262,8 +262,18 @@ final class ApiClient: ObservableObject {
             throw APIError("Cannot reach the API server. Check the API URL and your connection.")
         }
         guard let http = response as? HTTPURLResponse else { throw APIError("Invalid API response") }
-        if http.statusCode == 401 && auth == .citizen && retryRefresh && await refreshCitizenToken() {
-            return try await request(path, method: method, query: query, body: body, contentType: contentType, auth: auth, retryRefresh: false)
+        if http.statusCode == 401 && auth == .citizen && retryRefresh {
+            if await refreshCitizenToken() {
+                return try await request(
+                    path,
+                    method: method,
+                    query: query,
+                    body: body,
+                    contentType: contentType,
+                    auth: auth,
+                    retryRefresh: false
+                )
+            }
         }
         guard (200..<300).contains(http.statusCode) else {
             throw APIError(errorMessage(data, status: http.statusCode), status: http.statusCode)
