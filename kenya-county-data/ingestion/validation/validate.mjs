@@ -241,6 +241,94 @@ if (!Array.isArray(pd.records) || pd.records.length < 1) {
   if (!Array.isArray(pd._meta?.sources) || pd._meta.sources.length < 1) errors.push("public-debt: _meta.sources missing");
 }
 
+// Source-specific debt/fiscal register: published units, nulls, provisional
+// flags, pairwise provenance, and reconciliation arithmetic. This is separate
+// from the legacy public-debt and crosschecks vocabularies above.
+const ds = load("debt/source-series.json");
+const DS_KINDS = new Set(["stock", "creditor", "domestic-holder", "domestic-instrument", "fiscal-revenue", "fiscal-expenditure", "fiscal-financing", "share", "holder-share"]);
+const DS_UNITS = new Set(["Ksh billions", "Ksh millions", "USD billions", "USD millions", "percent"]);
+const DS_STATUSES = new Set(["match", "material difference", "one source only", "not comparable"]);
+if (!Array.isArray(ds.records) || ds.records.length < 1) {
+  errors.push("debt-source-series: records array missing or empty");
+} else {
+  const dsIds = new Set();
+  const dsById = new Map();
+  for (const r of ds.records) {
+    const tag = `debt-source-series:${r.id ?? "<no id>"}`;
+    if (!r.id || typeof r.id !== "string") errors.push("debt-source-series: record without string id");
+    else if (dsIds.has(r.id)) errors.push(`${tag}: duplicate id`);
+    else { dsIds.add(r.id); dsById.set(r.id, r); }
+    if (!DS_KINDS.has(r.kind)) errors.push(`${tag}: bad kind ${r.kind}`);
+    if (!DS_UNITS.has(r.unit)) errors.push(`${tag}: bad unit ${r.unit}`);
+    if (r.amount !== null && !(typeof r.amount === "number" && Number.isFinite(r.amount))) errors.push(`${tag}: amount must be finite or null`);
+    if (r.sharePct !== null && !(typeof r.sharePct === "number" && Number.isFinite(r.sharePct) && r.sharePct >= 0 && r.sharePct <= 100)) errors.push(`${tag}: sharePct must be 0–100 or null`);
+    if (r.amount === null && r.sharePct === null && !/null|'-'/i.test(r.basis ?? "")) errors.push(`${tag}: null amount needs an explicit published-null basis`);
+    if (r.asOf !== null && !/^\d{4}-\d{2}-\d{2}$/.test(r.asOf ?? "")) errors.push(`${tag}: bad asOf`);
+    if (!r.series || !r.label || !r.basis) errors.push(`${tag}: missing series/label/basis`);
+    if (typeof r.provisional !== "boolean") errors.push(`${tag}: provisional must be boolean`);
+    if (!r.source) errors.push(`${tag}: missing source`);
+    if (typeof r.sourceUrl !== "string" || !r.sourceUrl.startsWith("https://")) errors.push(`${tag}: missing https sourceUrl`);
+    if (!/^\d{4}(-\d{2}){0,2}$/.test(r.sourceReportDate ?? "")) errors.push(`${tag}: bad sourceReportDate`);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(r.lastUpdated ?? "")) errors.push(`${tag}: bad lastUpdated`);
+    if (!r.extract) errors.push(`${tag}: missing extract provenance`);
+  }
+  if (ds._meta?.recordCount !== ds.records.length) errors.push("debt-source-series: _meta.recordCount mismatch");
+  if (!Array.isArray(ds._meta?.sources) || ds._meta.sources.length < 1) errors.push("debt-source-series: _meta.sources missing");
+  const toKshBillions = (r) => {
+    if (r.amount === null) return null;
+    if (r.unit === "Ksh billions") return r.amount;
+    if (r.unit === "Ksh millions") return r.amount / 1000;
+    return null;
+  };
+  if (!Array.isArray(ds.reconciliations) || ds.reconciliations.length < 1) {
+    errors.push("debt-source-series: reconciliations array missing or empty");
+  } else {
+    const reconIds = new Set();
+    for (const r of ds.reconciliations) {
+      const tag = `debt-source-series-reconciliation:${r.id ?? "<no id>"}`;
+      if (!r.id || reconIds.has(r.id)) errors.push(`${tag}: missing/duplicate id`);
+      else reconIds.add(r.id);
+      if (!DS_STATUSES.has(r.status)) errors.push(`${tag}: bad status ${r.status}`);
+      if (!r.basisNote) errors.push(`${tag}: missing basisNote`);
+      const left = r.left ? dsById.get(r.left.observationId) : null;
+      const right = r.right ? dsById.get(r.right.observationId) : null;
+      if (r.left && !left) errors.push(`${tag}: left observation missing`);
+      if (r.right && !right) errors.push(`${tag}: right observation missing`);
+      if (r.status === "one source only" && Boolean(r.left) === Boolean(r.right)) errors.push(`${tag}: one-source-only requires exactly one side`);
+      if (["match", "material difference"].includes(r.status) && (!left || !right || r.differenceKshBillions === null)) errors.push(`${tag}: paired status requires two values and a difference`);
+      if (r.status === "not comparable" && r.differenceKshBillions !== null) errors.push(`${tag}: not-comparable difference must be null`);
+      if (left && right) {
+        const a = toKshBillions(left);
+        const b = toKshBillions(right);
+        if (a !== null && b !== null && r.differenceKshBillions !== null) {
+          const expected = b - a;
+          if (Math.abs(expected - r.differenceKshBillions) > 0.000001) errors.push(`${tag}: difference is not right minus left`);
+          const expectedStatus = Math.abs(expected) <= (r.materialityThresholdKshBillions ?? 0.1) + 1e-9 ? "match" : "material difference";
+          if (r.status !== expectedStatus) errors.push(`${tag}: status does not follow the documented rounding rule`);
+        }
+      }
+    }
+    if (ds._meta?.reconciliationCount !== ds.reconciliations.length) errors.push("debt-source-series: _meta.reconciliationCount mismatch");
+    // Regression anchors: these are source discrepancies, not values to smooth.
+    const august = ds.reconciliations.find((r) => r.id === "recon-treasury-cbk-2026-08-domestic");
+    if (!august || august.status !== "material difference" || Math.abs((august.differenceKshBillions ?? 0) - 7.63) > 0.000001) {
+      errors.push("debt-source-series: August CBK/Treasury domestic discrepancy was not preserved");
+    }
+    const nullGrant = ds.records.find((r) => r.period === "FY 2026/27" && r.asOf === "2026-07-31" && r.group === "grants");
+    if (!nullGrant || nullGrant.amount !== null || !nullGrant.provisional) errors.push("debt-source-series: July grants must remain a provisional null");
+    const sepCbk = ds.records.find((r) => r.series === "cbk-weekly-2026-12-24-table-10" && r.asOf === "2026-09-30" && r.group === "total");
+    if (!sepCbk?.provisional) errors.push("debt-source-series: CBK September Table 10 provisional flag missing");
+    const table7Shares = ds.records.filter((r) => r.series === "cbk-weekly-2026-12-24-table-7" && r.unit === "percent");
+    if (table7Shares.length !== 16 || new Set(table7Shares.map((r) => r.asOf)).size !== 8 || table7Shares.some((r) => !r.basis.includes("distinct from Table 8"))) {
+      errors.push("debt-source-series: CBK Table 7 securities-share rows must be retained on a distinct basis");
+    }
+    const chart2Shares = ds.records.filter((r) => r.series === "treasury-bulletin-2026-09-chart-2");
+    if (chart2Shares.length !== 6 || chart2Shares.some((r) => r.unit !== "percent" || r.amount !== null || r.sharePct === null)) {
+      errors.push("debt-source-series: Treasury Chart 2 category shares must remain published percentages");
+    }
+  }
+}
+
 // Audit opinions dataset: structure, opinion/count exclusivity, complete-distribution
 // sum checks, entity resolution, attribution and date formats.
 const ao = load("audit/audit-opinions.json");

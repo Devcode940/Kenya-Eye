@@ -343,6 +343,7 @@ try {
   {
     const dataDir = join(here, "..", "..", "kenya-county-data", "data");
     const pd = JSON.parse(readFileSync(join(dataDir, "debt", "public-debt.json"), "utf8"));
+    const ds = JSON.parse(readFileSync(join(dataDir, "debt", "source-series.json"), "utf8"));
     const ao = JSON.parse(readFileSync(join(dataDir, "audit", "audit-opinions.json"), "utf8"));
     const pb = JSON.parse(readFileSync(join(dataDir, "pending-bills", "pending-bills.json"), "utf8"));
     const hasAttribution = (r) =>
@@ -362,6 +363,20 @@ try {
     check("public-debt kind filter returns only stock rows", pdKind.length > 0 && pdKind.every((r) => r.kind === "stock"));
     const pdBad = await (await fetch(`${BASE}/public-debt?kind=bogus`)).json();
     check("public-debt unknown kind → []", Array.isArray(pdBad) && pdBad.length === 0);
+
+    const sourceSeries = await (await fetch(`${BASE}/debt-source-series`)).json();
+    check("debt-source-series API serves source-specific observations", sourceSeries.length === ds.records.length);
+    const augustCbk = sourceSeries.find((r) => r.id === "cbk-weekly-t10-aug-26-domestic");
+    const treasuryAugust = sourceSeries.find((r) => r.id === "pd-stock-2026-08-domestic");
+    const julyGrants = sourceSeries.find((r) => r.period === "FY 2026/27" && r.asOf === "2026-07-31" && r.group === "grants");
+    check("debt-source-series preserves August source values and July null",
+      augustCbk?.amount === 7676.02 && treasuryAugust?.amount === 7668.39 &&
+      julyGrants?.amount === null && julyGrants?.sharePct === null && julyGrants?.provisional === true);
+    const reconciliations = await (await fetch(`${BASE}/debt-source-series/reconciliations`)).json();
+    const augustDifference = reconciliations.find((r) => r.id === "recon-treasury-cbk-2026-08-domestic");
+    check("debt reconciliations preserve both sides and material difference", reconciliations.length === ds.reconciliations.length &&
+      augustDifference?.status === "material difference" && augustDifference?.differenceKshBillions === 7.63 &&
+      augustDifference?.left?.amount === 7668.39 && augustDifference?.right?.amount === 7676.02);
 
     const aoRes = await fetch(`${BASE}/audit-opinions`);
     const aoBody = await aoRes.json();

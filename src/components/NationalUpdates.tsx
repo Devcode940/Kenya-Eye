@@ -13,6 +13,7 @@ import { formatKesBillions, formatKesMillions } from "../lib/format";
 import { latestNationalDebtStocks } from "../lib/public-debt";
 import { useRouter } from "../lib/router";
 import { Badge, Card, SectionTitle, StatCard } from "./ui";
+import { DebtSourceSeriesPanel } from "./DebtSourceSeries";
 
 const PRIMARY_CBK_SLUGS = ["banking-sector", "monetary-policy", "events"] as const;
 
@@ -363,6 +364,7 @@ export function NationalUpdates() {
         <GovDashActivityCard />
       </div>
       <NationalFinanceCard />
+      <DebtSourceSeriesPanel compact />
       <ExchangeRatesCard />
     </section>
   );

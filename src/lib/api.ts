@@ -23,6 +23,7 @@ export function setAdminToken(token: string | null): void {
 }
 
 import { citizenToken } from "./supabase";
+import type { DebtReconciliationRecord, DebtSourceRecord } from "./types";
 
 /** Bearer for API calls: the admin console token when present, otherwise the
  * citizen's Supabase session (citizen writes require it server-side). */
@@ -519,6 +520,20 @@ export interface SourceMedia {
 export const api = {
   /** Public, non-PII aggregate counts for the UI. */
   publicStats: () => req<ApiPublicStats>("/public-stats"),
+
+  /** Source-specific debt/fiscal observations and pairwise reconciliations. */
+  debtSourceSeries: (filters: { series?: string; kind?: string; asOf?: string; period?: string; group?: string } = {}) => {
+    const qs = new URLSearchParams();
+    for (const [key, value] of Object.entries(filters)) if (value) qs.set(key, value);
+    const suffix = qs.toString();
+    return req<DebtSourceRecord[]>(`/debt-source-series${suffix ? `?${suffix}` : ""}`);
+  },
+  debtReconciliations: (filters: { status?: string; topic?: string; asOf?: string } = {}) => {
+    const qs = new URLSearchParams();
+    for (const [key, value] of Object.entries(filters)) if (value) qs.set(key, value);
+    const suffix = qs.toString();
+    return req<DebtReconciliationRecord[]>(`/debt-source-series/reconciliations${suffix ? `?${suffix}` : ""}`);
+  },
 
   /** Local build-time source archive (PDFs + videos) — empty until `npm run sources:fetch` has run. */
   sourceMedia: () => req<{ count: number; files: SourceMedia[] }>("/sources/media"),

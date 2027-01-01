@@ -28,6 +28,7 @@ import { useRouter } from "../lib/router";
 import { AuditBadge, Card, DataGap, SectionTitle, StatCard } from "../components/ui";
 import type { AuditOpinion } from "../lib/types";
 import { PUBLIC_DEBT_META, PUBLIC_DEBT_RECORDS } from "../data/public-debt";
+import { DebtSourceSeriesPanel } from "../components/DebtSourceSeries";
 
 function NationalPublicDebt() {
   const latestDate = PUBLIC_DEBT_RECORDS.filter((r) => r.kind === "stock").map((r) => r.asOf).sort().at(-1);
@@ -178,6 +179,7 @@ export function FinancePage() {
   return (
     <div className="space-y-6">
       <NationalPublicDebt />
+      <DebtSourceSeriesPanel />
       <div>
         <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-ke-red">Controller of Budget · OAG · CoG</p>
         <h1 className="font-display text-3xl sm:text-4xl">Finance & Audit Dashboard</h1>

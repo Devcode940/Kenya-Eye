@@ -1,0 +1,69 @@
+# source: Central Bank of Kenya Weekly Bulletin, 24 December 2026
+# publisher: Central Bank of Kenya
+# url: https://centralbank.go.ke/wp-content/uploads/documents/Weekly-CBK-Bulletin-24-December-2026-2.pdf
+# reportDate: 2026-12-24
+# updated: 2026-12-24
+# note: Selected verbatim tables extracted directly from the official CBK PDF. Table 7 and Table 8 are in KSh billion and percent respectively; Table 7's securities-only percentage subrows and Table 8's gross-domestic percentages are separate bases. Table 9 is sector shares; Table 10 is public debt in KSh/USD billions. The September 2026 column in Table 10 is marked provisional by CBK. A dash or blank is not replaced with an estimate.
+
+## Table 7: Government Domestic Debt (KSh Billion)
+
+|  | 30-Jun-26 | 31-Jul-26 | 31-Aug-26 | 30-Sep-26 | 30-Oct-26 | 27-Nov-26 | 11-Dec-26 | 18-Dec-26 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1. Treasury Bills (Excluding Repos) | 1,118.15 | 1,143.64 | 1,202.59 | 1,206.51 | 1,234.69 | 1,240.97 | 1,232.24 | 1,229.39 |
+| (As % of total securities) | 15.66 | 15.66 | 15.89 | 15.72 | 15.84 | 15.72 | 15.63 | 15.51 |
+| 2. Treasury Bonds | 6,021.15 | 6,157.18 | 6,365.63 | 6,468.61 | 6,561.03 | 6,653.17 | 6,653.17 | 6,698.77 |
+| (As % of total securities) | 84.34 | 84.34 | 84.11 | 84.28 | 84.16 | 84.28 | 84.37 | 84.49 |
+| 3. Total Securities (1+2) | 7,139.31 | 7,300.82 | 7,568.22 | 7,675.12 | 7,795.72 | 7,894.14 | 7,885.41 | 7,928.16 |
+| 4. Overdraft at Central Bank | 90.99 | 70.32 | 7.55 | 10.60 | 0.05 | 0.00 | 14.74 | 20.03 |
+| 5. Other Domestic debt* | 96.90 | 92.02 | 100.25 | 98.90 | 98.65 | 98.21 | 98.89 | 98.89 |
+| of which IMF funds on-lent to Government | 78.32 | 73.94 | 74.54 | 74.06 | 73.81 | 73.81 | 73.30 | 73.30 |
+| 6. Gross Domestic Debt (3+4+5) | 7,327.20 | 7,463.16 | 7,676.02 | 7,784.63 | 7,894.42 | 7,992.35 | 7,999.04 | 8,047.09 |
+
+** Other domestic debt includes clearing items in transit, advances from commercial banks and Pre-1997 Government Overdraft.*
+*Source: Central Bank of Kenya*
+
+## Table 8: Composition of Government Domestic Debt by Instrument (Percent)
+
+|  | 30-Jun-26 | 31-Jul-26 | 31-Aug-26 | 30-Sep-26 | 30-Oct-26 | 27-Nov-26 | 11-Dec-26 | 18-Dec-26 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Treasury bills (Excluding Repos) | 15.26 | 15.32 | 15.67 | 15.50 | 15.64 | 15.53 | 15.40 | 15.28 |
+| Treasury bonds | 82.18 | 82.50 | 82.93 | 83.09 | 83.11 | 83.24 | 83.17 | 83.24 |
+| Overdraft at Central Bank | 1.24 | 0.94 | 0.10 | 0.14 | 0.00 | 0.00 | 0.18 | 0.25 |
+| Other domestic debt | 1.32 | 1.23 | 1.31 | 1.27 | 1.25 | 1.23 | 1.24 | 1.23 |
+| of which IMF fund on lent to government | 1.07 | 0.99 | 0.97 | 0.95 | 0.93 | 0.92 | 0.92 | 0.91 |
+| Total | 100.00 | 100.00 | 100.00 | 100.00 | 100.00 | 100.00 | 100.00 | 100.00 |
+
+*Source: Central Bank of Kenya*
+
+## Table 9: Government Securities by Sector (Percent)
+
+|  | 26-Jun-26 | 31-Jul-26 | 28-Aug-26 | 25-Sep-26 | 30-Oct-26 | 27-Nov-26 | 11-Dec-26 | 18-Dec-26 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Financial Corporations | 79.90 | 79.95 | 79.99 | 79.79 | 80.15 | 80.32 | 80.41 | 80.48 |
+| O/W Commercial Banks | 35.72 | 35.42 | 34.63 | 34.03 | 33.08 | 32.72 | 32.68 | 32.50 |
+| Pension Funds | 14.33 | 14.51 | 14.04 | 13.95 | 13.85 | 13.88 | 13.91 | 14.02 |
+| Insurance Companies | 14.06 | 14.10 | 13.82 | 13.91 | 14.04 | 14.12 | 14.15 | 14.17 |
+| General Government | 7.09 | 7.10 | 6.85 | 7.00 | 6.95 | 7.07 | 7.05 | 7.02 |
+| Households | 6.33 | 6.23 | 6.24 | 6.19 | 6.16 | 6.13 | 6.14 | 6.12 |
+| Non-Residents | 4.18 | 4.21 | 4.50 | 4.57 | 4.35 | 4.15 | 4.09 | 4.06 |
+| Nonfinancial corporations | 1.52 | 1.54 | 1.51 | 1.54 | 1.49 | 1.44 | 1.43 | 1.43 |
+| Non-Profit Institutions | 0.98 | 0.97 | 0.91 | 0.91 | 0.91 | 0.88 | 0.89 | 0.90 |
+| Total | 100.00 | 100.00 | 100.00 | 100.00 | 100.00 | 100.00 | 100.00 | 100.00 |
+
+**Data has been re-classified to adopt a sectorization that is aligned with global best practices, including Government Finance Statistics Manual (GFSM) 2014, Public Sector Debt Statistics 2014 Manual, System of National Accounts (SNA)*
+*2008, and Monetary and Financial Statistics (MFS) 2016. The new classification leverages on the Dhow Central Securities Depository (DhowCSD) system which has the capability to identify the ultimate holders of government
+securities. The new classification also captures information on any transfer of government securities that take place in the secondary market.*
+*Source: Central Bank of Kenya*
+
+## Table 10: Public Debt
+
+|  | Dec-24 | Jun-25 | Dec-25 | Mar-26 | Jun-26 | Jul-26 | Aug-26 | Sep-2026* |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Domestic debt (Ksh Bn) | 5,868.77 | 6,326.01 | 6,837.51 | 7,149.72 | 7,327.20 | 7,463.16 | 7,676.02 | 7,784.63 |
+| Public &amp; Publicly Guaranteed External debt (USD Bn) | 39.11 | 42.44 | 42.34 | 43.74 | 43.90 | 44.56 | 44.80 | 44.29 |
+| Public &amp; Publicly Guaranteed External debt (Ksh Bn) | 5,057.01 | 5,484.83 | 5,461.97 | 5,683.22 | 5,684.69 | 5,765.73 | 5,799.13 | 5,748.16 |
+| Public Debt (Ksh Bn) | 10,925.78 | 11,810.84 | 12,299.48 | 12,832.94 | 13,011.89 | 13,228.89 | 13,475.15 | 13,532.78 |
+
+### * Provisional
+
+*Source: The National Treasury and Central Bank of Kenya*
