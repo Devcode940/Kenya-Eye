@@ -1,9 +1,6 @@
 // Senate of Kenya — 13th Parliament (2022–2027).
 //
-// The roster is generated from the OpenSanctions `ke_senate` mirror, then reconciled against
-// the official Parliament of Kenya roster. The mirror currently omits Isiolo, so the
-// Parliament profile for Sen. Fatuma Adan Dullo is added as a separately attributed row.
-// The generator enforces 47 unique elected counties + 20 nominated seats.
+// The current roster is ingested directly from Parliament of Kenya Senate member directory.\n// Every elected and nominated entry links to an individual official Parliament profile.\n// Historical IEBC declarations remain a separate archive, not the current roster.
 
 import type { SenateRosterMeta, SenateRosterRow } from "./senate-roster";
 
@@ -31,7 +28,7 @@ export const SENATE_SOURCES = [
   {
     name: "Official Senate roster (parliament.go.ke)",
     url: "https://www.parliament.go.ke/the-senate/senators",
-    how: "HTML table of all 67 senators (name, county, party, elected/nominated) + per-member 'More Info' pages. This app ingests the same roster at build time from the OpenSanctions mirror below.",
+    how: "HTML table of all 67 senators (name, county, party, elected/nominated) plus individual official member profile pages. This app ingests the directory directly at build time.",
     curl: "curl -sL 'https://www.parliament.go.ke/the-senate/senators' | grep -oP '(?<=<td>)[^<]+'",
   },
   {
@@ -53,9 +50,9 @@ export const SENATE_SOURCES = [
     curl: "See 'Historical data' → XLS/CSV on the page",
   },
   {
-    name: "OpenSanctions — ke_senate dataset (monthly refresh)",
+    name: "OpenSanctions — ke_senate (secondary cross-check only)",
     url: "https://www.opensanctions.org/datasets/ke_senate/",
-    how: "The build-time source of the roster in this app: each sitting senator with name, county and political party. Refresh with `npm run data:senate` (verifies byte size and entity structure, then regenerates src/data/senate-roster.ts).",
+    how: "Secondary mirror retained for historical cross-checks only. It is not used as the current officeholder source; current names, parties, seats and profile links come from Parliament of Kenya.",
     curl: "npm run data:senate",
   },
   {
