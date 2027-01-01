@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Build-time ingest: Controller of Budget BIRR extracts → budget absorption dataset.
+// Build-time ingest: Controller of Budget BIRR extracts and official Treasury relays → budget absorption dataset.
 //
 // Reads the committed verbatim source extracts in kenya-county-data/ingestion/treasury/cob-birr-sources/
 // (official CoB National + County Governments Budget Implementation Review Report figure
@@ -187,9 +187,9 @@ const SPECS = [
     fiscalYear: "2024/25",
     reportingPeriod: "annual",
     extract: (b) => {
-      const total = mustMatch(b, /Total Expenditures\\s*\\|\\s*([\\d,]+)\\s*\\|\\s*([\\d,]+)\\s*\\|\\s*([\\d.]+)/i, "county-fy2425 total");
-      const development = mustMatch(b, /Total Development Expenditures\\s*\\|\\s*([\\d,]+)\\s*\\|\\s*([\\d,]+)\\s*\\|\\s*([\\d.]+)/i, "county-fy2425 development");
-      const recurrent = mustMatch(b, /Total Recurrent Expenditures\\s*\\|\\s*([\\d,]+)\\s*\\|\\s*([\\d,]+)\\s*\\|\\s*([\\d.]+)/i, "county-fy2425 recurrent");
+      const total = mustMatch(b, /Total Expenditures\s*\|\s*([\d,]+)\s*\|\s*([\d,]+)\s*\|\s*([\d.]+)/i, "county-fy2425 total");
+      const development = mustMatch(b, /Total Development Expenditures\s*\|\s*([\d,]+)\s*\|\s*([\d,]+)\s*\|\s*([\d.]+)/i, "county-fy2425 development");
+      const recurrent = mustMatch(b, /Total Recurrent Expenditures\s*\|\s*([\d,]+)\s*\|\s*([\d,]+)\s*\|\s*([\d.]+)/i, "county-fy2425 recurrent");
       const approvedBudget = kesToMillions(total[1]);
       const actualExpenditure = kesToMillions(total[2]);
       const split = kesToMillions(development[2]) + kesToMillions(recurrent[2]);
