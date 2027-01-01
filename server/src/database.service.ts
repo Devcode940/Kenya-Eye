@@ -6,7 +6,7 @@
 // Selected with KYG_DB_DRIVER=sqlite|pglite|pg. All SQL uses $1..$n placeholders;
 // the sqlite driver rewrites them to ? before binding. On first run (or when empty)
 // the schema is applied and the JSON dataset is seeded (see seeder.ts).
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { Injectable, OnModuleDestroy, OnModuleInit } from "@nestjs/common";
 import initSqlJs, { type Database as SqlJsDatabase } from "sql.js";
@@ -42,12 +42,71 @@ class SqliteDriver implements DbDriver {
     return new SqliteDriver(db, file);
   }
 
+  /**
+   * Rewrite Postgres-style $1..$n placeholders to SQLite ? markers. The scan
+   * skips string literals, quoted identifiers, and comments, so a literal
+   * "$1" inside any of those is never mistaken for a parameter (a blind
+   * regex replace would corrupt the SQL and change the parameter count).
+   */
   private static toSqlite(sql: string): string {
-    return sql.replace(/\$(\d+)/g, "?");
+    let out = "";
+    let i = 0;
+    const n = sql.length;
+    while (i < n) {
+      const ch = sql[i];
+      if (ch === "'" || ch === '"') {
+        // Quoted literal/identifier: copy verbatim, honoring doubled-quote escapes.
+        let j = i + 1;
+        while (j < n) {
+          if (sql[j] === ch) {
+            if (sql[j + 1] === ch) {
+              j += 2;
+              continue;
+            }
+            j += 1;
+            break;
+          }
+          j += 1;
+        }
+        out += sql.slice(i, j);
+        i = j;
+        continue;
+      }
+      if (ch === "-" && sql[i + 1] === "-") {
+        const end = sql.indexOf("\n", i);
+        const j = end === -1 ? n : end;
+        out += sql.slice(i, j);
+        i = j;
+        continue;
+      }
+      if (ch === "/" && sql[i + 1] === "*") {
+        const end = sql.indexOf("*/", i + 2);
+        const j = end === -1 ? n : end + 2;
+        out += sql.slice(i, j);
+        i = j;
+        continue;
+      }
+      if (ch === "$") {
+        let j = i + 1;
+        while (j < n && sql[j] >= "0" && sql[j] <= "9") j += 1;
+        if (j > i + 1) {
+          out += "?";
+          i = j;
+          continue;
+        }
+      }
+      out += ch;
+      i += 1;
+    }
+    return out;
   }
 
   private persist() {
-    writeFileSync(this.file, Buffer.from(this.db.export()));
+    // Write-then-rename: a crash mid-export can never leave a torn database
+    // file behind (rename is atomic on the same filesystem).
+    const tmp = `${this.file}.tmp`;
+    writeFileSync(tmp, Buffer.from(this.db.export()));
+    renameSync(tmp, this.file);
   }
 
   async exec(sql: string): Promise<void> {
@@ -148,7 +207,9 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
     const name = process.env.KYG_DB_DRIVER ?? "sqlite";
     const file = process.env.KYG_DB_FILE ?? join(DATA_DIR, "backend", name === "pglite" ? "dev.pglite" : "dev.db");
     if (name === "pglite") {
-      this.description = `postgres(pglite:${process.env.KYG_DB_FILE ?? "memory"})`;
+      // An explicitly empty KYG_DB_FILE means in-memory (tests); otherwise the
+      // computed default data directory is used so data survives restarts.
+      this.description = file ? `postgres(pglite:${file.split("/").pop()})` : "postgres(pglite:memory)";
       this.dialect = "postgres";
       this.target = { kind: "pglite", file };
     } else if (name === "pg") {
@@ -169,7 +230,7 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
 
   async onModuleInit(): Promise<void> {
     if (this.target.kind === "sqlite") this.driver = await SqliteDriver.create(this.target.file);
-    else if (this.target.kind === "pglite") this.driver = await PgliteDriver.create(process.env.KYG_DB_FILE);
+    else if (this.target.kind === "pglite") this.driver = await PgliteDriver.create(this.target.file);
     else this.driver = PgDriver.create(this.target.url);
 
     // Baseline + forward migrations first (ledger: schema_migrations), then seed.

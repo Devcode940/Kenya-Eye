@@ -179,15 +179,36 @@ async function verifySupabaseCitizenToken(token: string): Promise<CitizenUser | 
 }
 
 /**
- * Verify a bearer token with Firebase first, then with Supabase when the
- * legacy web configuration is present. Configuration errors are deliberately
- * not swallowed: the guard turns them into a clear 503 response.
+ * True when the token's (unverified) payload claims a Firebase issuer. This
+ * only routes verification — it never grants access: the selected provider
+ * still fully verifies signature, issuer, audience, and expiry.
+ */
+function claimsFirebaseIssuer(token: string): boolean {
+  const parts = token.split(".");
+  if (parts.length !== 3) return false;
+  try {
+    const payload = JSON.parse(Buffer.from(parts[1], "base64url").toString("utf8")) as { iss?: unknown };
+    return typeof payload.iss === "string" && payload.iss.startsWith("https://securetoken.google.com/");
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Verify a bearer token with the provider that issued it. Firebase tokens
+ * are verified only by Firebase Admin: a Firebase token that fails
+ * verification (expired, revoked, wrong audience) fails closed here and is
+ * never re-evaluated by Supabase. Only non-Firebase tokens (the web client's
+ * Supabase tokens) fall through to the legacy verifier. Configuration
+ * errors are deliberately not swallowed: the guard turns them into a clear
+ * 503 response.
  */
 export async function verifyCitizenToken(token: string): Promise<CitizenUser | null> {
   const firebase = firebaseServiceAccount();
   if (firebase) {
     const user = await verifyFirebaseCitizenToken(token, firebase);
     if (user) return user;
+    if (claimsFirebaseIssuer(token)) return null;
   }
   return verifySupabaseCitizenToken(token);
 }
