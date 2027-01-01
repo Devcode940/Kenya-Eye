@@ -3,7 +3,7 @@
 // findings (official statements only, per county and national/report level).
 //
 // Assembles concise per-county and national summaries with key issues quoted
-// verbatim from OAG report extracts (this directory + the tender-anomalies OAG
+// quoted from cited OAG report extracts (direct or relayed; evidence mode is retained in output). This directory + the tender-anomalies OAG
 // extracts). Nothing is invented: every summary fragment and every keyIssues
 // quote is asserted against its extract at ingest (whitespace-normalised, so
 // line-wrapped PDF/article text matches). fiscalYear stays null when the
@@ -329,7 +329,7 @@ export interface AuditFindingRecord {
   fiscalYear: string | null;
   /** Concise summary restating only facts stated in the cited source. */
   summary: string;
-  /** Verbatim quotes / statements from the official report extract. */
+  /** Quoted statements from the cited extract; evidenceMode distinguishes direct official documents from media relays. */
   keyIssues: string[];
   source: string;
   sourceUrl: string;

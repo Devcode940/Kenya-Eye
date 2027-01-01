@@ -32,10 +32,10 @@ const OUT_PATH = join(ROOT, "src", "data", "senate-roster.ts");
 const PARLIAMENT_ISIOLO_PROFILE = "https://www.parliament.go.ke/index.php/node/17468";
 const PARLIAMENT_SENATE_ROSTER = "https://www.parliament.go.ke/the-senate/senators";
 const OFFICIAL_CURRENT_SENATE = new Map([
-  ["Fatuma Adan Dullo", { sourceUrl: PARLIAMENT_ISIOLO_PROFILE, sourceTier: "primary", evidenceMode: "direct", retrievalMethod: "Parliament of Kenya senator profile", documentVersion: "Parliament profile", effectiveDate: "2022" }],
-  ["Cheburet Kiprono Chemitei V.", { sourceUrl: "https://iebc.or.ke/uploads/resources/EHWTStffeC.pdf", sourceTier: "primary", evidenceMode: "direct", retrievalMethod: "IEBC Gazette Notice 17611; Parliament Hansard confirms oath", documentVersion: "Gazette Notice 17611 published 1 December 2025 declares Cheburet elected with 55,246 votes; Hansard confirms oath 2 December 2025", effectiveDate: "2025-12-02" }],
+  ["Fatuma Adan Dullo", { sourceUrl: PARLIAMENT_ISIOLO_PROFILE, sourceTier: "primary", evidenceMode: "direct", retrievalMethod: "Parliament of Kenya senator profile", documentVersion: "Parliament profile", effectiveDate: null }],
+  ["Cheburet Kiprono Chemitei V.", { sourceUrl: "https://www.parliament.go.ke/index.php/node/24998", sourceTier: "primary", evidenceMode: "direct", retrievalMethod: "Parliament of Kenya Senate Hansard; IEBC Gazette Notice 17611 PDF link not independently verified", documentVersion: "Hansard records oath administered 2 December 2025; Gazette Notice 17611 PDF contents not independently verified", effectiveDate: "2025-12-02" }],
   ["Kisang William Kipkemoi", { sourceUrl: "https://iebc.or.ke/uploads/resources/1I8vyxes9K.pdf", sourceTier: "primary", evidenceMode: "direct", retrievalMethod: "IEBC Gazette Notice 143; Parliament of Kenya profile/Hansard", documentVersion: "Gazette Notice 143 published 11 January 2023 declares Kisang elected with 41,378 votes; oath 19 January 2023", effectiveDate: "2023-01-19" }],
-  ["David Wafula Wakoli", { sourceUrl: "https://iebc.or.ke/uploads/resources/Tf9F34eDJZ.pdf", sourceTier: "primary", evidenceMode: "direct", retrievalMethod: "IEBC Gazette Notice 15569; Parliament of Kenya profile/Hansard", documentVersion: "Gazette Notice 15569 declares David Wafula Wakoli elected in Bungoma with 66,032 votes; oath 30 December 2022", effectiveDate: "2022-12-30" }],
+  ["David Wafula Wakoli", { county: "Bungoma", party: "FORD-KENYA", sourceUrl: "https://iebc.or.ke/uploads/resources/Tf9F34eDJZ.pdf", sourceTier: "primary", evidenceMode: "direct", retrievalMethod: "IEBC Gazette Notice 15569; Parliament of Kenya profile/Hansard", documentVersion: "Gazette Notice 15569 declares David Wafula Wakoli elected in Bungoma with 66,032 votes; oath 30 December 2022", effectiveDate: "2022-12-30" }],
 ]);
 
 function fail(msg) {
@@ -254,11 +254,12 @@ export interface SenateRosterMeta {
   entityCount: number;
   targetCount: number;
   supplementalSources?: string[];
+  unverifiedSupplementalSources?: string[];
 }
 
 export const SENATE_ROSTER_META: SenateRosterMeta = {
   source: ${ts(meta.source)},
-  dataset: "ke_senate + Parliament of Kenya supplement",
+  dataset: "ke_senate + IEBC and Parliament supplements",
   url: ${ts(meta.url)},
   version: ${ts(meta.version)},
   exportedAt: ${ts(meta.exportedAt)},
@@ -273,6 +274,7 @@ export const SENATE_ROSTER_META: SenateRosterMeta = {
   rosterCount: ${meta.rosterCount},
   electedSeatCount: ${meta.electedSeatCount},
   nominatedSeatCount: ${meta.nominatedSeatCount},
+  unverifiedSupplementalSources: ["https://iebc.or.ke/uploads/resources/EHWTStffeC.pdf"],
   supplementalSources: [${ts(PARLIAMENT_SENATE_ROSTER)}, ${ts(PARLIAMENT_ISIOLO_PROFILE)}, ${ts("https://iebc.or.ke/uploads/resources/EHWTStffeC.pdf")}, ${ts("https://www.parliament.go.ke/index.php/node/24998")}, ${ts("https://iebc.or.ke/uploads/resources/1I8vyxes9K.pdf")}, ${ts("https://www.parliament.go.ke/index.php/the-senate/sen-kisang-william-kipkemoi-cbs")}, ${ts("https://iebc.or.ke/uploads/resources/Tf9F34eDJZ.pdf")}, ${ts("https://www.parliament.go.ke/the-senate/sen-david-wafula-wakoli-cbs-mp")}],
 };
 

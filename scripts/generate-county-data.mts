@@ -62,7 +62,7 @@ function write(rel: string, obj: unknown) {
   console.log("wrote", rel);
 }
 
-const brief = (p: { name: string; title: string; party: string; coalition: string; id: string; verified?: boolean; sourceUrl?: string | null; bioSource?: string | null; termStart?: string; termEnd?: string }) => ({
+const brief = (p: { name: string; title: string; party: string; coalition: string; id: string; verified?: boolean; sourceUrl?: string | null; bioSource?: string | null; termStart?: string | null; termEnd?: string | null }) => ({
   id: p.id, name: p.name, title: p.title, party: p.party, coalition: p.coalition,
   verified: p.verified ?? false, sourceUrl: p.sourceUrl ?? null, bioSource: p.bioSource ?? null,
   termStart: p.termStart ?? null, termEnd: p.termEnd ?? null,
@@ -262,15 +262,29 @@ write("environment/environment.json", {
 const representativeRows = COUNTIES.flatMap((c) => [
   c.governor, c.deputyGovernor, c.senator, c.womanRep, ...c.mps, c.countySecretary, c.countyAttorney,
 ].filter((p): p is NonNullable<typeof p> => Boolean(p)));
+const mpRows = representativeRows.filter((p) => p.title.startsWith("MP,")).length;
+const identityReviewCount = representativeRows.filter((p) => p.identityReviewStatus === "unresolved").length;
+const senateRowsWithoutCurrentEvidence = representativeRows.filter((p) => p.title.startsWith("Senator,") && !p.verified).length;
 write("counties/representatives.json", {
   _meta: {
     generatedAt: NOW,
     source: "IEBC 2022 declarations; Parliament of Kenya profiles; county gazettes",
     scope: "county representatives only; national executive officeholders are maintained separately",
     total: representativeRows.length,
+    mpRows,
+    mpSeatsIn2022Archive: 290,
+    mpCoverageStatus: mpRows < 290 ? "partial" : "complete",
+    identityReviewCount,
+    senateRowsWithoutCurrentEvidence,
     verifiedRows: representativeRows.filter((p) => p.verified === true && Boolean(p.sourceUrl)).length,
     rowsWithoutDirectSourceUrl: representativeRows.filter((p) => !p.sourceUrl).length,
-    note: "verified is an explicit row-level evidence assertion; absence of a direct sourceUrl must never be interpreted as verified.",
+    note: "verified is an explicit row-level evidence assertion; absence of a direct sourceUrl must never be interpreted as verified. The 2022 election archive is historical and is not treated as a current MP officeholder roster. Senate rows without direct current-holder evidence have null term dates.",
+    notes: [
+      `Only ${mpRows} constituency MP records are attached against the 290-seat 2022 constituency baseline; the declaration archive is historical and is not a current roster.`,
+      `${senateRowsWithoutCurrentEvidence} Senate records remain 2022 declaration snapshots without direct current-holder evidence; exact term boundaries remain null.`,
+      "Two Cynthia Muge records remain flagged for identity review; do not merge or bulk-replace without primary-source identity and effective-date evidence.",
+      "Baringo current-holder status is supported by Parliament Hansard; the IEBC Gazette Notice 17611 PDF contents remain unverified.",
+    ],
   },
   representatives: representativeRows.map((p) => ({ ...p, verified: p.verified === true && Boolean(p.sourceUrl), sourceUrl: p.sourceUrl ?? null })),
 });

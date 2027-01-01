@@ -21,8 +21,8 @@ export interface Person {
   jurisdiction: string;
   countyCode?: number;
   /** ISO dates for current records; historical year-only terms use YYYY. */
-  termStart: string;
-  termEnd: string;
+  termStart: string | null;
+  termEnd: string | null;
   /** Actual date the current officeholder took office; distinct from the 2022 election declaration date. */
   effectiveDate?: string | null;
   bio?: string | null;

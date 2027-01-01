@@ -48,12 +48,14 @@ export function slugify(value: string): string {
 }
 
 /** Compact year range used in officeholder rows and badges. */
-export function formatTermYears(termStart: string, termEnd: string): string {
+export function formatTermYears(termStart: string | null, termEnd: string | null): string {
+  if (!termStart || !termEnd) return "Dates not verified";
   return `${termStart.slice(0, 4)}–${termEnd.slice(0, 4)}`;
 }
 
 /** Display an office term, preserving exact dates when they are available. */
-export function formatTermRange(termStart: string, termEnd: string): string {
+export function formatTermRange(termStart: string | null, termEnd: string | null): string {
+  if (!termStart || !termEnd) return "Dates not verified";
   // Historical records may deliberately use year-only terms when exact dates
   // are not consistently verified. Do not parse those years as ISO dates.
   if (/^\d{4}$/.test(termStart) && /^\d{4}$/.test(termEnd)) {

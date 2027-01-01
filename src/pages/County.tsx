@@ -727,9 +727,11 @@ export function RepPage({ id }: { id: string }) {
               <OfficeholderBadge person={person} />
               {person.party && <span className="rounded-full border border-border px-2 py-0.5 text-[11px]">{person.party}</span>}
               <span className="rounded-full border border-border px-2 py-0.5 text-[11px]">
-                {person.isFormer
-                  ? formatTermRange(person.termStart, person.termEnd)
-                  : `${person.termStart.slice(0, 4)}–${person.termEnd.slice(0, 4)}`}
+                {!person.termStart || !person.termEnd
+                  ? "Term dates not independently verified"
+                  : person.isFormer
+                    ? formatTermRange(person.termStart, person.termEnd)
+                    : `${person.termStart.slice(0, 4)}–${person.termEnd.slice(0, 4)}`}
               </span>
             </div>
             {person.bio ? (

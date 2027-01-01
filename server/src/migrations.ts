@@ -128,4 +128,21 @@ export async function ensureMigrations(driver: DbDriver, opts: MigrationOptions)
     }
     applied.add(version);
   }
+
+  // Older pre-ledger SQLite snapshots can be baselined without replaying the
+  // schema. Keep public-debt provenance columns present even if a legacy DB
+  // already recorded an earlier migration version.
+  if (await hasTable(driver, dialect, "public_debt")) {
+    const provenanceColumns = ["original_publisher", "source_tier", "evidence_mode", "retrieval_method", "document_version", "retrieved_at"];
+    if (dialect === "sqlite") {
+      const existing = new Set((await driver.query<{ name: string }>("PRAGMA table_info(public_debt)")).map((row) => row.name));
+      for (const column of provenanceColumns) {
+        if (!existing.has(column)) await driver.exec("ALTER TABLE public_debt ADD COLUMN " + column + " TEXT");
+      }
+    } else {
+      for (const column of provenanceColumns) {
+        await driver.exec("ALTER TABLE public_debt ADD COLUMN IF NOT EXISTS " + column + " TEXT");
+      }
+    }
+  }
 }

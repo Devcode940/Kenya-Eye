@@ -92,7 +92,7 @@ async function seedCecmRecords(driver: DbDriver, dataDir: string, dialect: "sqli
 
   const cecmIds = validated.map((r) => r.id);
   if (cecmIds.length) {
-    const placeholders = cecmIds.map((_, i) => `${i + 1}`).join(",");
+    const placeholders = cecmIds.map((_, i) => `$${i + 1}`).join(",");
     await driver.execute(`DELETE FROM cecm_records WHERE id NOT IN (${placeholders})`, cecmIds);
   }
   for (const r of validated) {
@@ -196,7 +196,7 @@ export async function seedIfEmpty(driver: DbDriver, opts: SeedOptions): Promise<
         : "INSERT OR REPLACE INTO representatives (id,full_name,title,party,coalition,level,jurisdiction,county_code,term_start,term_end,effective_date,verified,bio,bio_source,email,phone,twitter,website,source_url,identity_review_status,identity_review_note) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21)";
     await driver.execute(sql, [
       r.id, r.name, r.title, r.party ?? "", r.coalition, r.level, r.jurisdiction, r.countyCode ?? null,
-      r.termStart, r.termEnd, r.effectiveDate ?? null, r.verified ? 1 : 0, r.bio ?? null, r.bioSource ?? null,
+      r.termStart ?? "N/A", r.termEnd ?? "N/A", r.effectiveDate ?? null, r.verified ? 1 : 0, r.bio ?? null, r.bioSource ?? null,
       r.email ?? null, r.phone ?? null, r.twitter ?? null, r.website ?? null, r.sourceUrl ?? null, r.identityReviewStatus ?? null, r.identityReviewNote ?? null,
     ]);
   }
@@ -221,7 +221,7 @@ export async function seedIfEmpty(driver: DbDriver, opts: SeedOptions): Promise<
       dialect === "postgres"
         ? `INSERT INTO national_finance (fiscal_year,approved_budget_m,actual_expenditure_m,recurrent_expenditure_m,development_expenditure_m,overall_absorption_pct,recurrent_absorption_pct,development_absorption_pct,pending_bills_m,total_debt_m,audit_opinion,notes,source,source_url)
            VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14) ON CONFLICT (fiscal_year) DO UPDATE SET approved_budget_m=EXCLUDED.approved_budget_m,actual_expenditure_m=EXCLUDED.actual_expenditure_m,recurrent_expenditure_m=EXCLUDED.recurrent_expenditure_m,development_expenditure_m=EXCLUDED.development_expenditure_m,overall_absorption_pct=EXCLUDED.overall_absorption_pct,recurrent_absorption_pct=EXCLUDED.recurrent_absorption_pct,development_absorption_pct=EXCLUDED.development_absorption_pct,pending_bills_m=EXCLUDED.pending_bills_m,total_debt_m=EXCLUDED.total_debt_m,audit_opinion=EXCLUDED.audit_opinion,notes=EXCLUDED.notes,source=EXCLUDED.source,source_url=EXCLUDED.source_url`
-        : "INSERT OR REPLACE INTO national_finance (fiscal_year,approved_budget_m,actual_expenditure_m,recurrent_expenditure_m,development_expenditure_m,overall_absorption_pct,recurrent_absorption_pct,development_absorption_pct,pending_bills_m,total_debt_m,audit_opinion,notes,source,source_url) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16)";
+        : "INSERT OR REPLACE INTO national_finance (fiscal_year,approved_budget_m,actual_expenditure_m,recurrent_expenditure_m,development_expenditure_m,overall_absorption_pct,recurrent_absorption_pct,development_absorption_pct,pending_bills_m,total_debt_m,audit_opinion,notes,source,source_url) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14)";
     await driver.execute(sql, [
       n.fiscalYear, n.approvedBudget, n.actualExpenditure, n.recurrentExpenditure, n.developmentExpenditure,
       n.overallAbsorption, n.recurrentAbsorption, n.developmentAbsorption, n.pendingBills, n.totalDebt,
@@ -234,7 +234,7 @@ export async function seedIfEmpty(driver: DbDriver, opts: SeedOptions): Promise<
       dialect === "postgres"
         ? `INSERT INTO devolution_history (fiscal_year,equitable_share_b,county_budget_b,expenditure_b,overall_absorption_pct,development_absorption_pct,osr_collected_b,osr_target_b,audit_unmodified,audit_qualified,audit_adverse,audit_disclaimer,source,source_url)
            VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14) ON CONFLICT (fiscal_year) DO UPDATE SET equitable_share_b=EXCLUDED.equitable_share_b,county_budget_b=EXCLUDED.county_budget_b,expenditure_b=EXCLUDED.expenditure_b,overall_absorption_pct=EXCLUDED.overall_absorption_pct,development_absorption_pct=EXCLUDED.development_absorption_pct,osr_collected_b=EXCLUDED.osr_collected_b,osr_target_b=EXCLUDED.osr_target_b,audit_unmodified=EXCLUDED.audit_unmodified,audit_qualified=EXCLUDED.audit_qualified,audit_adverse=EXCLUDED.audit_adverse,audit_disclaimer=EXCLUDED.audit_disclaimer,source=EXCLUDED.source,source_url=EXCLUDED.source_url`
-        : "INSERT OR REPLACE INTO devolution_history (fiscal_year,equitable_share_b,county_budget_b,expenditure_b,overall_absorption_pct,development_absorption_pct,osr_collected_b,osr_target_b,audit_unmodified,audit_qualified,audit_adverse,audit_disclaimer,source,source_url) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16)";
+        : "INSERT OR REPLACE INTO devolution_history (fiscal_year,equitable_share_b,county_budget_b,expenditure_b,overall_absorption_pct,development_absorption_pct,osr_collected_b,osr_target_b,audit_unmodified,audit_qualified,audit_adverse,audit_disclaimer,source,source_url) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14)";
     await driver.execute(sql, [
       d.fiscalYear, d.equitableShareB, d.countyBudgetB, d.expenditureB, d.overallAbsorptionPct,
       d.developmentAbsorptionPct, d.osrCollectedB, d.osrTargetB, d.auditUnmodified, d.auditQualified,
@@ -286,14 +286,17 @@ export async function seedIfEmpty(driver: DbDriver, opts: SeedOptions): Promise<
     for (const r of pd.records as Array<Record<string, unknown>>) {
       const sql =
         dialect === "postgres"
-          ? `INSERT INTO public_debt (id,kind,section,label,as_of,amount_b,share_pct,source,source_url,source_report_date,last_updated)
-             VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) ON CONFLICT (id) DO NOTHING`
-          : `INSERT OR REPLACE INTO public_debt (id,kind,section,label,as_of,amount_b,share_pct,source,source_url,source_report_date,last_updated)
-             VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)`;
+          ? `INSERT INTO public_debt (id,kind,section,label,as_of,amount_b,share_pct,source,source_url,source_report_date,last_updated,original_publisher,source_tier,evidence_mode,retrieval_method,document_version,retrieved_at)
+             VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17) ON CONFLICT (id) DO NOTHING`
+          : `INSERT OR REPLACE INTO public_debt (id,kind,section,label,as_of,amount_b,share_pct,source,source_url,source_report_date,last_updated,original_publisher,source_tier,evidence_mode,retrieval_method,document_version,retrieved_at)
+             VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17)`;
       await driver.execute(sql, [
         r.id as string, r.kind as string, (r.group as string | null) ?? null, (r.label as string | null) ?? null,
         r.asOf as string, r.amountB as number, (r.sharePct as number | null) ?? null, r.source as string,
-        r.sourceUrl as string, r.sourceReportDate as string, r.lastUpdated as string, r.originalPublisher as string, r.sourceTier as string, r.evidenceMode as string, r.retrievalMethod as string, r.documentVersion as string, (r.retrievedAt as string | null) ?? null,
+        r.sourceUrl as string, (r.sourceReportDate as string | null) ?? null, r.lastUpdated as string,
+        (r.originalPublisher as string | null) ?? null, (r.sourceTier as string | null) ?? null,
+        (r.evidenceMode as string | null) ?? null, (r.retrievalMethod as string | null) ?? null,
+        (r.documentVersion as string | null) ?? null, (r.retrievedAt as string | null) ?? null,
       ]);
     }
   }
@@ -351,7 +354,10 @@ export async function seedIfEmpty(driver: DbDriver, opts: SeedOptions): Promise<
         r.id as string, r.level as string, (r.entity as string | null) ?? null,
         (r.fiscalYear as string | null) ?? null, r.summary as string,
         JSON.stringify(r.keyIssues as string[]), r.source as string,
-        r.sourceUrl as string, r.sourceReportDate as string, r.lastUpdated as string,
+        r.sourceUrl as string, (r.sourceReportDate as string | null) ?? null, r.lastUpdated as string,
+        (r.originalPublisher as string | null) ?? null, (r.sourceTier as string | null) ?? null,
+        (r.evidenceMode as string | null) ?? null, (r.retrievalMethod as string | null) ?? null,
+        (r.documentVersion as string | null) ?? null, (r.retrievedAt as string | null) ?? null,
       ]);
     }
   }
@@ -417,34 +423,36 @@ export async function seedIfEmpty(driver: DbDriver, opts: SeedOptions): Promise<
     }
   }
 
+  const dbBool = (value: unknown): SqlParam => value == null ? null : dialect === "postgres" ? (value ? "true" : "false") : value ? 1 : 0;
+
   const domainBuilders: Record<string, (d: Record<string, unknown>, c: number | null) => { cols: string[]; vals: SqlParam[] }> = {
     domain_health: (d, c) => ({
       cols: ["county_code", "referral_hospital", "total_facilities", "hospital_beds", "health_workers", "under5_mortality", "source", "updated_at", "data_available", "partial_fields_json", "note", "source_url"],
-      vals: [c, d.referralHospital as string ?? null, d.totalFacilities as number ?? null, d.hospitalBeds as number ?? null, d.healthWorkers as number ?? null, d.under5Mortality as number ?? null, "KHIS/MoH", now, d.dataAvailable as boolean ?? null, JSON.stringify(d.partialFields ?? []), JSON.stringify(d.note ?? d.__metaNote ?? null), d.sourceUrl as string ?? null],
+      vals: [c, d.referralHospital as string ?? null, d.totalFacilities as number ?? null, d.hospitalBeds as number ?? null, d.healthWorkers as number ?? null, d.under5Mortality as number ?? null, "KHIS/MoH", now, dbBool(d.dataAvailable), JSON.stringify(d.partialFields ?? []), JSON.stringify(d.note ?? d.__metaNote ?? null), d.sourceUrl as string ?? null],
     }),
     domain_education: (d, c) => ({
       cols: ["county_code", "primary_schools", "secondary_schools", "enrolment_primary", "enrolment_secondary", "literacy_rate_pct", "kcse_mean_grade", "source", "updated_at", "data_available", "partial_fields_json", "note", "source_url"],
-      vals: [c, d.primarySchools as number ?? null, d.secondarySchools as number ?? null, d.enrolmentPrimary as number ?? null, d.enrolmentSecondary as number ?? null, d.literacyRatePct as number ?? null, d.kcseMeanGrade as string ?? null, "KNBS/KNEC", now, d.dataAvailable as boolean ?? null, JSON.stringify(d.partialFields ?? []), JSON.stringify(d.note ?? d.__metaNote ?? null), d.sourceUrl as string ?? null],
+      vals: [c, d.primarySchools as number ?? null, d.secondarySchools as number ?? null, d.enrolmentPrimary as number ?? null, d.enrolmentSecondary as number ?? null, d.literacyRatePct as number ?? null, d.kcseMeanGrade as string ?? null, "KNBS/KNEC", now, dbBool(d.dataAvailable), JSON.stringify(d.partialFields ?? []), JSON.stringify(d.note ?? d.__metaNote ?? null), d.sourceUrl as string ?? null],
     }),
     domain_agriculture: (d, c) => ({
       cols: ["county_code", "main_crops", "livestock_head", "agriculture_gva_share_pct", "source", "updated_at", "data_available", "partial_fields_json", "note", "source_url"],
-      vals: [c, d.mainCrops as string ?? null, d.livestockHead as number ?? null, d.agricultureGvaSharePct as number ?? null, "KNBS Economic Survey", now, d.dataAvailable as boolean ?? null, JSON.stringify(d.partialFields ?? []), JSON.stringify(d.note ?? d.__metaNote ?? null), d.sourceUrl as string ?? null],
+      vals: [c, d.mainCrops as string ?? null, d.livestockHead as number ?? null, d.agricultureGvaSharePct as number ?? null, "KNBS Economic Survey", now, dbBool(d.dataAvailable), JSON.stringify(d.partialFields ?? []), JSON.stringify(d.note ?? d.__metaNote ?? null), d.sourceUrl as string ?? null],
     }),
     domain_infrastructure: (d, c) => ({
       cols: ["county_code", "paved_road_km", "electrification_pct", "water_coverage_pct", "source", "updated_at", "data_available", "partial_fields_json", "note", "source_url"],
-      vals: [c, d.pavedRoadKm as number ?? null, d.electrificationPct as number ?? null, d.waterCoveragePct as number ?? null, "KeRRA/KPLC/CIDP", now, d.dataAvailable as boolean ?? null, JSON.stringify(d.partialFields ?? []), JSON.stringify(d.note ?? d.__metaNote ?? null), d.sourceUrl as string ?? null],
+      vals: [c, d.pavedRoadKm as number ?? null, d.electrificationPct as number ?? null, d.waterCoveragePct as number ?? null, "KeRRA/KPLC/CIDP", now, dbBool(d.dataAvailable), JSON.stringify(d.partialFields ?? []), JSON.stringify(d.note ?? d.__metaNote ?? null), d.sourceUrl as string ?? null],
     }),
     domain_projects: (d, c) => ({
       cols: ["county_code", "active_projects", "stalled_projects", "development_absorption_pct", "source", "updated_at", "data_available", "partial_fields_json", "note", "source_url"],
-      vals: [c, d.activeProjects as number ?? null, d.stalledProjects as number ?? null, d.developmentAbsorptionPct as number ?? null, "CoB CG-BIRR", now, d.dataAvailable as boolean ?? null, JSON.stringify(d.partialFields ?? []), JSON.stringify(d.note ?? d.__metaNote ?? null), d.sourceUrl as string ?? null],
+      vals: [c, d.activeProjects as number ?? null, d.stalledProjects as number ?? null, d.developmentAbsorptionPct as number ?? null, "CoB CG-BIRR", now, dbBool(d.dataAvailable), JSON.stringify(d.partialFields ?? []), JSON.stringify(d.note ?? d.__metaNote ?? null), d.sourceUrl as string ?? null],
     }),
     domain_procurement: (d, c) => ({
       cols: ["county_code", "tenders_awarded", "tender_value_kshs_m", "single_sourced_pct", "source", "updated_at", "data_available", "partial_fields_json", "note", "source_url"],
-      vals: [c, d.tendersAwarded as number ?? null, d.tenderValueKshsM as number ?? null, d.singleSourcedPct as number ?? null, "PPRA", now, d.dataAvailable as boolean ?? null, JSON.stringify(d.partialFields ?? []), JSON.stringify(d.note ?? d.__metaNote ?? null), d.sourceUrl as string ?? null],
+      vals: [c, d.tendersAwarded as number ?? null, d.tenderValueKshsM as number ?? null, d.singleSourcedPct as number ?? null, "PPRA", now, dbBool(d.dataAvailable), JSON.stringify(d.partialFields ?? []), JSON.stringify(d.note ?? d.__metaNote ?? null), d.sourceUrl as string ?? null],
     }),
     domain_environment: (d, c) => ({
       cols: ["county_code", "forest_cover_pct", "protected_area_sq_km", "source", "updated_at", "data_available", "partial_fields_json", "note", "source_url"],
-      vals: [c, d.forestCoverPct as number ?? null, d.protectedAreaSqKm as number ?? null, "KNBS/NEMA", now, d.dataAvailable as boolean ?? null, JSON.stringify(d.partialFields ?? []), JSON.stringify(d.note ?? d.__metaNote ?? null), d.sourceUrl as string ?? null],
+      vals: [c, d.forestCoverPct as number ?? null, d.protectedAreaSqKm as number ?? null, "KNBS/NEMA", now, dbBool(d.dataAvailable), JSON.stringify(d.partialFields ?? []), JSON.stringify(d.note ?? d.__metaNote ?? null), d.sourceUrl as string ?? null],
     }),
     domain_demographics: (d, c) => ({ cols: ["county_code", "payload_json", "source", "source_url", "updated_at"], vals: [c, JSON.stringify(d.payload), d.__source as string ?? null, d.__sourceUrl as string ?? null, now] }),
     domain_finance: (d, c) => ({ cols: ["county_code", "payload_json", "source", "source_url", "updated_at"], vals: [c, JSON.stringify(d.payload), d.__source as string ?? null, d.__sourceUrl as string ?? null, now] }),

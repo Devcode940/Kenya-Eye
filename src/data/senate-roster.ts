@@ -10,7 +10,7 @@ export interface SenateRosterRow {
   party: string;
   /** County for elected senators; null for nominated members. */
   county: string | null;
-  seat: "Elected", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null | "Nominated";
+  seat: "Elected" | "Nominated";
   sourceTier: "primary" | "secondary";
   evidenceMode: "direct" | "mirror";
   retrievalMethod: string;
@@ -44,11 +44,12 @@ export interface SenateRosterMeta {
   entityCount: number;
   targetCount: number;
   supplementalSources?: string[];
+  unverifiedSupplementalSources?: string[];
 }
 
 export const SENATE_ROSTER_META: SenateRosterMeta = {
   source: "OpenSanctions mirror (offline snapshot) + four official primary-source supplements",
-  dataset: "ke_senate + Parliament of Kenya supplement",
+  dataset: "ke_senate + IEBC and Parliament supplements",
   url: "https://data.opensanctions.org/datasets/latest/ke_senate/entities.ftm.json",
   version: "local-snapshot",
   exportedAt: "not recorded in the local snapshot",
@@ -63,17 +64,18 @@ export const SENATE_ROSTER_META: SenateRosterMeta = {
   rosterCount: 67,
   electedSeatCount: 47,
   nominatedSeatCount: 20,
+  unverifiedSupplementalSources: ["https://iebc.or.ke/uploads/resources/EHWTStffeC.pdf"],
   supplementalSources: ["https://www.parliament.go.ke/the-senate/senators", "https://www.parliament.go.ke/index.php/node/17468", "https://iebc.or.ke/uploads/resources/EHWTStffeC.pdf", "https://www.parliament.go.ke/index.php/node/24998", "https://iebc.or.ke/uploads/resources/1I8vyxes9K.pdf", "https://www.parliament.go.ke/index.php/the-senate/sen-kisang-william-kipkemoi-cbs", "https://iebc.or.ke/uploads/resources/Tf9F34eDJZ.pdf", "https://www.parliament.go.ke/the-senate/sen-david-wafula-wakoli-cbs-mp"],
 };
 
 /** 67 seats: 47 elected county seats + 20 nominated. One missing upstream county row is supplemented from Parliament. */
 export const SENATE_ROSTER: SenateRosterRow[] = [
-  { id: "parliament-senator-isiolo-fatuma-adan-dullo", name: "Fatuma Adan Dullo", party: "JP", county: "Isiolo", seat: "Elected", sourceTier: "primary", evidenceMode: "direct", retrievalMethod: "Parliament of Kenya profile", documentVersion: "Parliament profile", retrievedAt: null, effectiveDate: "2022", sourceUrl: "https://www.parliament.go.ke/index.php/node/17468" },
-  { id: "ke-senate-senator-sen-cheburet-kiprono-chemitei-v", name: "Cheburet Kiprono Chemitei V.", party: "UDA", county: "Baringo", seat: "Elected", sourceTier: "primary", evidenceMode: "direct", retrievalMethod: "Parliament of Kenya Senate Hansard", documentVersion: "Hansard confirms oath on 2 December 2025; Gazette Notice 17611 PDF not independently verified", retrievedAt: null, effectiveDate: "2025-12-02", sourceUrl: "https://www.parliament.go.ke/index.php/node/24998" },
+  { id: "parliament-senator-isiolo-fatuma-adan-dullo", name: "Fatuma Adan Dullo", party: "JP", county: "Isiolo", seat: "Elected", sourceTier: "primary", evidenceMode: "direct", retrievalMethod: "Parliament of Kenya profile", documentVersion: "Parliament profile", retrievedAt: null, effectiveDate: null, sourceUrl: "https://www.parliament.go.ke/index.php/node/17468" },
+  { id: "parliament-senator-baringo-cheburet-kiprono-chemitei-v", name: "Cheburet Kiprono Chemitei V.", party: "UDA", county: "Baringo", seat: "Elected", sourceTier: "primary", evidenceMode: "direct", retrievalMethod: "Parliament of Kenya Senate Hansard; IEBC Gazette Notice 17611 PDF link not independently verified", documentVersion: "Hansard records oath administered 2 December 2025; Gazette Notice 17611 PDF contents not independently verified", retrievedAt: null, effectiveDate: "2025-12-02", sourceUrl: "https://www.parliament.go.ke/index.php/node/24998" },
   { id: "ke-senate-senator-sen-wakili-hillary-kiprotich-sigei-cbs-mp", name: "Wakili Hillary Kiprotich Sigei", party: "UDA", county: "Bomet", seat: "Elected", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null, effectiveDate: null },
-  { id: "ke-senate-senator-sen-david-wafula-wakoli-cbs-mp", name: "David Wafula Wakoli", party: "(Ford K)", county: "Bungoma County", seat: "Elected", sourceTier: "primary", evidenceMode: "direct", retrievalMethod: "Parliament of Kenya Senate profile/Hansard; IEBC Bungoma by-election", documentVersion: "Oath administered 30 December 2022", retrievedAt: null, effectiveDate: "2022-12-30", sourceUrl: "https://www.parliament.go.ke/the-senate/sen-david-wafula-wakoli-cbs-mp" },
+  { id: "ke-senate-senator-sen-david-wafula-wakoli-cbs-mp", name: "David Wafula Wakoli", party: "FORD-KENYA", county: "Bungoma", seat: "Elected", sourceTier: "primary", evidenceMode: "direct", retrievalMethod: "IEBC Gazette Notice 15569; Parliament profile/Hansard", documentVersion: "Gazette Notice 15569 declares David Wafula Wakoli elected in Bungoma with 66,032 votes; oath 30 December 2022", retrievedAt: null, effectiveDate: "2022-12-30", sourceUrl: "https://iebc.or.ke/uploads/resources/Tf9F34eDJZ.pdf" },
   { id: "ke-senate-senator-sen-okoiti-andrew-omtatah", name: "Okoiti Andrew Omtatah", party: "NRA", county: "Busia", seat: "Elected", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null, effectiveDate: null },
-  { id: "Q47494748", name: "Kisang William Kipkemoi", party: "UDA", county: "Elgeyo Marakwet", seat: "Elected", sourceTier: "primary", evidenceMode: "direct", retrievalMethod: "Parliament of Kenya Senate profile/Hansard; IEBC Notice 143", documentVersion: "IEBC Notice 143 published 11 January 2023; oath 19 January 2023", retrievedAt: null, effectiveDate: "2023-01-19", sourceUrl: "https://www.parliament.go.ke/index.php/the-senate/sen-kisang-william-kipkemoi-cbs" },
+  { id: "Q47494748", name: "Kisang William Kipkemoi", party: "UDA", county: "Elgeyo Marakwet", seat: "Elected", sourceTier: "primary", evidenceMode: "direct", retrievalMethod: "IEBC Gazette Notice 143; Parliament profile/Hansard", documentVersion: "Gazette Notice 143 published 11 January 2023 declares Kisang elected with 41,378 votes; oath 19 January 2023", retrievedAt: null, effectiveDate: "2023-01-19", sourceUrl: "https://iebc.or.ke/uploads/resources/1I8vyxes9K.pdf" },
   { id: "ke-senate-senator-sen-munyi-alexander-mundigi", name: "Munyi Alexander Mundigi", party: "DP", county: "Embu", seat: "Elected", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null, effectiveDate: null },
   { id: "ke-senate-senator-sen-haji-abdul-mohammed", name: "Haji Abdul Mohammed", party: "JP", county: "Garissa", seat: "Elected", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null, effectiveDate: null },
   { id: "Q27893074", name: "Kajwang' Moses Otieno", party: "ODM", county: "Homa Bay", seat: "Elected", sourceTier: "secondary", evidenceMode: "mirror", retrievalMethod: "OpenSanctions offline snapshot", documentVersion: "local-snapshot", retrievedAt: null, effectiveDate: null },

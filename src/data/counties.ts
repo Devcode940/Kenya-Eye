@@ -22,8 +22,8 @@ function person(
     level,
     jurisdiction,
     countyCode,
-    termStart: extra?.termStart ?? "2022-08-09",
-    termEnd: extra?.termEnd ?? "2027-08-09",
+    termStart: extra && "termStart" in extra ? extra.termStart ?? null : "2022-08-09",
+    termEnd: extra && "termEnd" in extra ? extra.termEnd ?? null : "2027-08-09",
     effectiveDate: extra?.effectiveDate ?? null,
     bio: extra?.bio ?? null,
     bioSource: extra?.bioSource ?? null,
@@ -131,13 +131,13 @@ const CURRENT_SENATOR_OVERRIDES: Record<number, [string, string, Coalition]> = {
   11: ["Fatuma Adan Dullo", "Jubilee", "Azimio"],
   30: ["Cheburet Kiprono Chemitei", "UDA", "Kenya Kwanza"],
   28: ["William Kisang", "UDA", "Kenya Kwanza"],
-  39: ["David Wafula Wakoli", "FORD-Kenya", "Kenya Kwanza"],
+  39: ["David Wafula Wakoli", "FORD-KENYA", "Kenya Kwanza"],
 };
-const CURRENT_SENATOR_EVIDENCE: Record<number, { effectiveDate: string; sourceUrl: string; source: string }> = {
-  11: { effectiveDate: "2022-08-09", sourceUrl: "https://www.parliament.go.ke/index.php/node/17468", source: "Parliament of Kenya senator profile; current Isiolo representation" },
-  30: { effectiveDate: "2025-12-02", sourceUrl: "https://www.parliament.go.ke/index.php/node/24998", source: "Parliament of Kenya Senate Hansard, oath administered 2 December 2025" },
-  28: { effectiveDate: "2023-01-19", sourceUrl: "https://www.parliament.go.ke/index.php/the-senate/sen-kisang-william-kipkemoi-cbs", source: "Parliament of Kenya Senate Hansard, oath administered 19 January 2023; IEBC Notice 143 published 11 January 2023" },
-  39: { effectiveDate: "2022-12-30", sourceUrl: "https://www.parliament.go.ke/the-senate/sen-david-wafula-wakoli-cbs-mp", source: "Parliament of Kenya Senate Hansard, oath administered 30 December 2022; IEBC Bungoma by-election" },
+const CURRENT_SENATOR_EVIDENCE: Record<number, { effectiveDate: string | null; sourceUrl: string; source: string }> = {
+  11: { effectiveDate: null, sourceUrl: "https://www.parliament.go.ke/index.php/node/17468", source: "Parliament of Kenya senator profile; current Isiolo representation" },
+  30: { effectiveDate: "2025-12-02", sourceUrl: "https://www.parliament.go.ke/index.php/node/24998", source: "Parliament of Kenya Senate Hansard confirms oath 2 December 2025; IEBC Gazette Notice 17611 PDF contents not independently verified" },
+  28: { effectiveDate: "2023-01-19", sourceUrl: "https://iebc.or.ke/uploads/resources/1I8vyxes9K.pdf", source: "IEBC Gazette Notice 143 declares Kisang elected with 41,378 votes; Parliament Hansard confirms oath 19 January 2023" },
+  39: { effectiveDate: "2022-12-30", sourceUrl: "https://iebc.or.ke/uploads/resources/Tf9F34eDJZ.pdf", source: "IEBC Gazette Notice 15569 declares Wakoli elected with 66,032 votes; Parliament Hansard confirms oath 30 December 2022" },
 };
 
 // ===== IEBC 2022 general election — all 47 woman representatives =====
@@ -352,8 +352,8 @@ function buildCounty(s: Seed): County {
   if (sen) {
     const currentEvidence = CURRENT_SENATOR_EVIDENCE[s.code];
     county.senator = person(`sen-${s.code}`, sen[0], `Senator, ${s.name} County`, sen[1], sen[2], "County", `${s.name} County`, s.code, {
-      termStart: currentEvidence?.effectiveDate ?? "2022-08-09",
-      termEnd: "2027-08-09",
+      termStart: null,
+      termEnd: null,
       effectiveDate: currentEvidence?.effectiveDate ?? null,
       bio: currentEvidence
         ? `Current Senator for ${s.name} County. Effective record date: ${currentEvidence.effectiveDate}. The 2022 general-election declaration and subsequent by-election/replacement history are retained separately.`
@@ -497,27 +497,27 @@ export const NATIONAL_HISTORY: Person[] = [...PREVIOUS_PRESIDENTS, ...PREVIOUS_D
 
 export const REGIONS: Region[] = ["Coast", "North Eastern", "Eastern", "Central", "Rift Valley", "Western", "Nyanza", "Nairobi"];
 
-export export function getCountyCecms(countyName: string): Person[] {
+export function getCountyCecms(countyName: string): Person[] {
   return COUNTIES.find((county) => county.name === countyName)?.cecms ?? [];
 }
 // Replace legacy placeholder lists with the 116 source-backed county CECM records.
 for (const county of COUNTIES) county.cecms = getCountyCecms(county.name);
 
-function flattenCounty(c: County): Person[] {
+export function flattenCounty(c: County): Person[] {
   return [
     c.governor,
     c.deputyGovernor,
     c.senator,
     c.womanRep,
     ...c.mps,
-    ...getCountyCecms(c.name),
     c.countySecretary,
     c.countyAttorney,
   ].filter((p): p is Person => Boolean(p));
 }
 
+/** County officeholders only. National officeholders and CECMs have separate datasets. */
 export function allRepresentatives(): Person[] {
-  return [...NATIONAL, ...COUNTIES.flatMap(flattenCounty)];
+  return COUNTIES.flatMap(flattenCounty);
 }
 
 export function getCounty(code: number): County | undefined {
@@ -540,7 +540,7 @@ export function searchAll(q: string): { counties: County[]; people: Person[] } {
   if (!s) return { counties: [], people: [] };
   return {
     counties: COUNTIES.filter((c) => `${c.name} ${c.region} ${c.governor.name}`.toLowerCase().includes(s)),
-    people: allRepresentatives().filter((p) =>
+    people: [...NATIONAL, ...allRepresentatives(), ...COUNTIES.flatMap((county) => getCountyCecms(county.name))].filter((p) =>
       `${p.name} ${p.title} ${p.party} ${p.coalition} ${p.jurisdiction}`.toLowerCase().includes(s),
     ),
   };

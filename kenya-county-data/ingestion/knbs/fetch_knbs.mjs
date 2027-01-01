@@ -53,7 +53,8 @@ try {
     report.errors.push(`pdftotext failed: ${extracted.stderr || extracted.status}`);
   } else {
     const text = extracted.stdout ?? "";
-    const startMatch = /Table\s*2\.\s*4:/i.exec(text);
+    const startMatches = [...text.matchAll(/Table\s*2\.\s*4:/gi)];
+    const startMatch = startMatches[startMatches.length - 1];
     const start = startMatch?.index ?? -1;
     const remainder = start >= 0 ? text.slice(start + startMatch[0].length) : "";
     const endMatch = /Table\s*2\.\s*5/i.exec(remainder);
@@ -64,8 +65,11 @@ try {
       const tableText = text.slice(start, end);
       for (const row of expected) {
         const nameParts = row.county.split(/[^A-Za-z0-9]+/).filter(Boolean);
-        const namePattern = nameParts.join("[^A-Za-z0-9]+");
-        const rowPattern = new RegExp(`${namePattern}[^\\d]{0,120}([\\d,]+)\\s+([\\d,]+(?:\\.\\d+)?)\\s+([\\d,]+)`, "i");
+        const namePattern = nameParts.join("[^A-Za-z0-9]*");
+        const rowPattern = new RegExp(
+          `${namePattern}[^0-9]{0,160}([0-9,]+)[\\s]+([0-9,]+(?:\\.[0-9]+)?)[\\s]+([0-9,]+)`,
+          "i",
+        );
         const match = rowPattern.exec(tableText);
         if (!match) {
           report.errors.push(`PDF Table 2.4 row missing: ${row.county}`);

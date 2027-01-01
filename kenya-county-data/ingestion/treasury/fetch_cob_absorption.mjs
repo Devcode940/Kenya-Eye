@@ -345,7 +345,7 @@ const SOURCES = [
   { title: "National Government BIRR FY 2023/24 (August 2024) — includes FY 2022/23 comparatives", url: "https://africacheck.org/sites/default/files/media/documents/2024-12/Kenya%20-Controller%20of%20Budget%20-National%20Government-%202023-24%20annual%20report.pdf", published: "2024-08" },
   { title: "National Government BIRR FY 2024/25 (released September 2025)", url: "https://cob.go.ke/reports/national-government-budget-implementation-review-reports/", published: "2025-09" },
   { title: "County Governments BIRR First Half FY 2024/25 (February 2025)", url: "https://kiambu.go.ke/wp-content/uploads/2025/03/CBIRR-2024-25-24.02.2025-DR-25225-b-17-1.pdf", published: "2025-02" },
-  { title: "County Governments BIRR FY 2024/25 (August 2025)", url: "https://cob.go.ke/reports/consolidated-county-budget-implementation-review-reports/", published: "2025-08" },
+  { title: "County Governments BIRR FY 2024/25 (August 2025) — official CoB download page", url: "https://cob.go.ke/download/county-governments-budget-implementation-review-report-fy-2024-25/", published: "2025-08" },
   { title: "County Governments BIRR FY 2023/24 (September 2024) — per-county extracts", url: "https://cob.go.ke/download/county-governments-budget-implementation-review-report-for-the-financial-year-2023-24/", published: "2024-09-12" },
   { title: "County Governments BIRR FY 2022/23 — per-county extracts (Parliamentary Library record)", url: "https://libraryir.parliament.go.ke/items/e32e1bc2-b0b4-4af1-9d21-b27ab6fc5e34", published: "2024-04-23" },
   { title: "County Governments BIRR FY 2021/22 — per-county extracts", url: "https://cob.go.ke/wp-content/uploads/2022/09/Counties-Sep-2022-web.pdf", published: "2022-09" },
@@ -366,7 +366,7 @@ const meta = {
   recordCount: records.length,
   sources: SOURCES,
   notes:
-    "Ingested at build time from committed extracts and sourced per-county rows in data/finance/finance.json. FY2024/25 annual county absorption is intentionally omitted because the committed extract relays a later comparative sentence rather than the direct CoB report table. No client-side fetches against government domains. Periods or figures not verified from the relevant report version are absent or null — never estimated.",
+    "Ingested at build time from committed extracts and sourced per-county rows in data/finance/finance.json. FY2024/25 annual county absorption is intentionally omitted. The official CoB download page is located, but its 47.27 MB PDF could not be retrieved directly in this environment; a county-hosted 18-page excerpt is not the aggregate report table. The later comparative sentence is not used as a substitute. No client-side fetches against government domains. Periods or figures not verified from the relevant report version are absent or null — never estimated.",
 };
 
 const dataset = { _meta: meta, records };

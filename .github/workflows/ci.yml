@@ -50,10 +50,6 @@ jobs:
         run: |
           npm ci
           npm audit --audit-level=high
-      - name: Scan PR commit range for secrets
-        uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Scan all repository refs and history
         run: |
           set +e
@@ -78,7 +74,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 24
+          node-version: 24.9.0
           cache: npm
           cache-dependency-path: server/package-lock.json
       - run: npm ci
