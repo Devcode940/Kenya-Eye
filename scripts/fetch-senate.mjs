@@ -119,8 +119,8 @@ function slug(value) {
 }
 
 function validate(rows) {
-  const elected = rows.filter((row) => row.status === "Elected");
-  const nominated = rows.filter((row) => row.status === "Nominated");
+  const elected = rows.filter((row) => row.seat === "Elected");
+  const nominated = rows.filter((row) => row.seat === "Nominated");
   const counties = elected.map((row) => normalizeCounty(row.county));
   if (rows.length !== 67 || elected.length !== 47 || nominated.length !== 20 || new Set(counties).size !== 47) {
     fail("expected 67 records (47 elected counties + 20 nominated), got " + rows.length + " (" + elected.length + "/" + nominated.length + ")");
