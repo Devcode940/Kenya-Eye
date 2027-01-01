@@ -14,7 +14,7 @@ import { adminToken, setAdminToken, ApiError, api, type AlertRow, type ApiPublic
 import { AnswerCard } from "../components/Assistant";
 import { ReviewModeration } from "../components/ReviewModeration";
 import { SupporterAdmin } from "../components/SupporterAdmin";
-import { decryptEnvelope, encryptReport, ensureAdminKeypair, exportPrivateKeyPem, hasPrivateKeyInMemory, importPrivateKeyFromText } from "../lib/crypto";
+import { decryptEnvelope, encryptReport, ensureAdminKeypair, exportPrivateKeyPem, hasPrivateKeyInMemory, importPrivateKeyFromText, isAdminKeyBackedUp, markAdminKeyBackedUp, rotateAdminKeypair } from "../lib/crypto";
 import { formatKesMillions, formatPct } from "../lib/format";
 import { useRouter } from "../lib/router";
 import { AuditBadge, Card, DataGap, PersonRow, SectionTitle, StatCard } from "../components/ui";
@@ -205,12 +205,12 @@ export function WhistleblowerPage() {
   const [trackSecretInput, setTrackSecretInput] = useState("");
   const [trackResult, setTrackResult] = useState("");
   const [form, setForm] = useState({ category: "Procurement", county: "Nairobi City", evidence: "" });
-  const [pubInfo, setPubInfo] = useState<{ fingerprint: string } | null>(null);
+  const [pubInfo, setPubInfo] = useState<{ fingerprint: string; backedUp: boolean } | null>(null);
   const [busy, setBusy] = useState(false);
   const [submitError, setSubmitError] = useState("");
 
   useEffect(() => {
-    ensureAdminKeypair().then((k) => setPubInfo({ fingerprint: k.fingerprint }));
+    ensureAdminKeypair().then((k) => setPubInfo({ fingerprint: k.fingerprint, backedUp: isAdminKeyBackedUp(k.fingerprint) }));
   }, []);
 
   async function submit(e: FormEvent) {
@@ -262,9 +262,18 @@ export function WhistleblowerPage() {
       a.href = URL.createObjectURL(blob);
       a.download = "govdash-admin-private-key.pem";
       a.click();
+      if (pubInfo) markAdminKeyBackedUp(pubInfo.fingerprint);
+      setPubInfo((p) => (p ? { ...p, backedUp: true } : p));
     } catch (err) {
       alert((err as Error).message);
     }
+  }
+
+  async function rotateKey() {
+    const warning = "Generate a NEW encryption key? Reports already submitted to the current key stay unreadable unless its private key is still available. Continue?";
+    if (!window.confirm(warning)) return;
+    const k = await rotateAdminKeypair();
+    setPubInfo({ fingerprint: k.fingerprint, backedUp: false });
   }
 
   return (
@@ -282,6 +291,17 @@ export function WhistleblowerPage() {
           <p className="mt-2 font-mono text-[11px] text-muted-foreground">
             Admin public key fingerprint: {pubInfo.fingerprint}
           </p>
+        )}
+        {pubInfo && !pubInfo.backedUp && (
+          <div role="alert" className="mt-2 rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs text-amber-900">
+            <p>
+              <strong>No private key backup for this key.</strong> Reports encrypted to it cannot be read if the private key is lost.
+              Download the key now, or generate a new key if the original is gone.
+            </p>
+            <button onClick={rotateKey} className="mt-2 inline-flex items-center rounded-full border border-amber-400 px-3 py-1 text-[11px]">
+              Generate new key
+            </button>
+          </div>
         )}
         <button onClick={downloadKey} className="mt-2 inline-flex items-center gap-1 rounded-full border border-border px-3 py-1.5 text-xs">
           <KeyRound className="h-3.5 w-3.5" /> Download admin private key (one-time, keep offline)

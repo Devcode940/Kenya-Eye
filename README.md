@@ -62,7 +62,7 @@ SPA build means no extra asset pipeline.
 | `KYG_DB_DRIVER` | When | Notes |
 | --- | --- | --- |
 | `sqlite` (default) | local dev | sql.js WASM, persisted to `kenya-county-data/backend/dev.db` (override with `KYG_DB_FILE`) |
-| `pglite` | dev/test with real Postgres semantics | embedded PG (WASM); `KYG_DB_FILE` = data dir (omit for in-memory) |
+| `pglite` | dev/test with real Postgres semantics | embedded PG (WASM); `KYG_DB_FILE` = data dir (default `kenya-county-data/backend/dev.pglite`; set empty for in-memory, e.g. tests) |
 | `pg` | production | set `KYG_DATABASE_URL=postgres://user:pass@host:5432/db` |
 
 `schema.postgres.sql` is used for `pglite`/`pg`; SQLite uses `schema.sql`. The seeder is

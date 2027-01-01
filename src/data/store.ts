@@ -136,6 +136,13 @@ export function setWbPubJwk(jwk: string): void {
     /* ignore */
   }
 }
+export function clearWbPubJwk(): void {
+  try {
+    localStorage.removeItem(WB_PUB);
+  } catch {
+    /* ignore */
+  }
+}
 
 export function useStore() {
   return { getFinanceEdits, upsertFinance, deleteFinance, effectiveCountyFinance, getCecmVerified, toggleCecm, getFeedback, addFeedback, setFeedbackStatus, getAlerts, addAlert, getWb, saveWb, setWbStatus, getWbPubJwk, setWbPubJwk };

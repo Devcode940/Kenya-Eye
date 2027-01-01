@@ -53,17 +53,48 @@ function combinedSql(version: string, body: string): string {
   return `${stmt};\nINSERT INTO schema_migrations (version, applied_at) VALUES ('${version}', '${ts}');`;
 }
 
+/** Connection settings a SQLite migration may declare, one per line. */
+const SQLITE_SETTING_RE = /^[ \t]*PRAGMA[ \t]+(journal_mode|foreign_keys)[ \t]*=[ \t]*([A-Za-z0-9]+)[ \t]*;[ \t]*$/gim;
+const SQLITE_SETTING_VALUES: Record<string, RegExp> = {
+  journal_mode: /^(WAL|DELETE|TRUNCATE|PERSIST|MEMORY|OFF)$/i,
+  foreign_keys: /^(ON|OFF|0|1)$/i,
+};
+/** The runner owns BEGIN/COMMIT; a migration that controls the transaction would break atomicity. */
+const TXN_CONTROL_RE = /^[ \t]*(BEGIN|COMMIT|ROLLBACK|END|SAVEPOINT|RELEASE)\b/im;
+
 async function applyAtomic(driver: DbDriver, dialect: "sqlite" | "postgres", sql: string): Promise<void> {
+  if (TXN_CONTROL_RE.test(sql)) {
+    throw new Error("migration must not contain transaction control statements; the runner owns the transaction");
+  }
   if (dialect !== "sqlite") {
     await driver.exec(sql); // pg/pglite: multi-statement simple query = one implicit transaction
     return;
   }
-  // Connection-level PRAGMAs (schema.sql sets journal_mode=WAL) cannot run inside
-  // a transaction — hoist them out first; they are idempotent and auto-committing.
-  const pragmas = sql.match(/PRAGMA[^;]*;/gi) ?? [];
-  let body = sql;
-  for (const p of pragmas) body = body.split(p).join("");
-  for (const p of pragmas) await driver.exec(p);
+
+  // SQLite connection settings cannot be changed inside a transaction (foreign_keys
+  // is a silent no-op there; journal_mode is refused). Only the two supported settings
+  // are accepted, and only as whole lines, so nothing else is silently hoisted.
+  const pragmaLines = sql.match(/^[ \t]*PRAGMA\b.*$/gim) ?? [];
+  const settings = [...sql.matchAll(SQLITE_SETTING_RE)];
+  if (settings.length !== pragmaLines.length) {
+    throw new Error("unsupported PRAGMA in migration: only journal_mode and foreign_keys, alone on a line, are allowed");
+  }
+  for (const [, name, value] of settings) {
+    if (!SQLITE_SETTING_VALUES[name.toLowerCase()].test(value)) {
+      throw new Error(`unsupported value for PRAGMA ${name}: ${value}`);
+    }
+  }
+  const body = sql.replace(SQLITE_SETTING_RE, "");
+  const fkValues = settings.filter((m) => m[1].toLowerCase() === "foreign_keys").map((m) => m[2]);
+
+  for (const [, name, value] of settings) {
+    if (name.toLowerCase() === "journal_mode") await driver.exec(`PRAGMA journal_mode = ${value}`);
+  }
+  // Table rebuilds declare foreign_keys = OFF first and ON last. The first value applies
+  // before BEGIN, the last value after COMMIT, and the prior state is restored on failure.
+  const prior = await driver.query<{ foreign_keys: number }>("PRAGMA foreign_keys");
+  const priorOn = Number(prior[0]?.foreign_keys ?? 1) === 1;
+  if (fkValues.length) await driver.exec(`PRAGMA foreign_keys = ${fkValues[0]}`);
 
   // One exec for BEGIN … COMMIT: the sqlite driver persists (exports) the file
   // after every exec, and exporting while a transaction is open fails — a single
@@ -76,8 +107,10 @@ async function applyAtomic(driver: DbDriver, dialect: "sqlite" | "postgres", sql
     } catch {
       /* connection may already be unwound */
     }
+    if (fkValues.length) await driver.exec(`PRAGMA foreign_keys = ${priorOn ? "ON" : "OFF"}`);
     throw err;
   }
+  if (fkValues.length) await driver.exec(`PRAGMA foreign_keys = ${fkValues[fkValues.length - 1]}`);
 }
 
 /** Bring the database to the latest schema version, then let the seeder fill data. */
