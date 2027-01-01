@@ -200,6 +200,9 @@ describe("Kenya GovDash API (e2e, throwaway SQLite)", () => {
     expect(elected.body).toHaveLength(437);
     expect(elected.body.filter((row: { level: string }) => row.level === "Constituency")).toHaveLength(289);
     expect(new Set(elected.body.filter((row: { level: string }) => row.level === "Constituency").map((row: { jurisdiction: string }) => row.jurisdiction)).size).toBe(289);
+    const dagorettiSouth = elected.body.find((row: { jurisdiction: string }) => row.jurisdiction === "Dagoretti South");
+    expect(dagorettiSouth?.county_code).toBe(47);
+    expect(dagorettiSouth?.full_name).toBe("Waweru John Kiarie");
     expect(elected.body.some((row: { title: string }) => /^CECM/i.test(row.title))).toBe(false);
     expect(elected.body.some((row: { full_name: string }) => /Not publicly verified/i.test(row.full_name))).toBe(false);
 
