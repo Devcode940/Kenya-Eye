@@ -144,7 +144,7 @@ write("finance/finance.json", {
     countyAggregateRows: 1,
     auditSummary: AUDIT_SUMMARY,
     countyPendingTotals: COUNTY_PENDING_TOTALS,
-    note: "National and county-government aggregates are separate scopes. FY2024/25 county aggregate is sourced to National Treasury 2025 BROP Table 9 (source data: CoB); the underlying CoB PDF is not bundled. County rows exist only where a published extract is held; unavailable values are null, not zero.",
+    note: "National and county-government aggregates are separate scopes. FY2024/25 county aggregate is sourced to National Treasury 2026 Budget Policy Statement Table 4.1 (source data: CoB); the underlying CoB PDF is not bundled. County rows exist only where a published extract is held; unavailable values are null, not zero.",
   },
   national: NATIONAL_FINANCE.map((row) => ({ ...row, sourceUrl: row.sourceUrl ?? null })),
   countyGovernmentAggregate: { ...COUNTY_GOVERNMENT_AGGREGATE_FINANCE },
