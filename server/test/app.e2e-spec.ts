@@ -199,6 +199,9 @@ describe("Kenya GovDash API (e2e, throwaway SQLite)", () => {
     const elected = await request(app.getHttpServer()).get("/api/representatives").expect(200);
     expect(elected.body).toHaveLength(437);
     expect(elected.body.filter((row: { level: string }) => row.level === "Constituency")).toHaveLength(289);
+    const countySenators = elected.body.filter((row: { title: string }) => row.title.startsWith("Senator,"));
+    expect(countySenators).toHaveLength(47);
+    expect(countySenators.every((row: { source_url: string }) => /^https:\/\/www\.parliament\.go\.ke\//.test(row.source_url))).toBe(true);
     expect(new Set(elected.body.filter((row: { level: string }) => row.level === "Constituency").map((row: { jurisdiction: string }) => row.jurisdiction)).size).toBe(289);
     const dagorettiSouth = elected.body.find((row: { jurisdiction: string }) => row.jurisdiction === "Dagoretti South");
     expect(dagorettiSouth?.county_code).toBe(47);
