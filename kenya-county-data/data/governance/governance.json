@@ -63,84 +63,184 @@
     ],
     "nominatedSenators": [
       {
+        "id": "parliament-nominated-beatriceakinyiogolla",
         "name": "Beatrice Akinyi Ogolla",
-        "party": "ODM"
+        "party": "ODM",
+        "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-beatrice-akinyi-ogolla",
+        "verified": true,
+        "sourceTier": "primary",
+        "retrievedAt": "2027-01-01"
       },
       {
+        "id": "parliament-nominated-bethkalundasyengo",
         "name": "Beth Kalunda Syengo",
-        "party": "ODM"
+        "party": "ODM",
+        "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-beth-kalunda-syengo",
+        "verified": true,
+        "sourceTier": "primary",
+        "retrievedAt": "2027-01-01"
       },
       {
+        "id": "parliament-nominated-bettybatulimontet",
         "name": "Betty Batuli Montet",
-        "party": "ODM"
+        "party": "ODM",
+        "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-betty-batuli-montet",
+        "verified": true,
+        "sourceTier": "primary",
+        "retrievedAt": "2027-01-01"
       },
       {
+        "id": "parliament-nominated-catherinemuyekamumma",
         "name": "Catherine Muyeka Mumma",
-        "party": "ODM"
+        "party": "ODM",
+        "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-catherine-muyeka-mumma",
+        "verified": true,
+        "sourceTier": "primary",
+        "retrievedAt": "2027-01-01"
       },
       {
+        "id": "parliament-nominated-chimeraraphaelmwinzago",
         "name": "Chimera Raphael Mwinzago",
-        "party": "UDA"
+        "party": "UDA",
+        "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-chimera-raphael-mwinzago",
+        "verified": true,
+        "sourceTier": "primary",
+        "retrievedAt": "2027-01-01"
       },
       {
+        "id": "parliament-nominated-consolatanabwirewakwabubi",
         "name": "Consolata Nabwire Wakwabubi",
-        "party": "UDA"
+        "party": "UDA",
+        "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-consolata-nabwire-wakwabubi",
+        "verified": true,
+        "sourceTier": "primary",
+        "retrievedAt": "2027-01-01"
       },
       {
+        "id": "parliament-nominated-crystalasige",
         "name": "Crystal Asige",
-        "party": "ODM"
+        "party": "ODM",
+        "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-crystal-asige-mp",
+        "verified": true,
+        "sourceTier": "primary",
+        "retrievedAt": "2027-01-01"
       },
       {
+        "id": "parliament-nominated-essyokenyurinyaitugaanyieni",
         "name": "Essy Okenyuri Nyaituga Anyieni",
-        "party": "UDA"
+        "party": "UDA",
+        "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-essy-okenyuri-nyaituga-anyieni",
+        "verified": true,
+        "sourceTier": "primary",
+        "retrievedAt": "2027-01-01"
       },
       {
+        "id": "parliament-nominated-georgemungaimbugua",
         "name": "George Mungai Mbugua",
-        "party": "UDA"
+        "party": "UDA",
+        "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-george-mungai-mbugua",
+        "verified": true,
+        "sourceTier": "primary",
+        "retrievedAt": "2027-01-01"
       },
       {
+        "id": "parliament-nominated-hamidaalikibwana",
         "name": "Hamida Ali Kibwana",
-        "party": "ODM"
+        "party": "ODM",
+        "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-hamida-ali-kibwana",
+        "verified": true,
+        "sourceTier": "primary",
+        "retrievedAt": "2027-01-01"
       },
       {
+        "id": "parliament-nominated-hezenamlemaletian",
         "name": "Hezena M. Lemaletian",
-        "party": "ODM"
+        "party": "ODM",
+        "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-hezena-m-lemaletian",
+        "verified": true,
+        "sourceTier": "primary",
+        "retrievedAt": "2027-01-01"
       },
       {
+        "id": "parliament-nominated-joycechepkoechkorir",
         "name": "Joyce Chepkoech Korir",
-        "party": "UDA"
+        "party": "UDA",
+        "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-joyce-chepkoech-korir",
+        "verified": true,
+        "sourceTier": "primary",
+        "retrievedAt": "2027-01-01"
       },
       {
-        "name": "Margaret Jepkoech Kamar",
-        "party": "JP"
-      },
-      {
+        "id": "parliament-nominated-mirajabdillahiabdulrahman",
         "name": "Miraj Abdillahi Abdulrahman",
-        "party": "UDA"
+        "party": "UDA",
+        "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-miraj-abdillahi-abdulrahman",
+        "verified": true,
+        "sourceTier": "primary",
+        "retrievedAt": "2027-01-01"
       },
       {
+        "id": "parliament-nominated-mutindamaureentabitha",
         "name": "Mutinda Maureen Tabitha",
-        "party": "UDA"
+        "party": "UDA",
+        "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-mutinda-maureen-tabitha-cbs",
+        "verified": true,
+        "sourceTier": "primary",
+        "retrievedAt": "2027-01-01"
       },
       {
+        "id": "parliament-nominated-nyamukarennjeri",
         "name": "Nyamu Karen Njeri",
-        "party": "UDA"
+        "party": "UDA",
+        "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-nyamu-karen-njeri",
+        "verified": true,
+        "sourceTier": "primary",
+        "retrievedAt": "2027-01-01"
       },
       {
+        "id": "parliament-nominated-omarmariamsheikh",
         "name": "Omar Mariam Sheikh",
-        "party": "UDM"
+        "party": "UDM",
+        "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-omar-mariam-sheikh",
+        "verified": true,
+        "sourceTier": "primary",
+        "retrievedAt": "2027-01-01"
       },
       {
+        "id": "parliament-nominated-pesiperistobiko",
         "name": "Pesi Peris Tobiko",
-        "party": "UDA"
+        "party": "UDA",
+        "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-pesi-peris-tobiko",
+        "verified": true,
+        "sourceTier": "primary",
+        "retrievedAt": "2027-01-01"
       },
       {
+        "id": "parliament-nominated-margaretjepkoechkamar",
+        "name": "Margaret Jepkoech Kamar",
+        "party": "JP",
+        "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-prof-margaret-jepkoech-kamar",
+        "verified": true,
+        "sourceTier": "primary",
+        "retrievedAt": "2027-01-01"
+      },
+      {
+        "id": "parliament-nominated-shakilaabdallamohamed",
         "name": "Shakila Abdalla Mohamed",
-        "party": "WDM"
+        "party": "WDM",
+        "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-shakila-abdalla-mohamed-mp",
+        "verified": true,
+        "sourceTier": "primary",
+        "retrievedAt": "2027-01-01"
       },
       {
+        "id": "parliament-nominated-veronicawahetinduati",
         "name": "Veronica Waheti Nduati",
-        "party": "UDA"
+        "party": "UDA",
+        "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-veronica-waheti-nduati-cbs-mp",
+        "verified": true,
+        "sourceTier": "primary",
+        "retrievedAt": "2027-01-01"
       }
     ],
     "note": "Current county senators are sourced from individual Parliament of Kenya Senate member profiles captured 1 January 2027. Current constituency MPs are sourced from the Parliament 13th Parliament roster captured 12 August 2026: 289 occupied seats and one published vacancy (Isiolo South). The 2022 IEBC declarations remain historical records only.",
@@ -149,7 +249,11 @@
     "senateRoster": {
       "total": 67,
       "elected": 47,
-      "nominated": 20
+      "nominated": 20,
+      "directProfileCount": 67,
+      "unverifiedCount": 0,
+      "capturedAt": "2027-01-01",
+      "source": "Parliament of Kenya official Senate members directory"
     },
     "mpRosterAsOf": "2026-08-12",
     "mpVacantSeats": [
@@ -7070,187 +7174,5 @@
         }
       ]
     }
-  },
-  "nominatedSenators": [
-    {
-      "id": "parliament-nominated-beatriceakinyiogolla",
-      "name": "Beatrice Akinyi Ogolla",
-      "party": "ODM",
-      "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-beatrice-akinyi-ogolla",
-      "verified": true,
-      "sourceTier": "primary",
-      "retrievedAt": "2027-01-01"
-    },
-    {
-      "id": "parliament-nominated-bethkalundasyengo",
-      "name": "Beth Kalunda Syengo",
-      "party": "ODM",
-      "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-beth-kalunda-syengo",
-      "verified": true,
-      "sourceTier": "primary",
-      "retrievedAt": "2027-01-01"
-    },
-    {
-      "id": "parliament-nominated-bettybatulimontet",
-      "name": "Betty Batuli Montet",
-      "party": "ODM",
-      "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-betty-batuli-montet",
-      "verified": true,
-      "sourceTier": "primary",
-      "retrievedAt": "2027-01-01"
-    },
-    {
-      "id": "parliament-nominated-catherinemuyekamumma",
-      "name": "Catherine Muyeka Mumma",
-      "party": "ODM",
-      "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-catherine-muyeka-mumma",
-      "verified": true,
-      "sourceTier": "primary",
-      "retrievedAt": "2027-01-01"
-    },
-    {
-      "id": "parliament-nominated-chimeraraphaelmwinzago",
-      "name": "Chimera Raphael Mwinzago",
-      "party": "UDA",
-      "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-chimera-raphael-mwinzago",
-      "verified": true,
-      "sourceTier": "primary",
-      "retrievedAt": "2027-01-01"
-    },
-    {
-      "id": "parliament-nominated-consolatanabwirewakwabubi",
-      "name": "Consolata Nabwire Wakwabubi",
-      "party": "UDA",
-      "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-consolata-nabwire-wakwabubi",
-      "verified": true,
-      "sourceTier": "primary",
-      "retrievedAt": "2027-01-01"
-    },
-    {
-      "id": "parliament-nominated-crystalasige",
-      "name": "Crystal Asige",
-      "party": "ODM",
-      "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-crystal-asige-mp",
-      "verified": true,
-      "sourceTier": "primary",
-      "retrievedAt": "2027-01-01"
-    },
-    {
-      "id": "parliament-nominated-essyokenyurinyaitugaanyieni",
-      "name": "Essy Okenyuri Nyaituga Anyieni",
-      "party": "UDA",
-      "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-essy-okenyuri-nyaituga-anyieni",
-      "verified": true,
-      "sourceTier": "primary",
-      "retrievedAt": "2027-01-01"
-    },
-    {
-      "id": "parliament-nominated-georgemungaimbugua",
-      "name": "George Mungai Mbugua",
-      "party": "UDA",
-      "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-george-mungai-mbugua",
-      "verified": true,
-      "sourceTier": "primary",
-      "retrievedAt": "2027-01-01"
-    },
-    {
-      "id": "parliament-nominated-hamidaalikibwana",
-      "name": "Hamida Ali Kibwana",
-      "party": "ODM",
-      "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-hamida-ali-kibwana",
-      "verified": true,
-      "sourceTier": "primary",
-      "retrievedAt": "2027-01-01"
-    },
-    {
-      "id": "parliament-nominated-hezenamlemaletian",
-      "name": "Hezena M. Lemaletian",
-      "party": "ODM",
-      "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-hezena-m-lemaletian",
-      "verified": true,
-      "sourceTier": "primary",
-      "retrievedAt": "2027-01-01"
-    },
-    {
-      "id": "parliament-nominated-joycechepkoechkorir",
-      "name": "Joyce Chepkoech Korir",
-      "party": "UDA",
-      "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-joyce-chepkoech-korir",
-      "verified": true,
-      "sourceTier": "primary",
-      "retrievedAt": "2027-01-01"
-    },
-    {
-      "id": "parliament-nominated-mirajabdillahiabdulrahman",
-      "name": "Miraj Abdillahi Abdulrahman",
-      "party": "UDA",
-      "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-miraj-abdillahi-abdulrahman",
-      "verified": true,
-      "sourceTier": "primary",
-      "retrievedAt": "2027-01-01"
-    },
-    {
-      "id": "parliament-nominated-mutindamaureentabitha",
-      "name": "Mutinda Maureen Tabitha",
-      "party": "UDA",
-      "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-mutinda-maureen-tabitha-cbs",
-      "verified": true,
-      "sourceTier": "primary",
-      "retrievedAt": "2027-01-01"
-    },
-    {
-      "id": "parliament-nominated-nyamukarennjeri",
-      "name": "Nyamu Karen Njeri",
-      "party": "UDA",
-      "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-nyamu-karen-njeri",
-      "verified": true,
-      "sourceTier": "primary",
-      "retrievedAt": "2027-01-01"
-    },
-    {
-      "id": "parliament-nominated-omarmariamsheikh",
-      "name": "Omar Mariam Sheikh",
-      "party": "UDM",
-      "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-omar-mariam-sheikh",
-      "verified": true,
-      "sourceTier": "primary",
-      "retrievedAt": "2027-01-01"
-    },
-    {
-      "id": "parliament-nominated-pesiperistobiko",
-      "name": "Pesi Peris Tobiko",
-      "party": "UDA",
-      "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-pesi-peris-tobiko",
-      "verified": true,
-      "sourceTier": "primary",
-      "retrievedAt": "2027-01-01"
-    },
-    {
-      "id": "parliament-nominated-margaretjepkoechkamar",
-      "name": "Margaret Jepkoech Kamar",
-      "party": "JP",
-      "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-prof-margaret-jepkoech-kamar",
-      "verified": true,
-      "sourceTier": "primary",
-      "retrievedAt": "2027-01-01"
-    },
-    {
-      "id": "parliament-nominated-shakilaabdallamohamed",
-      "name": "Shakila Abdalla Mohamed",
-      "party": "WDM",
-      "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-shakila-abdalla-mohamed-mp",
-      "verified": true,
-      "sourceTier": "primary",
-      "retrievedAt": "2027-01-01"
-    },
-    {
-      "id": "parliament-nominated-veronicawahetinduati",
-      "name": "Veronica Waheti Nduati",
-      "party": "UDA",
-      "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-veronica-waheti-nduati-cbs-mp",
-      "verified": true,
-      "sourceTier": "primary",
-      "retrievedAt": "2027-01-01"
-    }
-  ]
+  }
 }
