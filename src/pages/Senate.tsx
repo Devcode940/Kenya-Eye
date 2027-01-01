@@ -239,9 +239,7 @@ export function SenatePage() {
         </div>
         <p className="mt-4 flex items-start gap-2 text-xs text-muted-foreground">
           <BookOpen className="mt-0.5 h-4 w-4 shrink-0 text-ke-green" />
-          Roster data is generated from the OpenSanctions mirror and reconciled with the official Parliament profile for Isiolo; the generator enforces 47 unique elected county seats plus 20 nominated seats (npm run data:senate).
-          Hansard content is served through this app’s GET /api/hansard proxy to the DSpace REST API, so the browser
-          never talks to parliament.go.ke directly.
+          Roster data is generated directly from the Parliament of Kenya Senate directory. All 67 current members link to official Parliament profiles; the 2022 IEBC declarations remain a separate historical election archive. Hansard content is served through this app's GET /api/hansard proxy to the DSpace REST API, so the browser never talks to parliament.go.ke directly.
         </p>
       </Card>
     </div>
