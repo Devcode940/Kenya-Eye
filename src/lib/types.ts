@@ -121,6 +121,12 @@ export interface NationalFinance {
   notes?: string;
   source: string;
   sourceUrl?: string | null;
+  originalPublisher?: string;
+  retrievalUrl?: string | null;
+  retrievalMethod?: string;
+  sourceReportDate?: string | null;
+  documentVersion?: string;
+  evidenceStatus?: "secondary-relay-awaiting-direct-report" | "official-publication-relay";
 }
 
 export type PageId =
