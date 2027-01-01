@@ -197,7 +197,9 @@ describe("Kenya GovDash API (e2e, throwaway SQLite)", () => {
 
   it("keeps CECMs out of the elected directory and serves only source-backed CECM records", async () => {
     const elected = await request(app.getHttpServer()).get("/api/representatives").expect(200);
-    expect(elected.body).toHaveLength(190);
+    expect(elected.body).toHaveLength(437);
+    expect(elected.body.filter((row: { level: string }) => row.level === "Constituency")).toHaveLength(289);
+    expect(new Set(elected.body.filter((row: { level: string }) => row.level === "Constituency").map((row: { jurisdiction: string }) => row.jurisdiction)).size).toBe(289);
     expect(elected.body.some((row: { title: string }) => /^CECM/i.test(row.title))).toBe(false);
     expect(elected.body.some((row: { full_name: string }) => /Not publicly verified/i.test(row.full_name))).toBe(false);
 
@@ -209,7 +211,7 @@ describe("Kenya GovDash API (e2e, throwaway SQLite)", () => {
   it("GET /api/public-stats → public, non-PII counts", async () => {
     const res = await request(app.getHttpServer()).get("/api/public-stats").expect(200);
     expect(res.body.counties).toBe(47);
-    expect(res.body.representatives).toBe(189); // elected/public representatives only; CECMs have their own sourced roster
+    expect(res.body.representatives).toBe(437); // elected/public representatives only; CECMs have their own sourced roster
     expect(res.body.feedback).toBeGreaterThanOrEqual(1); // from the earlier test
     expect(res.body.alerts).toBeGreaterThanOrEqual(1);
     expect(res.body).not.toHaveProperty("email");
