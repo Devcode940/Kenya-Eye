@@ -23,6 +23,8 @@
     "data:verified-sources": "node kenya-county-data/ingestion/verification/fetch_verified_sources.mjs",
     "data:crosschecks": "node kenya-county-data/ingestion/verification/fetch_crosschecks.mjs",
     "data:gazette": "node kenya-county-data/ingestion/verification/fetch_gazette.mjs",
+    "data:cbk": "node kenya-county-data/ingestion/cbk/fetch_cbk_snapshots.mjs",
+    "data:cbk:test": "node --test kenya-county-data/ingestion/cbk/fetch_cbk_snapshots.test.mjs",
     "data:refresh": "node scripts/refresh-data.mjs",
     "data:validate": "node kenya-county-data/ingestion/validation/validate.mjs",
     "data:validate:elections": "node scripts/validate-election-archive.mjs",

@@ -30,6 +30,7 @@ const STEPS = [
   { name: "verified-sources", cmd: "npm", args: ["run", "data:verified-sources"] },
   { name: "crosschecks", cmd: "npm", args: ["run", "data:crosschecks"] },
   { name: "gazette", cmd: "npm", args: ["run", "data:gazette"] },
+  { name: "cbk-snapshots", cmd: "npm", args: ["run", "data:cbk"] },
 ];
 
 const argv = process.argv.slice(2);
