@@ -11,6 +11,7 @@
     "preview": "vite preview",
     "lint": "eslint .",
     "test": "vitest run",
+    "check": "npm run lint && tsc --noEmit && npm test && npm run build && npm --prefix server run check",
     "data:senate": "node scripts/fetch-senate.mjs",
     "data:absorption": "node kenya-county-data/ingestion/treasury/fetch_cob_absorption.mjs",
     "data:tender-anomalies": "node kenya-county-data/ingestion/tender-anomalies/fetch_tender_anomalies.mjs",
