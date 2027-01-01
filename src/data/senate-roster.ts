@@ -26,7 +26,7 @@ export const SENATE_ROSTER_META: SenateRosterMeta = {
 
 export const SENATE_ROSTER: SenateRosterRow[] = [
   {
-    "id": "Q114753735",
+    "id": "parliament-senator-nairobi",
     "name": "Sifuna Edwin Watenya",
     "party": "ODM",
     "county": "Nairobi",
@@ -40,7 +40,7 @@ export const SENATE_ROSTER: SenateRosterRow[] = [
     "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-sifuna-edwin-watenya"
   },
   {
-    "id": "Q4942502",
+    "id": "parliament-senator-kakamega",
     "name": "Khalwale Boni",
     "party": "UDA",
     "county": "Kakamega",
@@ -54,7 +54,7 @@ export const SENATE_ROSTER: SenateRosterRow[] = [
     "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-dr-khalwale-boni"
   },
   {
-    "id": "ke-senate-senator-sen-ali-ibrahim-roba-egh-mp",
+    "id": "parliament-senator-mandera",
     "name": "Ali Ibrahim Roba",
     "party": "UDM",
     "county": "Mandera",
@@ -68,7 +68,7 @@ export const SENATE_ROSTER: SenateRosterRow[] = [
     "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-ali-ibrahim-roba-egh-mp"
   },
   {
-    "id": "ke-senate-senator-sen-beatrice-akinyi-ogolla",
+    "id": "parliament-nominated-beatriceakinyiogolla",
     "name": "Beatrice Akinyi Ogolla",
     "party": "ODM",
     "county": null,
@@ -82,7 +82,7 @@ export const SENATE_ROSTER: SenateRosterRow[] = [
     "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-beatrice-akinyi-ogolla"
   },
   {
-    "id": "ke-senate-senator-sen-beth-kalunda-syengo",
+    "id": "parliament-nominated-bethkalundasyengo",
     "name": "Beth Kalunda Syengo",
     "party": "ODM",
     "county": null,
@@ -96,7 +96,7 @@ export const SENATE_ROSTER: SenateRosterRow[] = [
     "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-beth-kalunda-syengo"
   },
   {
-    "id": "ke-senate-senator-sen-betty-batuli-montet",
+    "id": "parliament-nominated-bettybatulimontet",
     "name": "Betty Batuli Montet",
     "party": "ODM",
     "county": null,
@@ -110,7 +110,7 @@ export const SENATE_ROSTER: SenateRosterRow[] = [
     "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-betty-batuli-montet"
   },
   {
-    "id": "Q47514874",
+    "id": "parliament-senator-kwale",
     "name": "Boy Issa Juma",
     "party": "ODM",
     "county": "Kwale",
@@ -124,7 +124,7 @@ export const SENATE_ROSTER: SenateRosterRow[] = [
     "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-boy-issa-juma-cbs"
   },
   {
-    "id": "Q116982849",
+    "id": "parliament-nominated-catherinemuyekamumma",
     "name": "Catherine Muyeka Mumma",
     "party": "ODM",
     "county": null,
@@ -138,7 +138,7 @@ export const SENATE_ROSTER: SenateRosterRow[] = [
     "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-catherine-muyeka-mumma"
   },
   {
-    "id": "parliament-senator-baringo-cheburet-kiprono-chemitei-v",
+    "id": "parliament-senator-baringo",
     "name": "Cheburet Kiprono Chemitei V.",
     "party": "UDA",
     "county": "Baringo",
@@ -152,7 +152,7 @@ export const SENATE_ROSTER: SenateRosterRow[] = [
     "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-cheburet-kiprono-chemitei-v"
   },
   {
-    "id": "Q47514820",
+    "id": "parliament-senator-nandi",
     "name": "Cherarkey Samson K",
     "party": "UDA",
     "county": "Nandi",
@@ -166,7 +166,7 @@ export const SENATE_ROSTER: SenateRosterRow[] = [
     "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-cherarkey-samson-k"
   },
   {
-    "id": "ke-senate-senator-sen-cheruiyot-aaron-kipkirui-egh-mp",
+    "id": "parliament-senator-kericho",
     "name": "Cheruiyot Aaron Kipkirui",
     "party": "UDA",
     "county": "Kericho",
@@ -180,7 +180,7 @@ export const SENATE_ROSTER: SenateRosterRow[] = [
     "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-cheruiyot-aaron-kipkirui-egh-mp"
   },
   {
-    "id": "ke-senate-senator-sen-chesang-allan-kiprotich-cbs",
+    "id": "parliament-senator-transnzoia",
     "name": "Chesang Allan Kiprotich",
     "party": "UDA",
     "county": "Trans Nzoia",
@@ -194,7 +194,7 @@ export const SENATE_ROSTER: SenateRosterRow[] = [
     "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-chesang-allan-kiprotich-cbs"
   },
   {
-    "id": "ke-senate-senator-sen-chimera-raphael-mwinzago",
+    "id": "parliament-nominated-chimeraraphaelmwinzago",
     "name": "Chimera Raphael Mwinzago",
     "party": "UDA",
     "county": null,
@@ -208,7 +208,7 @@ export const SENATE_ROSTER: SenateRosterRow[] = [
     "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-chimera-raphael-mwinzago"
   },
   {
-    "id": "ke-senate-senator-sen-chute-mohamed-said-cbs",
+    "id": "parliament-senator-marsabit",
     "name": "Chute Mohamed Said",
     "party": "UDA",
     "county": "Marsabit",
@@ -222,7 +222,7 @@ export const SENATE_ROSTER: SenateRosterRow[] = [
     "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-chute-mohamed-said-cbs"
   },
   {
-    "id": "ke-senate-senator-sen-consolata-nabwire-wakwabubi",
+    "id": "parliament-nominated-consolatanabwirewakwabubi",
     "name": "Consolata Nabwire Wakwabubi",
     "party": "UDA",
     "county": null,
@@ -236,7 +236,7 @@ export const SENATE_ROSTER: SenateRosterRow[] = [
     "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-consolata-nabwire-wakwabubi"
   },
   {
-    "id": "ke-senate-senator-sen-crystal-asige-mp",
+    "id": "parliament-nominated-crystalasige",
     "name": "Crystal Asige",
     "party": "ODM",
     "county": null,
@@ -250,7 +250,7 @@ export const SENATE_ROSTER: SenateRosterRow[] = [
     "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-crystal-asige-mp"
   },
   {
-    "id": "parliament-senator-bungomacounty",
+    "id": "parliament-senator-bungoma",
     "name": "David Wafula Wakoli",
     "party": "(Ford K)",
     "county": "Bungoma County",
@@ -258,13 +258,13 @@ export const SENATE_ROSTER: SenateRosterRow[] = [
     "sourceTier": "primary",
     "evidenceMode": "direct",
     "retrievalMethod": "official Parliament of Kenya Senate directory member profile",
-    "documentVersion": "Members of The Senate directory captured 2027-01-01",
+    "documentVersion": "Members of The Senate directory captured 2027-01-01; effective date separately supported by election/Gazette/Hansard evidence",
     "retrievedAt": "2027-01-01",
-    "effectiveDate": null,
+    "effectiveDate": "2022-12-30",
     "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-david-wafula-wakoli-cbs-mp"
   },
   {
-    "id": "Q47495159",
+    "id": "parliament-senator-turkana",
     "name": "Ekomwa James Lomenen",
     "party": "JP",
     "county": "Turkana",
@@ -278,7 +278,7 @@ export const SENATE_ROSTER: SenateRosterRow[] = [
     "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-ekomwa-james-lomenen"
   },
   {
-    "id": "Q121358970",
+    "id": "parliament-nominated-essyokenyurinyaitugaanyieni",
     "name": "Essy Okenyuri Nyaituga Anyieni",
     "party": "UDA",
     "county": null,
@@ -292,7 +292,7 @@ export const SENATE_ROSTER: SenateRosterRow[] = [
     "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-essy-okenyuri-nyaituga-anyieni"
   },
   {
-    "id": "parliament-senator-isiolo-fatuma-adan-dullo",
+    "id": "parliament-senator-isiolo",
     "name": "Fatuma Adan Dullo",
     "party": "JP",
     "county": "Isiolo",
@@ -306,7 +306,7 @@ export const SENATE_ROSTER: SenateRosterRow[] = [
     "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-fatuma-adan-dullo-cbs-mp-0"
   },
   {
-    "id": "ke-senate-senator-sen-george-mungai-mbugua",
+    "id": "parliament-nominated-georgemungaimbugua",
     "name": "George Mungai Mbugua",
     "party": "UDA",
     "county": null,
@@ -320,7 +320,7 @@ export const SENATE_ROSTER: SenateRosterRow[] = [
     "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-george-mungai-mbugua"
   },
   {
-    "id": "ke-senate-senator-sen-haji-abdul-mohammed",
+    "id": "parliament-senator-garissa",
     "name": "Haji Abdul Mohammed",
     "party": "JP",
     "county": "Garissa",
@@ -334,7 +334,7 @@ export const SENATE_ROSTER: SenateRosterRow[] = [
     "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-haji-abdul-mohammed"
   },
   {
-    "id": "ke-senate-senator-sen-hamida-ali-kibwana",
+    "id": "parliament-nominated-hamidaalikibwana",
     "name": "Hamida Ali Kibwana",
     "party": "ODM",
     "county": null,
@@ -348,7 +348,7 @@ export const SENATE_ROSTER: SenateRosterRow[] = [
     "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-hamida-ali-kibwana"
   },
   {
-    "id": "Q116965644",
+    "id": "parliament-nominated-hezenamlemaletian",
     "name": "Hezena M. Lemaletian",
     "party": "ODM",
     "county": null,
@@ -362,7 +362,7 @@ export const SENATE_ROSTER: SenateRosterRow[] = [
     "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-hezena-m-lemaletian"
   },
   {
-    "id": "ke-senate-senator-sen-joe-nyutu",
+    "id": "parliament-senator-muranga",
     "name": "Joe Nyutu",
     "party": "UDA",
     "county": "Muranga",
@@ -376,7 +376,7 @@ export const SENATE_ROSTER: SenateRosterRow[] = [
     "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-joe-nyutu"
   },
   {
-    "id": "Q47490021",
+    "id": "parliament-nominated-joycechepkoechkorir",
     "name": "Joyce Chepkoech Korir",
     "party": "UDA",
     "county": null,
@@ -390,7 +390,7 @@ export const SENATE_ROSTER: SenateRosterRow[] = [
     "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-joyce-chepkoech-korir"
   },
   {
-    "id": "ke-senate-senator-sen-justice-rtd-stewart-madzayo-egh-mp",
+    "id": "parliament-senator-kilifi",
     "name": "Justice (Rtd.) Stewart Madzayo",
     "party": "ODM",
     "county": "Kilifi",
@@ -404,7 +404,7 @@ export const SENATE_ROSTER: SenateRosterRow[] = [
     "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-justice-rtd-stewart-madzayo-egh-mp"
   },
   {
-    "id": "Q27893074",
+    "id": "parliament-senator-homabay",
     "name": "Kajwang' Moses Otieno",
     "party": "ODM",
     "county": "Homa Bay",
@@ -418,7 +418,7 @@ export const SENATE_ROSTER: SenateRosterRow[] = [
     "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-kajwang-moses-otieno-0"
   },
   {
-    "id": "ke-senate-senator-sen-kamau-joseph-githuku",
+    "id": "parliament-senator-lamu",
     "name": "Kamau Joseph Githuku",
     "party": "JP",
     "county": "Lamu",
@@ -432,7 +432,7 @@ export const SENATE_ROSTER: SenateRosterRow[] = [
     "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-kamau-joseph-githuku"
   },
   {
-    "id": "ke-senate-senator-sen-karungo-paul-thangwa",
+    "id": "parliament-senator-kiambu",
     "name": "Karungo Paul Thangwa",
     "party": "UDA",
     "county": "Kiambu",
@@ -446,7 +446,7 @@ export const SENATE_ROSTER: SenateRosterRow[] = [
     "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-karungo-paul-thangwa"
   },
   {
-    "id": "ke-senate-senator-sen-keroche-tabitha-karanja",
+    "id": "parliament-senator-nakuru",
     "name": "Keroche Tabitha Karanja",
     "party": "UDA",
     "county": "Nakuru",
@@ -460,7 +460,7 @@ export const SENATE_ROSTER: SenateRosterRow[] = [
     "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-keroche-tabitha-karanja"
   },
   {
-    "id": "Q48009463",
+    "id": "parliament-senator-uasingishu",
     "name": "Kiplagat Jackson Mandago",
     "party": "UDA",
     "county": "Uasin Gishu",
@@ -474,7 +474,7 @@ export const SENATE_ROSTER: SenateRosterRow[] = [
     "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-kiplagat-jackson-mandago"
   },
   {
-    "id": "Q47494748",
+    "id": "parliament-senator-elgeyomarakwet",
     "name": "Kisang William Kipkemoi",
     "party": "UDA",
     "county": "Elgeyo Marakwet",
@@ -488,7 +488,7 @@ export const SENATE_ROSTER: SenateRosterRow[] = [
     "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-kisang-william-kipkemoi-cbs"
   },
   {
-    "id": "ke-senate-senator-sen-ledama-olekina-cbs-mp",
+    "id": "parliament-senator-narok",
     "name": "Ledama Olekina",
     "party": "ODM",
     "county": "Narok",
@@ -502,7 +502,7 @@ export const SENATE_ROSTER: SenateRosterRow[] = [
     "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-ledama-olekina-cbs-mp"
   },
   {
-    "id": "Q47514912",
+    "id": "parliament-senator-samburu",
     "name": "Lelegwe Steve Ltumbesi",
     "party": "UDA",
     "county": "Samburu",
@@ -516,7 +516,7 @@ export const SENATE_ROSTER: SenateRosterRow[] = [
     "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-lelegwe-steve-ltumbesi"
   },
   {
-    "id": "Q47494709",
+    "id": "parliament-senator-makueni",
     "name": "Maanzo Daniel Kitonga",
     "party": "WDM",
     "county": "Makueni",
@@ -530,7 +530,7 @@ export const SENATE_ROSTER: SenateRosterRow[] = [
     "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-maanzo-daniel-kitonga"
   },
   {
-    "id": "Q141913912",
+    "id": "parliament-senator-nyandarua",
     "name": "Methu John Muhia",
     "party": "UDA",
     "county": "Nyandarua",
@@ -544,7 +544,7 @@ export const SENATE_ROSTER: SenateRosterRow[] = [
     "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-methu-john-muhia"
   },
   {
-    "id": "ke-senate-senator-sen-miraj-abdillahi-abdulrahman",
+    "id": "parliament-nominated-mirajabdillahiabdulrahman",
     "name": "Miraj Abdillahi Abdulrahman",
     "party": "UDA",
     "county": null,
@@ -558,7 +558,7 @@ export const SENATE_ROSTER: SenateRosterRow[] = [
     "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-miraj-abdillahi-abdulrahman"
   },
   {
-    "id": "Q28131389",
+    "id": "parliament-senator-nyamira",
     "name": "Mogeni Erick Okongo",
     "party": "ODM",
     "county": "Nyamira",
@@ -572,7 +572,7 @@ export const SENATE_ROSTER: SenateRosterRow[] = [
     "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-mogeni-erick-okongo"
   },
   {
-    "id": "Q111188206",
+    "id": "parliament-senator-wajir",
     "name": "Mohamed Abass Sheikh",
     "party": "UDM",
     "county": "Wajir",
@@ -586,7 +586,7 @@ export const SENATE_ROSTER: SenateRosterRow[] = [
     "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-mohamed-abass-sheikh"
   },
   {
-    "id": "Q5221098",
+    "id": "parliament-senator-tanariver",
     "name": "Mungatana Danson Buya",
     "party": "UDA",
     "county": "Tana River",
@@ -600,7 +600,7 @@ export const SENATE_ROSTER: SenateRosterRow[] = [
     "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-mungatana-danson-buya"
   },
   {
-    "id": "ke-senate-senator-sen-munyi-alexander-mundigi",
+    "id": "parliament-senator-embu",
     "name": "Munyi Alexander Mundigi",
     "party": "DP",
     "county": "Embu",
@@ -614,7 +614,7 @@ export const SENATE_ROSTER: SenateRosterRow[] = [
     "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-munyi-alexander-mundigi"
   },
   {
-    "id": "Q6138825",
+    "id": "parliament-senator-kirinyaga",
     "name": "Murango James Kamau",
     "party": "UDA",
     "county": "Kirinyaga",
@@ -628,7 +628,7 @@ export const SENATE_ROSTER: SenateRosterRow[] = [
     "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-murango-james-kamau"
   },
   {
-    "id": "Q47495046",
+    "id": "parliament-senator-meru",
     "name": "Murungi Kathuri",
     "party": "UDA",
     "county": "Meru",
@@ -642,7 +642,7 @@ export const SENATE_ROSTER: SenateRosterRow[] = [
     "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-murungi-kathuri"
   },
   {
-    "id": "Q116771764",
+    "id": "parliament-senator-machakos",
     "name": "Muthama Agnes Kavindu Mbuku",
     "party": "WDM",
     "county": "Machakos",
@@ -656,7 +656,7 @@ export const SENATE_ROSTER: SenateRosterRow[] = [
     "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-muthama-agnes-kavindu-mbuku"
   },
   {
-    "id": "ke-senate-senator-sen-mutinda-maureen-tabitha-cbs",
+    "id": "parliament-nominated-mutindamaureentabitha",
     "name": "Mutinda Maureen Tabitha",
     "party": "UDA",
     "county": null,
@@ -670,7 +670,7 @@ export const SENATE_ROSTER: SenateRosterRow[] = [
     "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-mutinda-maureen-tabitha-cbs"
   },
   {
-    "id": "Q47514877",
+    "id": "parliament-senator-taitataveta",
     "name": "Mwaruma Johnes M",
     "party": "ODM",
     "county": "Taita Taveta",
@@ -684,7 +684,7 @@ export const SENATE_ROSTER: SenateRosterRow[] = [
     "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-mwaruma-johnes-m-cbs"
   },
   {
-    "id": "ke-senate-senator-sen-mwenda-gataya-mo-fire",
+    "id": "parliament-senator-tharakanithi",
     "name": "Mwenda Gataya Mo Fire",
     "party": "UDA",
     "county": "Tharaka Nithi",
@@ -698,7 +698,7 @@ export const SENATE_ROSTER: SenateRosterRow[] = [
     "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-mwenda-gataya-mo-fire"
   },
   {
-    "id": "ke-senate-senator-sen-mwinyihaji-mohamed-faki-cbs-mp",
+    "id": "parliament-senator-mombasa",
     "name": "Mwinyihaji Mohamed Faki",
     "party": "ODM",
     "county": "Mombasa",
@@ -712,7 +712,7 @@ export const SENATE_ROSTER: SenateRosterRow[] = [
     "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-mwinyihaji-mohamed-faki-cbs-mp"
   },
   {
-    "id": "Q47514797",
+    "id": "parliament-senator-laikipia",
     "name": "Nderitu John Kinyua",
     "party": "UDA",
     "county": "Laikipia",
@@ -726,7 +726,7 @@ export const SENATE_ROSTER: SenateRosterRow[] = [
     "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-nderitu-john-kinyua"
   },
   {
-    "id": "Q123670350",
+    "id": "parliament-nominated-nyamukarennjeri",
     "name": "Nyamu Karen Njeri",
     "party": "UDA",
     "county": null,
@@ -740,7 +740,7 @@ export const SENATE_ROSTER: SenateRosterRow[] = [
     "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-nyamu-karen-njeri"
   },
   {
-    "id": "ke-senate-senator-sen-oginga-oburu",
+    "id": "parliament-senator-siaya",
     "name": "Oginga Oburu",
     "party": "ODM",
     "county": "Siaya",
@@ -754,7 +754,7 @@ export const SENATE_ROSTER: SenateRosterRow[] = [
     "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-oginga-oburu"
   },
   {
-    "id": "ke-senate-senator-sen-oketch-eddy-gicheru",
+    "id": "parliament-senator-migori",
     "name": "Oketch Eddy Gicheru",
     "party": "ODM",
     "county": "Migori",
@@ -768,7 +768,7 @@ export const SENATE_ROSTER: SenateRosterRow[] = [
     "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-oketch-eddy-gicheru"
   },
   {
-    "id": "ke-senate-senator-sen-okoiti-andrew-omtatah",
+    "id": "parliament-senator-busia",
     "name": "Okoiti Andrew Omtatah",
     "party": "NRA",
     "county": "Busia",
@@ -782,7 +782,7 @@ export const SENATE_ROSTER: SenateRosterRow[] = [
     "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-okoiti-andrew-omtatah"
   },
   {
-    "id": "ke-senate-senator-sen-omar-mariam-sheikh",
+    "id": "parliament-nominated-omarmariamsheikh",
     "name": "Omar Mariam Sheikh",
     "party": "UDM",
     "county": null,
@@ -796,7 +796,7 @@ export const SENATE_ROSTER: SenateRosterRow[] = [
     "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-omar-mariam-sheikh"
   },
   {
-    "id": "Q7327862",
+    "id": "parliament-senator-kisii",
     "name": "Onyonka Richard Momoima",
     "party": "ODM",
     "county": "Kisii",
@@ -810,7 +810,7 @@ export const SENATE_ROSTER: SenateRosterRow[] = [
     "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-onyonka-richard-momoima"
   },
   {
-    "id": "Q111180034",
+    "id": "parliament-senator-vihiga",
     "name": "Osotsi Godfrey Atieno",
     "party": "ODM",
     "county": "Vihiga",
@@ -824,7 +824,7 @@ export const SENATE_ROSTER: SenateRosterRow[] = [
     "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-osotsi-godfrey-atieno"
   },
   {
-    "id": "Q16886147",
+    "id": "parliament-nominated-pesiperistobiko",
     "name": "Pesi Peris Tobiko",
     "party": "UDA",
     "county": null,
@@ -838,7 +838,7 @@ export const SENATE_ROSTER: SenateRosterRow[] = [
     "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-pesi-peris-tobiko"
   },
   {
-    "id": "Q6759579",
+    "id": "parliament-nominated-margaretjepkoechkamar",
     "name": "Margaret Jepkoech Kamar",
     "party": "JP",
     "county": null,
@@ -852,7 +852,7 @@ export const SENATE_ROSTER: SenateRosterRow[] = [
     "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-prof-margaret-jepkoech-kamar"
   },
   {
-    "id": "ke-senate-senator-sen-prof-tom-odhiambo-ojienda-sc-mp",
+    "id": "parliament-senator-kisumu",
     "name": "Tom Odhiambo Ojienda",
     "party": "ODM",
     "county": "Kisumu",
@@ -866,7 +866,7 @@ export const SENATE_ROSTER: SenateRosterRow[] = [
     "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-prof-tom-odhiambo-ojienda-sc-mp"
   },
   {
-    "id": "Q6309975",
+    "id": "parliament-senator-westpokot",
     "name": "Recha Julius Murgor",
     "party": "UDA",
     "county": "West Pokot",
@@ -880,7 +880,7 @@ export const SENATE_ROSTER: SenateRosterRow[] = [
     "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-recha-julius-murgor"
   },
   {
-    "id": "ke-senate-senator-sen-seki-lenku-ole-kanar",
+    "id": "parliament-senator-kajiado",
     "name": "Seki Lenku Ole Kanar",
     "party": "UDA",
     "county": "Kajiado",
@@ -894,7 +894,7 @@ export const SENATE_ROSTER: SenateRosterRow[] = [
     "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-seki-lenku-ole-kanar"
   },
   {
-    "id": "ke-senate-senator-sen-shakila-abdalla-mohamed-mp",
+    "id": "parliament-nominated-shakilaabdallamohamed",
     "name": "Shakila Abdalla Mohamed",
     "party": "WDM",
     "county": null,
@@ -908,7 +908,7 @@ export const SENATE_ROSTER: SenateRosterRow[] = [
     "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-shakila-abdalla-mohamed-mp"
   },
   {
-    "id": "ke-senate-senator-sen-veronica-waheti-nduati-cbs-mp",
+    "id": "parliament-nominated-veronicawahetinduati",
     "name": "Veronica Waheti Nduati",
     "party": "UDA",
     "county": null,
@@ -922,7 +922,7 @@ export const SENATE_ROSTER: SenateRosterRow[] = [
     "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-veronica-waheti-nduati-cbs-mp"
   },
   {
-    "id": "ke-senate-senator-sen-wakili-hillary-kiprotich-sigei-cbs-mp",
+    "id": "parliament-senator-bomet",
     "name": "Wakili Hillary Kiprotich Sigei",
     "party": "UDA",
     "county": "Bomet",
@@ -936,7 +936,7 @@ export const SENATE_ROSTER: SenateRosterRow[] = [
     "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-wakili-hillary-kiprotich-sigei-cbs-mp"
   },
   {
-    "id": "ke-senate-senator-sen-wamatinga-wahome-cbs",
+    "id": "parliament-senator-nyeri",
     "name": "Wamatinga Wahome",
     "party": "UDA",
     "county": "Nyeri",
@@ -950,7 +950,7 @@ export const SENATE_ROSTER: SenateRosterRow[] = [
     "sourceUrl": "https://www.parliament.go.ke/the-senate/sen-wamatinga-wahome-cbs"
   },
   {
-    "id": "Q47514898",
+    "id": "parliament-senator-kitui",
     "name": "Wambua Enoch Kiio",
     "party": "WDM",
     "county": "Kitui",
