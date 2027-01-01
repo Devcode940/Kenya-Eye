@@ -82,12 +82,12 @@ export function SenatePage() {
       </div>
 
       <Card className="p-5">
-        <SectionTitle kicker="parliament.go.ke" title="House leadership" />
+        <SectionTitle kicker="Official Parliament page · captured 2027-01-01" title="House leadership" />
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {SENATE_LEADERSHIP.map((l) => (
             <div key={l.role} className="rounded-xl border border-border p-3">
               <p className="text-[10px] uppercase tracking-wider text-muted-foreground">{l.role}</p>
-              <p className="mt-1 font-medium">{l.name}</p>
+              <p className="mt-1 font-medium"><a className="hover:underline" href={l.sourceUrl} target="_blank" rel="noreferrer">{l.name}</a></p>
               <Badge className="mt-1 border-border">{l.party}</Badge>
             </div>
           ))}
