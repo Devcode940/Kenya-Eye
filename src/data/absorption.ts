@@ -55,14 +55,14 @@ export interface BudgetAbsorptionMeta {
 
 export const BUDGET_ABSORPTION_META: BudgetAbsorptionMeta = {
   "domain": "absorption",
-  "title": "National and county budget absorption — Controller of Budget BIRR",
-  "generatedAt": "2026-11-06T00:00:00.000Z",
-  "lastUpdated": "2026-11-06",
+  "title": "National and county budget absorption — CoB data and official Treasury publications",
+  "generatedAt": "2027-01-01T00:00:00.000Z",
+  "lastUpdated": "2027-01-01",
   "unit": "Ksh millions",
   "rateUnit": "percent",
   "generatedBy": "kenya-county-data/ingestion/treasury/fetch_cob_absorption.mjs",
   "command": "npm run data:absorption",
-  "source": "Office of the Controller of Budget (Kenya) — National Government and County Governments Budget Implementation Review Reports (BIRR)",
+  "source": "Controller of Budget (Kenya) BIRR data, including official National Treasury publication relays",
   "sourceReportDateNote": "Official record date of the cited source: report cover month (YYYY-MM), official upload date, or parliamentary repository deposit date (YYYY-MM-DD).",
   "recordCount": 45,
   "sources": [
@@ -92,11 +92,6 @@ export const BUDGET_ABSORPTION_META: BudgetAbsorptionMeta = {
       "published": "2025-02"
     },
     {
-      "title": "County Governments BIRR FY 2024/25 (August 2025)",
-      "url": "https://cob.go.ke/reports/consolidated-county-budget-implementation-review-reports/",
-      "published": "2025-08"
-    },
-    {
       "title": "County Governments BIRR FY 2023/24 (September 2024) — per-county extracts",
       "url": "https://cob.go.ke/download/county-governments-budget-implementation-review-report-for-the-financial-year-2023-24/",
       "published": "2024-09-12"
@@ -110,9 +105,19 @@ export const BUDGET_ABSORPTION_META: BudgetAbsorptionMeta = {
       "title": "County Governments BIRR FY 2021/22 — per-county extracts",
       "url": "https://cob.go.ke/wp-content/uploads/2022/09/Counties-Sep-2022-web.pdf",
       "published": "2022-09"
+    },
+    {
+      "title": "County Governments BIRR FY 2024/25 (August 2025) — official CoB download page",
+      "url": "https://cob.go.ke/download/county-governments-budget-implementation-review-report-fy-2024-25/",
+      "published": "2025-08"
+    },
+    {
+      "title": "National Treasury 2026 Budget Policy Statement, Table 4.1 — FY 2024/25 county aggregate (source data: CoB)",
+      "url": "https://parliament.go.ke/sites/default/files/2026-02/The%202026%20Budget%20Policy%20Statement_0.pdf#page=79",
+      "published": "2026-02"
     }
   ],
-  "notes": "Ingested at build time from committed verbatim extracts (ingestion/treasury/cob-birr-sources/) and the verified per-county CoB CG-BIRR rows in data/finance/finance.json. No client-side fetches against government domains. Periods or figures not published by CoB are absent or null — never estimated."
+  "notes": "Ingested at build time from committed extracts and sourced per-county rows in data/finance/finance.json. The FY2024/25 all-county annual aggregate is included from National Treasury 2026 Budget Policy Statement Table 4.1, which attributes the figures to the Controller of Budget; the original CoB annual county report PDF is not bundled. No per-county FY2024/25 annual rates are inferred from the aggregate. No client-side fetches against government domains. Periods or figures not verified from the relevant report version are absent or null — never estimated."
 };
 
 export const BUDGET_ABSORPTION: BudgetAbsorptionRecord[] = [
@@ -132,7 +137,22 @@ export const BUDGET_ABSORPTION: BudgetAbsorptionRecord[] = [
     "sourceReportDate": "2025-09",
     "lastUpdated": "2026-11-06"
   },
-
+  {
+    "id": "county-fy2024-25-annual",
+    "level": "county",
+    "entity": null,
+    "fiscalYear": "2024/25",
+    "reportingPeriod": "annual",
+    "approvedBudget": 601689.11,
+    "actualExpenditure": 470735.36,
+    "overallAbsorption": 78.2,
+    "recurrentAbsorption": 90.7,
+    "developmentAbsorption": 56.5,
+    "source": "National Treasury, 2026 Budget Policy Statement, Table 4.1 (FY 2024/25 County Governments Overall Expenditure; source of data: Controller of Budget)",
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-02/The%202026%20Budget%20Policy%20Statement_0.pdf#page=79",
+    "sourceReportDate": "2026-02",
+    "lastUpdated": "2027-01-01"
+  },
   {
     "id": "county-h1-fy2024-25",
     "level": "county",
