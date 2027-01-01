@@ -30,9 +30,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-37-shinyalu",
@@ -53,9 +51,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-38-vihiga",
@@ -76,9 +72,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-38-emuhaya",
@@ -99,9 +93,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-2-matuga",
@@ -122,9 +114,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-36-chepalungu",
@@ -145,9 +135,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-26-cherangany",
@@ -168,9 +156,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-26-kiminini",
@@ -191,9 +177,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-38-luanda",
@@ -214,9 +198,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-37-mumiaseast",
@@ -237,9 +219,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-39-bumula",
@@ -260,9 +240,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-39-kabuchai",
@@ -283,9 +261,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-39-kanduyi",
@@ -306,9 +282,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-39-tongaren",
@@ -329,9 +303,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-26-kwanza",
@@ -352,9 +324,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-39-webuyeeast",
@@ -375,9 +345,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-16-kangundo",
@@ -398,9 +366,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-12-northimenti",
@@ -421,9 +387,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-42-kisumueast",
@@ -444,9 +408,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-47-kasarani",
@@ -467,9 +429,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-33-naroksouth",
@@ -490,9 +450,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-22-gatundunorth",
@@ -513,9 +471,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-40-nambale",
@@ -536,9 +492,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-16-masinga",
@@ -559,9 +513,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-14-mbeeresouth",
@@ -582,9 +534,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-28-marakwetwest",
@@ -605,9 +555,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-9-lafey",
@@ -628,9 +576,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-32-nakurutownwest",
@@ -651,9 +597,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-47-kamkunji",
@@ -674,9 +618,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-12-southimenti",
@@ -697,9 +639,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-12-igembecentral",
@@ -720,9 +660,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-18-olkalou",
@@ -743,9 +681,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-31-laikipianorth",
@@ -766,9 +702,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-39-sirisia",
@@ -789,9 +723,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-18-kinangop",
@@ -812,9 +744,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-11-isiolonorth",
@@ -835,9 +765,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-47-starehe",
@@ -858,9 +786,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-46-westmugirango",
@@ -881,9 +807,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-8-wajireast",
@@ -904,9 +828,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-32-bahati",
@@ -927,9 +849,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-5-lamuwest",
@@ -950,9 +870,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-47-embakasiwest",
@@ -973,9 +891,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-23-turkanaeast",
@@ -996,9 +912,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-15-kituisouth",
@@ -1019,9 +933,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-5-lamueast",
@@ -1042,9 +954,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-33-naroknorth",
@@ -1065,9 +975,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-6-mwatate",
@@ -1088,9 +996,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-7-balambala",
@@ -1111,9 +1017,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-8-eldas",
@@ -1134,9 +1038,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-10-northhorr",
@@ -1157,9 +1059,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-30-tiaty",
@@ -1180,9 +1080,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-25-samburueast",
@@ -1203,9 +1101,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-25-samburuwest",
@@ -1226,9 +1122,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-33-kilgoris",
@@ -1249,9 +1143,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-24-pokotsouth",
@@ -1272,9 +1164,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-24-kacheliba",
@@ -1295,9 +1185,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-16-machakostown",
@@ -1318,9 +1206,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-17-kibweziwest",
@@ -1341,9 +1227,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-41-ugenya",
@@ -1364,9 +1248,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-7-ijara",
@@ -1387,9 +1269,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-12-tiganiaeast",
@@ -1410,9 +1290,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-9-manderaeast",
@@ -1433,9 +1311,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-44-rongo",
@@ -1456,9 +1332,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-8-wajirsouth",
@@ -1479,9 +1353,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-41-rarieda",
@@ -1502,9 +1374,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-41-alegousonga",
@@ -1525,9 +1395,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-1-jomvu",
@@ -1548,9 +1416,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-45-bomachogeborabu",
@@ -1571,9 +1437,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-1-kisauni",
@@ -1594,9 +1458,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-42-kisumuwest",
@@ -1617,9 +1479,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-47-dagorettinorth",
@@ -1640,9 +1500,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-8-wajirwest",
@@ -1663,9 +1521,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-47-ruaraka",
@@ -1686,9 +1542,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-46-kitutumasaba",
@@ -1709,9 +1563,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-43-rangwe",
@@ -1732,9 +1584,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-4-garsen",
@@ -1755,9 +1605,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-34-kajiadoeast",
@@ -1778,9 +1626,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-4-galole",
@@ -1801,9 +1647,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-43-homabaytown",
@@ -1824,9 +1668,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-34-kajiadocentral",
@@ -1847,9 +1689,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-3-kaloleni",
@@ -1870,9 +1710,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-47-langata",
@@ -1893,9 +1731,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-45-kitutuchachesouth",
@@ -1916,9 +1752,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-3-kilifisouth",
@@ -1939,9 +1773,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-3-magarini",
@@ -1962,9 +1794,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-26-saboti",
@@ -1985,9 +1815,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-1-mvita",
@@ -2008,9 +1836,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-45-nyaribarimasaba",
@@ -2031,9 +1857,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-44-sunawest",
@@ -2054,9 +1878,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-1-likoni",
@@ -2077,9 +1899,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-7-lagdera",
@@ -2100,9 +1920,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-44-sunaeast",
@@ -2123,9 +1941,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-37-likuyani",
@@ -2146,9 +1962,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-37-lurambi",
@@ -2169,9 +1983,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-37-butere",
@@ -2192,9 +2004,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-3-malindi",
@@ -2215,9 +2025,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-37-lugari",
@@ -2238,9 +2046,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-37-matungu",
@@ -2261,9 +2067,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-23-turkananorth",
@@ -2284,9 +2088,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-37-mumiaswest",
@@ -2307,9 +2109,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-23-turkanasouth",
@@ -2330,9 +2130,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-44-uriri",
@@ -2353,9 +2151,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-42-seme",
@@ -2376,9 +2172,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-43-kabondokasipul",
@@ -2399,9 +2193,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-40-matayos",
@@ -2422,9 +2214,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-44-nyatike",
@@ -2445,9 +2235,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-41-gem",
@@ -2468,9 +2256,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-43-subanorth",
@@ -2491,9 +2277,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-42-nyando",
@@ -2514,9 +2298,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-41-bondo",
@@ -2537,9 +2319,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-40-tesonorth",
@@ -2560,9 +2340,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-43-karachuonyo",
@@ -2583,9 +2361,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-47-mathare",
@@ -2606,9 +2382,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-43-subasouth",
@@ -2629,9 +2403,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-41-ugunja",
@@ -2652,9 +2424,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-47-makadara",
@@ -2675,9 +2445,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-47-embakasieast",
@@ -2698,9 +2466,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-43-kasipul",
@@ -2721,9 +2487,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-47-kibra",
@@ -2744,9 +2508,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-42-kisumucentral",
@@ -2767,9 +2529,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-46-borabu",
@@ -2790,9 +2550,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-40-funyula",
@@ -2813,9 +2571,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-44-awendo",
@@ -2836,9 +2592,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-43-ndhiwa",
@@ -2859,9 +2613,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-42-nyakach",
@@ -2882,9 +2634,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-42-muhoroni",
@@ -2905,9 +2655,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-40-butula",
@@ -2928,9 +2676,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-34-kajiadosouth",
@@ -2951,9 +2697,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-1-changamwe",
@@ -2974,9 +2718,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-37-ikolomani",
@@ -2997,9 +2739,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-37-khwisero",
@@ -3020,9 +2760,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-37-navakholo",
@@ -3043,9 +2781,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-40-budalangi",
@@ -3066,9 +2802,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-47-westlands",
@@ -3089,9 +2823,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-3-rabai",
@@ -3112,9 +2844,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-2-kinango",
@@ -3135,9 +2865,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-3-ganze",
@@ -3158,9 +2886,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-31-laikipiaeast",
@@ -3181,9 +2907,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-23-loima",
@@ -3204,9 +2928,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-45-bomachogechache",
@@ -3227,9 +2949,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-2-msambweni",
@@ -3250,9 +2970,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-8-tarbaj",
@@ -3273,9 +2991,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-7-garissatownship",
@@ -3296,9 +3012,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-27-moiben",
@@ -3319,9 +3033,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-3-kilifinorth",
@@ -3342,9 +3054,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-29-chesumei",
@@ -3365,9 +3075,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-28-marakweteast",
@@ -3388,9 +3096,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-32-rongai",
@@ -3411,9 +3117,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-22-limuru",
@@ -3434,9 +3138,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-27-ainabkoi",
@@ -3457,9 +3159,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-32-njoro",
@@ -3480,9 +3180,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-35-kipkelioneast",
@@ -3503,9 +3201,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-39-mtelgon",
@@ -3526,9 +3222,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-24-kapenguria",
@@ -3549,9 +3243,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-23-turkanacentral",
@@ -3572,9 +3264,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-18-ndaragwa",
@@ -3595,9 +3285,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-32-subukia",
@@ -3618,9 +3306,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-47-embakasinorth",
@@ -3641,9 +3327,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-47-embakasicentral",
@@ -3664,9 +3348,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-19-mukurweini",
@@ -3687,9 +3369,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-21-mathioya",
@@ -3710,9 +3390,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-32-nakurutowneast",
@@ -3733,9 +3411,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-20-kirinyagacentral",
@@ -3756,9 +3432,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-20-gichugu",
@@ -3779,9 +3453,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-20-ndia",
@@ -3802,9 +3474,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-9-banissa",
@@ -3825,9 +3495,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-22-kikuyu",
@@ -3848,9 +3516,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-45-nyaribarichache",
@@ -3871,9 +3537,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-22-gatundusouth",
@@ -3894,9 +3558,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-22-lari",
@@ -3917,9 +3579,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-19-mathira",
@@ -3940,9 +3600,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-30-baringosouth",
@@ -3963,9 +3621,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-30-baringocentral",
@@ -3986,9 +3642,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-31-laikipiawest",
@@ -4009,9 +3663,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-14-runyenjes",
@@ -4032,9 +3684,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-35-sigowetsoin",
@@ -4055,9 +3705,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-44-kuriaeast",
@@ -4078,9 +3726,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-32-naivasha",
@@ -4101,9 +3747,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-21-kangema",
@@ -4124,9 +3768,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-36-bometcentral",
@@ -4147,9 +3789,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-32-molo",
@@ -4170,9 +3810,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-22-ruiru",
@@ -4193,9 +3831,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-29-tinderet",
@@ -4216,9 +3852,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-30-mogotio",
@@ -4239,9 +3873,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-28-keiyosouth",
@@ -4262,9 +3894,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-30-baringonorth",
@@ -4285,9 +3915,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-27-soy",
@@ -4308,9 +3936,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-32-kuresoinorth",
@@ -4331,9 +3957,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-33-emuruadikirr",
@@ -4354,9 +3978,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-12-centralimenti",
@@ -4377,9 +3999,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-29-mosop",
@@ -4400,9 +4020,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-29-aldai",
@@ -4423,9 +4041,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-29-nandihills",
@@ -4446,9 +4062,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-35-belgut",
@@ -4469,9 +4083,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-35-bureti",
@@ -4492,9 +4104,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-28-keiyonorth",
@@ -4515,9 +4125,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-35-kipkelionwest",
@@ -4538,9 +4146,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-35-ainamoi",
@@ -4561,9 +4167,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-29-emgwen",
@@ -4584,9 +4188,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-33-narokeast",
@@ -4607,9 +4209,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-25-samburunorth",
@@ -4630,9 +4230,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-24-sigor",
@@ -4653,9 +4251,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-38-sabatia",
@@ -4676,9 +4272,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-12-igembenorth",
@@ -4699,9 +4293,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-20-mwea",
@@ -4722,9 +4314,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-19-nyeritown",
@@ -4745,9 +4335,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-15-kituieast",
@@ -4768,9 +4356,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-13-maara",
@@ -4791,9 +4377,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-1-nyali",
@@ -4814,9 +4398,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-45-kitutuchachenorth",
@@ -4837,9 +4419,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-18-oljorok",
@@ -4860,9 +4440,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-18-kipipiri",
@@ -4883,9 +4461,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-14-manyatta",
@@ -4906,9 +4482,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-21-kigumo",
@@ -4929,9 +4503,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-21-gatanga",
@@ -4952,9 +4524,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-13-tharaka",
@@ -4975,9 +4545,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-12-buuri",
@@ -4998,9 +4566,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-16-mwala",
@@ -5021,9 +4587,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-39-kimilili",
@@ -5044,9 +4608,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-12-tiganiawest",
@@ -5067,9 +4629,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-47-roysambu",
@@ -5090,9 +4650,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-19-tetu",
@@ -5113,9 +4671,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-12-igembesouth",
@@ -5136,9 +4692,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-23-turkanawest",
@@ -5159,9 +4713,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-22-juja",
@@ -5182,9 +4734,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-22-thikatown",
@@ -5205,9 +4755,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-34-kajiadonorth",
@@ -5228,9 +4776,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-14-mbeerenorth",
@@ -5251,9 +4797,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-21-maragua",
@@ -5274,9 +4818,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-21-kandara",
@@ -5297,9 +4839,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-13-chukaigambangombe",
@@ -5320,9 +4860,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-46-northmugirango",
@@ -5343,9 +4881,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-21-kiharu",
@@ -5366,9 +4902,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-45-southmugirango",
@@ -5389,9 +4923,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-40-tesosouth",
@@ -5412,9 +4944,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-26-endebess",
@@ -5435,9 +4965,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-10-saku",
@@ -5458,9 +4986,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-34-kajiadowest",
@@ -5481,9 +5007,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-44-kuriawest",
@@ -5504,9 +5028,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-27-kesses",
@@ -5527,9 +5049,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-8-wajirnorth",
@@ -5550,9 +5070,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-36-sotik",
@@ -5573,9 +5091,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-30-eldamaravine",
@@ -5596,9 +5112,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-39-webuyewest",
@@ -5619,9 +5133,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-27-turbo",
@@ -5642,9 +5154,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-27-kapseret",
@@ -5665,9 +5175,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-33-narokwest",
@@ -5688,9 +5196,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-32-kuresoisouth",
@@ -5711,9 +5217,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-19-kieni",
@@ -5734,9 +5238,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-19-othaya",
@@ -5757,9 +5259,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-22-kiambu",
@@ -5780,9 +5280,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-22-kabete",
@@ -5803,9 +5301,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-22-githunguri",
@@ -5826,9 +5322,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-22-kiambaa",
@@ -5849,9 +5343,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-32-gilgil",
@@ -5872,9 +5364,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-47-dagorettisouth",
@@ -5895,9 +5385,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-7-fafi",
@@ -5918,9 +5406,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-36-konoin",
@@ -5941,9 +5427,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-36-bometeast",
@@ -5964,9 +5448,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-9-manderanorth",
@@ -5987,9 +5469,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-2-lungalunga",
@@ -6010,9 +5490,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-9-manderasouth",
@@ -6033,9 +5511,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-10-laisamis",
@@ -6056,9 +5532,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-9-manderawest",
@@ -6079,9 +5553,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-45-bonchari",
@@ -6102,9 +5574,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-10-moyale",
@@ -6125,9 +5595,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-4-bura",
@@ -6148,9 +5616,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-6-voi",
@@ -6171,9 +5637,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-16-yatta",
@@ -6194,9 +5658,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-6-taveta",
@@ -6217,9 +5679,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-17-makueni",
@@ -6240,9 +5700,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-17-kaiti",
@@ -6263,9 +5721,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-16-mavoko",
@@ -6286,9 +5742,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-7-dadaab",
@@ -6309,9 +5763,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-47-embakasisouth",
@@ -6332,9 +5784,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-17-kibwezieast",
@@ -6355,9 +5805,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-15-kituirural",
@@ -6378,9 +5826,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-16-kathiani",
@@ -6401,9 +5847,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-45-bobasi",
@@ -6424,9 +5868,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-16-matungulu",
@@ -6447,9 +5889,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-15-kituicentral",
@@ -6470,9 +5910,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-15-mwingicentral",
@@ -6493,9 +5931,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-6-wundanyi",
@@ -6516,9 +5952,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-15-mwingiwest",
@@ -6539,9 +5973,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-15-kituiwest",
@@ -6562,9 +5994,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-17-kilome",
@@ -6585,9 +6015,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-15-mwinginorth",
@@ -6608,9 +6036,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-17-mbooni",
@@ -6631,9 +6057,7 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   {
     "id": "mp-37-malava",
@@ -6654,8 +6078,6 @@ export const PARLIAMENT_MPS: Person[] = [
     "twitter": null,
     "website": null,
     "verified": true,
-    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf",
-    "identityReviewStatus": null,
-    "identityReviewNote": null
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   }
 ];
