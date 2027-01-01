@@ -4,6 +4,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { COUNTIES } from "../src/data/counties";
+import { PARLIAMENT_MPS_META } from "../src/data/parliament-mps";
 import { ALL_COUNTY_FINANCE, COUNTY_FINANCE, NATIONAL_FINANCE, COUNTY_GOVERNMENT_AGGREGATE_FINANCE, AUDIT_SUMMARY, COUNTY_PENDING_TOTALS, DEVOLUTION_HISTORY } from "../src/data/finance";
 import { SENATE_LEADERSHIP, SENATE_ROSTER } from "../src/data/senate";
 
@@ -89,7 +90,7 @@ const master = COUNTIES.map((c) => ({
   mpCount: c.mps.length,
 }));
 write("counties/county_master.json", {
-  _meta: { generatedAt: NOW, source: "IEBC 2022 results; KNBS 2019 Census; county government publications", license: "CC-BY-4.0 data / MIT code", counties: 47 },
+  _meta: { generatedAt: NOW, source: "IEBC 2022 results (historical); KNBS 2019 Census; Parliament of Kenya current MP roster; county government publications", license: "CC-BY-4.0 data / MIT code", counties: 47, mpRosterAsOf: PARLIAMENT_MPS_META.asOf, mpRosterSourceUrl: PARLIAMENT_MPS_META.sourceUrl },
   counties: master,
 });
 
@@ -143,7 +144,7 @@ write("finance/finance.json", {
     countyAggregateRows: 1,
     auditSummary: AUDIT_SUMMARY,
     countyPendingTotals: COUNTY_PENDING_TOTALS,
-    note: "National and county-government aggregates are separate scopes. County rows exist only where a published extract is held; unavailable values are null, not zero. sourceUrl is null where the exact report document has not been retrieved.",
+    note: "National and county-government aggregates are separate scopes. FY2024/25 county aggregate is sourced to National Treasury 2025 BROP Table 9 (source data: CoB); the underlying CoB PDF is not bundled. County rows exist only where a published extract is held; unavailable values are null, not zero.",
   },
   national: NATIONAL_FINANCE.map((row) => ({ ...row, sourceUrl: row.sourceUrl ?? null })),
   countyGovernmentAggregate: { ...COUNTY_GOVERNMENT_AGGREGATE_FINANCE },
@@ -268,7 +269,7 @@ const senateRowsWithoutCurrentEvidence = representativeRows.filter((p) => p.titl
 write("counties/representatives.json", {
   _meta: {
     generatedAt: NOW,
-    source: "IEBC 2022 declarations; Parliament of Kenya profiles; county gazettes",
+    source: "IEBC 2022 declarations (historical); Parliament of Kenya 13th Parliament roster as at 12 August 2026; county gazettes",
     scope: "county representatives only; national executive officeholders are maintained separately",
     total: representativeRows.length,
     mpRows,
@@ -282,7 +283,7 @@ write("counties/representatives.json", {
     senateRowsWithoutCurrentEvidence,
     verifiedRows: representativeRows.filter((p) => p.verified === true && Boolean(p.sourceUrl)).length,
     rowsWithoutDirectSourceUrl: representativeRows.filter((p) => !p.sourceUrl).length,
-    note: "verified is an explicit row-level evidence assertion; absence of a direct sourceUrl must never be interpreted as verified. The 2022 election archive is historical and is not treated as a current MP officeholder roster. Senate rows without direct current-holder evidence have null term dates.",
+    note: "verified is an explicit row-level evidence assertion; absence of a direct sourceUrl must never be interpreted as verified. Current constituency MPs come from the Parliament 13th Parliament roster as at 12 August 2026; the 2022 election archive is historical and used only for crosswalks. Senate rows without direct current-holder evidence have null term dates.",
     notes: [
       `The Parliament roster as at 2026-08-12 lists ${mpRows} occupied constituency MPs against 290 seats; Isiolo South is listed vacant.`,
       `${senateRowsWithoutCurrentEvidence} Senate records remain 2022 declaration snapshots without direct current-holder evidence; exact term boundaries remain null.`,
