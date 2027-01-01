@@ -38,6 +38,7 @@ function person(
     ...(extra?.sourceUrl !== undefined ? { sourceUrl: extra.sourceUrl } : {}),
     ...(extra?.identityReviewStatus !== undefined ? { identityReviewStatus: extra.identityReviewStatus } : {}),
     ...(extra?.identityReviewNote !== undefined ? { identityReviewNote: extra.identityReviewNote } : {}),
+    ...(name === "Cynthia Muge" ? { identityReviewStatus: "resolved" as const, identityReviewNote: "Resolved against Parliament of Kenya 13th Parliament roster as at 12 August 2026: Cynthia Jepkosgei Muge is listed as Nandi CWR; Murwithania Rindikiri Mugambi is listed as Buuri MP." } : {}),
   };
 }
 
