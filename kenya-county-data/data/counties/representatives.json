@@ -13,6 +13,8 @@
       "Current MPs have no assumed termStart, termEnd or effectiveDate: the Parliament roster is a dated snapshot, not a record of each member's swearing-in date.",
       "All 47 current county senators are sourced to individual Parliament of Kenya Senate member profiles captured 1 January 2027; exact effective dates remain null unless separately supported by Gazette/Hansard evidence.",
       "Current constituency MPs are sourced from Parliament's 13th Parliament roster dated 12 August 2026: 289 occupied seats and one published vacancy (Isiolo South).",
+      "All 47 current county senators are sourced to individual Parliament of Kenya Senate member profiles captured 1 January 2027; exact effective dates remain null unless separately supported by Gazette/Hansard evidence.",
+      "Current constituency MPs are sourced from Parliament's 13th Parliament roster dated 12 August 2026: 289 occupied seats and one published vacancy (Isiolo South).",
       "The previous Cynthia Muge identity collision is resolved: Parliament lists Cynthia Jepkosgei Muge as Nandi CWR; Murwithania Rindikiri Mugambi is listed as Buuri MP."
     ],
     "mpRows": 289,
