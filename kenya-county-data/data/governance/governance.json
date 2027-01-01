@@ -140,7 +140,20 @@
     "senateElectedSeatCount": 47,
     "senateNominatedSeatCount": 20,
     "senateDirectProfileCount": 67,
-    "senateUnverifiedCount": 0
+    "senateUnverifiedCount": 0,
+    "cecmRosterRows": 156,
+    "cecmCoveredCounties": 16,
+    "cecmTotalCounties": 47,
+    "cecmCoverageStatus": "partial",
+    "mcaRosterStatus": "not-ingested",
+    "mcaRosterNote": "No sourced MCA roster has been ingested. Empty MCA results must not be interpreted as vacant county assembly seats.",
+    "courtCaseTrackerStatus": "not-ingested",
+    "courtCaseTrackerNote": "No complete county-level court-case tracker is included in this dataset.",
+    "electionArchiveStatus": "historical-only",
+    "electionArchiveRows": 1300,
+    "electionArchiveNote": "IEBC 2022 declarations are historical election records, not the current officeholder roster. Source PDFs are not bundled as current officeholder evidence.",
+    "sourceCategoryStatus": "partial",
+    "sourceCategoryNote": "Some source categories are registered for future ingestion but do not yet have complete source-backed records."
   },
   "counties": {
     "Mombasa": {
