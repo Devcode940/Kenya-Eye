@@ -1,6 +1,7 @@
 import type { Coalition, County, Level, Person, Region } from "../lib/types";
 import { slugify } from "../lib/format";
 import { CECM_RECORDS } from "./cecm";
+import { PARLIAMENT_MPS } from "./parliament-mps";
 
 function person(
   id: string,
@@ -35,7 +36,6 @@ function person(
     ...(extra?.isFormer !== undefined ? { isFormer: extra.isFormer } : {}),
     ...(extra?.image !== undefined ? { image: extra.image } : {}),
     ...(extra?.sourceUrl !== undefined ? { sourceUrl: extra.sourceUrl } : {}),
-    ...(name === "Cynthia Muge" ? { identityReviewStatus: "unresolved" as const, identityReviewNote: "Same name appears as Buuri MP and Nandi Woman Representative. The 2022 IEBC archive lists Murwithania Rindikiri Mugambi for Buuri; verify identity and effective dates before merging or replacing either record." } : {}),
     ...(extra?.identityReviewStatus !== undefined ? { identityReviewStatus: extra.identityReviewStatus } : {}),
     ...(extra?.identityReviewNote !== undefined ? { identityReviewNote: extra.identityReviewNote } : {}),
   };
@@ -380,6 +380,8 @@ function buildCounty(s: Seed): County {
 }
 
 export const COUNTIES: County[] = SEEDS.map(buildCounty);
+// Parliament's dated current roster supersedes the incomplete 2022-only MP sample.
+for (const county of COUNTIES) county.mps = PARLIAMENT_MPS.filter((mp) => mp.countyCode === county.code);
 
 export const NATIONAL: Person[] = [
   person("pres-ruto", "William Samoei Ruto", "President of the Republic of Kenya", "UDA", "Kenya Kwanza", "National", "Republic of Kenya", undefined, {
