@@ -74,8 +74,7 @@ function makeCecms(countyName: string, code: number): Person[] {
     );
 }
 
-// ===== IEBC 2022 general election — all 47 senators =====
-// Source: IEBC 2022 results as reported by The Star / Capital FM / Tuko / Citizen Digital.
+// ===== Current county senators — direct Parliament profiles =====
 const normalizeCountyKey = (value: string) => {
   const key = value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "").replace(/county$/, "");
   return key === "nairobicity" ? "nairobi" : key;
