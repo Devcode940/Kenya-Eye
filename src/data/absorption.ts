@@ -135,7 +135,7 @@ export const BUDGET_ABSORPTION: BudgetAbsorptionRecord[] = [
     "source": "NATIONAL GOVERNMENT BUDGET IMPLEMENTATION REVIEW REPORT FY 2024/25",
     "sourceUrl": "https://cob.go.ke/reports/national-government-budget-implementation-review-reports/",
     "sourceReportDate": "2025-09",
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2027-01-01"
   },
   {
     "id": "county-fy2024-25-annual",
@@ -167,7 +167,7 @@ export const BUDGET_ABSORPTION: BudgetAbsorptionRecord[] = [
     "source": "COUNTY GOVERNMENTS BUDGET IMPLEMENTATION REVIEW REPORT THE FIRST HALF OF FY 2024/25",
     "sourceUrl": "https://kiambu.go.ke/wp-content/uploads/2025/03/CBIRR-2024-25-24.02.2025-DR-25225-b-17-1.pdf",
     "sourceReportDate": "2025-02",
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2027-01-01"
   },
   {
     "id": "ng-fy2023-24-annual",
@@ -183,7 +183,7 @@ export const BUDGET_ABSORPTION: BudgetAbsorptionRecord[] = [
     "source": "NATIONAL GOVERNMENT BUDGET IMPLEMENTATION REVIEW REPORT FY 2023/24",
     "sourceUrl": "https://africacheck.org/sites/default/files/media/documents/2024-12/Kenya%20-Controller%20of%20Budget%20-National%20Government-%202023-24%20annual%20report.pdf",
     "sourceReportDate": "2024-08",
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2027-01-01"
   },
   {
     "id": "county-bungoma-fy2023-24",
@@ -199,7 +199,7 @@ export const BUDGET_ABSORPTION: BudgetAbsorptionRecord[] = [
     "source": "CoB Annual CG-BIRR FY 2023/24",
     "sourceUrl": "https://cob.go.ke/download/county-governments-budget-implementation-review-report-for-the-financial-year-2023-24/",
     "sourceReportDate": "2024-09-12",
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2027-01-01"
   },
   {
     "id": "county-busia-fy2023-24",
@@ -215,7 +215,7 @@ export const BUDGET_ABSORPTION: BudgetAbsorptionRecord[] = [
     "source": "CoB Annual CG-BIRR FY 2023/24",
     "sourceUrl": "https://cob.go.ke/download/county-governments-budget-implementation-review-report-for-the-financial-year-2023-24/",
     "sourceReportDate": "2024-09-12",
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2027-01-01"
   },
   {
     "id": "county-garissa-fy2023-24",
@@ -231,7 +231,7 @@ export const BUDGET_ABSORPTION: BudgetAbsorptionRecord[] = [
     "source": "CoB Annual CG-BIRR FY 2023/24",
     "sourceUrl": "https://cob.go.ke/download/county-governments-budget-implementation-review-report-for-the-financial-year-2023-24/",
     "sourceReportDate": "2024-09-12",
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2027-01-01"
   },
   {
     "id": "county-kajiado-fy2023-24",
@@ -247,7 +247,7 @@ export const BUDGET_ABSORPTION: BudgetAbsorptionRecord[] = [
     "source": "CoB Annual CG-BIRR FY 2023/24",
     "sourceUrl": "https://cob.go.ke/download/county-governments-budget-implementation-review-report-for-the-financial-year-2023-24/",
     "sourceReportDate": "2024-09-12",
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2027-01-01"
   },
   {
     "id": "county-kakamega-fy2023-24",
@@ -263,7 +263,7 @@ export const BUDGET_ABSORPTION: BudgetAbsorptionRecord[] = [
     "source": "CoB Annual CG-BIRR FY 2023/24",
     "sourceUrl": "https://cob.go.ke/download/county-governments-budget-implementation-review-report-for-the-financial-year-2023-24/",
     "sourceReportDate": "2024-09-12",
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2027-01-01"
   },
   {
     "id": "county-kiambu-fy2023-24",
@@ -279,7 +279,7 @@ export const BUDGET_ABSORPTION: BudgetAbsorptionRecord[] = [
     "source": "CoB Annual CG-BIRR FY 2023/24",
     "sourceUrl": "https://cob.go.ke/download/county-governments-budget-implementation-review-report-for-the-financial-year-2023-24/",
     "sourceReportDate": "2024-09-12",
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2027-01-01"
   },
   {
     "id": "county-kilifi-fy2023-24",
@@ -295,7 +295,7 @@ export const BUDGET_ABSORPTION: BudgetAbsorptionRecord[] = [
     "source": "CoB Annual CG-BIRR FY 2023/24",
     "sourceUrl": "https://cob.go.ke/download/county-governments-budget-implementation-review-report-for-the-financial-year-2023-24/",
     "sourceReportDate": "2024-09-12",
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2027-01-01"
   },
   {
     "id": "county-kisii-fy2023-24",
@@ -311,7 +311,7 @@ export const BUDGET_ABSORPTION: BudgetAbsorptionRecord[] = [
     "source": "CoB Annual CG-BIRR FY 2023/24",
     "sourceUrl": "https://cob.go.ke/download/county-governments-budget-implementation-review-report-for-the-financial-year-2023-24/",
     "sourceReportDate": "2024-09-12",
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2027-01-01"
   },
   {
     "id": "county-kisumu-fy2023-24",
@@ -327,7 +327,7 @@ export const BUDGET_ABSORPTION: BudgetAbsorptionRecord[] = [
     "source": "CoB Annual CG-BIRR FY 2023/24",
     "sourceUrl": "https://cob.go.ke/download/county-governments-budget-implementation-review-report-for-the-financial-year-2023-24/",
     "sourceReportDate": "2024-09-12",
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2027-01-01"
   },
   {
     "id": "county-machakos-fy2023-24",
@@ -343,7 +343,7 @@ export const BUDGET_ABSORPTION: BudgetAbsorptionRecord[] = [
     "source": "CoB Annual CG-BIRR FY 2023/24",
     "sourceUrl": "https://cob.go.ke/download/county-governments-budget-implementation-review-report-for-the-financial-year-2023-24/",
     "sourceReportDate": "2024-09-12",
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2027-01-01"
   },
   {
     "id": "county-meru-fy2023-24",
@@ -359,7 +359,7 @@ export const BUDGET_ABSORPTION: BudgetAbsorptionRecord[] = [
     "source": "CoB Annual CG-BIRR FY 2023/24",
     "sourceUrl": "https://cob.go.ke/download/county-governments-budget-implementation-review-report-for-the-financial-year-2023-24/",
     "sourceReportDate": "2024-09-12",
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2027-01-01"
   },
   {
     "id": "county-mombasa-fy2023-24",
@@ -375,7 +375,7 @@ export const BUDGET_ABSORPTION: BudgetAbsorptionRecord[] = [
     "source": "CoB Annual CG-BIRR FY 2023/24",
     "sourceUrl": "https://cob.go.ke/download/county-governments-budget-implementation-review-report-for-the-financial-year-2023-24/",
     "sourceReportDate": "2024-09-12",
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2027-01-01"
   },
   {
     "id": "county-murang-a-fy2023-24",
@@ -391,7 +391,7 @@ export const BUDGET_ABSORPTION: BudgetAbsorptionRecord[] = [
     "source": "CoB Annual CG-BIRR FY 2023/24",
     "sourceUrl": "https://cob.go.ke/download/county-governments-budget-implementation-review-report-for-the-financial-year-2023-24/",
     "sourceReportDate": "2024-09-12",
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2027-01-01"
   },
   {
     "id": "county-nairobi-city-fy2023-24",
@@ -407,7 +407,7 @@ export const BUDGET_ABSORPTION: BudgetAbsorptionRecord[] = [
     "source": "CoB Annual CG-BIRR FY 2023/24",
     "sourceUrl": "https://cob.go.ke/download/county-governments-budget-implementation-review-report-for-the-financial-year-2023-24/",
     "sourceReportDate": "2024-09-12",
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2027-01-01"
   },
   {
     "id": "county-nakuru-fy2023-24",
@@ -423,7 +423,7 @@ export const BUDGET_ABSORPTION: BudgetAbsorptionRecord[] = [
     "source": "CoB Annual CG-BIRR FY 2023/24",
     "sourceUrl": "https://cob.go.ke/download/county-governments-budget-implementation-review-report-for-the-financial-year-2023-24/",
     "sourceReportDate": "2024-09-12",
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2027-01-01"
   },
   {
     "id": "county-nyeri-fy2023-24",
@@ -439,7 +439,7 @@ export const BUDGET_ABSORPTION: BudgetAbsorptionRecord[] = [
     "source": "CoB Annual CG-BIRR FY 2023/24",
     "sourceUrl": "https://cob.go.ke/download/county-governments-budget-implementation-review-report-for-the-financial-year-2023-24/",
     "sourceReportDate": "2024-09-12",
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2027-01-01"
   },
   {
     "id": "county-siaya-fy2023-24",
@@ -455,7 +455,7 @@ export const BUDGET_ABSORPTION: BudgetAbsorptionRecord[] = [
     "source": "CoB Annual CG-BIRR FY 2023/24",
     "sourceUrl": "https://cob.go.ke/download/county-governments-budget-implementation-review-report-for-the-financial-year-2023-24/",
     "sourceReportDate": "2024-09-12",
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2027-01-01"
   },
   {
     "id": "county-turkana-fy2023-24",
@@ -471,7 +471,7 @@ export const BUDGET_ABSORPTION: BudgetAbsorptionRecord[] = [
     "source": "CoB Annual CG-BIRR FY 2023/24",
     "sourceUrl": "https://cob.go.ke/download/county-governments-budget-implementation-review-report-for-the-financial-year-2023-24/",
     "sourceReportDate": "2024-09-12",
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2027-01-01"
   },
   {
     "id": "county-uasin-gishu-fy2023-24",
@@ -487,7 +487,7 @@ export const BUDGET_ABSORPTION: BudgetAbsorptionRecord[] = [
     "source": "CoB Annual CG-BIRR FY 2023/24",
     "sourceUrl": "https://cob.go.ke/download/county-governments-budget-implementation-review-report-for-the-financial-year-2023-24/",
     "sourceReportDate": "2024-09-12",
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2027-01-01"
   },
   {
     "id": "county-west-pokot-fy2023-24",
@@ -503,7 +503,7 @@ export const BUDGET_ABSORPTION: BudgetAbsorptionRecord[] = [
     "source": "CoB Annual CG-BIRR FY 2023/24",
     "sourceUrl": "https://cob.go.ke/download/county-governments-budget-implementation-review-report-for-the-financial-year-2023-24/",
     "sourceReportDate": "2024-09-12",
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2027-01-01"
   },
   {
     "id": "ng-fy2022-23-annual",
@@ -519,7 +519,7 @@ export const BUDGET_ABSORPTION: BudgetAbsorptionRecord[] = [
     "source": "NATIONAL GOVERNMENT BUDGET IMPLEMENTATION REVIEW REPORT FY 2023/24",
     "sourceUrl": "https://africacheck.org/sites/default/files/media/documents/2024-12/Kenya%20-Controller%20of%20Budget%20-National%20Government-%202023-24%20annual%20report.pdf",
     "sourceReportDate": "2024-08",
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2027-01-01"
   },
   {
     "id": "ng-h1-fy2022-23",
@@ -535,7 +535,7 @@ export const BUDGET_ABSORPTION: BudgetAbsorptionRecord[] = [
     "source": "NATIONAL GOVERNMENT BUDGET IMPLEMENTATION REVIEW REPORT FIRST HALF FY 2022/23",
     "sourceUrl": "https://www.cabri-sbo.org/uploads/bia/Kenya_2022_Execution_External_InYearReport_OfficeOfTheControllerOfBudget_EACCOMESAIGAD_English_2ff60a.pdf",
     "sourceReportDate": "2023-02",
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2027-01-01"
   },
   {
     "id": "ng-q1-fy2022-23",
@@ -551,7 +551,7 @@ export const BUDGET_ABSORPTION: BudgetAbsorptionRecord[] = [
     "source": "NATIONAL GOVERNMENT BUDGET IMPLEMENTATION REVIEW REPORT FOR THE FIRST THREE MONTHS OF FY 2022/23",
     "sourceUrl": "https://nairobiassembly.go.ke/ncca/wp-content/uploads/paperlaid/2023/THE-REPORT-OF-THE-CONTROLLER-OF-BUDGET-ON-NATIONAL-GOVERNMENT-BUDGET-IMPLEMENTATION-REVIEW-FOR-THE-FIRST-THREE-MONTHS-OF-FY-20222023..pdf",
     "sourceReportDate": "2022-11",
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2027-01-01"
   },
   {
     "id": "county-garissa-fy2022-23",
@@ -567,7 +567,7 @@ export const BUDGET_ABSORPTION: BudgetAbsorptionRecord[] = [
     "source": "CoB Annual CG-BIRR FY 2022/23",
     "sourceUrl": "https://libraryir.parliament.go.ke/items/e32e1bc2-b0b4-4af1-9d21-b27ab6fc5e34",
     "sourceReportDate": "2024-04-23",
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2027-01-01"
   },
   {
     "id": "county-kiambu-fy2022-23",
@@ -583,7 +583,7 @@ export const BUDGET_ABSORPTION: BudgetAbsorptionRecord[] = [
     "source": "CoB Annual CG-BIRR FY 2022/23",
     "sourceUrl": "https://libraryir.parliament.go.ke/items/e32e1bc2-b0b4-4af1-9d21-b27ab6fc5e34",
     "sourceReportDate": "2024-04-23",
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2027-01-01"
   },
   {
     "id": "county-kilifi-fy2022-23",
@@ -599,7 +599,7 @@ export const BUDGET_ABSORPTION: BudgetAbsorptionRecord[] = [
     "source": "CoB Annual CG-BIRR FY 2022/23",
     "sourceUrl": "https://libraryir.parliament.go.ke/items/e32e1bc2-b0b4-4af1-9d21-b27ab6fc5e34",
     "sourceReportDate": "2024-04-23",
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2027-01-01"
   },
   {
     "id": "county-kisumu-fy2022-23",
@@ -615,7 +615,7 @@ export const BUDGET_ABSORPTION: BudgetAbsorptionRecord[] = [
     "source": "CoB Annual CG-BIRR FY 2022/23",
     "sourceUrl": "https://libraryir.parliament.go.ke/items/e32e1bc2-b0b4-4af1-9d21-b27ab6fc5e34",
     "sourceReportDate": "2024-04-23",
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2027-01-01"
   },
   {
     "id": "county-meru-fy2022-23",
@@ -631,7 +631,7 @@ export const BUDGET_ABSORPTION: BudgetAbsorptionRecord[] = [
     "source": "CoB Annual CG-BIRR FY 2022/23",
     "sourceUrl": "https://libraryir.parliament.go.ke/items/e32e1bc2-b0b4-4af1-9d21-b27ab6fc5e34",
     "sourceReportDate": "2024-04-23",
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2027-01-01"
   },
   {
     "id": "county-mombasa-fy2022-23",
@@ -647,7 +647,7 @@ export const BUDGET_ABSORPTION: BudgetAbsorptionRecord[] = [
     "source": "CoB Annual CG-BIRR FY 2022/23",
     "sourceUrl": "https://libraryir.parliament.go.ke/items/e32e1bc2-b0b4-4af1-9d21-b27ab6fc5e34",
     "sourceReportDate": "2024-04-23",
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2027-01-01"
   },
   {
     "id": "county-nairobi-city-fy2022-23",
@@ -663,7 +663,7 @@ export const BUDGET_ABSORPTION: BudgetAbsorptionRecord[] = [
     "source": "CoB Annual CG-BIRR FY 2022/23",
     "sourceUrl": "https://libraryir.parliament.go.ke/items/e32e1bc2-b0b4-4af1-9d21-b27ab6fc5e34",
     "sourceReportDate": "2024-04-23",
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2027-01-01"
   },
   {
     "id": "county-nakuru-fy2022-23",
@@ -679,7 +679,7 @@ export const BUDGET_ABSORPTION: BudgetAbsorptionRecord[] = [
     "source": "CoB Annual CG-BIRR FY 2022/23",
     "sourceUrl": "https://libraryir.parliament.go.ke/items/e32e1bc2-b0b4-4af1-9d21-b27ab6fc5e34",
     "sourceReportDate": "2024-04-23",
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2027-01-01"
   },
   {
     "id": "county-nyeri-fy2022-23",
@@ -695,7 +695,7 @@ export const BUDGET_ABSORPTION: BudgetAbsorptionRecord[] = [
     "source": "CoB Annual CG-BIRR FY 2022/23",
     "sourceUrl": "https://libraryir.parliament.go.ke/items/e32e1bc2-b0b4-4af1-9d21-b27ab6fc5e34",
     "sourceReportDate": "2024-04-23",
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2027-01-01"
   },
   {
     "id": "county-garissa-fy2021-22",
@@ -711,7 +711,7 @@ export const BUDGET_ABSORPTION: BudgetAbsorptionRecord[] = [
     "source": "CoB Annual CG-BIRR FY 2021/22",
     "sourceUrl": "https://cob.go.ke/wp-content/uploads/2022/09/Counties-Sep-2022-web.pdf",
     "sourceReportDate": "2022-09",
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2027-01-01"
   },
   {
     "id": "county-kiambu-fy2021-22",
@@ -727,7 +727,7 @@ export const BUDGET_ABSORPTION: BudgetAbsorptionRecord[] = [
     "source": "CoB Annual CG-BIRR FY 2021/22",
     "sourceUrl": "https://cob.go.ke/wp-content/uploads/2022/09/Counties-Sep-2022-web.pdf",
     "sourceReportDate": "2022-09",
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2027-01-01"
   },
   {
     "id": "county-kilifi-fy2021-22",
@@ -743,7 +743,7 @@ export const BUDGET_ABSORPTION: BudgetAbsorptionRecord[] = [
     "source": "CoB Annual CG-BIRR FY 2021/22",
     "sourceUrl": "https://cob.go.ke/wp-content/uploads/2022/09/Counties-Sep-2022-web.pdf",
     "sourceReportDate": "2022-09",
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2027-01-01"
   },
   {
     "id": "county-kisumu-fy2021-22",
@@ -759,7 +759,7 @@ export const BUDGET_ABSORPTION: BudgetAbsorptionRecord[] = [
     "source": "CoB Annual CG-BIRR FY 2021/22",
     "sourceUrl": "https://cob.go.ke/wp-content/uploads/2022/09/Counties-Sep-2022-web.pdf",
     "sourceReportDate": "2022-09",
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2027-01-01"
   },
   {
     "id": "county-meru-fy2021-22",
@@ -775,7 +775,7 @@ export const BUDGET_ABSORPTION: BudgetAbsorptionRecord[] = [
     "source": "CoB Annual CG-BIRR FY 2021/22",
     "sourceUrl": "https://cob.go.ke/wp-content/uploads/2022/09/Counties-Sep-2022-web.pdf",
     "sourceReportDate": "2022-09",
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2027-01-01"
   },
   {
     "id": "county-mombasa-fy2021-22",
@@ -791,7 +791,7 @@ export const BUDGET_ABSORPTION: BudgetAbsorptionRecord[] = [
     "source": "CoB Annual CG-BIRR FY 2021/22",
     "sourceUrl": "https://cob.go.ke/wp-content/uploads/2022/09/Counties-Sep-2022-web.pdf",
     "sourceReportDate": "2022-09",
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2027-01-01"
   },
   {
     "id": "county-nairobi-city-fy2021-22",
@@ -807,7 +807,7 @@ export const BUDGET_ABSORPTION: BudgetAbsorptionRecord[] = [
     "source": "CoB Annual CG-BIRR FY 2021/22",
     "sourceUrl": "https://cob.go.ke/wp-content/uploads/2022/09/Counties-Sep-2022-web.pdf",
     "sourceReportDate": "2022-09",
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2027-01-01"
   },
   {
     "id": "county-nakuru-fy2021-22",
@@ -823,7 +823,7 @@ export const BUDGET_ABSORPTION: BudgetAbsorptionRecord[] = [
     "source": "CoB Annual CG-BIRR FY 2021/22",
     "sourceUrl": "https://cob.go.ke/wp-content/uploads/2022/09/Counties-Sep-2022-web.pdf",
     "sourceReportDate": "2022-09",
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2027-01-01"
   },
   {
     "id": "county-nyeri-fy2021-22",
@@ -839,7 +839,7 @@ export const BUDGET_ABSORPTION: BudgetAbsorptionRecord[] = [
     "source": "CoB Annual CG-BIRR FY 2021/22",
     "sourceUrl": "https://cob.go.ke/wp-content/uploads/2022/09/Counties-Sep-2022-web.pdf",
     "sourceReportDate": "2022-09",
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2027-01-01"
   }
 ];
 
