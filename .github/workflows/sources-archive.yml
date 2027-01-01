@@ -12,6 +12,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 jobs:
   fetch:
@@ -31,17 +32,28 @@ jobs:
       - name: Download cited sources and refresh sha256 pins
         run: node scripts/download-sources.mjs --update-pins --timeout 300000
 
-      - name: Commit refreshed pins
+      # Pins are never pushed to the default branch. A changed manifest goes out as a
+      # pull request for review, like the dataset refresh.
+      - name: Open pull request for refreshed pins
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add kenya-county-data/sources/sources_manifest.json
+          git add -- kenya-county-data/sources/sources_manifest.json
           if git diff --cached --quiet; then
             echo "sha256 pins unchanged"
-          else
-            git commit -m "chore(sources): refresh source sha256 pins"
-            git push
+            exit 0
           fi
+          BRANCH="bot/source-pins-$(date -u +%Y%m%d%H%M)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git commit -m "chore(sources): refresh source sha256 pins"
+          git push origin "$BRANCH"
+          gh pr create \
+            --title "chore(sources): refresh source sha256 pins" \
+            --body "Daily refresh of sha256 pins in \`kenya-county-data/sources/sources_manifest.json\` from \`scripts/download-sources.mjs --update-pins\`. Review the changed pins (the upstream file changed) before merging. Never auto-merged." \
+            --base main \
+            --head "$BRANCH"
 
       # Preserve whatever was fetched even when some upstream host was down
       # (partial archives still verify via magic bytes + pins on re-run).
