@@ -63,23 +63,29 @@ export const NATIONAL_FINANCE: NationalFinance[] = [
 ];
 
 // FY2024/25 county-government aggregate. This is NOT central/national-government finance.
-// Values relayed by secondary reporting are retained with explicit evidence status; unverified
-// expenditure components/absorption/debt remain null rather than being represented as zero.
+// Values are taken from Table 9 of the National Treasury's 2025 BROP, which explicitly
+// attributes the county performance figures to the Controller of Budget. The underlying
+// CoB report is not bundled; this is an official-government publication relay, not a direct
+// CoB PDF extraction. County pending bills remain separate because they use another source.
 export const COUNTY_GOVERNMENT_AGGREGATE_FINANCE: CountyGovernmentAggregateFinance = {
   fiscalYear: "2024/25",
   scope: "county-government-aggregate",
-  approvedBudget: 601_690,
-  actualExpenditure: 470_740,
-  recurrentExpenditure: null,
-  developmentExpenditure: 126_640,
-  overallAbsorption: null,
-  recurrentAbsorption: null,
-  developmentAbsorption: null,
-  pendingBills: 172_530,
+  approvedBudget: 601_700,
+  actualExpenditure: 470_700,
+  recurrentExpenditure: 347_000,
+  developmentExpenditure: 123_800,
+  overallAbsorption: 78.2,
+  recurrentAbsorption: 90.7,
+  developmentAbsorption: 56.5,
+  pendingBills: null,
   totalDebt: null,
-  source: "CoB Annual CG-BIRR FY 2024/25 (figures relayed via Nation Africa / People Daily; direct report table not yet verified)",
-  sourceUrl: null,
-  evidenceStatus: "secondary-relay-awaiting-direct-report",
+  source: "National Treasury, 2025 Budget Review and Outlook Paper, Table 9 (FY 2024/25 County Governments' Fiscal Performance; source of data: Controller of Budget)",
+  sourceUrl: "https://www.treasury.go.ke/wp-content/uploads/2025/10/2025-Budget-Review-and-Outlook-Paper.pdf",
+  originalPublisher: "Controller of Budget (Kenya)",
+  retrievalMethod: "official National Treasury BROP table relaying CoB figures",
+  sourceReportDate: "2025-09",
+  documentVersion: "2025 Budget Review and Outlook Paper, Table 9",
+  evidenceStatus: "official-publication-relay",
 };
 
 export const COUNTY_FINANCE: CountyFinance[] = [
