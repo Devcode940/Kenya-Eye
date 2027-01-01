@@ -3,7 +3,7 @@
     "generatedAt": "2027-01-01T00:00:00.000Z",
     "source": "IEBC 2022 declarations (historical); Parliament of Kenya 13th Parliament current MP and Senate member directories; county gazettes",
     "total": 437,
-    "note": "verified is an explicit row-level evidence assertion; absence of a direct sourceUrl must never be interpreted as verified. Current constituency MPs are sourced from the dated Parliament roster; the 2022 IEBC archive remains historical and is used only for crosswalks. Senate rows without direct current-holder evidence retain null term dates.",
+    "note": "verified is an explicit row-level evidence assertion; absence of a direct sourceUrl must never be interpreted as verified. All 47 current county senators have direct Parliament member profile links; exact effective dates remain null unless separately supported. Current MPs are sourced from the dated Parliament roster; the 2022 IEBC archive remains historical and is used only for crosswalks.",
     "verifiedRows": 336,
     "rowsWithoutDirectSourceUrl": 101,
     "identityReviewCount": 0,
@@ -11,8 +11,6 @@
       "Current constituency MP holders are taken from the Parliament of Kenya 13th Parliament members-by-party roster dated 12 August 2026: 289 occupied constituency seats and one vacancy (Isiolo South) out of 290 seats.",
       "The IEBC 2022 election declarations remain an immutable historical election archive and are used only for constituency/county code crosswalks, not as the current MP roster.",
       "Current MPs have no assumed termStart, termEnd or effectiveDate: the Parliament roster is a dated snapshot, not a record of each member's swearing-in date.",
-      "All 47 current county senators are sourced to individual Parliament of Kenya Senate member profiles captured 1 January 2027; exact effective dates remain null unless separately supported by Gazette/Hansard evidence.",
-      "Current constituency MPs are sourced from Parliament's 13th Parliament roster dated 12 August 2026: 289 occupied seats and one published vacancy (Isiolo South).",
       "All 47 current county senators are sourced to individual Parliament of Kenya Senate member profiles captured 1 January 2027; exact effective dates remain null unless separately supported by Gazette/Hansard evidence.",
       "Current constituency MPs are sourced from Parliament's 13th Parliament roster dated 12 August 2026: 289 occupied seats and one published vacancy (Isiolo South).",
       "The previous Cynthia Muge identity collision is resolved: Parliament lists Cynthia Jepkosgei Muge as Nandi CWR; Murwithania Rindikiri Mugambi is listed as Buuri MP."
