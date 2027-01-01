@@ -82,7 +82,7 @@ const normalizeCountyKey = (value: string) => {
 };
 const coalitionForSenateParty = (party: string): Coalition => {
   const key = party.toUpperCase().replace(/[^A-Z]/g, "");
-  if (["UDA", "UDM", "DP", "FORDKENYA", "ANC", "PAA"].includes(key)) return "Kenya Kwanza";
+  if (["UDA", "UDM", "DP", "FORDKENYA", "FORDK", "ANC", "PAA"].includes(key)) return "Kenya Kwanza";
   if (["ODM", "WDM", "JP", "JUBILEE", "WIPER"].includes(key)) return "Azimio";
   if (key === "INDEPENDENT") return "Independent";
   return "Other";
