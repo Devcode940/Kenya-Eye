@@ -6,11 +6,10 @@ import { dirname, join } from "node:path";
 import { COUNTIES } from "../src/data/counties";
 import { PARLIAMENT_MPS_META } from "../src/data/parliament-mps";
 import { ALL_COUNTY_FINANCE, COUNTY_FINANCE, NATIONAL_FINANCE, COUNTY_GOVERNMENT_AGGREGATE_FINANCE, AUDIT_SUMMARY, COUNTY_PENDING_TOTALS, DEVOLUTION_HISTORY } from "../src/data/finance";
-import { SENATE_LEADERSHIP, SENATE_ROSTER } from "../src/data/senate";
+import { SENATE_LEADERSHIP, SENATE_ROSTER, SENATE_ROSTER_META } from "../src/data/senate";
 
-// Nominated senators come from the build-time OpenSanctions roster (the old
-// hand-curated SENATE_NOMINATED export was removed with the roster refactor).
-const SENATE_NOMINATED = SENATE_ROSTER.filter((r) => r.seat === "Nominated").map((r) => ({ name: r.name, party: r.party }));
+// Nominated senators come from Parliament of Kenya direct member profiles.
+const SENATE_NOMINATED = SENATE_ROSTER.filter((r) => r.seat === "Nominated").map((r) => ({ id: r.id, name: r.name, party: r.party, sourceUrl: r.sourceUrl, verified: true, sourceTier: r.sourceTier, retrievedAt: r.retrievedAt }));
 
 const ROOT = join(dirname(new URL(import.meta.url).pathname), "..", "kenya-county-data", "data");
 const NOW = new Date().toISOString();
@@ -153,7 +152,7 @@ write("finance/finance.json", {
 });
 
 write("governance/governance.json", {
-  _meta: { generatedAt: NOW, source: "IEBC 2022; parliament.go.ke; county government gazettes", url: "https://www.parliament.go.ke/the-senate/senators", senateLeadership: SENATE_LEADERSHIP, nominatedSenators: SENATE_NOMINATED, note: "CECM names require a citable county gazette/portal page — unverified seats are listed with verified=false." },
+  _meta: { generatedAt: NOW, source: "Parliament of Kenya official Senate directory and current MP roster; IEBC 2022 declarations (historical); county government gazettes", url: SENATE_ROSTER_META.url, senateRosterCapturedAt: SENATE_ROSTER_META.capturedAt, senateRosterCount: SENATE_ROSTER_META.rosterCount, senateElectedSeatCount: SENATE_ROSTER_META.electedSeatCount, senateNominatedSeatCount: SENATE_ROSTER_META.nominatedSeatCount, senateDirectProfileCount: SENATE_ROSTER_META.directProfileCount, senateUnverifiedCount: SENATE_ROSTER_META.unverifiedCount, constituencyMpRows: PARLIAMENT_MPS_META.occupied, mpVacantSeats: PARLIAMENT_MPS_META.vacancies, senateLeadership: SENATE_LEADERSHIP, nominatedSenators: SENATE_NOMINATED, note: "Current senators link to individual Parliament profiles; exact effective dates remain null unless separately supported. Current constituency MPs are from Parliament 12 August 2026 roster; Isiolo South is listed vacant." },
   counties: Object.fromEntries(COUNTIES.map((c) => [c.name, {
     countyCode: c.code,
     governor: brief(c.governor),
