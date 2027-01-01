@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "generatedAt": "2026-12-31T00:00:00.000Z",
+    "generatedAt": "2027-01-01T00:00:00.000Z",
     "source": "CoB County/National BIRRs; OAG Green Book; County Allocation of Revenue Act",
     "url": "https://cob.go.ke/reports",
     "countyRows": 21,
@@ -31,7 +31,7 @@
       "nairobiShare": 86900,
       "source": "CoB CG-BIRR — outstanding county trade payables Kshs 172.53B; Nairobi City Kshs 86.90B (~50%) (People Daily, 25 Sep 2026)"
     },
-    "note": "National and county-government aggregates are separate scopes. County rows exist only where published extracts are held; unavailable values are null, not zero. sourceUrl is null where the exact report document has not been retrieved.",
+    "note": "National and county-government aggregates are separate scopes. FY2024/25 county-government aggregate figures are from National Treasury 2025 BROP Table 9, explicitly attributed to CoB; the underlying CoB PDF is not bundled. County pending bills remain separately sourced. County rows exist only where a published extract is held; unavailable values are null, not zero.",
     "countyAggregateRows": 1,
     "historicalCountyRows": 18,
     "lastUpdated": "2026-12-31",
@@ -1040,18 +1040,22 @@
   "countyGovernmentAggregate": {
     "fiscalYear": "2024/25",
     "scope": "county-government-aggregate",
-    "approvedBudget": 601690,
-    "actualExpenditure": 470740,
-    "recurrentExpenditure": null,
-    "developmentExpenditure": 126640,
-    "overallAbsorption": null,
-    "recurrentAbsorption": null,
-    "developmentAbsorption": null,
-    "pendingBills": 172530,
+    "approvedBudget": 601700,
+    "actualExpenditure": 470700,
+    "recurrentExpenditure": 347000,
+    "developmentExpenditure": 123800,
+    "overallAbsorption": 78.2,
+    "recurrentAbsorption": 90.7,
+    "developmentAbsorption": 56.5,
+    "pendingBills": null,
     "totalDebt": null,
-    "source": "CoB Annual CG-BIRR FY 2024/25 (figures relayed via Nation Africa / People Daily; direct report table not verified)",
-    "sourceUrl": null,
-    "evidenceStatus": "secondary-relay-awaiting-direct-report",
-    "lastUpdated": "2026-12-31"
+    "source": "National Treasury, 2025 Budget Review and Outlook Paper, Table 9 (FY 2024/25 County Governments' Fiscal Performance; source of data: Controller of Budget)",
+    "sourceUrl": "https://www.treasury.go.ke/wp-content/uploads/2025/10/2025-Budget-Review-and-Outlook-Paper.pdf",
+    "evidenceStatus": "official-publication-relay",
+    "lastUpdated": "2027-01-01",
+    "originalPublisher": "Controller of Budget (Kenya)",
+    "retrievalMethod": "official National Treasury BROP table relaying CoB figures",
+    "sourceReportDate": "2025-09",
+    "documentVersion": "2025 Budget Review and Outlook Paper, Table 9"
   }
 }
