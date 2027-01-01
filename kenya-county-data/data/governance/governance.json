@@ -7,37 +7,58 @@
       {
         "role": "Speaker of the Senate",
         "name": "Rt. Hon. Amason Jeffah Kingi, EGH, MP",
-        "party": "ODM"
+        "party": "—",
+        "sourceUrl": "https://www.parliament.go.ke/the-senate/",
+        "retrievedAt": "2027-01-01",
+        "evidenceMode": "direct"
       },
       {
         "role": "Deputy Speaker",
         "name": "Sen. Kathuri Murungi, MGH, MP",
-        "party": "UDA"
+        "party": "UDA",
+        "sourceUrl": "https://www.parliament.go.ke/the-senate/",
+        "retrievedAt": "2027-01-01",
+        "evidenceMode": "direct"
       },
       {
         "role": "Senate Majority Leader",
-        "name": "Sen. Aaron Cheruiyot Kipkirui, EGH, MP",
-        "party": "UDA"
+        "name": "Sen. Cheruiyot Aaron Kipkirui, EGH, MP",
+        "party": "UDA",
+        "sourceUrl": "https://www.parliament.go.ke/the-senate/",
+        "retrievedAt": "2027-01-01",
+        "evidenceMode": "direct"
       },
       {
         "role": "Senate Minority Leader",
-        "name": "Sen. Justice (Rtd.) Stewart Madzayo, EGH, MP",
-        "party": "ODM"
+        "name": "Sen. Justice (Rtd.) Madzayo Stewart Mwachiru, EGH, MP",
+        "party": "ODM",
+        "sourceUrl": "https://www.parliament.go.ke/the-senate/",
+        "retrievedAt": "2027-01-01",
+        "evidenceMode": "direct"
       },
       {
         "role": "Senate Majority Whip",
         "name": "Sen. David Wakoli Wafula, MP",
-        "party": "UDA"
+        "party": "(Ford K)",
+        "sourceUrl": "https://www.parliament.go.ke/the-senate/",
+        "retrievedAt": "2027-01-01",
+        "evidenceMode": "direct"
       },
       {
         "role": "Senate Minority Whip",
         "name": "Sen. Olekina Ledama, MP",
-        "party": "ODM"
+        "party": "ODM",
+        "sourceUrl": "https://www.parliament.go.ke/the-senate/",
+        "retrievedAt": "2027-01-01",
+        "evidenceMode": "direct"
       },
       {
         "role": "Clerk of the Senate",
-        "name": "Mr. Jeremiah M. Nyegenye, CBS",
-        "party": "—"
+        "name": "Mr. Jeremiah M Nyegenye, CBS",
+        "party": "—",
+        "sourceUrl": "https://www.parliament.go.ke/the-senate/",
+        "retrievedAt": "2027-01-01",
+        "evidenceMode": "direct"
       }
     ],
     "nominatedSenators": [
