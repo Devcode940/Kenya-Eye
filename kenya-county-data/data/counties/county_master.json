@@ -1,12 +1,14 @@
 {
   "_meta": {
-    "generatedAt": "2026-12-31T00:00:00.000Z",
+    "generatedAt": "2027-01-01T00:00:00.000Z",
     "source": "IEBC 2022 declarations; KNBS 2019 Census Volume I Table 2.4; Parliament of Kenya profiles",
     "license": "CC-BY-4.0 data / MIT code",
     "counties": 47,
     "populationTotal2019": 47564296,
     "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content",
-    "demographicsSourcePageUrl": "https://repository.knbs.or.ke/entities/publication/2521aa6d-1c77-4929-b238-f2d4db65ceab"
+    "demographicsSourcePageUrl": "https://repository.knbs.or.ke/entities/publication/2521aa6d-1c77-4929-b238-f2d4db65ceab",
+    "mpRosterAsOf": "2026-08-12",
+    "mpRosterSourceUrl": "https://parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
   },
   "counties": [
     {
@@ -96,7 +98,7 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0,
+      "mpCount": 4,
       "demographicsReferenceYear": 2019,
       "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
       "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
@@ -139,7 +141,7 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0,
+      "mpCount": 7,
       "demographicsReferenceYear": 2019,
       "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
       "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
@@ -182,7 +184,7 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0,
+      "mpCount": 3,
       "demographicsReferenceYear": 2019,
       "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
       "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
@@ -225,7 +227,7 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0,
+      "mpCount": 2,
       "demographicsReferenceYear": 2019,
       "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
       "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
@@ -268,7 +270,7 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0,
+      "mpCount": 4,
       "demographicsReferenceYear": 2019,
       "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
       "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
@@ -311,7 +313,7 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0,
+      "mpCount": 6,
       "demographicsReferenceYear": 2019,
       "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
       "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
@@ -354,7 +356,7 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0,
+      "mpCount": 6,
       "demographicsReferenceYear": 2019,
       "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
       "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
@@ -397,7 +399,7 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0,
+      "mpCount": 6,
       "demographicsReferenceYear": 2019,
       "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
       "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
@@ -440,7 +442,7 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0,
+      "mpCount": 4,
       "demographicsReferenceYear": 2019,
       "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
       "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
@@ -487,7 +489,7 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0,
+      "mpCount": 1,
       "demographicsReferenceYear": 2019,
       "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
       "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
@@ -530,7 +532,7 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 3,
+      "mpCount": 9,
       "demographicsReferenceYear": 2019,
       "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
       "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
@@ -573,7 +575,7 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0,
+      "mpCount": 3,
       "demographicsReferenceYear": 2019,
       "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
       "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
@@ -616,7 +618,7 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0,
+      "mpCount": 4,
       "demographicsReferenceYear": 2019,
       "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
       "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
@@ -659,7 +661,7 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0,
+      "mpCount": 8,
       "demographicsReferenceYear": 2019,
       "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
       "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
@@ -702,7 +704,7 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 3,
+      "mpCount": 8,
       "demographicsReferenceYear": 2019,
       "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
       "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
@@ -745,7 +747,7 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0,
+      "mpCount": 6,
       "demographicsReferenceYear": 2019,
       "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
       "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
@@ -788,7 +790,7 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0,
+      "mpCount": 5,
       "demographicsReferenceYear": 2019,
       "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
       "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
@@ -831,7 +833,7 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0,
+      "mpCount": 6,
       "demographicsReferenceYear": 2019,
       "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
       "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
@@ -874,7 +876,7 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0,
+      "mpCount": 4,
       "demographicsReferenceYear": 2019,
       "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
       "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
@@ -917,7 +919,7 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0,
+      "mpCount": 7,
       "demographicsReferenceYear": 2019,
       "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
       "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
@@ -966,7 +968,7 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 4,
+      "mpCount": 12,
       "demographicsReferenceYear": 2019,
       "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
       "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
@@ -1009,7 +1011,7 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0,
+      "mpCount": 6,
       "demographicsReferenceYear": 2019,
       "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
       "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
@@ -1052,7 +1054,7 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0,
+      "mpCount": 4,
       "demographicsReferenceYear": 2019,
       "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
       "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
@@ -1095,7 +1097,7 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0,
+      "mpCount": 3,
       "demographicsReferenceYear": 2019,
       "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
       "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
@@ -1138,7 +1140,7 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0,
+      "mpCount": 5,
       "demographicsReferenceYear": 2019,
       "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
       "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
@@ -1181,7 +1183,7 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0,
+      "mpCount": 6,
       "demographicsReferenceYear": 2019,
       "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
       "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
@@ -1228,7 +1230,7 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0,
+      "mpCount": 4,
       "demographicsReferenceYear": 2019,
       "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
       "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
@@ -1271,7 +1273,7 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0,
+      "mpCount": 6,
       "demographicsReferenceYear": 2019,
       "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
       "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
@@ -1318,7 +1320,7 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0,
+      "mpCount": 6,
       "demographicsReferenceYear": 2019,
       "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
       "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
@@ -1361,7 +1363,7 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0,
+      "mpCount": 3,
       "demographicsReferenceYear": 2019,
       "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
       "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
@@ -1410,7 +1412,7 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 3,
+      "mpCount": 11,
       "demographicsReferenceYear": 2019,
       "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
       "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
@@ -1453,7 +1455,7 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0,
+      "mpCount": 6,
       "demographicsReferenceYear": 2019,
       "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
       "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
@@ -1508,7 +1510,7 @@
         "party": "",
         "coalition": "Other"
       },
-      "mpCount": 0,
+      "mpCount": 5,
       "demographicsReferenceYear": 2019,
       "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
       "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
@@ -1551,7 +1553,7 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0,
+      "mpCount": 6,
       "demographicsReferenceYear": 2019,
       "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
       "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
@@ -1594,7 +1596,7 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0,
+      "mpCount": 5,
       "demographicsReferenceYear": 2019,
       "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
       "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
@@ -1637,7 +1639,7 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 2,
+      "mpCount": 12,
       "demographicsReferenceYear": 2019,
       "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
       "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
@@ -1680,7 +1682,7 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0,
+      "mpCount": 5,
       "demographicsReferenceYear": 2019,
       "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
       "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
@@ -1727,7 +1729,7 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0,
+      "mpCount": 9,
       "demographicsReferenceYear": 2019,
       "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
       "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
@@ -1770,7 +1772,7 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0,
+      "mpCount": 7,
       "demographicsReferenceYear": 2019,
       "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
       "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
@@ -1813,7 +1815,7 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0,
+      "mpCount": 6,
       "demographicsReferenceYear": 2019,
       "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
       "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
@@ -1862,7 +1864,7 @@
       "cecmVerified": 2,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 3,
+      "mpCount": 7,
       "demographicsReferenceYear": 2019,
       "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
       "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
@@ -1905,7 +1907,7 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0,
+      "mpCount": 8,
       "demographicsReferenceYear": 2019,
       "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
       "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
@@ -1948,7 +1950,7 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0,
+      "mpCount": 8,
       "demographicsReferenceYear": 2019,
       "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
       "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
@@ -1991,7 +1993,7 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0,
+      "mpCount": 9,
       "demographicsReferenceYear": 2019,
       "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
       "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
@@ -2034,7 +2036,7 @@
       "cecmVerified": 0,
       "countySecretary": null,
       "countyAttorney": null,
-      "mpCount": 0,
+      "mpCount": 4,
       "demographicsReferenceYear": 2019,
       "demographicsSource": "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4",
       "demographicsSourceUrl": "https://repository.knbs.or.ke/server/api/core/bitstreams/4ec8e85f-c86c-45b0-bb62-6b926e6b5c45/content"
