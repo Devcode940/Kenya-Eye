@@ -2,6 +2,7 @@ import type { Coalition, County, Level, Person, Region } from "../lib/types";
 import { slugify } from "../lib/format";
 import { CECM_RECORDS } from "./cecm";
 import { PARLIAMENT_MPS } from "./parliament-mps";
+import { SENATE_ROSTER } from "./senate-roster";
 
 function person(
   id: string,
@@ -75,71 +76,18 @@ function makeCecms(countyName: string, code: number): Person[] {
 
 // ===== IEBC 2022 general election — all 47 senators =====
 // Source: IEBC 2022 results as reported by The Star / Capital FM / Tuko / Citizen Digital.
-const SENATORS_2022: Record<number, [string, string, Coalition]> = {
-  1: ["Mohamed Faki Mwinyihaji", "ODM", "Azimio"],
-  2: ["Issa Juma Boy", "ODM", "Azimio"],
-  3: ["Stewart Madzayo", "ODM", "Azimio"],
-  4: ["Danson Mungatana", "UDA", "Kenya Kwanza"],
-  5: ["Joseph Githuku", "Jubilee", "Azimio"],
-  6: ["Johnes Mwaruma", "ODM", "Azimio"],
-  7: ["Abdulkadir Mohamed Haji", "UDA", "Kenya Kwanza"],
-  8: ["Abass Sheikh Mohamed", "UDM", "Kenya Kwanza"],
-  9: ["Ali Ibrahim Roba", "UDM", "Kenya Kwanza"],
-  10: ["Mohamed Said Chute", "UDA", "Kenya Kwanza"],
-  11: ["Fatuma Adan Dullo", "JP", "Other"],
-  12: ["Kathuri Murungi", "UDA", "Kenya Kwanza"],
-  13: ["Mwenda Gataya", "UDA", "Kenya Kwanza"],
-  14: ["Alexander Mundigi", "DP", "Kenya Kwanza"],
-  15: ["Enoch Wambua", "Wiper", "Azimio"],
-  16: ["Agnes Kavindu Muthama", "Wiper", "Azimio"],
-  17: ["Dan Maanzo", "Wiper", "Azimio"],
-  18: ["John Methu", "UDA", "Kenya Kwanza"],
-  19: ["Wahome Wamatinga", "UDA", "Kenya Kwanza"],
-  20: ["James Kamau Murango", "UDA", "Kenya Kwanza"],
-  21: ["Joe Nyutu", "UDA", "Kenya Kwanza"],
-  22: ["Karungo Thang'wa", "UDA", "Kenya Kwanza"],
-  23: ["James Lomenen", "UDA", "Kenya Kwanza"],
-  24: ["Julius Murgor", "UDA", "Kenya Kwanza"],
-  25: ["Steve Lelegwe", "UDA", "Kenya Kwanza"],
-  26: ["Allan Chesang", "UDA", "Kenya Kwanza"],
-  27: ["Jackson Mandago", "UDA", "Kenya Kwanza"],
-  28: ["Kipchumba Murkomen", "UDA", "Kenya Kwanza"],
-  29: ["Samson Cherargei", "UDA", "Kenya Kwanza"],
-  30: ["William Cheptumo", "UDA", "Kenya Kwanza"],
-  31: ["John Kinyua", "UDA", "Kenya Kwanza"],
-  32: ["Tabitha Karanja", "UDA", "Kenya Kwanza"],
-  33: ["Ledama Ole Kina", "ODM", "Azimio"],
-  34: ["Seki Lenku Ole Kanar", "UDA", "Kenya Kwanza"],
-  35: ["Aaron Cheruiyot", "UDA", "Kenya Kwanza"],
-  36: ["Hillary Sigei", "UDA", "Kenya Kwanza"],
-  37: ["Boni Khalwale", "UDA", "Kenya Kwanza"],
-  38: ["Godfrey Osotsi", "ODM", "Azimio"],
-  39: ["Moses Wetangula", "FORD-Kenya", "Kenya Kwanza"],
-  40: ["Okiya Omtatah", "NRA", "Azimio"],
-  41: ["Oburu Odinga", "ODM", "Azimio"],
-  42: ["Tom Ojienda", "ODM", "Azimio"],
-  43: ["Moses Kajwang'", "ODM", "Azimio"],
-  44: ["Eddy Oketch", "ODM", "Azimio"],
-  45: ["Richard Onyonka", "ODM", "Azimio"],
-  46: ["Erick Okongo Mogeni", "ODM", "Azimio"],
-  47: ["Edwin Sifuna", "ODM", "Azimio"],
+const normalizeCountyKey = (value: string) => {
+  const key = value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "").replace(/county$/, "");
+  return key === "nairobicity" ? "nairobi" : key;
 };
-
-// Current Senate directory corrections are separate from the immutable 2022 election snapshot above.
-// Effective dates below are the first directly evidenced public parliamentary dates; they are not
-// substituted into the historical IEBC declaration archive.
-const CURRENT_SENATOR_OVERRIDES: Record<number, [string, string, Coalition]> = {
-  11: ["Fatuma Adan Dullo", "Jubilee", "Azimio"],
-  30: ["Cheburet Kiprono Chemitei", "UDA", "Kenya Kwanza"],
-  28: ["William Kisang", "UDA", "Kenya Kwanza"],
-  39: ["David Wafula Wakoli", "FORD-KENYA", "Kenya Kwanza"],
+const coalitionForSenateParty = (party: string): Coalition => {
+  const key = party.toUpperCase().replace(/[^A-Z]/g, "");
+  if (["UDA", "UDM", "DP", "FORDKENYA", "ANC", "PAA"].includes(key)) return "Kenya Kwanza";
+  if (["ODM", "WDM", "JP", "JUBILEE", "WIPER"].includes(key)) return "Azimio";
+  if (key === "INDEPENDENT") return "Independent";
+  return "Other";
 };
-const CURRENT_SENATOR_EVIDENCE: Record<number, { effectiveDate: string | null; sourceUrl: string; source: string }> = {
-  11: { effectiveDate: null, sourceUrl: "https://www.parliament.go.ke/index.php/node/17468", source: "Parliament of Kenya senator profile; current Isiolo representation" },
-  30: { effectiveDate: "2025-12-02", sourceUrl: "https://www.parliament.go.ke/index.php/node/24998", source: "Parliament of Kenya Senate Hansard confirms oath 2 December 2025; IEBC Gazette Notice 17611 PDF contents not independently verified" },
-  28: { effectiveDate: "2023-01-19", sourceUrl: "https://iebc.or.ke/uploads/resources/1I8vyxes9K.pdf", source: "IEBC Gazette Notice 143 declares Kisang elected with 41,378 votes; Parliament Hansard confirms oath 19 January 2023" },
-  39: { effectiveDate: "2022-12-30", sourceUrl: "https://iebc.or.ke/uploads/resources/Tf9F34eDJZ.pdf", source: "IEBC Gazette Notice 15569 declares Wakoli elected with 66,032 votes; Parliament Hansard confirms oath 30 December 2022" },
-};
+const CURRENT_SENATORS_BY_COUNTY = new Map(SENATE_ROSTER.filter((row) => row.seat === "Elected" && row.county).map((row) => [normalizeCountyKey(row.county!), row]));
 
 // ===== IEBC 2022 general election — all 47 woman representatives =====
 // Source: Tuko / twendesasa compiled IEBC 2022 results.
@@ -349,21 +297,17 @@ function buildCounty(s: Seed): County {
   if (s.dg) {
     county.deputyGovernor = person(`dg-${s.code}`, s.dg[0], `Deputy Governor, ${s.name} County`, s.dg[1], s.dg[2], "County", `${s.name} County`, s.code);
   }
-  const sen = CURRENT_SENATOR_OVERRIDES[s.code] ?? SENATORS_2022[s.code];
-  if (sen) {
-    const currentEvidence = CURRENT_SENATOR_EVIDENCE[s.code];
-    county.senator = person(`sen-${s.code}`, sen[0], `Senator, ${s.name} County`, sen[1], sen[2], "County", `${s.name} County`, s.code, {
-      termStart: null,
-      termEnd: null,
-      effectiveDate: currentEvidence?.effectiveDate ?? null,
-      bio: currentEvidence
-        ? `Current Senator for ${s.name} County. Effective record date: ${currentEvidence.effectiveDate}. The 2022 general-election declaration and subsequent by-election/replacement history are retained separately.`
-        : `2022 election snapshot; current tenure has not been independently re-verified in this directory.`,
-      bioSource: currentEvidence?.source ?? "IEBC 2022 senatorial declaration; current status not independently re-verified",
-      sourceUrl: currentEvidence?.sourceUrl ?? null,
-      verified: Boolean(currentEvidence),
-    });
-  }
+  const currentSenator = CURRENT_SENATORS_BY_COUNTY.get(normalizeCountyKey(s.name));
+  if (!currentSenator) throw new Error(`Missing current Parliament Senate directory row for ${s.name}`);
+  county.senator = person(`sen-${s.code}`, currentSenator.name, `Senator, ${s.name} County`, currentSenator.party, coalitionForSenateParty(currentSenator.party), "County", `${s.name} County`, s.code, {
+    termStart: null,
+    termEnd: null,
+    effectiveDate: currentSenator.effectiveDate,
+    bio: `Current Senator for ${s.name} County, listed in the Parliament of Kenya Senate directory captured ${currentSenator.retrievedAt}.`,
+    bioSource: currentSenator.documentVersion,
+    sourceUrl: currentSenator.sourceUrl,
+    verified: true,
+  });
   const wr = WOMEN_REPS_2022[s.code];
   if (wr) {
     county.womanRep = person(`wr-${s.code}`, wr[0], `Woman Representative, ${s.name} County`, wr[1], wr[2], "County", `${s.name} County`, s.code, {
