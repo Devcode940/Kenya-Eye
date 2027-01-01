@@ -21,6 +21,8 @@ jobs:
         run: sudo apt-get update -qq && sudo apt-get install -y poppler-utils
       - name: Validate KNBS Volume I Table 2.4
         run: node kenya-county-data/ingestion/knbs/fetch_knbs.mjs
+      - name: Validate Parliament Senate roster snapshot
+        run: node scripts/fetch-senate.mjs --input kenya-county-data/data/governance/parliament-senate-roster.json && git diff --exit-code -- src/data/senate-roster.ts
       - name: Source pipeline self-test (PDFs + videos)
         run: node scripts/download-sources.mjs --self-test
       - run: npm ci
