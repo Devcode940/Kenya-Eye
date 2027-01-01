@@ -6,6 +6,7 @@ import { guaranteedDebtSubtotal, latestNationalDebtStocks } from "../lib/public-
 import { useRouter } from "../lib/router";
 import type { PublicDebtRecord } from "../lib/types";
 import { Badge, Card, SectionTitle } from "./ui";
+import { DebtSourceSeriesPanel } from "./DebtSourceSeries";
 
 export type PublicDebtView = "county" | "national";
 
@@ -144,6 +145,7 @@ export function PublicDebtSection({ view }: { view: PublicDebtView }) {
     <section aria-label="National public debt" className="space-y-4">
       <SectionTitle kicker="Public debt · National view" title="National debt stock and guarantees" />
       <NationalStockContext />
+      <DebtSourceSeriesPanel compact />
 
       <Card className="p-5">
         <SectionTitle kicker="Contingent liabilities" title="Government guaranteed debt" />

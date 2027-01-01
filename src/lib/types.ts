@@ -170,6 +170,75 @@ export interface PublicDebtRecord {
   lastUpdated: string;
 }
 
+// Source-specific debt/fiscal observations. Unlike the legacy PublicDebtRecord,
+// amount and unit are kept exactly in the publication's unit (including KSh
+// millions in Treasury annexes). Cross-source conversion lives only on a
+// reconciliation row, so no source value is overwritten or averaged.
+export type DebtSourceKind =
+  | "stock"
+  | "creditor"
+  | "domestic-holder"
+  | "domestic-instrument"
+  | "fiscal-revenue"
+  | "fiscal-expenditure"
+  | "fiscal-financing"
+  | "share"
+  | "holder-share";
+export type DebtSourceUnit = "Ksh billions" | "Ksh millions" | "USD billions" | "USD millions" | "percent";
+
+export interface DebtSourceRecord {
+  id: string;
+  series: string;
+  kind: DebtSourceKind;
+  group: string | null;
+  label: string;
+  /** Exact observation date; null for financial-year rows without a daily date. */
+  asOf: string | null;
+  /** Fiscal year or month label when the publication uses a period, not a stock date. */
+  period: string | null;
+  amount: number | null;
+  unit: DebtSourceUnit;
+  sharePct: number | null;
+  basis: string;
+  provisional: boolean;
+  source: string;
+  sourceUrl: string;
+  sourceReportDate: string;
+  lastUpdated: string;
+  extract: string;
+}
+
+export type DebtReconciliationStatus = "match" | "material difference" | "one source only" | "not comparable";
+
+export interface DebtSourceSide {
+  observationId: string;
+  source: string;
+  sourceUrl: string;
+  sourceReportDate: string;
+  lastUpdated: string;
+  asOf: string | null;
+  amount: number | null;
+  unit: DebtSourceUnit;
+  provisional: boolean;
+  basis: string;
+}
+
+/** A pairwise comparison, not a canonical value. Difference is right minus
+ * left after explicit KSh-billion conversion; null means not comparable. */
+export interface DebtReconciliationRecord {
+  id: string;
+  topic: string;
+  asOf: string | null;
+  status: DebtReconciliationStatus;
+  basisNote: string;
+  materialityThresholdKshBillions: number;
+  differenceKshBillions: number | null;
+  absoluteDifferenceKshBillions: number | null;
+  left: DebtSourceSide | null;
+  right: DebtSourceSide | null;
+  lastUpdated: string;
+}
+
 // Audit opinions (kenya-county-data/ingestion/audit).
 export interface AuditOpinionRecord {
   id: string;

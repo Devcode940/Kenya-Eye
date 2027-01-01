@@ -28,6 +28,7 @@ import { CitizenVoiceController } from "./citizen-voice.controller";
 import { ReviewsController } from "./reviews.controller";
 import { SourcesController } from "./sources.controller";
 import { PublicDebtController } from "./public-debt.controller";
+import { DebtSourceSeriesController } from "./debt-source-series.controller";
 import { RatingsController } from "./ratings.controller";
 import { AuditOpinionsController } from "./audit-opinions.controller";
 import { PendingBillsController } from "./pending-bills.controller";
@@ -76,6 +77,7 @@ import { SupporterMediaInterceptor } from "./supporter/supporter-media.intercept
     ReviewsController,
     SourcesController,
     PublicDebtController,
+    DebtSourceSeriesController,
     RatingsController,
     AuditOpinionsController,
     PendingBillsController,
