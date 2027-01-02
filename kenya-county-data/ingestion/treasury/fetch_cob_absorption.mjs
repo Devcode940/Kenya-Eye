@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Build-time ingest: Controller of Budget BIRR extracts → budget absorption dataset.
+// Build-time ingest: Controller of Budget BIRR extracts and official Treasury relays → budget absorption dataset.
 //
 // Reads the committed verbatim source extracts in kenya-county-data/ingestion/treasury/cob-birr-sources/
 // (official CoB National + County Governments Budget Implementation Review Report figure
@@ -28,7 +28,7 @@ const OUT_JSON = join(REPO, "kenya-county-data", "data", "absorption", "absorpti
 const OUT_TS = join(REPO, "src", "data", "absorption.ts");
 
 /** Date every record was last normalised (ingest run). */
-const LAST_UPDATED = "2026-11-06";
+const LAST_UPDATED = "2027-01-01";
 
 /* ---------------- helpers ---------------- */
 
@@ -38,6 +38,12 @@ function toMillions(raw, unit) {
   const factor = unit === "trillion" ? 1_000_000 : unit === "billion" ? 1_000 : unit === "million" ? 1 : null;
   if (factor == null) throw new Error(`unknown unit: ${unit}`);
   return Math.round(n * factor * 100) / 100; // exact at 2dp of a Ksh million; kills float noise
+}
+
+function kesToMillions(raw) {
+  const n = Number(String(raw).replace(/,/g, ""));
+  if (!Number.isFinite(n) || n < 0) throw new Error(`not a non-negative Ksh amount: ${JSON.stringify(raw)}`);
+  return Math.round((n / 1_000_000) * 100) / 100;
 }
 
 function mustMatch(text, re, label) {
@@ -174,6 +180,30 @@ const SPECS = [
     }),
   },
   {
+    file: "treasury-bps-county-fy2024-25.txt",
+    id: "county-fy2024-25-annual",
+    level: "county",
+    entity: null,
+    fiscalYear: "2024/25",
+    reportingPeriod: "annual",
+    extract: (b) => {
+      const total = mustMatch(b, /Total Expenditures\s*\|\s*([\d,]+)\s*\|\s*([\d,]+)\s*\|\s*([\d.]+)/i, "county-fy2425 total");
+      const development = mustMatch(b, /Total Development Expenditures\s*\|\s*([\d,]+)\s*\|\s*([\d,]+)\s*\|\s*([\d.]+)/i, "county-fy2425 development");
+      const recurrent = mustMatch(b, /Total Recurrent Expenditures\s*\|\s*([\d,]+)\s*\|\s*([\d,]+)\s*\|\s*([\d.]+)/i, "county-fy2425 recurrent");
+      const approvedBudget = kesToMillions(total[1]);
+      const actualExpenditure = kesToMillions(total[2]);
+      const split = kesToMillions(development[2]) + kesToMillions(recurrent[2]);
+      if (Math.abs(split - actualExpenditure) > 0.05) throw new Error(`county-fy2425 component split ${split} != total ${actualExpenditure}`);
+      return {
+        approvedBudget,
+        actualExpenditure,
+        quotedOverall: pctFrom(total, 3, "county-fy2425 overall"),
+        developmentAbsorption: pctFrom(development, 3, "county-fy2425 development"),
+        recurrentAbsorption: pctFrom(recurrent, 3, "county-fy2425 recurrent"),
+      };
+    },
+  },
+  {
     file: "cg-birr-h1-fy2024-25.txt",
     id: "county-h1-fy2024-25",
     level: "county",
@@ -200,37 +230,7 @@ const SPECS = [
       };
     },
   },
-  {
-    file: "cg-birr-fy2024-25.txt",
-    id: "county-fy2024-25-annual",
-    level: "county",
-    entity: null,
-    fiscalYear: "2024/25",
-    reportingPeriod: "annual",
-    extract: (b) => {
-      const approved = toMillions(mustMatch(b, /approved a combined national budget of Ksh([\d,.]+) billion/i, "cg-fy2425 approved")[1], "billion");
-      const devApproved = toMillions(mustMatch(b, /Ksh([\d,.]+) billion, representing 36 per cent, was designated for development/i, "cg-fy2425 dev approved")[1], "billion");
-      const recApproved = toMillions(mustMatch(b, /while Ksh([\d,.]+) billion \(64 per cent\) was allocated to recurrent/i, "cg-fy2425 rec approved")[1], "billion");
-      if (Math.abs(devApproved + recApproved - approved) > Math.max(10, approved * 0.0005)) {
-        throw new Error(`cg-fy2425 split ${devApproved}+${recApproved} != approved ${approved}`);
-      }
-      const rec = mustMatch(b, /counties spent KSh ?([\d,.]+) billion on recurrent expenditure at an absorption rate of ([\d.]+) percent/i, "cg-fy2425 rec");
-      const dev = mustMatch(b, /Kshs([\d,.]+) billion, demonstrating a ([\d.]+) per cent absorption rate of the annual development budget/i, "cg-fy2425 dev");
-      const recActual = toMillions(rec[1], "billion");
-      const devActual = toMillions(dev[1], "billion");
-      const overall = pctFrom(mustMatch(b, /down from ([\d.]+) per cent in FY 2024\/25/i, "cg-fy2425 overall"), 1, "cg-fy2425 overall");
-      return {
-        approvedBudget: approved,
-        // Total actual = published recurrent + development expenditure (sums to the
-        // report's Ksh470.74bn; the K24 report rounds it to Ksh470.7bn).
-        actualExpenditure: recActual + devActual,
-        quotedOverall: overall,
-        developmentAbsorption: pctFrom(dev, 2, "cg-fy2425 dev rate"),
-        recurrentAbsorption: pctFrom(rec, 2, "cg-fy2425 rec rate"),
-        crossCheck: { recActual, devActual },
-      };
-    },
-  },
+
 ];
 
 /** Per-fiscal-year source pointers for the per-county rows taken from finance.json. */
@@ -375,7 +375,8 @@ const SOURCES = [
   { title: "National Government BIRR FY 2023/24 (August 2024) — includes FY 2022/23 comparatives", url: "https://africacheck.org/sites/default/files/media/documents/2024-12/Kenya%20-Controller%20of%20Budget%20-National%20Government-%202023-24%20annual%20report.pdf", published: "2024-08" },
   { title: "National Government BIRR FY 2024/25 (released September 2025)", url: "https://cob.go.ke/reports/national-government-budget-implementation-review-reports/", published: "2025-09" },
   { title: "County Governments BIRR First Half FY 2024/25 (February 2025)", url: "https://kiambu.go.ke/wp-content/uploads/2025/03/CBIRR-2024-25-24.02.2025-DR-25225-b-17-1.pdf", published: "2025-02" },
-  { title: "County Governments BIRR FY 2024/25 (August 2025)", url: "https://cob.go.ke/reports/consolidated-county-budget-implementation-review-reports/", published: "2025-08" },
+  { title: "National Treasury 2026 Budget Policy Statement, Table 4.1 — FY 2024/25 county aggregate (source data: CoB)", url: "https://parliament.go.ke/sites/default/files/2026-02/The%202026%20Budget%20Policy%20Statement_0.pdf#page=79", published: "2026-02" },
+  { title: "County Governments BIRR FY 2024/25 (August 2025) — official CoB download page", url: "https://cob.go.ke/download/county-governments-budget-implementation-review-report-fy-2024-25/", published: "2025-08" },
   { title: "County Governments BIRR FY 2023/24 (September 2024) — per-county extracts", url: "https://cob.go.ke/download/county-governments-budget-implementation-review-report-for-the-financial-year-2023-24/", published: "2024-09-12" },
   { title: "County Governments BIRR FY 2022/23 — per-county extracts (Parliamentary Library record)", url: "https://libraryir.parliament.go.ke/items/e32e1bc2-b0b4-4af1-9d21-b27ab6fc5e34", published: "2024-04-23" },
   { title: "County Governments BIRR FY 2021/22 — per-county extracts", url: "https://cob.go.ke/wp-content/uploads/2022/09/Counties-Sep-2022-web.pdf", published: "2022-09" },
@@ -383,20 +384,20 @@ const SOURCES = [
 
 const meta = {
   domain: "absorption",
-  title: "National and county budget absorption — Controller of Budget BIRR",
+  title: "National and county budget absorption — CoB data and official Treasury publications",
   generatedAt: `${LAST_UPDATED}T00:00:00.000Z`,
   lastUpdated: LAST_UPDATED,
   unit: "Ksh millions",
   rateUnit: "percent",
   generatedBy: "kenya-county-data/ingestion/treasury/fetch_cob_absorption.mjs",
   command: "npm run data:absorption",
-  source: "Office of the Controller of Budget (Kenya) — National Government and County Governments Budget Implementation Review Reports (BIRR)",
+  source: "Controller of Budget (Kenya) BIRR data, including official National Treasury publication relays",
   sourceReportDateNote:
     "Official record date of the cited source: report cover month (YYYY-MM), official upload date, or parliamentary repository deposit date (YYYY-MM-DD).",
   recordCount: records.length,
   sources: SOURCES,
   notes:
-    "Ingested at build time from committed verbatim extracts (ingestion/treasury/cob-birr-sources/) and the verified per-county CoB CG-BIRR rows in data/finance/finance.json. No client-side fetches against government domains. Periods or figures not published by CoB are absent or null — never estimated.",
+    "Ingested at build time from committed extracts and sourced per-county rows in data/finance/finance.json. The FY2024/25 all-county annual aggregate is included from National Treasury 2026 Budget Policy Statement Table 4.1, which attributes the figures to the Controller of Budget; the original CoB annual county report PDF is not bundled. No per-county FY2024/25 annual rates are inferred from the aggregate. No client-side fetches against government domains. Periods or figures not verified from the relevant report version are absent or null — never estimated.",
 };
 
 const dataset = { _meta: meta, records };

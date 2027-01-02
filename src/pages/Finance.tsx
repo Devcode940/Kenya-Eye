@@ -18,7 +18,7 @@ import {
   YAxis,
 } from "recharts";
 import { Bell, Download } from "lucide-react";
-import { NATIONAL_FINANCE, getCountyFinance, getCountyTimeSeries, linearForecast, SOURCES, AUDIT_SUMMARY, COUNTY_PENDING_TOTALS, HIGHLIGHTS_2425_9M, getAggregateFrom, DEVOLUTION_HISTORY } from "../data/finance";
+import { NATIONAL_FINANCE, COUNTY_GOVERNMENT_AGGREGATE_FINANCE, getCountyFinance, getCountyTimeSeries, linearForecast, SOURCES, AUDIT_SUMMARY, COUNTY_PENDING_TOTALS, HIGHLIGHTS_2425_9M, getAggregateFrom, DEVOLUTION_HISTORY } from "../data/finance";
 import { BUDGET_ABSORPTION, ABSORPTION_FISCAL_YEARS } from "../data/absorption";
 import { COUNTIES } from "../data/counties";
 import { effectiveCountyFinance, addAlert, getAlerts } from "../data/store";
@@ -28,6 +28,7 @@ import { useRouter } from "../lib/router";
 import { AuditBadge, Card, DataGap, SectionTitle, StatCard } from "../components/ui";
 import type { AuditOpinion } from "../lib/types";
 import { PUBLIC_DEBT_META, PUBLIC_DEBT_RECORDS } from "../data/public-debt";
+import { DebtSourceSeriesPanel } from "../components/DebtSourceSeries";
 
 function NationalPublicDebt() {
   const latestDate = PUBLIC_DEBT_RECORDS.filter((r) => r.kind === "stock").map((r) => r.asOf).sort().at(-1);
@@ -83,7 +84,7 @@ export function FinancePage() {
   const eff = effectiveCountyFinance();
   const agg = getAggregateFrom(eff);
   const national = NATIONAL_FINANCE.find((n) => n.fiscalYear === "2023/24")!;
-  const latest = NATIONAL_FINANCE[0];
+  const countyAggregate = COUNTY_GOVERNMENT_AGGREGATE_FINANCE;
   const [email, setEmail] = useState("");
   const [alertCounty, setAlertCounty] = useState("Nairobi City");
   const [threshold, setThreshold] = useState("70");
@@ -113,21 +114,22 @@ export function FinancePage() {
     recurrent: n.recurrentAbsorption,
   }));
 
-  const pendingMax = Math.max(...eff.map((r) => r.pendingBills || 0), 1);
+  const pendingValues = eff.map((r) => r.pendingBills).filter((value): value is number => value != null && Number.isFinite(value));
+  const pendingMax = Math.max(...pendingValues, 1);
 
   const radarCounties = ["Nyeri", "Nairobi City", "Kilifi"];
   const radarData = ["overallAbsorption", "developmentAbsorption", "complianceScore", "recurrentAbsorption"].map((key) => {
-    const row: Record<string, string | number> = {
+    const row: Record<string, string | number | null> = {
       metric: key === "overallAbsorption" ? "Overall %" : key === "developmentAbsorption" ? "Dev %" : key === "complianceScore" ? "CoG" : "Recurrent %",
     };
     radarCounties.forEach((c) => {
       const rec = getCountyFinance(c);
-      row[c] = (rec as unknown as Record<string, number | undefined>)?.[key] ?? 0;
+      row[c] = (rec as unknown as Record<string, number | null | undefined>)?.[key] ?? null;
     });
     return row;
   });
 
-  const forecast = linearForecast(NATIONAL_FINANCE.slice().reverse().map((n) => n.overallAbsorption));
+  const forecast = linearForecast(NATIONAL_FINANCE.slice().reverse().map((n) => n.overallAbsorption).filter((v): v is number => v != null));
 
   function exportCsv() {
     const header = "county,fy,approvedBudget,absorption,audit,compliance,pendingBills\n";
@@ -178,14 +180,15 @@ export function FinancePage() {
   return (
     <div className="space-y-6">
       <NationalPublicDebt />
+      <DebtSourceSeriesPanel />
       <div>
         <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-ke-red">Controller of Budget · OAG · CoG</p>
         <h1 className="font-display text-3xl sm:text-4xl">Finance & Audit Dashboard</h1>
-        <p className="mt-1 text-sm text-muted-foreground">National + county snapshots for FY 2021/22 → 2023/24. Amounts in Kshs millions unless noted.</p>
+        <p className="mt-1 text-sm text-muted-foreground">National and county snapshots through FY 2024/25; county detail is available only for the published years and counties. Amounts in Kshs millions unless noted.</p>
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <StatCard label={`County spend FY ${latest.fiscalYear}`} value={formatKesMillions(latest.actualExpenditure)} hint={`of ${formatKesMillions(latest.approvedBudget)} approved · ${formatPct(latest.overallAbsorption)} absorbed · dev ${formatPct(latest.developmentAbsorption)}`} />
+        <StatCard label={`County-government aggregate FY ${countyAggregate.fiscalYear}`} value={countyAggregate.actualExpenditure == null ? "N/A" : formatKesMillions(countyAggregate.actualExpenditure)} hint={`${countyAggregate.approvedBudget == null ? "Budget N/A" : `${formatKesMillions(countyAggregate.approvedBudget)} approved`} · absorption ${countyAggregate.overallAbsorption == null ? "not verified" : formatPct(countyAggregate.overallAbsorption)} · recurrent/debt not published`} />
         <StatCard label="National budget FY23/24" value={formatKesMillions(national.approvedBudget)} hint={`Spent ${formatKesMillions(national.actualExpenditure)} · linear forecast ${forecast ?? "N/A"}%`} tone="green" />
         <StatCard label="Public debt FY23/24" value={formatKesMillions(national.totalDebt)} hint="National Treasury / OAG" tone="gold" />
         <StatCard label="County trade payables" value={formatKesMillions(COUNTY_PENDING_TOTALS.totalTradePayables)} hint={`Nairobi ${formatKesMillions(COUNTY_PENDING_TOTALS.nairobiShare)} (~50%) · CoB`} tone="red" />
@@ -242,16 +245,18 @@ export function FinancePage() {
 
       <Card className="p-5">
         <SectionTitle kicker="Pending bills" title="County pending bills — FY 2023/24 extract (top 10)" />
+        <p className="mb-3 text-xs text-muted-foreground">Showing published amounts only ({pendingValues.length} of {eff.length} county rows). Missing values are omitted, not plotted as zero.</p>
         <div className="space-y-2">
           {eff
             .slice()
-            .sort((a, b) => (b.pendingBills || 0) - (a.pendingBills || 0))
+            .filter((r) => r.pendingBills != null)
+            .sort((a, b) => (b.pendingBills as number) - (a.pendingBills as number))
             .slice(0, 10)
             .map((r) => (
               <div key={r.countyName} className="flex items-center gap-3 text-sm">
                 <span className="w-32 truncate">{r.countyName}</span>
                 <div className="h-2 flex-1 overflow-hidden rounded-full bg-muted">
-                  <div className="h-full bg-ke-red" style={{ width: `${((r.pendingBills || 0) / pendingMax) * 100}%` }} />
+                  <div className="h-full bg-ke-red" style={{ width: `${((r.pendingBills as number) / pendingMax) * 100}%` }} />
                 </div>
                 <span className="w-24 text-right">{formatKesMillions(r.pendingBills)}</span>
               </div>
@@ -556,7 +561,7 @@ export function FinanceCountyPage({ name }: { name: string }) {
   const rec = getCountyFinance(name);
   const series = getCountyTimeSeries(name);
   const county = COUNTIES.find((c) => c.name.toLowerCase() === name.toLowerCase());
-  const forecast = linearForecast(series.map((s) => s.overallAbsorption || 0));
+  const forecast = linearForecast(series.map((s) => s.overallAbsorption).filter((value): value is number => value != null));
 
   if (!rec) {
     return (
@@ -626,12 +631,12 @@ export function ComparePage() {
   const records = selected.map((n) => eff.find((c) => c.countyName === n)).filter(Boolean);
 
   const radar = ["overallAbsorption", "developmentAbsorption", "complianceScore", "recurrentAbsorption"].map((key) => {
-    const row: Record<string, string | number> = {
+    const row: Record<string, string | number | null> = {
       metric: key.replace(/([A-Z])/g, " $1"),
     };
     selected.forEach((c) => {
       const rec = eff.find((x) => x.countyName === c);
-      row[c] = (rec as unknown as Record<string, number | undefined>)?.[key] ?? 0;
+      row[c] = (rec as unknown as Record<string, number | null | undefined>)?.[key] ?? null;
     });
     return row;
   });

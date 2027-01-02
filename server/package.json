@@ -2,7 +2,7 @@
   "name": "kenya-govdash-server",
   "version": "1.0.0",
   "private": true,
-  "description": "Kenya GovDash API — NestJS + SQLite (sql.js WASM, no native deps). Serves the same dev.db seeded from kenya-county-data/data/**.",
+  "description": "Kenya GovDash API \u2014 NestJS + SQLite (sql.js WASM, no native deps). Serves the same dev.db seeded from kenya-county-data/data/**.",
   "scripts": {
     "build": "nest build",
     "start": "node dist/main.js",
@@ -11,8 +11,9 @@
     "seed": "node ../kenya-county-data/backend/seed.mjs",
     "set-admin-password": "node scripts/set-admin-password.mjs",
     "db:backup": "node scripts/backup-db.mjs",
-    "test": "jest --runInBand",
+    "test": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --runInBand",
     "test:smoke": "node test/smoke.mjs",
+    "check": "npm run lint && npm run build && npm test && npm run test:smoke",
     "lint": "eslint ."
   },
   "dependencies": {

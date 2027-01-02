@@ -8,7 +8,7 @@
 // and writes kenya-county-data/data/audit/audit-opinions.json + src/data/audit-opinions.ts.
 //
 // Provenance: nothing is estimated. Opinions and counts that are not published are null;
-// every record carries source, sourceUrl, sourceReportDate and lastUpdated.
+// every record carries source and sourceUrl; sourceReportDate is null when not recorded, and lastUpdated is a dataset timestamp.
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -22,7 +22,7 @@ const FINANCE_TS = join(REPO, "src", "data", "finance.ts");
 const OUT_JSON = join(REPO, "kenya-county-data", "data", "audit", "audit-opinions.json");
 const OUT_TS = join(REPO, "src", "data", "audit-opinions.ts");
 
-const LAST_UPDATED = "2026-11-06";
+const LAST_UPDATED = "2026-12-31";
 const GENERATED_AT = "2026-11-06T00:00:00.000Z";
 const COB_REPORTS_URL = "https://cob.go.ke/reports/";
 const OAG_HOME_URL = "https://www.oagkenya.go.ke/";
@@ -96,7 +96,9 @@ const record = (r) => {
     }
   }
   if (!r.fiscalYear || !/^\d{4}\/\d{2}$/.test(r.fiscalYear)) fail(`${r.id}: bad fiscalYear ${r.fiscalYear}`);
-  if (!r.source || !r.sourceUrl || !r.sourceReportDate || !r.lastUpdated) fail(`${r.id}: missing provenance`);
+  if (!r.source || !r.sourceUrl || !r.lastUpdated) fail(`${r.id}: missing provenance`);
+  if (r.sourceReportDate != null && !/^\d{4}(-\d{2}){0,2}$/.test(r.sourceReportDate)) fail(`${r.id}: invalid source report date`);
+  if (r.sourceReportDate == null && r.sourceDateStatus !== "not-recorded") fail(`${r.id}: missing source date status`);
   records.push(r);
 };
 
@@ -114,6 +116,7 @@ const base = (id, level, entity, fiscalYear, source, sourceUrl, sourceReportDate
   source,
   sourceUrl,
   sourceReportDate,
+  sourceDateStatus: sourceReportDate ? "verified" : "not-recorded",
   lastUpdated: LAST_UPDATED,
   ...extra,
 });
@@ -132,7 +135,7 @@ for (const row of finance.counties) {
       row.fiscalYear,
       row.source,
       COB_REPORTS_URL,
-      LAST_UPDATED,
+      null,
       { opinion: row.auditOpinion },
     ),
   );
@@ -156,7 +159,7 @@ for (const row of finance.national) {
       row.fiscalYear,
       row.source,
       COB_REPORTS_URL,
-      LAST_UPDATED,
+      null,
       { opinion: row.auditOpinion },
     ),
   );
@@ -276,7 +279,7 @@ for (const row of finance.devolution) {
       row.fiscalYear,
       row.source,
       OAG_HOME_URL,
-      LAST_UPDATED,
+      null,
       {
         // The published distribution accounts for all 47 county governments (the four
         // counts each sum to 47); auditedN states that published universe.
@@ -300,7 +303,7 @@ if (assemblyLatest) {
       assemblyLatest.fy,
       assemblyLatest.source,
       OAG_HOME_URL,
-      LAST_UPDATED,
+      null,
       { unmodifiedN: assemblyLatest.u, qualifiedN: assemblyLatest.q },
     ),
   );
@@ -339,14 +342,14 @@ const meta = {
       publisher: "Office of the Auditor-General (Kenya) / Controller of Budget (Kenya)",
       title: "Per-entity opinions carried in the repo finance dataset (src/data/finance.ts)",
       url: COB_REPORTS_URL,
-      reportDate: LAST_UPDATED,
-      retrieval: "kenya-county-data/data/finance/finance.json (counties, national, devolution)",
+      reportDate: null,
+      retrieval: "kenya-county-data/data/finance/finance.json; exact per-row source report date not recorded",
     },
   ],
   notes: [
     "Entity records carry an opinion and null counts; aggregate records carry counts and a null opinion. Every complete distribution is cross-checked: the four opinion counts must sum to the published audited-entity count.",
     "Per-entity national MDA opinions are published only in the OAG Blue Book appendices, which were not retrievable from this ingest environment; the audited-entity distribution record is the published national aggregate and entity-level national rows are absent (N/A), never estimated.",
-    "Per-entity county rows are the latest published OAG opinion carried per the repo finance dataset (see src/data/finance.ts); fiscalYear is the row's reporting year. sourceUrl for those rows cites the Controller of Budget reports index because the exact per-report PDF URL is not held per row.",
+    "Per-entity rows inherit the finance dataset; exact source report dates are not recorded per row and remain null. lastUpdated is a dataset update timestamp, not a report publication date.",
     "Opinions use the published OAG terms: Unmodified, Qualified, Adverse, Disclaimer (plus Not Audited where the finance dataset records it).",
   ],
 };
@@ -364,8 +367,7 @@ const ts = `// kenya-county-data/data/audit/audit-opinions.json — Auditor-Gene
 // Last updated: ${LAST_UPDATED}
 //
 // Entity records carry an opinion; aggregate records carry published counts. Fields not
-// published by the source are null, never estimated. Every record carries source,
-// sourceUrl, sourceReportDate and lastUpdated.
+// published by the source are null, never estimated. Every record carries source and sourceUrl. sourceReportDate is null when the original report date is not known; lastUpdated is the dataset update timestamp.
 
 import type { AuditOpinion, AuditOpinionRecord } from "../lib/types";
 
@@ -379,12 +381,12 @@ export interface AuditOpinionsMeta {
   readonly command: string;
   readonly source: string;
   readonly sourceUrl: string;
-  readonly reportDate: string;
+  readonly reportDate: string | null;
   readonly sources: ReadonlyArray<{
     readonly publisher: string;
     readonly title: string;
     readonly url: string;
-    readonly reportDate: string;
+    readonly reportDate: string | null;
     readonly retrieval: string;
   }>;
   readonly notes: readonly string[];

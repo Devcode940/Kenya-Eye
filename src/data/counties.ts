@@ -1,6 +1,8 @@
 import type { Coalition, County, Level, Person, Region } from "../lib/types";
 import { slugify } from "../lib/format";
 import { CECM_RECORDS } from "./cecm";
+import { PARLIAMENT_MPS } from "./parliament-mps";
+import { SENATE_ROSTER } from "./senate-roster";
 
 function person(
   id: string,
@@ -22,18 +24,22 @@ function person(
     level,
     jurisdiction,
     countyCode,
-    termStart: extra?.termStart ?? "2022-08-09",
-    termEnd: extra?.termEnd ?? "2027-08-09",
+    termStart: extra && "termStart" in extra ? extra.termStart ?? null : "2022-08-09",
+    termEnd: extra && "termEnd" in extra ? extra.termEnd ?? null : "2027-08-09",
+    effectiveDate: extra?.effectiveDate ?? null,
     bio: extra?.bio ?? null,
     bioSource: extra?.bioSource ?? null,
     email: extra?.email ?? null,
     phone: extra?.phone ?? null,
     twitter: extra?.twitter ?? null,
     website: extra?.website ?? null,
-    verified: extra?.verified ?? true,
+    verified: extra?.verified ?? false,
     ...(extra?.isFormer !== undefined ? { isFormer: extra.isFormer } : {}),
     ...(extra?.image !== undefined ? { image: extra.image } : {}),
     ...(extra?.sourceUrl !== undefined ? { sourceUrl: extra.sourceUrl } : {}),
+    ...(extra?.identityReviewStatus !== undefined ? { identityReviewStatus: extra.identityReviewStatus } : {}),
+    ...(extra?.identityReviewNote !== undefined ? { identityReviewNote: extra.identityReviewNote } : {}),
+    ...(name === "Cynthia Muge" ? { identityReviewStatus: "resolved" as const, identityReviewNote: "Resolved against Parliament of Kenya 13th Parliament roster as at 12 August 2026: Cynthia Jepkosgei Muge is listed as Nandi CWR; Murwithania Rindikiri Mugambi is listed as Buuri MP." } : {}),
   };
 }
 
@@ -61,63 +67,26 @@ function makeCecms(countyName: string, code: number): Person[] {
           bio: null,
           bioSource: `${record.source}; roster last updated ${record.lastUpdated}`,
           website: record.sourceUrl,
+          sourceUrl: record.sourceUrl,
           verified: true,
         },
       ),
     );
 }
 
-// ===== IEBC 2022 general election — all 47 senators =====
-// Source: IEBC 2022 results as reported by The Star / Capital FM / Tuko / Citizen Digital.
-const SENATORS_2022: Record<number, [string, string, Coalition]> = {
-  1: ["Mohamed Faki Mwinyihaji", "ODM", "Azimio"],
-  2: ["Issa Juma Boy", "ODM", "Azimio"],
-  3: ["Stewart Madzayo", "ODM", "Azimio"],
-  4: ["Danson Mungatana", "UDA", "Kenya Kwanza"],
-  5: ["Joseph Githuku", "Jubilee", "Azimio"],
-  6: ["Johnes Mwaruma", "ODM", "Azimio"],
-  7: ["Abdulkadir Mohamed Haji", "UDA", "Kenya Kwanza"],
-  8: ["Abass Sheikh Mohamed", "UDM", "Kenya Kwanza"],
-  9: ["Ali Ibrahim Roba", "UDM", "Kenya Kwanza"],
-  10: ["Mohamed Said Chute", "UDA", "Kenya Kwanza"],
-  11: ["Fatuma Adan Dullo", "Jubilee", "Azimio"],
-  12: ["Kathuri Murungi", "UDA", "Kenya Kwanza"],
-  13: ["Mwenda Gataya", "UDA", "Kenya Kwanza"],
-  14: ["Alexander Mundigi", "DP", "Kenya Kwanza"],
-  15: ["Enoch Wambua", "Wiper", "Azimio"],
-  16: ["Agnes Kavindu Muthama", "Wiper", "Azimio"],
-  17: ["Dan Maanzo", "Wiper", "Azimio"],
-  18: ["John Methu", "UDA", "Kenya Kwanza"],
-  19: ["Wahome Wamatinga", "UDA", "Kenya Kwanza"],
-  20: ["James Kamau Murango", "UDA", "Kenya Kwanza"],
-  21: ["Joe Nyutu", "UDA", "Kenya Kwanza"],
-  22: ["Karungo Thang'wa", "UDA", "Kenya Kwanza"],
-  23: ["James Lomenen", "UDA", "Kenya Kwanza"],
-  24: ["Julius Murgor", "UDA", "Kenya Kwanza"],
-  25: ["Steve Lelegwe", "UDA", "Kenya Kwanza"],
-  26: ["Allan Chesang", "UDA", "Kenya Kwanza"],
-  27: ["Jackson Mandago", "UDA", "Kenya Kwanza"],
-  28: ["Kipchumba Murkomen", "UDA", "Kenya Kwanza"],
-  29: ["Samson Cherargei", "UDA", "Kenya Kwanza"],
-  30: ["William Cheptumo", "UDA", "Kenya Kwanza"],
-  31: ["John Kinyua", "UDA", "Kenya Kwanza"],
-  32: ["Tabitha Karanja", "UDA", "Kenya Kwanza"],
-  33: ["Ledama Ole Kina", "ODM", "Azimio"],
-  34: ["Seki Lenku Ole Kanar", "UDA", "Kenya Kwanza"],
-  35: ["Aaron Cheruiyot", "UDA", "Kenya Kwanza"],
-  36: ["Hillary Sigei", "UDA", "Kenya Kwanza"],
-  37: ["Boni Khalwale", "UDA", "Kenya Kwanza"],
-  38: ["Godfrey Osotsi", "ODM", "Azimio"],
-  39: ["Moses Wetangula", "FORD-Kenya", "Kenya Kwanza"],
-  40: ["Okiya Omtatah", "NRA", "Azimio"],
-  41: ["Oburu Odinga", "ODM", "Azimio"],
-  42: ["Tom Ojienda", "ODM", "Azimio"],
-  43: ["Moses Kajwang'", "ODM", "Azimio"],
-  44: ["Eddy Oketch", "ODM", "Azimio"],
-  45: ["Richard Onyonka", "ODM", "Azimio"],
-  46: ["Erick Okongo Mogeni", "ODM", "Azimio"],
-  47: ["Edwin Sifuna", "ODM", "Azimio"],
+// ===== Current county senators — direct Parliament profiles =====
+const normalizeCountyKey = (value: string) => {
+  const key = value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "").replace(/county$/, "");
+  return key === "nairobicity" ? "nairobi" : key;
 };
+const coalitionForSenateParty = (party: string): Coalition => {
+  const key = party.toUpperCase().replace(/[^A-Z]/g, "");
+  if (["UDA", "UDM", "DP", "FORDKENYA", "FORDK", "ANC", "PAA"].includes(key)) return "Kenya Kwanza";
+  if (["ODM", "WDM", "JP", "JUBILEE", "WIPER"].includes(key)) return "Azimio";
+  if (key === "INDEPENDENT") return "Independent";
+  return "Other";
+};
+const CURRENT_SENATORS_BY_COUNTY = new Map(SENATE_ROSTER.filter((row) => row.seat === "Elected" && row.county).map((row) => [normalizeCountyKey(row.county!), row]));
 
 // ===== IEBC 2022 general election — all 47 woman representatives =====
 // Source: Tuko / twendesasa compiled IEBC 2022 results.
@@ -191,7 +160,7 @@ interface Seed {
 }
 
 const SEEDS: Seed[] = [
-  { code: 1, name: "Mombasa", region: "Coast", population: 1208333, area: 212.5, governor: "Abdulswamad Shariff Nassir", party: "ODM", coalition: "Azimio", dg: ["Francis Thoya", "ODM", "Azimio"], sen: ["Mohamed Faki Mwinyihaji", "ODM", "Azimio"], wr: ["Zamzam Mohammed", "ODM", "Azimio"], mps: [["Omar Mwinyi", "Changamwe", "ODM", "Azimio"], ["Badi Twalib", "Jomvu", "ODM", "Azimio"], ["Ali Menza Mbogo", "Kisauni", "Wiper", "Azimio"], ["Mohammed Ali", "Nyali", "Independent", "Independent"], ["Mishi Juma Mboko", "Likoni", "ODM", "Azimio"], ["Mohamed Machele", "Mvita", "ODM", "Azimio"]], bio: "Son of former Mvita MP Shariff Nassir; elected Governor of Mombasa County in 2022 on an ODM ticket.", cecms: { "Finance & Economic Planning": "Evans Oanda", "Health Services": "Dr. Sabah Ahmed Omar", "Education, Vocational Training, Youth & Sports": "Mbwarali Kame", "Agriculture, Livestock & Fisheries": "Ibrahim Khamis Mutwafy", "Roads, Public Works, Transport & Energy": "Daniel Manyala", "Water, Environment & Natural Resources": "Emmily Achieng", "Lands, Physical Planning & Urban Development": "Mohamed Hussein Mohamed", "Trade, Industry, Tourism & Cooperatives": "Mohamed Osman Ali", "Public Service, Administration & Devolution": "Jonathan Wepukhulu" } },
+  { code: 1, name: "Mombasa", region: "Coast", population: 1208333, area: 212.5, governor: "Abdulswamad Shariff Nassir", party: "ODM", coalition: "Azimio", dg: ["Francis Thoya", "ODM", "Azimio"], sen: ["Mohamed Faki Mwinyihaji", "ODM", "Azimio"], wr: ["Zamzam Mohammed", "ODM", "Azimio"], mps: [["Omar Mwinyi", "Changamwe", "ODM", "Azimio"], ["Badi Twalib", "Jomvu", "ODM", "Azimio"], ["Ali Menza Mbogo", "Kisauni", "Wiper", "Azimio"], ["Mohammed Ali", "Nyali", "Independent", "Independent"], ["Mishi Juma Mboko", "Likoni", "ODM", "Azimio"], ["Mohamed Machele", "Mvita", "ODM", "Azimio"]], bio: "Son of former Mvita MP Shariff Nassir; elected Governor of Mombasa County in 2022 on an ODM ticket.", cecms: {} },
   { code: 2, name: "Kwale", region: "Coast", population: 866321, area: 8247, governor: "Fatuma Mohamed Achani", party: "UDA", coalition: "Kenya Kwanza", sen: ["Issa Juma Boy", "ODM", "Azimio"], wr: ["Fatuma Masito", "ODM", "Azimio"] },
   { code: 3, name: "Kilifi", region: "Coast", population: 1453787, area: 12245, governor: "Gideon Mung'aro", party: "ODM", coalition: "Azimio", sen: ["Stewart Madzayo", "ODM", "Azimio"], wr: ["Gertrude Mbeyu", "ODM", "Azimio"] },
   { code: 4, name: "Tana River", region: "Coast", population: 315943, area: 38437, governor: "Dhadho Godhana", party: "ODM", coalition: "Azimio", sen: ["Danson Mungatana", "ODM", "Azimio"] },
@@ -212,7 +181,7 @@ const SEEDS: Seed[] = [
   { code: 19, name: "Nyeri", region: "Central", population: 759164, area: 3337, governor: "Mutahi Kahiga", party: "UDA", coalition: "Kenya Kwanza", wr: ["Rahab Mukami", "UDA", "Kenya Kwanza"] },
   { code: 20, name: "Kirinyaga", region: "Central", population: 610411, area: 1205, governor: "Anne Mumbi Waiguru", party: "UDA", coalition: "Kenya Kwanza", wr: ["Jane Njeri Maina", "UDA", "Kenya Kwanza"] },
   { code: 21, name: "Murang'a", region: "Central", population: 958620, area: 2558, governor: "Irungu Kang'ata", party: "UDA", coalition: "Kenya Kwanza" },
-  { code: 22, name: "Kiambu", region: "Central", population: 2417735, area: 2448, governor: "James Kimani Wamatangi", party: "UDA", coalition: "Kenya Kwanza", dg: ["Njoroge Nani Mungai", "UDA", "Kenya Kwanza"], sen: ["Karungo Thang'wa", "UDA", "Kenya Kwanza"], wr: ["Anne Wamuratha", "UDA", "Kenya Kwanza"], mps: [["John Kiarie", "Dagoretti South", "UDA", "Kenya Kwanza"], ["Gathoni Wamuchomba", "Githunguri", "UDA", "Kenya Kwanza"], ["Njuguna Wanjiku", "Kiambu Town", "UDA", "Kenya Kwanza"], ["Alice Ng'ang'a", "Thika Town", "UDA", "Kenya Kwanza"], ["Wanjiku Muhia", "Kikuyu", "UDA", "Kenya Kwanza"]] },
+  { code: 22, name: "Kiambu", region: "Central", population: 2417735, area: 2448, governor: "James Kimani Wamatangi", party: "UDA", coalition: "Kenya Kwanza", dg: ["Njoroge Nani Mungai", "UDA", "Kenya Kwanza"], sen: ["Karungo Thang'wa", "UDA", "Kenya Kwanza"], wr: ["Anne Wamuratha", "UDA", "Kenya Kwanza"], mps: [["Gathoni Wamuchomba", "Githunguri", "UDA", "Kenya Kwanza"], ["Njuguna Wanjiku", "Kiambu Town", "UDA", "Kenya Kwanza"], ["Alice Ng'ang'a", "Thika Town", "UDA", "Kenya Kwanza"], ["Wanjiku Muhia", "Kikuyu", "UDA", "Kenya Kwanza"]] },
   { code: 23, name: "Turkana", region: "Rift Valley", population: 926976, area: 71597, governor: "Jeremiah Lomurkai", party: "ODM", coalition: "Azimio" },
   { code: 24, name: "West Pokot", region: "Rift Valley", population: 621241, area: 9163, governor: "Simon Kachapin", party: "UDA", coalition: "Kenya Kwanza" },
   { code: 25, name: "Samburu", region: "Rift Valley", population: 310327, area: 21000, governor: "Jonathan Lati Lelelit", party: "UDA", coalition: "Kenya Kwanza" },
@@ -224,7 +193,7 @@ const SEEDS: Seed[] = [
   { code: 31, name: "Laikipia", region: "Rift Valley", population: 518560, area: 9462, governor: "Joshua Irungu", party: "UDA", coalition: "Kenya Kwanza" },
   { code: 32, name: "Nakuru", region: "Rift Valley", population: 2162202, area: 7232, governor: "Susan Kikwai Kihika", party: "UDA", coalition: "Kenya Kwanza", dg: ["Erick Kurgat", "UDA", "Kenya Kwanza"], sen: ["Tabitha Karanja Keroche", "UDA", "Kenya Kwanza"], wr: ["Liza Chelule", "UDA", "Kenya Kwanza"], mps: [["David Gikaria", "Nakuru Town East", "UDA", "Kenya Kwanza"], ["Samuel Arama", "Nakuru Town West", "UDA", "Kenya Kwanza"], ["Joseph Tonui", "Kuresoi South", "UDA", "Kenya Kwanza"]], bio: "Lawyer and former Nakuru Senator; elected Governor of Nakuru County in 2022." },
   { code: 33, name: "Narok", region: "Rift Valley", population: 1065836, area: 17944, governor: "Patrick Keturet Ntutu", party: "UDA", coalition: "Kenya Kwanza" },
-  { code: 34, name: "Kajiado", region: "Rift Valley", population: 1117397, area: 21901, governor: "Joseph Ole Lenku", party: "ODM", coalition: "Azimio", cecms: { "Gender, Culture & Social Services": "Jeremiah Ole Ncharo", "Lands, Physical Planning & Urban Development": "Hamilton Lekuka Parseina", "Roads, Public Works, Transport & Energy": "Augustine Sekeyian", "Education, Vocational Training, Youth & Sports": "Judy Pere", "Water, Environment & Natural Resources": "Dr. Jacton Achola", "Trade, Industry, Tourism & Cooperatives": "Naomi Pilale Parinkoi" }, cs: "Dr. Leina Mpoke", ca: "Janet Sereu" },
+  { code: 34, name: "Kajiado", region: "Rift Valley", population: 1117397, area: 21901, governor: "Joseph Ole Lenku", party: "ODM", coalition: "Azimio", cecms: {}, cs: "Dr. Leina Mpoke", ca: "Janet Sereu" },
   { code: 35, name: "Kericho", region: "Rift Valley", population: 901806, area: 2534, governor: "Erick Mutai", party: "UDA", coalition: "Kenya Kwanza" },
   { code: 36, name: "Bomet", region: "Rift Valley", population: 875689, area: 1597, governor: "Hillary Barchok", party: "UDA", coalition: "Kenya Kwanza" },
   { code: 37, name: "Kakamega", region: "Western", population: 1867579, area: 3051, governor: "Fernandes Barasa", party: "ODM", coalition: "Azimio", sen: ["Boni Khalwale", "ANC", "Kenya Kwanza"], wr: ["Elsie Busihile Muhanda", "ODM", "Azimio"], mps: [["Tindi Mwale", "Butere", "ODM", "Azimio"], ["Elisha Busisa", "Mumias East", "ODM", "Azimio"]] },
@@ -232,15 +201,71 @@ const SEEDS: Seed[] = [
   { code: 39, name: "Bungoma", region: "Western", population: 1670575, area: 3059, governor: "Kenneth Lusaka", party: "FORD-Kenya", coalition: "Kenya Kwanza" },
   { code: 40, name: "Busia", region: "Western", population: 893681, area: 1628, governor: "Paul Otuoma", party: "ODM", coalition: "Azimio" },
   { code: 41, name: "Siaya", region: "Nyanza", population: 993183, area: 2530, governor: "James Orengo", party: "ODM", coalition: "Azimio", sen: ["Oburu Oginga", "ODM", "Azimio"], wr: ["Christine Ombaka", "ODM", "Azimio"] },
-  { code: 42, name: "Kisumu", region: "Nyanza", population: 1155574, area: 2086, governor: "Prof. Peter Anyang' Nyong'o", party: "ODM", coalition: "Azimio", dg: ["Dr. Oluoch Madgada", "ODM", "Azimio"], sen: ["Prof. Tom Joseph Ojienda", "ODM", "Azimio"], wr: ["Rosa Buyu", "ODM", "Azimio"], mps: [["Shakeel Shabbir", "Kisumu East", "Independent", "Independent"], ["Joshua Oron", "Kisumu Central", "ODM", "Azimio"], ["Elisha Ochieng Odhiambo", "Kisumu West", "ODM", "Azimio"]], bio: "Scholar and veteran politician; re-elected Governor of Kisumu County in 2022.", cecms: { "Finance & Economic Planning": "George Okong'o", "Health Services": "Dr. Gregory Ganda" } },
+  { code: 42, name: "Kisumu", region: "Nyanza", population: 1155574, area: 2086, governor: "Prof. Peter Anyang' Nyong'o", party: "ODM", coalition: "Azimio", dg: ["Dr. Oluoch Madgada", "ODM", "Azimio"], sen: ["Prof. Tom Joseph Ojienda", "ODM", "Azimio"], wr: ["Rosa Buyu", "ODM", "Azimio"], mps: [["Shakeel Shabbir", "Kisumu East", "Independent", "Independent"], ["Joshua Oron", "Kisumu Central", "ODM", "Azimio"], ["Elisha Ochieng Odhiambo", "Kisumu West", "ODM", "Azimio"]], bio: "Scholar and veteran politician; re-elected Governor of Kisumu County in 2022.", cecms: {} },
   { code: 43, name: "Homa Bay", region: "Nyanza", population: 1131950, area: 3154, governor: "Gladys Atieno Nyasuna Wanga", party: "ODM", coalition: "Azimio", sen: ["Moses Kajwang", "ODM", "Azimio"] },
   { code: 44, name: "Migori", region: "Nyanza", population: 1046232, area: 2597, governor: "Ochilo Ayacko", party: "ODM", coalition: "Azimio" },
   { code: 45, name: "Kisii", region: "Nyanza", population: 1266860, area: 1318, governor: "Simba Arati", party: "ODM", coalition: "Azimio" },
   { code: 46, name: "Nyamira", region: "Nyanza", population: 605184, area: 912, governor: "Amos Nyaribo", party: "UDA", coalition: "Kenya Kwanza" },
-  { code: 47, name: "Nairobi City", region: "Nairobi", population: 4397073, area: 703, governor: "Johnson Arthur Sakaja", party: "UDA", coalition: "Kenya Kwanza", dg: ["Polycarp Igathe", "UDA", "Kenya Kwanza"], sen: ["Edwin Watenya Sifuna", "ODM", "Azimio"], wr: ["Esther Muthoni Passaris", "ODM", "Azimio"], mps: [["Tim Wanyonyi", "Westlands", "ODM", "Azimio"], ["Beatrice Elachi", "Dagoretti North", "ODM", "Azimio"], ["John Kiarie", "Dagoretti South", "UDA", "Kenya Kwanza"], ["Phelix Odiwuor Jalang'o", "Lang'ata", "ODM", "Azimio"], ["Peter Orero", "Kibra", "ODM", "Azimio"], ["Augustino Neto", "Roysambu", "UDA", "Kenya Kwanza"], ["John Njuguna Wanjiku", "Kasarani", "UDA", "Kenya Kwanza"], ["T.J. Kajwang", "Ruaraka", "ODM", "Azimio"], ["Julius Mawathe", "Embakasi South", "Wiper", "Azimio"], ["James Gakuya", "Embakasi North", "UDA", "Kenya Kwanza"], ["Benjamin Gathiru Mwangi", "Embakasi Central", "UDA", "Kenya Kwanza"], ["Babu Owino", "Embakasi East", "ODM", "Azimio"], ["Mark Mwenje", "Embakasi West", "ODM", "Azimio"], ["George Aladwa", "Makadara", "ODM", "Azimio"], ["Yusuf Hassan", "Kamukunji", "ODM", "Azimio"], ["Charles Njagua", "Starehe", "UDA", "Kenya Kwanza"], ["Anthony Oluoch", "Mathare", "ODM", "Azimio"]], bio: "Former Nairobi Senator; elected Governor of Nairobi City County in 2022 on a UDA ticket.", cecms: { "Finance & Economic Planning": "Charles Kerich", "Health Services": "Suzanne Gakii", "Education, Vocational Training, Youth & Sports": "Babu Owino (advisory / county programmes)" } },
+  { code: 47, name: "Nairobi City", region: "Nairobi", population: 4397073, area: 703, governor: "Johnson Arthur Sakaja", party: "UDA", coalition: "Kenya Kwanza", dg: ["Polycarp Igathe", "UDA", "Kenya Kwanza"], sen: ["Edwin Watenya Sifuna", "ODM", "Azimio"], wr: ["Esther Muthoni Passaris", "ODM", "Azimio"], mps: [["Tim Wanyonyi", "Westlands", "ODM", "Azimio"], ["Beatrice Elachi", "Dagoretti North", "ODM", "Azimio"], ["John Kiarie", "Dagoretti South", "UDA", "Kenya Kwanza"], ["Phelix Odiwuor Jalang'o", "Lang'ata", "ODM", "Azimio"], ["Peter Orero", "Kibra", "ODM", "Azimio"], ["Augustino Neto", "Roysambu", "UDA", "Kenya Kwanza"], ["John Njuguna Wanjiku", "Kasarani", "UDA", "Kenya Kwanza"], ["T.J. Kajwang", "Ruaraka", "ODM", "Azimio"], ["Julius Mawathe", "Embakasi South", "Wiper", "Azimio"], ["James Gakuya", "Embakasi North", "UDA", "Kenya Kwanza"], ["Benjamin Gathiru Mwangi", "Embakasi Central", "UDA", "Kenya Kwanza"], ["Babu Owino", "Embakasi East", "ODM", "Azimio"], ["Mark Mwenje", "Embakasi West", "ODM", "Azimio"], ["George Aladwa", "Makadara", "ODM", "Azimio"], ["Yusuf Hassan", "Kamukunji", "ODM", "Azimio"], ["Charles Njagua", "Starehe", "UDA", "Kenya Kwanza"], ["Anthony Oluoch", "Mathare", "ODM", "Azimio"]], bio: "Former Nairobi Senator; elected Governor of Nairobi City County in 2022 on a UDA ticket.", cecms: {} },
 ];
 
+// Authoritative 2019 census county totals from KNBS Volume I, Table 2.4.
+// Tuple: population, land area km², published population density per km².
+const KNBS_2019: Record<number, { population: number; area: number; density: number }> = {
+  1: { population: 1208333, area: 219.9, density: 5495 },
+  2: { population: 866820, area: 8267.1, density: 105 },
+  3: { population: 1453787, area: 12539.7, density: 116 },
+  4: { population: 315943, area: 37950.5, density: 8 },
+  5: { population: 143920, area: 6253.3, density: 23 },
+  6: { population: 340671, area: 17152.0, density: 20 },
+  7: { population: 841353, area: 44736.0, density: 19 },
+  8: { population: 781263, area: 56773.1, density: 14 },
+  9: { population: 867457, area: 25939.8, density: 33 },
+  10: { population: 459785, area: 70944.1, density: 6 },
+  11: { population: 268002, area: 25350.6, density: 11 },
+  12: { population: 1545714, area: 7006.3, density: 221 },
+  13: { population: 393177, area: 2564.4, density: 153 },
+  14: { population: 608599, area: 2820.7, density: 216 },
+  15: { population: 1136187, area: 30429.5, density: 37 },
+  16: { population: 1421932, area: 6042.7, density: 235 },
+  17: { population: 987653, area: 8169.8, density: 121 },
+  18: { population: 638289, area: 3285.7, density: 194 },
+  19: { population: 759164, area: 3325.0, density: 228 },
+  20: { population: 610411, area: 1478.3, density: 413 },
+  21: { population: 1056640, area: 2524.2, density: 419 },
+  22: { population: 2417735, area: 2538.6, density: 952 },
+  23: { population: 926976, area: 68232.9, density: 14 },
+  24: { population: 621241, area: 9123.2, density: 68 },
+  25: { population: 310327, area: 21065.1, density: 15 },
+  26: { population: 990341, area: 2495.2, density: 397 },
+  27: { population: 1163186, area: 3392.2, density: 343 },
+  28: { population: 454480, area: 3032.0, density: 150 },
+  29: { population: 885711, area: 2855.8, density: 310 },
+  30: { population: 666763, area: 10976.4, density: 61 },
+  31: { population: 518560, area: 9532.2, density: 54 },
+  32: { population: 2162202, area: 7462.4, density: 290 },
+  33: { population: 1157873, area: 17950.3, density: 65 },
+  34: { population: 1117840, area: 21871.1, density: 51 },
+  35: { population: 901777, area: 2436.1, density: 370 },
+  36: { population: 875689, area: 2530.9, density: 346 },
+  37: { population: 1867579, area: 3020.0, density: 618 },
+  38: { population: 590013, area: 563.8, density: 1047 },
+  39: { population: 1670570, area: 3023.9, density: 552 },
+  40: { population: 893681, area: 1696.3, density: 527 },
+  41: { population: 993183, area: 2529.8, density: 393 },
+  42: { population: 1155574, area: 2085.4, density: 554 },
+  43: { population: 1131950, area: 3152.5, density: 359 },
+  44: { population: 1116436, area: 2613.5, density: 427 },
+  45: { population: 1266860, area: 1323.0, density: 958 },
+  46: { population: 605576, area: 897.3, density: 675 },
+  47: { population: 4397073, area: 703.9, density: 6247 },
+};
+const KNBS_2019_SOURCE = "KNBS 2019 Kenya Population and Housing Census, Volume I, Table 2.4";
+const KNBS_2019_URL = "https://www.knbs.or.ke/wp-content/uploads/2023/09/2019-Kenya-population-and-Housing-Census-Volume-1-Population-By-County-And-Sub-County.pdf";
+
 function buildCounty(s: Seed): County {
+  const census = KNBS_2019[s.code];
+  if (!census) throw new Error(`Missing KNBS 2019 census row for county code ${s.code}`);
   const g = person(
     `gov-${s.code}-${slugify(s.governor)}`,
     s.governor,
@@ -256,9 +281,12 @@ function buildCounty(s: Seed): County {
     code: s.code,
     name: s.name,
     region: s.region,
-    population: s.population,
-    area: s.area,
-    density: Math.round(s.population / s.area),
+    population: census.population,
+    area: census.area,
+    density: census.density,
+    demographicsReferenceYear: 2019,
+    demographicsSource: KNBS_2019_SOURCE,
+    demographicsSourceUrl: KNBS_2019_URL,
     governor: g,
     mps: (s.mps ?? []).map(([name, consti, party, coal]) =>
       person(`mp-${s.code}-${slugify(consti)}`, name, `MP, ${consti}`, party, coal, "Constituency", consti, s.code),
@@ -268,13 +296,17 @@ function buildCounty(s: Seed): County {
   if (s.dg) {
     county.deputyGovernor = person(`dg-${s.code}`, s.dg[0], `Deputy Governor, ${s.name} County`, s.dg[1], s.dg[2], "County", `${s.name} County`, s.code);
   }
-  const sen = SENATORS_2022[s.code];
-  if (sen) {
-    county.senator = person(`sen-${s.code}`, sen[0], `Senator, ${s.name} County`, sen[1], sen[2], "County", `${s.name} County`, s.code, {
-      bio: `Elected Senator for ${s.name} County in the 9 August 2022 general election.`,
-      bioSource: "IEBC 2022 senatorial results",
-    });
-  }
+  const currentSenator = CURRENT_SENATORS_BY_COUNTY.get(normalizeCountyKey(s.name));
+  if (!currentSenator) throw new Error(`Missing current Parliament Senate directory row for ${s.name}`);
+  county.senator = person(`sen-${s.code}`, currentSenator.name, `Senator, ${s.name} County`, currentSenator.party, coalitionForSenateParty(currentSenator.party), "County", `${s.name} County`, s.code, {
+    termStart: null,
+    termEnd: null,
+    effectiveDate: currentSenator.effectiveDate,
+    bio: `Current Senator for ${s.name} County, listed in the Parliament of Kenya Senate directory captured ${currentSenator.retrievedAt}.`,
+    bioSource: currentSenator.documentVersion,
+    sourceUrl: currentSenator.sourceUrl,
+    verified: true,
+  });
   const wr = WOMEN_REPS_2022[s.code];
   if (wr) {
     county.womanRep = person(`wr-${s.code}`, wr[0], `Woman Representative, ${s.name} County`, wr[1], wr[2], "County", `${s.name} County`, s.code, {
@@ -292,6 +324,8 @@ function buildCounty(s: Seed): County {
 }
 
 export const COUNTIES: County[] = SEEDS.map(buildCounty);
+// Parliament's dated current roster supersedes the incomplete 2022-only MP sample.
+for (const county of COUNTIES) county.mps = PARLIAMENT_MPS.filter((mp) => mp.countyCode === county.code);
 
 export const NATIONAL: Person[] = [
   person("pres-ruto", "William Samoei Ruto", "President of the Republic of Kenya", "UDA", "Kenya Kwanza", "National", "Republic of Kenya", undefined, {
@@ -409,6 +443,12 @@ export const NATIONAL_HISTORY: Person[] = [...PREVIOUS_PRESIDENTS, ...PREVIOUS_D
 
 export const REGIONS: Region[] = ["Coast", "North Eastern", "Eastern", "Central", "Rift Valley", "Western", "Nyanza", "Nairobi"];
 
+export function getCountyCecms(countyName: string): Person[] {
+  return COUNTIES.find((county) => county.name === countyName)?.cecms ?? [];
+}
+// Replace legacy placeholder lists with the 116 source-backed county CECM records.
+for (const county of COUNTIES) county.cecms = getCountyCecms(county.name);
+
 export function flattenCounty(c: County): Person[] {
   return [
     c.governor,
@@ -416,14 +456,14 @@ export function flattenCounty(c: County): Person[] {
     c.senator,
     c.womanRep,
     ...c.mps,
-    ...c.cecms,
     c.countySecretary,
     c.countyAttorney,
   ].filter((p): p is Person => Boolean(p));
 }
 
+/** County officeholders only. National officeholders and CECMs have separate datasets. */
 export function allRepresentatives(): Person[] {
-  return [...NATIONAL, ...COUNTIES.flatMap(flattenCounty)];
+  return COUNTIES.flatMap(flattenCounty);
 }
 
 export function getCounty(code: number): County | undefined {
@@ -446,7 +486,7 @@ export function searchAll(q: string): { counties: County[]; people: Person[] } {
   if (!s) return { counties: [], people: [] };
   return {
     counties: COUNTIES.filter((c) => `${c.name} ${c.region} ${c.governor.name}`.toLowerCase().includes(s)),
-    people: allRepresentatives().filter((p) =>
+    people: [...NATIONAL, ...allRepresentatives(), ...COUNTIES.flatMap((county) => getCountyCecms(county.name))].filter((p) =>
       `${p.name} ${p.title} ${p.party} ${p.coalition} ${p.jurisdiction}`.toLowerCase().includes(s),
     ),
   };

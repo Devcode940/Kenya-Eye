@@ -3,6 +3,11 @@
 **Branch:** `arena/511fdee6-kenya-eye` · **Base:** `f9472ba7` · **Audited:** 2026-11-06 (sandbox clock in command outputs: 2026-12-21)
 **Method:** file-by-file inventory, anti-pattern greps, live curl battery against the running API, direct DB inspection, test-suite runs. Every result below is an actual command output.
 
+> **Status update (2027-01-01).** This is a dated snapshot. Items below that
+> were later resolved are marked **[Resolved …]** with the repository state they
+> refer to. Older findings are kept for history. Where a section still describes
+> the pre-fix state, the correction is stated inline.
+
 ---
 
 ## 1. Architecture Overview (as-built)
@@ -23,7 +28,7 @@ Browser ──► Vite dev server :5173 (single-file SPA build → dist/)
          seeder.ts (seeds only when `counties` empty; dialect-aware)
 ```
 
-- **Frontend:** React 19 + Tailwind + Vite 7 (single-file), custom router, Firebase Google sign-in with a real demo-mode fallback when `VITE_FIREBASE_*` is unset (`src/lib/firebase.ts:32` throws a typed error and the app degrades — not stubbed).
+- **Frontend:** React 19 + Tailwind + Vite 7 (single-file), custom router, Supabase Google sign-in (`src/lib/supabase.ts`) with a demo-mode fallback when `VITE_SUPABASE_*` is unset. **[Resolved]** The earlier `src/lib/firebase.ts` no longer exists. Firebase Admin runs only on the server, to verify native-app ID tokens.
 - **API:** NestJS 10 (runtime pinned to v10 per project constraint), JWT admin auth (scrypt hash), rate limits (`@nestjs/throttler`), CORS via `KYG_CORS_ORIGIN`.
 - **Data:** 47 counties, 613 representatives, 7 domain tables × 47 rows, finance snapshots — real dataset from `kenya-county-data/`.
 
@@ -68,23 +73,19 @@ Postgres path is exercised for real by the smoke suite (PGlite = actual Postgres
 
 ### 3.3 Configuration (mandate §3)
 
-- `.env.example` documents every knob with real defaults: `PORT`, `KYG_DB_DRIVER`, `KYG_DB_FILE`, `KYG_DATABASE_URL`, `KYG_CORS_ORIGIN`, `ADMIN_PASSWORD_HASH`, `JWT_SECRET`, `VITE_FIREBASE_*` — **no placeholder values left in code**; empty values are documented as fail-closed (admin API → 503 without auth config).
+- `.env.example` documents every knob with real defaults: `PORT`, `KYG_DB_DRIVER`, `KYG_DB_FILE`, `KYG_DATABASE_URL`, `KYG_CORS_ORIGIN`, `ADMIN_PASSWORD_HASH`, `JWT_SECRET`, `VITE_SUPABASE_*` — **no placeholder values left in code**; empty values are documented as fail-closed (admin API → 503 without auth config). **[Resolved]** `.env.example` now also documents the optional `GEMINI_BASE_URL`, `KYG_BACKUP_KEEP`, `KYG_SOURCE_ARCHIVE_DIR`, `KYG_PDF_ARCHIVE_DIR` and `KYG_UPLOAD_DIR`.
 - CORS semantics verified live: `Access-Control-Allow-Origin: https://example.org` reflected (dev default), allowlist/`none` modes documented.
-- CI: `.github/workflows/ci.yml` — frontend job (`npm ci`, `tsc --noEmit`, `vite build`), API job (`npm ci`, `nest build`, `jest`, PGlite smoke), Node 22, real lockfile caches.
+- CI: `.github/workflows/ci.yml` — **[Resolved, current]** frontend job (`npm ci`, `eslint`, `tsc --noEmit`, `npm test`, `vite build`), API job (`npm ci`, lint, `nest build`, `npm test`, PGlite smoke), Node 24 (API pinned to 24.9.0), real lockfile caches. The text above that says Node 22 and Jest-only frontend is superseded.
 
-### 3.4 Migrations (mandate §"Real migrations")
+### 3.4 Migrations (mandate "Real migrations")
 
-Files present:
+**[Resolved — current state]** The earlier finding (no migration runner, `migrations/` unused) is no longer accurate.
 
-```
-kenya-county-data/database/migrations/0001_init.sql
-kenya-county-data/database/migrations/0002_domains.sql
-kenya-county-data/database/migrations/0003_civic.sql
-kenya-county-data/database/schema.sql          ← authoritative at runtime (sqlite)
-kenya-county-data/database/schema.postgres.sql ← authoritative (pglite/pg)
-```
-
-**Finding (gap):** `grep -rn "migrations" server/src server/scripts scripts .github README.md` → **no consumers**. Runtime applies the full `schema.sql` when `counties` is missing (`server/src/seeder.ts:25-27`). The numbered migration files are manual artifacts ("Applied by: sqlite3 dev.db < …" per their headers). There is **no versioned migration runner** (Flyway/Liquibase/nest-migrate), so schema evolution relies on hand-syncing the two full-schema files — drift risk. Minor related finding: `admin_sessions` is created by schema but never referenced by any server code (dead table; auth is stateless JWT).
+- Runner: `server/src/migrations.ts` keeps a `schema_migrations` ledger. On an empty database it applies the squashed `schema.sql` (SQLite) or `schema.postgres.sql` (PGlite/pg) as `0000_baseline`. On an existing database it only records the baseline. It then applies each file in `kenya-county-data/database/migrations/<dialect>/` once, in filename order, with its ledger row in the same transaction.
+- Files: `0001_…` to `0018_…` in both `sqlite/` and `postgres/`. Versions are full filenames, so the legacy duplicate prefixes `0014`–`0018` are distinct versions. The test `server/test/migrations.e2e-spec.ts` fails if the two dialect lists drift or a new duplicate prefix appears.
+- Atomicity and guards: a failing migration rolls back and is not recorded. SQLite `foreign_keys` is set before `BEGIN` and restored after `COMMIT`. Migrations may not contain transaction-control statements, and only `journal_mode` and `foreign_keys` PRAGMAs are accepted.
+- `admin_sessions`: **[Resolved]** dropped by `0001_drop_admin_sessions.sql`.
+- Remaining gap: the two full-schema files are still maintained by hand alongside the migrations. Dialect drift is caught only for the migration file lists, not for the full schema.
 
 ## 4. Real Data Setup (seed path — verified)
 
@@ -177,10 +178,10 @@ README "Production" covers bare-metal build/run (`start:prod`, serve `dist/` fro
 |---|---|---|---|---|
 | 1 | **P0** | No Docker/compose + no graceful shutdown | M | Multi-stage Dockerfile (node:22), compose (api + web + `postgres:16` w/ healthchecks), `SIGTERM` handler, liveness/readiness split. **Cannot be booted in this sandbox (no docker)** — deliverable would be lint-verified only, needs a real host to prove `docker-compose up`. |
 | 2 | ~~P0~~ **DONE** | ~~No structured JSON logs, no `/metrics`, no tracing~~ | — | Shipped 2026-11-06: `server/src/observability.ts` + `MetricsController`; jest 22/22, smoke 17/17, live-verified (see §8). |
-| 3 | **P1** | No linter in CI | S | eslint flat config (typescript-eslint) + `lint` job. |
-| 4 | **P1** | Test depth: no frontend tests, no unit layer, no contract tests, no load tests, no containerized-PG CI job | M–L | Cheapest real-PG win: CI `services: postgres:16` job running smoke with `KYG_DB_DRIVER=pg`. Then k6 script against local API; OpenAPI via `@nestjs/swagger` + a contract assertion; vitest for frontend utils. |
-| 5 | **P1** | No versioned migration runner; `migrations/` unused; dual full-schema sync | M | Adopt a runner (e.g. node-pg-migrate for pg, or delete `migrations/` and document schema.sql-as-canonical honestly). Also drop dead `admin_sessions` or use it. |
-| 6 | **P2** | Unused root deps: `sql.js`, `@types/sql.js`, `react-router-dom` (router is custom) | S | `npm rm` + lockfile refresh; firebase IS used. |
+| 3 | ~~P1~~ **[Resolved]** | No linter in CI | S | ESLint runs in the frontend and API CI jobs. |
+| 4 | **P1** (partly **[Resolved]**) | Test depth: frontend unit tests now exist (`npm test`, Vitest) and migrations/payment races have specs. Still open: no contract tests, no load tests, no containerized-PG CI job | M–L | Cheapest real-PG win: CI `services: postgres:16` job running smoke with `KYG_DB_DRIVER=pg`. Then k6 script against local API; OpenAPI via `@nestjs/swagger` + a contract assertion; vitest for frontend utils. |
+| 5 | ~~P1~~ **[Resolved]** | No versioned migration runner; `migrations/` unused; dual full-schema sync (see §3.4; the full-schema sync is still manual) | M | Adopt a runner (e.g. node-pg-migrate for pg, or delete `migrations/` and document schema.sql-as-canonical honestly). Also drop dead `admin_sessions` or use it. |
+| 6 | **P2** (partly **[Resolved]**) | Unused root deps. **[Resolved]** `react-router-dom` is no longer a dependency. **Still open:** `sql.js` is in the root `package.json` but nothing in `src/` or `scripts/` imports it. `@types/sql.js` is no longer listed. Firebase is not a root dependency; it is used only by the server. | S | `npm rm sql.js` and refresh the lockfile. |
 | 7 | **P2** | Clutter: `kenya-govdash-repository-link.zip` in root (gitignored but unclean) | S | move out or delete. |
 
 **Assumptions:** PGlite counts as "real Postgres semantics" but not as "Testcontainers-grade" — flagged honestly in #4. Probe rows left in dev.db are intentional realistic demo data. The audit did not hammer rate limits beyond one controlled window.

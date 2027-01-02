@@ -97,6 +97,26 @@ for (const [name, file] of Object.entries(domains)) {
   }
 }
 
+// Source-specific debt/fiscal register. This is independent of the legacy
+// public_debt table and is upserted on every backend seed.
+const debtSourceFile = join(DATA, "debt", "source-series.json");
+if (existsSync(debtSourceFile)) {
+  const ds = load("debt/source-series.json");
+  const insObservation = db.prepare(`INSERT OR REPLACE INTO debt_source_observations
+    (id,series,kind,section,label,as_of,period,amount,unit,share_pct,basis,provisional,source,source_url,source_report_date,last_updated,extract_path)
+    VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`);
+  for (const r of ds.records) {
+    insObservation.run([r.id,r.series,r.kind,r.group ?? null,r.label,r.asOf ?? null,r.period ?? null,r.amount ?? null,r.unit,r.sharePct ?? null,r.basis,r.provisional ? 1 : 0,r.source,r.sourceUrl,r.sourceReportDate,r.lastUpdated,r.extract]);
+  }
+  const insReconciliation = db.prepare(`INSERT OR REPLACE INTO debt_reconciliations
+    (id,topic,as_of,status,basis_note,materiality_threshold_ksh_b,difference_ksh_b,absolute_difference_ksh_b,left_observation_id,right_observation_id,last_updated)
+    VALUES (?,?,?,?,?,?,?,?,?,?,?)`);
+  for (const r of ds.reconciliations) {
+    insReconciliation.run([r.id,r.topic,r.asOf ?? null,r.status,r.basisNote,r.materialityThresholdKshBillions,r.differenceKshBillions ?? null,r.absoluteDifferenceKshBillions ?? null,r.left?.observationId ?? null,r.right?.observationId ?? null,r.lastUpdated]);
+  }
+  console.log(`seeded debt source series: ${ds.records.length} observations, ${ds.reconciliations.length} reconciliations`);
+}
+
 mkdirSync(DB_DIR, { recursive: true });
 writeFileSync(DB_FILE, Buffer.from(db.export()));
 const counts = db.exec("SELECT (SELECT COUNT(*) FROM counties) c, (SELECT COUNT(*) FROM representatives) r, (SELECT COUNT(*) FROM historical_officeholders) h, (SELECT COUNT(*) FROM finance_snapshots) f, (SELECT COUNT(*) FROM devolution_history) d, (SELECT COUNT(*) FROM budget_absorption) a, (SELECT COUNT(*) FROM tender_anomalies) t, (SELECT COUNT(*) FROM cecm_records) cecm")[0].values[0];

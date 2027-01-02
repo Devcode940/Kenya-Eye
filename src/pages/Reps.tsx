@@ -184,7 +184,7 @@ export function RepsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-ke-red">Parliament · Counties · IEBC 2022</p>
+        <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-ke-red">Parliament · County offices · Official sources</p>
         <h1 className="font-display text-3xl sm:text-4xl">Representatives directory</h1>
       </div>
       <div className="flex flex-wrap gap-2" aria-label="Representative categories">
@@ -209,8 +209,8 @@ export function RepsPage() {
           ["Governors", governors],
           ["Senators", senators],
           ["Women Reps", wrs],
-          ["MPs (attached / 290)", mps],
-          ["MCAs (records)", mcas],
+          ["MPs (occupied / 290 seats)", mps],
+          ["MCA records (not ingested)", mcas],
           ["CECMs (sourced)", CECM_RECORDS.length],
         ].map(([l, v]) => (
           <Card key={String(l)} className="p-3 text-center">
@@ -218,6 +218,9 @@ export function RepsPage() {
             <p className="font-display text-2xl">{v}</p>
           </Card>
         ))}
+      </div>
+      <div className="rounded-2xl border border-border bg-card p-4 text-sm text-muted-foreground">
+        <p><strong className="text-foreground">Directory coverage:</strong> 289 of 290 constituency MP seats are occupied in the Parliament roster; Isiolo South is listed vacant. All 47 county senators link to Parliament member profiles. The sourced CECM directory has {CECM_META.recordCount} records across {CECM_META.countiesCovered} of 47 counties. No sourced MCA roster has been ingested; an empty MCA result does not mean county assembly seats are vacant.</p>
       </div>
       <div className="flex flex-wrap gap-2">
         <input
@@ -280,9 +283,15 @@ export function RepsPage() {
         </div>
       </div>
       <p className="text-xs text-muted-foreground">
-        {filtered.length} {isCecms ? "sourced CECMs" : "representatives"} · page {page + 1} / {pages}
+        {filtered.length} {isCecms ? "sourced CECMs" : "county officeholders"} · page {page + 1} / {pages}
         {isCecms && ` · ${CECM_META.countiesCovered} of ${CECM_META.countiesTotal} counties covered · last updated ${CECM_META.lastUpdated}`}
       </p>
+      {!isCecms && (category === "All" || category === "MPs") && (
+        <DataGap note={`${mps} current constituency MPs are sourced from the Parliament of Kenya 13th Parliament roster captured 12 August 2026. The roster shows 289 occupied seats and one vacancy (Isiolo South); the 2022 IEBC archive remains historical, not a current officeholder roster.`} />
+      )}
+      {!isCecms && (category === "All" || category === "Senators") && (
+        <DataGap note="All 47 elected county senators and 20 nominated senators are linked to individual Parliament of Kenya member profiles captured 1 January 2027. Exact effective dates are shown only where separate Gazette or Hansard evidence supports them; otherwise dates remain not recorded. The 2022 IEBC declarations remain historical election records." />
+      )}
       {isCecms && CECM_COVERAGE_GAPS.length > 0 && (
         <div className="rounded-2xl border border-border bg-card p-4">
           <p className="text-xs font-medium">
@@ -322,6 +331,8 @@ export function RepsPage() {
               <div className="min-w-0 flex-1">
                 <p className="truncate font-medium">{p.name}</p>
                 <p className="truncate text-xs text-muted-foreground">{p.title}</p>
+                {p.identityReviewStatus === "unresolved" && <p className="mt-0.5 text-[10px] text-amber-700 dark:text-amber-400">Identity review pending</p>}
+                {p.effectiveDate && <p className="mt-0.5 text-[10px] text-muted-foreground">Effective from {p.effectiveDate}</p>}
               </div>
               <span className="hidden truncate text-xs text-muted-foreground sm:block">{p.jurisdiction}</span>
               <CoalitionBadge coalition={p.coalition} />
@@ -340,6 +351,7 @@ export function RepsPage() {
               <div className="min-w-0 flex-1">
                 <p className="truncate font-medium">{p.name}</p>
                 <p className="truncate text-xs text-muted-foreground">{p.title}</p>
+                {p.identityReviewStatus === "unresolved" && <p className="mt-0.5 text-[10px] text-amber-700 dark:text-amber-400">Identity review pending</p>}
                 <div className="mt-1">
                   <CoalitionBadge coalition={p.coalition} />
                 </div>

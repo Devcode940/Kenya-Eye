@@ -1,5 +1,5 @@
 import { Mail, Phone, Globe, ArrowLeft, MapPin, AtSign, Bot } from "lucide-react";
-import { COUNTIES, getCounty, flattenCounty, getPerson } from "../data/counties";
+import { COUNTIES, getCounty, flattenCounty, getPerson, getCountyCecms } from "../data/counties";
 import { getCountyFinance, getCountyTimeSeries } from "../data/finance";
 import { formatKesMillions, formatPct, formatPopulation, formatTermRange } from "../lib/format";
 import { useLanguage } from "../lib/i18n";
@@ -23,28 +23,36 @@ import { TENDER_ANOMALIES, TENDER_ANOMALIES_META, TENDER_ANOMALY_STATUS_LABELS, 
 function DomainPanel({ countyName, domainKey }: { countyName: string; domainKey: DomainKey }) {
   const data = getDomain<Record<string, unknown>>(domainKey, countyName);
   const meta = domainMeta(domainKey);
-  const entries = data ? Object.entries(data).filter(([k, v]) => k !== "countyCode" && v !== null && v !== false) : [];
+  const entries = data
+    ? Object.entries(data).filter(([key]) => !["countyCode", "dataAvailable", "partialFields", "_meta"].includes(key))
+    : [];
+  const publishedCount = entries.filter(([, value]) => value !== null && value !== undefined).length;
+  const missingCount = entries.length - publishedCount;
+  const status = data?.dataAvailable === false
+    ? "pending ingest"
+    : publishedCount === 0
+      ? "not published"
+      : missingCount > 0 || (Array.isArray(data?.partialFields) && data.partialFields.length > 0)
+        ? "partially published"
+        : "published";
   return (
     <Card className="p-4">
       <div className="flex items-center justify-between gap-2">
         <p className="font-medium">{DOMAIN_LABELS[domainKey]}</p>
-        {data?.dataAvailable === false ? (
-          <Badge className="border-amber-300 bg-amber-50 text-amber-800">pending ingest</Badge>
-        ) : entries.length === 0 ? (
-          <Badge className="border-amber-300 bg-amber-50 text-amber-800">not published</Badge>
-        ) : (
-          <Badge className="border-emerald-300 bg-emerald-50 text-emerald-800">published</Badge>
-        )}
+        <Badge className={status === "published" ? "border-emerald-300 bg-emerald-50 text-emerald-800" : "border-amber-300 bg-amber-50 text-amber-800"}>{status}</Badge>
       </div>
       {entries.length > 0 ? (
-        <dl className="mt-2 space-y-1 text-xs">
-          {entries.slice(0, 4).map(([k, v]) => (
-            <div key={k} className="flex justify-between gap-2">
-              <dt className="text-muted-foreground">{k}</dt>
-              <dd className="text-right font-medium">{typeof v === "object" ? (v as { name?: string }).name ?? JSON.stringify(v) : String(v)}</dd>
-            </div>
-          ))}
-        </dl>
+        <>
+          <dl className="mt-2 space-y-1 text-xs">
+            {entries.slice(0, 6).map(([k, v]) => (
+              <div key={k} className="flex justify-between gap-2">
+                <dt className="text-muted-foreground">{k}</dt>
+                <dd className="text-right font-medium">{v === null || v === undefined ? "Not published" : v === false ? "No" : typeof v === "object" ? (v as { name?: string }).name ?? JSON.stringify(v) : String(v)}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-2 text-[10px] text-muted-foreground">{publishedCount} of {entries.length} fields published; {missingCount} unavailable.</p>
+        </>
       ) : (
         <p className="mt-2 text-xs text-muted-foreground">No published fields in this extract — N/A, not estimated.</p>
       )}
@@ -73,7 +81,7 @@ function AuditFindingBlock({ finding }: { finding: AuditFindingRecord }) {
         ))}
       </ul>
       <p className="mt-2 text-[10px] text-muted-foreground">
-        verbatim from the official report extract · reported {finding.sourceReportDate} · updated {finding.lastUpdated}
+        Evidence: {finding.sourceTier}/{finding.evidenceMode} · original publisher {finding.originalPublisher} · retrieved via {finding.retrievalMethod} · document {finding.documentVersion} · report date {finding.sourceReportDate} · retrieved {finding.retrievedAt ?? "not recorded"} · dataset updated {finding.lastUpdated}
       </p>
     </div>
   );
@@ -82,8 +90,8 @@ function AuditFindingBlock({ finding }: { finding: AuditFindingRecord }) {
 /**
  * Prominent Auditor-General summary for the selected county: opinion type
  * (joined from the audit-opinions dataset, labelled with its own FY) plus the
- * summarized official report findings (verbatim key issues, FY, source
- * attribution) and the national/report-level summaries as context. Missing
+ * summarized audit findings with linked source, reporting year and explicit evidence-tier
+ * attribution and the national/report-level summaries as context. Missing
  * pieces render explicit gaps — nothing is invented or generalised.
  */
 function CountyAuditSummary({ countyName }: { countyName: string }) {
@@ -116,7 +124,7 @@ function CountyAuditSummary({ countyName }: { countyName: string }) {
                 <span className="text-xs text-muted-foreground">FY {opinionRec.fiscalYear}</span>
               </div>
               <a href={opinionRec.sourceUrl} target="_blank" rel="noreferrer" className="text-[11px] text-ke-green underline">
-                {opinionRec.source} · reported {opinionRec.sourceReportDate} · updated {opinionRec.lastUpdated}
+                {opinionRec.source} · report date {opinionRec.sourceReportDate ?? "not recorded"} · dataset updated {opinionRec.lastUpdated}
               </a>
             </div>
           ) : (
@@ -128,7 +136,7 @@ function CountyAuditSummary({ countyName }: { countyName: string }) {
 
         {findings.length === 0 ? (
           <DataGap
-            note={`No summarized Auditor-General report findings for ${countyName} in the retrieved official report extracts — N/A, not estimated. Findings appear only where the official report text was retrieved and asserted verbatim.`}
+            note={`No sourced Auditor-General findings are currently available for ${countyName} — N/A, not estimated. Findings appear only where a sourced record exists; each record is labelled as direct or relayed evidence and is not automatically an official verbatim extract. Repeated issue phrases are shared themes, not independent county-specific confirmation.`}
           />
         ) : (
           findings.map((f) => <AuditFindingBlock key={f.id} finding={f} />)
@@ -216,7 +224,7 @@ function CountyOversight({ countyName }: { countyName: string }) {
                   key={r.id}
                   label={`FY ${r.fiscalYear} · ${r.reportingPeriod}`}
                   value={`${formatPct(r.overallAbsorption)}${r.developmentAbsorption != null ? ` · dev ${formatPct(r.developmentAbsorption)}` : ""}`}
-                  note={`${r.source} · ${formatKesMillions(r.approvedBudget)} approved → ${formatKesMillions(r.actualExpenditure)} actual · reported ${r.sourceReportDate} · updated ${r.lastUpdated}`}
+                  note={`${r.source} · ${formatKesMillions(r.approvedBudget)} approved → ${formatKesMillions(r.actualExpenditure)} actual · report date ${r.sourceReportDate ?? "not recorded"} · dataset updated ${r.lastUpdated}`}
                   href={r.sourceUrl}
                 />
               ))}
@@ -238,7 +246,7 @@ function CountyOversight({ countyName }: { countyName: string }) {
                   key={r.id}
                   label={`FY ${r.fiscalYear} · county entities`}
                   value={r.opinion ? <AuditBadge opinion={r.opinion} /> : <span className="text-xs text-muted-foreground">N/A</span>}
-                  note={`${r.source} · reported ${r.sourceReportDate} · updated ${r.lastUpdated}`}
+                  note={`${r.source} · report date ${r.sourceReportDate ?? "not recorded"} · dataset updated ${r.lastUpdated}`}
                   href={r.sourceUrl}
                 />
               ))}
@@ -260,7 +268,7 @@ function CountyOversight({ countyName }: { countyName: string }) {
                   key={r.id}
                   label={`FY ${r.fiscalYear} · as of ${r.asOf}`}
                   value={formatKesMillions(r.amountM)}
-                  note={`${r.source} · reported ${r.sourceReportDate} · updated ${r.lastUpdated}`}
+                  note={`${r.source} · report date ${r.sourceReportDate ?? "not recorded"} · dataset updated ${r.lastUpdated}`}
                   href={r.sourceUrl}
                 />
               ))}
@@ -396,6 +404,7 @@ export function CountyPage({ code }: { code: string }) {
   const fin = getCountyFinance(county.name);
   const series = getCountyTimeSeries(county.name);
   const people = flattenCounty(county);
+  const countyCecms = getCountyCecms(county.name);
   const leaders = [county.governor, county.deputyGovernor, county.senator, county.womanRep].filter(Boolean);
   const openCitizenSection = () => {
     document.getElementById("county-citizen")?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -551,17 +560,17 @@ export function CountyPage({ code }: { code: string }) {
           )}
         </Card>
         <Card className="min-w-0 p-5">
-          <SectionTitle kicker="County executive" title={`CECMs (${county.cecms.filter((c) => c.verified).length} verified / ${county.cecms.length})`} />
+          <SectionTitle kicker="County executive" title={`CECMs (${countyCecms.length} sourced)`} />
           <div className="max-h-[420px] overflow-y-auto">
-            {county.cecms.length === 0 ? (
+            {countyCecms.length === 0 ? (
               <DataGap note={CECM_COVERAGE_GAPS.includes(county.name) ? `No official CECM roster has been retrieved and verified for ${county.name}. ${CECM_META.countiesCovered} of ${CECM_META.countiesTotal} county rosters are currently sourced. Names are not guessed.` : `No CECM records are published in the current official roster for ${county.name}.`} />
             ) : (
-              county.cecms.map((c) => (
+              countyCecms.map((c) => (
                 <PersonRow
                   key={c.id}
                   person={c}
                   onClick={() => navigate("rep", { id: c.id })}
-                  extra={c.verified ? <span className="text-[10px] text-emerald-600">Verified</span> : <span className="text-[10px] text-muted-foreground">Unverified</span>}
+                  extra={<span className="text-[10px] text-emerald-600">Official county source</span>}
                 />
               ))
             )}
@@ -739,7 +748,7 @@ export function RepPage({ id }: { id: string }) {
     { label: "Overall accountability", score: fin?.complianceScore ?? null },
     { label: "Budget absorption", score: fin?.overallAbsorption ?? null },
     { label: "Development delivery", score: fin?.developmentAbsorption ?? null },
-    { label: "OSR performance", score: fin && fin.osrTarget ? Math.round(((fin.ownSourceRevenue || 0) / fin.osrTarget) * 100) : null },
+    { label: "OSR performance", score: fin && fin.osrTarget != null && fin.ownSourceRevenue != null ? Math.round((fin.ownSourceRevenue / fin.osrTarget) * 100) : null },
     { label: "Manifesto fulfillment", score: null },
     { label: "Legislative oversight", score: null },
     { label: "Public sentiment", score: null },
@@ -763,9 +772,11 @@ export function RepPage({ id }: { id: string }) {
               <OfficeholderBadge person={person} />
               {person.party && <span className="rounded-full border border-border px-2 py-0.5 text-[11px]">{person.party}</span>}
               <span className="rounded-full border border-border px-2 py-0.5 text-[11px]">
-                {person.isFormer
-                  ? formatTermRange(person.termStart, person.termEnd)
-                  : `${person.termStart.slice(0, 4)}–${person.termEnd.slice(0, 4)}`}
+                {!person.termStart || !person.termEnd
+                  ? "Term dates not independently verified"
+                  : person.isFormer
+                    ? formatTermRange(person.termStart, person.termEnd)
+                    : `${person.termStart.slice(0, 4)}–${person.termEnd.slice(0, 4)}`}
               </span>
             </div>
             {person.bio ? (

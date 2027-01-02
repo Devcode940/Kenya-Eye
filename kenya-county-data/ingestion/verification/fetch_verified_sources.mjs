@@ -20,7 +20,7 @@ import { fileURLToPath } from "node:url";
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, "..", "..", "..");
 
-const LAST_UPDATED = "2026-11-06";
+const LAST_UPDATED = "2026-12-31";
 
 const REQUIRED_CATEGORIES = [
   "cbk",
@@ -204,6 +204,17 @@ const SOURCES = [
   },
 ];
 
+const RELAYED_CATEGORIES = new Set(["cob", "eacc-odpp", "ppra-ppard"]);
+const MIXED_CATEGORIES = new Set(["cbk", "oag"]);
+const DOCUMENT_VERSIONS = { cbk: null, pdmo: "PDMO External Debt by Creditor Category, updated 30 October 2026", treasury: "National Treasury Public Debt Monthly Bulletin, August 2026", cob: null, oag: null, "eacc-odpp": null, "ppra-ppard": null, knbs: "2019 Kenya Population and Housing Census, Volume I, Table 2.4", gazette: null, crb: null, "wb-imf": "World Bank Kenya public debt note (end-2023) and IMF Kenya public debt statistics assessment (2026)" };
+for (const source of SOURCES) {
+  source.originalPublisher = source.publisher;
+  source.retrievalMethod = source.retrieval;
+  source.evidenceMode = source.status === "registered" ? "registered" : RELAYED_CATEGORIES.has(source.id) ? "relayed" : MIXED_CATEGORIES.has(source.id) ? "mixed" : "direct";
+  source.documentVersion = DOCUMENT_VERSIONS[source.id] ?? null;
+  source.retrievedAt = null;
+}
+
 function fail(message) {
   console.error(`FAIL: ${message}`);
   process.exit(1);
@@ -255,13 +266,14 @@ const records = SOURCES.map((s) => ({ ...s }));
 const meta = {
   dataset: "verified-sources",
   description:
-    "Registry of the eleven official / high-trust source categories of the verified-data layer, with primary (Kenyan official) vs secondary (international) tiering, retrieval method, and ingestion status.",
+    "Registry separates original publisher, publisher tier, actual retrieval method, direct/relayed/mixed evidence mode, document version and retrieval timestamp.",
   lastUpdated: LAST_UPDATED,
+  lastUpdatedMeaning: "Dataset metadata update timestamp only; not a report publication date or source retrieval date.",
   categories: REQUIRED_CATEGORIES,
   notes: [
-    "Tier rule: primary = official Kenyan sources; secondary = World Bank / IMF — cross-check only, never preferred over primary Kenyan sources.",
-    "Status rule: figures-ingested requires verified verbatim figures; registered means no figure has been asserted yet (explicit gap — never estimated).",
-    "Retrieval: direct-fetch (fetched from the source domain), search-index (published page via its search index when direct fetch failed), via-published-report (asserted from verbatim published reports of the agency's statements), registered-only (onboarded, no figures asserted).",
+    "Publisher tier identifies the institution; it does not prove direct retrieval.",
+    "Evidence mode is separate: direct, relayed, mixed or registered. Cross-check sides carry their own evidence mode and tier.",
+    "retrievedAt is null where the actual retrieval timestamp was not captured; lastUpdated is only the dataset update timestamp.",
   ],
 };
 
@@ -280,6 +292,11 @@ export interface VerifiedSourceRecord {
   tier: SourceTier;
   officialUrl: string;
   retrieval: string;
+  originalPublisher: string;
+  retrievalMethod: string;
+  evidenceMode: "direct" | "relayed" | "mixed" | "registered";
+  documentVersion: string | null;
+  retrievedAt: string | null;
   status: "figures-ingested" | "registered";
   usedIn: string[];
   notes: string;

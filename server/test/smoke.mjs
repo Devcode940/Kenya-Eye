@@ -89,8 +89,17 @@ try {
   const county = await (await fetch(`${BASE}/counties/47`)).json();
   check("county 47 = Nairobi City with representatives", county.name === "Nairobi City" && county.representatives.length > 0);
 
-  const domain = await (await fetch(`${BASE}/counties/32/projects`)).json();
-  check("domain projects 32 has a row", domain.row !== null);
+  const countyDomains = ["health", "education", "agriculture", "infrastructure", "projects", "procurement", "environment", "demographics", "finance", "governance", "elections"];
+  for (const domainName of countyDomains) {
+    const response = await fetch(`${BASE}/counties/47/${domainName}`);
+    const body = await response.json();
+    check(`county domain ${domainName} is exposed with a row`, response.status === 200 && body.domain === domainName && body.row !== null);
+  }
+  const demographicsDomain = await (await fetch(`${BASE}/counties/47/demographics`)).json();
+  check("demographics domain carries the official KNBS PDF URL", demographicsDomain.source_url?.startsWith("https://repository.knbs.or.ke/"));
+  const healthDomain = await (await fetch(`${BASE}/counties/47/health`)).json();
+  check("legacy domain API preserves data availability, partial fields, notes and source URL", Object.hasOwn(healthDomain.row, "data_available") && Array.isArray(healthDomain.row.partial_fields) && Object.hasOwn(healthDomain.row, "note") && Object.hasOwn(healthDomain.row, "source_url"));
+  check("generic domain API preserves row coverage fields and dataset note", demographicsDomain.row.dataAvailable === true && Array.isArray(demographicsDomain.row.partialFields) && typeof demographicsDomain.row.datasetNote === "string");
 
   const bogus = await fetch(`${BASE}/counties/1/definitely-not-a-domain`);
   check("unknown domain → 404", bogus.status === 404);
@@ -141,6 +150,15 @@ try {
   const representativesPath = join(here, "..", "..", "kenya-county-data", "data", "counties", "representatives.json");
   const representativesDataset = JSON.parse(readFileSync(representativesPath, "utf8"));
   const expectedRepresentativeCount = representativesDataset.representatives.length;
+  const representativeRows = representativesDataset.representatives;
+  const dagorettiRows = representativeRows.filter((r) => String(r.id).includes("dagoretti-south"));
+  check("Dagoretti South appears once under Nairobi City", dagorettiRows.length === 1 && dagorettiRows[0].countyCode === 47 && dagorettiRows[0].name === "John Kiarie");
+  const cynthiaRows = representativeRows.filter((r) => r.name === "Cynthia Muge");
+  check("Cynthia Muge cross-role identity collision is explicit and unverified", cynthiaRows.length === 2 && cynthiaRows.every((r) => r.identityReviewStatus === "unresolved" && r.verified === false));
+  const currentSenators = representativeRows.filter((r) => r.title?.startsWith("Senator"));
+  check("current county Senate directory has 47 rows", currentSenators.length === 47);
+  const senatorDates = new Map([["Fatuma Adan Dullo", null], ["David Wafula Wakoli", "2022-12-30"], ["William Kisang", "2023-01-19"], ["Cheburet Kiprono Chemitei", "2025-12-02"]]);
+  check("four reconciled senators have effective dates and primary source URLs", [...senatorDates].every(([name, date]) => currentSenators.some((r) => r.name === name && r.effectiveDate === date && r.termEnd === null && r.sourceUrl?.startsWith("https://") && r.verified === true)));
   check(
     "public-stats is public and reports source-backed counts",
     statsRes.status === 200 &&
@@ -150,6 +168,9 @@ try {
       expectedRepresentativeCount > 0 &&
       stats.representatives === expectedRepresentativeCount,
   );
+  const representativesApi = await (await fetch(`${BASE}/representatives?limit=500`)).json();
+  check("representatives database read model matches the 189-row export and removes the duplicate seat", Array.isArray(representativesApi) && representativesApi.length === expectedRepresentativeCount && !representativesApi.some((r) => r.id === "mp-22-dagoretti-south") && representativesApi.some((r) => r.id === "mp-47-dagoretti-south"));
+  check("representatives API exposes effective date and identity review columns", representativesApi.some((r) => r.full_name === "David Wafula Wakoli" && r.effective_date === "2022-12-30" && r.source_url) && representativesApi.filter((r) => r.full_name === "Cynthia Muge").every((r) => r.identity_review_status === "unresolved"));
 
   // --- current/history contract and bounded public reads ---
   const historyRes = await fetch(`${BASE}/historical-officeholders`);
@@ -269,6 +290,8 @@ try {
   ]);
   const TA_STATUS = new Set(["under_investigation", "charged", "resolved", "flagged_in_audit"]);
   check("tender-anomalies.json has >= 25 records", Array.isArray(ta.records) && ta.records.length >= 25);
+  check("tender evidence tiers and amount bases are explicit", ta.records.every((r) => r.sourceTier === "secondary" && r.evidenceMode === "relayed" && r.originalPublisher && r.retrievalMethod && r.documentVersion && r.amountBasis && r.amountQualifier));
+  check("tender amounts preserve unknown, multi-year and lower-bound semantics", ta.records.filter((r) => r.amountKes === null).length === 7 && ta.records.some((r) => r.id === "oag-fafi-ngcdf-2025" && r.amountQualifier === "multi-year" && r.periodStart === "2013/14" && r.periodEnd === "2015/16") && ta.records.some((r) => r.id === "oag-mombasa-covid-2021" && r.amountQualifier === "greater-than" && r.amountKes === 177000000) && ta.records.filter((r) => r.id.startsWith("eacc-kitui-")).every((r) => r.amountQualifier === "unverified-basis"));
   check(
     "every tender-anomaly record cites source + status + reportingDate + lastUpdated",
     Array.isArray(ta.records) &&
@@ -355,6 +378,7 @@ try {
   {
     const dataDir = join(here, "..", "..", "kenya-county-data", "data");
     const pd = JSON.parse(readFileSync(join(dataDir, "debt", "public-debt.json"), "utf8"));
+    const ds = JSON.parse(readFileSync(join(dataDir, "debt", "source-series.json"), "utf8"));
     const ao = JSON.parse(readFileSync(join(dataDir, "audit", "audit-opinions.json"), "utf8"));
     const pb = JSON.parse(readFileSync(join(dataDir, "pending-bills", "pending-bills.json"), "utf8"));
     const hasAttribution = (r) =>
@@ -362,6 +386,11 @@ try {
     check(
       "every debt/audit/pending record cites source + sourceUrl + lastUpdated",
       pd.records.every(hasAttribution) && ao.records.every(hasAttribution) && pb.records.every(hasAttribution),
+    );
+    check(
+      "unknown audit/pending report dates remain null, not copied from dataset update stamps",
+      ao.records.filter((r) => r.sourceDateStatus === "not-recorded").every((r) => r.sourceReportDate === null) &&
+        pb.records.filter((r) => r.sourceDateStatus === "not-recorded").every((r) => r.sourceReportDate === null),
     );
 
     const pdRes = await fetch(`${BASE}/public-debt`);
@@ -374,6 +403,20 @@ try {
     check("public-debt kind filter returns only stock rows", pdKind.length > 0 && pdKind.every((r) => r.kind === "stock"));
     const pdBad = await (await fetch(`${BASE}/public-debt?kind=bogus`)).json();
     check("public-debt unknown kind → []", Array.isArray(pdBad) && pdBad.length === 0);
+
+    const sourceSeries = await (await fetch(`${BASE}/debt-source-series`)).json();
+    check("debt-source-series API serves source-specific observations", sourceSeries.length === ds.records.length);
+    const augustCbk = sourceSeries.find((r) => r.id === "cbk-weekly-t10-aug-26-domestic");
+    const treasuryAugust = sourceSeries.find((r) => r.id === "pd-stock-2026-08-domestic");
+    const julyGrants = sourceSeries.find((r) => r.period === "FY 2026/27" && r.asOf === "2026-07-31" && r.group === "grants");
+    check("debt-source-series preserves August source values and July null",
+      augustCbk?.amount === 7676.02 && treasuryAugust?.amount === 7668.39 &&
+      julyGrants?.amount === null && julyGrants?.sharePct === null && julyGrants?.provisional === true);
+    const reconciliations = await (await fetch(`${BASE}/debt-source-series/reconciliations`)).json();
+    const augustDifference = reconciliations.find((r) => r.id === "recon-treasury-cbk-2026-08-domestic");
+    check("debt reconciliations preserve both sides and material difference", reconciliations.length === ds.reconciliations.length &&
+      augustDifference?.status === "material difference" && augustDifference?.differenceKshBillions === 7.63 &&
+      augustDifference?.left?.amount === 7668.39 && augustDifference?.right?.amount === 7676.02);
 
     const aoRes = await fetch(`${BASE}/audit-opinions`);
     const aoBody = await aoRes.json();
@@ -483,10 +526,13 @@ try {
     // Summarized Auditor-General report findings
     const af = JSON.parse(readFileSync(join(dataDir, "audit", "audit-findings.json"), "utf8"));
     check(
-      "audit-findings: every record carries provenance and verbatim key issues",
+      "audit-findings: every record carries direct/relayed provenance and qualified issue summaries",
       af.records.length > 0 && af.records.every(
         (r) => r.source && r.sourceUrl?.startsWith("https://") && /^\d{4}-\d{2}-\d{2}$/.test(r.lastUpdated) &&
           Array.isArray(r.keyIssues) && r.keyIssues.length > 0 && r.keyIssues.every((q) => typeof q === "string" && q.length >= 30) &&
+          ["primary", "secondary"].includes(r.sourceTier) && ["direct", "relayed"].includes(r.evidenceMode) &&
+          r.originalPublisher && r.retrievalMethod && r.documentVersion &&
+          (r.retrievedAt === null || /^\d{4}-\d{2}-\d{2}$/.test(r.retrievedAt)) &&
           (r.level === "county" ? typeof r.entity === "string" : r.entity == null),
       ),
     );
@@ -505,6 +551,17 @@ try {
     check("audit-findings unknown level → []", Array.isArray(afBad) && afBad.length === 0);
   }
 
+  // --- Finance scope and explicit nulls ---
+  {
+    const financePath = join(here, "..", "..", "kenya-county-data", "data", "finance", "finance.json");
+    const finance = JSON.parse(readFileSync(financePath, "utf8"));
+    const national2524 = finance.national.find((r) => r.fiscalYear === "2024/25");
+    const countyAggregate = finance.countyGovernmentAggregate;
+    check("FY2024/25 national and county-government finance scopes are separate", Boolean(national2524?.notes?.includes("National-government")) && national2524.overallAbsorption === 92.2 && countyAggregate?.scope === "county-government-aggregate" && countyAggregate.overallAbsorption === null && countyAggregate.recurrentExpenditure === null && countyAggregate.totalDebt === null);
+    check("county finance row count metadata distinguishes 21 current from 18 historical rows", finance.counties.length === 39 && finance._meta.countyRows === 21 && finance.counties.filter((r) => r.fiscalYear === "2023/24").length === 21);
+    const knbs = JSON.parse(readFileSync(join(here, "..", "..", "kenya-county-data", "data", "demographics", "knbs-table-2-4.json"), "utf8"));
+    check("KNBS Volume I Table 2.4 manifest contains all 47 counties and official total", knbs.counties.length === 47 && knbs._meta.populationTotal === 47564296);
+  }
   // --- Data assistant: grounded answers, cited sources, explicit gaps ---
   {
     const dataDir = join(here, "..", "..", "kenya-county-data", "data");

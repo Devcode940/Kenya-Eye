@@ -1,9 +1,8 @@
 // Senate of Kenya — 13th Parliament (2022–2027).
 //
-// The roster is NOT hand-maintained: it is generated at build time from the
-// OpenSanctions `ke_senate` dataset (scraped from parliament.go.ke/the-senate/senators)
-// by scripts/fetch-senate.mjs → src/data/senate-roster.ts. Run `npm run data:senate`
-// to refresh. Leadership roles and curated source pointers live here.
+// The current roster is ingested directly from the Parliament of Kenya Senate member directory.
+// Every elected and nominated entry links to an individual official Parliament profile.
+// Historical IEBC declarations remain a separate archive, not the current roster.
 
 import type { SenateRosterMeta, SenateRosterRow } from "./senate-roster";
 
@@ -14,24 +13,27 @@ export interface SenateLeader {
   role: string;
   name: string;
   party: string;
+  sourceUrl: string;
+  retrievedAt: string;
+  evidenceMode: "direct";
 }
 
 export const SENATE_LEADERSHIP: SenateLeader[] = [
-  { role: "Speaker of the Senate", name: "Rt. Hon. Amason Jeffah Kingi, EGH, MP", party: "ODM" },
-  { role: "Deputy Speaker", name: "Sen. Kathuri Murungi, MGH, MP", party: "UDA" },
-  { role: "Senate Majority Leader", name: "Sen. Aaron Cheruiyot Kipkirui, EGH, MP", party: "UDA" },
-  { role: "Senate Minority Leader", name: "Sen. Justice (Rtd.) Stewart Madzayo, EGH, MP", party: "ODM" },
-  { role: "Senate Majority Whip", name: "Sen. David Wakoli Wafula, MP", party: "UDA" },
-  { role: "Senate Minority Whip", name: "Sen. Olekina Ledama, MP", party: "ODM" },
-  { role: "Clerk of the Senate", name: "Mr. Jeremiah M. Nyegenye, CBS", party: "—" },
+  { role: "Speaker of the Senate", name: "Rt. Hon. Amason Jeffah Kingi, EGH, MP", party: "—", sourceUrl: "https://www.parliament.go.ke/the-senate/", retrievedAt: "2027-01-01", evidenceMode: "direct" },
+  { role: "Deputy Speaker", name: "Sen. Kathuri Murungi, MGH, MP", party: "UDA", sourceUrl: "https://www.parliament.go.ke/the-senate/", retrievedAt: "2027-01-01", evidenceMode: "direct" },
+  { role: "Senate Majority Leader", name: "Sen. Cheruiyot Aaron Kipkirui, EGH, MP", party: "UDA", sourceUrl: "https://www.parliament.go.ke/the-senate/", retrievedAt: "2027-01-01", evidenceMode: "direct" },
+  { role: "Senate Minority Leader", name: "Sen. Justice (Rtd.) Madzayo Stewart Mwachiru, EGH, MP", party: "ODM", sourceUrl: "https://www.parliament.go.ke/the-senate/", retrievedAt: "2027-01-01", evidenceMode: "direct" },
+  { role: "Senate Majority Whip", name: "Sen. David Wakoli Wafula, MP", party: "(Ford K)", sourceUrl: "https://www.parliament.go.ke/the-senate/", retrievedAt: "2027-01-01", evidenceMode: "direct" },
+  { role: "Senate Minority Whip", name: "Sen. Olekina Ledama, MP", party: "ODM", sourceUrl: "https://www.parliament.go.ke/the-senate/", retrievedAt: "2027-01-01", evidenceMode: "direct" },
+  { role: "Clerk of the Senate", name: "Mr. Jeremiah M Nyegenye, CBS", party: "—", sourceUrl: "https://www.parliament.go.ke/the-senate/", retrievedAt: "2027-01-01", evidenceMode: "direct" },
 ];
 
-// Where to get LIVE Senate information (verified 2026):
+// Official Senate roster and leadership sources captured 1 January 2027.
 export const SENATE_SOURCES = [
   {
     name: "Official Senate roster (parliament.go.ke)",
     url: "https://www.parliament.go.ke/the-senate/senators",
-    how: "HTML table of all 67 senators (name, county, party, elected/nominated) + per-member 'More Info' pages. This app ingests the same roster at build time from the OpenSanctions mirror below.",
+    how: "HTML table of all 67 senators (name, county, party, elected/nominated) plus individual official member profile pages. This app ingests the directory directly at build time.",
     curl: "curl -sL 'https://www.parliament.go.ke/the-senate/senators' | grep -oP '(?<=<td>)[^<]+'",
   },
   {
@@ -53,10 +55,10 @@ export const SENATE_SOURCES = [
     curl: "See 'Historical data' → XLS/CSV on the page",
   },
   {
-    name: "OpenSanctions — ke_senate dataset (monthly refresh)",
+    name: "OpenSanctions — ke_senate (secondary cross-check only)",
     url: "https://www.opensanctions.org/datasets/ke_senate/",
-    how: "The build-time source of the roster in this app: each sitting senator with name, county and political party. Refresh with `npm run data:senate` (verifies byte size and entity structure, then regenerates src/data/senate-roster.ts).",
-    curl: "npm run data:senate",
+    how: "Secondary mirror retained for historical cross-checks only. It is not used as the current officeholder source; current names, parties, seats and profile links come from Parliament of Kenya.",
+    curl: "Not used by current ingestion; retained as a secondary cross-check only.",
   },
   {
     name: "EveryPolitician (MySociety) — Popolo JSON per parliament",

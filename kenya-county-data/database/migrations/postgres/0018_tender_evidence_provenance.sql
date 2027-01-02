@@ -1,0 +1,10 @@
+ALTER TABLE tender_anomalies ADD COLUMN IF NOT EXISTS original_publisher TEXT;
+ALTER TABLE tender_anomalies ADD COLUMN IF NOT EXISTS source_tier TEXT;
+ALTER TABLE tender_anomalies ADD COLUMN IF NOT EXISTS evidence_mode TEXT;
+ALTER TABLE tender_anomalies ADD COLUMN IF NOT EXISTS retrieval_method TEXT;
+ALTER TABLE tender_anomalies ADD COLUMN IF NOT EXISTS document_version TEXT;
+ALTER TABLE tender_anomalies ADD COLUMN IF NOT EXISTS retrieved_at TEXT;
+ALTER TABLE tender_anomalies ADD COLUMN IF NOT EXISTS amount_basis TEXT;
+ALTER TABLE tender_anomalies ADD COLUMN IF NOT EXISTS amount_qualifier TEXT;
+ALTER TABLE tender_anomalies ADD COLUMN IF NOT EXISTS period_start TEXT;
+ALTER TABLE tender_anomalies ADD COLUMN IF NOT EXISTS period_end TEXT;

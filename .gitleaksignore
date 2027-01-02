@@ -5,3 +5,8 @@ d11c567b18ed3febc03f5ac0e5a21a73d723ee92:src/lib/crypto.ts:private-key:73
 # Historical Supabase anon JWT from .env.example. Its decoded role was "anon"
 # (browser-public by design, not service_role); the current sample uses a placeholder.
 b64f2839d2f39df509c4ed12c57b507039baf901:.env.example:jwt:7
+
+# Public Firebase Android client API key (restricted to the Android app; not a
+# service-account secret). Safe to ship in client config per Firebase docs.
+eb81c67e7c89b47b8b0c27ccbf9b29194213824c:native/android/app/build.gradle.kts:gcp-api-key:42
+eb81c67e7c89b47b8b0c27ccbf9b29194213824c:native/android/app/google-services.json:gcp-api-key:18

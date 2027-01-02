@@ -3,16 +3,18 @@
 // Run: npx tsx scripts/generate-county-data.mts
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { COUNTIES, flattenCounty } from "../src/data/counties";
-import { ALL_COUNTY_FINANCE, COUNTY_FINANCE, NATIONAL_FINANCE, AUDIT_SUMMARY, COUNTY_PENDING_TOTALS, DEVOLUTION_HISTORY } from "../src/data/finance";
-import { SENATE_LEADERSHIP, SENATE_ROSTER } from "../src/data/senate";
+import { COUNTIES } from "../src/data/counties";
+import { PARLIAMENT_MPS_META } from "../src/data/parliament-mps";
+import { ALL_COUNTY_FINANCE, COUNTY_FINANCE, NATIONAL_FINANCE, COUNTY_GOVERNMENT_AGGREGATE_FINANCE, AUDIT_SUMMARY, COUNTY_PENDING_TOTALS, DEVOLUTION_HISTORY } from "../src/data/finance";
+import { SENATE_LEADERSHIP, SENATE_ROSTER, SENATE_ROSTER_META } from "../src/data/senate";
 
-// Nominated senators come from the build-time OpenSanctions roster (the old
-// hand-curated SENATE_NOMINATED export was removed with the roster refactor).
-const SENATE_NOMINATED = SENATE_ROSTER.filter((r) => r.seat === "Nominated").map((r) => ({ name: r.name, party: r.party }));
+// Nominated senators come from Parliament of Kenya direct member profiles.
+const SENATE_NOMINATED = SENATE_ROSTER.filter((r) => r.seat === "Nominated").map((r) => ({ id: r.id, name: r.name, party: r.party, sourceUrl: r.sourceUrl, verified: true, sourceTier: r.sourceTier, retrievedAt: r.retrievedAt }));
 
 const ROOT = join(dirname(new URL(import.meta.url).pathname), "..", "kenya-county-data", "data");
 const NOW = new Date().toISOString();
+const CECM_ROSTER_ROWS = COUNTIES.reduce((sum, county) => sum + county.cecms.length, 0);
+const CECM_COVERED_COUNTIES = COUNTIES.filter((county) => county.cecms.length > 0).length;
 
 const CAPITALS: Record<number, string> = {
   1: "Mombasa", 2: "Kwale", 3: "Kilifi", 4: "Hola", 5: "Lamu", 6: "Voi", 7: "Garissa", 8: "Wajir", 9: "Mandera",
@@ -62,8 +64,10 @@ function write(rel: string, obj: unknown) {
   console.log("wrote", rel);
 }
 
-const brief = (p: { name: string; title: string; party: string; coalition: string; id: string }) => ({
+const brief = (p: { name: string; title: string; party: string; coalition: string; id: string; verified?: boolean; sourceUrl?: string | null; bioSource?: string | null; termStart?: string | null; termEnd?: string | null }) => ({
   id: p.id, name: p.name, title: p.title, party: p.party, coalition: p.coalition,
+  verified: p.verified ?? false, sourceUrl: p.sourceUrl ?? null, bioSource: p.bioSource ?? null,
+  termStart: p.termStart ?? null, termEnd: p.termEnd ?? null,
 });
 
 // ---------- counties ----------
@@ -87,7 +91,7 @@ const master = COUNTIES.map((c) => ({
   mpCount: c.mps.length,
 }));
 write("counties/county_master.json", {
-  _meta: { generatedAt: NOW, source: "IEBC 2022 results; KNBS 2019 Census; county government publications", license: "CC-BY-4.0 data / MIT code", counties: 47 },
+  _meta: { generatedAt: NOW, source: "IEBC 2022 results (historical); KNBS 2019 Census; Parliament of Kenya current MP roster; county government publications", license: "CC-BY-4.0 data / MIT code", counties: 47, mpRosterAsOf: PARLIAMENT_MPS_META.asOf, mpRosterSourceUrl: PARLIAMENT_MPS_META.sourceUrl },
   counties: master,
 });
 
@@ -131,14 +135,26 @@ write("elections/elections_2022.json", {
 });
 
 write("finance/finance.json", {
-  _meta: { generatedAt: NOW, source: "CoB County/National BIRRs; OAG Green Book; County Allocation of Revenue Act", url: "https://cob.go.ke/reports", countyRows: COUNTY_FINANCE.length, nationalRows: NATIONAL_FINANCE.length, auditSummary: AUDIT_SUMMARY, countyPendingTotals: COUNTY_PENDING_TOTALS, note: "County rows exist only where a published CoB extract is held; other counties are absent (N/A), not zero." },
-  national: NATIONAL_FINANCE,
-  counties: ALL_COUNTY_FINANCE,
-  devolution: DEVOLUTION_HISTORY,
+  _meta: {
+    generatedAt: NOW,
+    source: "CoB County/National BIRRs; OAG Green Book; County Allocation of Revenue Act",
+    url: "https://cob.go.ke/reports",
+    countyRows: COUNTY_FINANCE.length,
+    historicalCountyRows: ALL_COUNTY_FINANCE.length - COUNTY_FINANCE.length,
+    nationalRows: NATIONAL_FINANCE.length,
+    countyAggregateRows: 1,
+    auditSummary: AUDIT_SUMMARY,
+    countyPendingTotals: COUNTY_PENDING_TOTALS,
+    note: "National and county-government aggregates are separate scopes. FY2024/25 county aggregate is sourced to National Treasury 2026 Budget Policy Statement Table 4.1 (source data: CoB); the underlying CoB PDF is not bundled. County rows exist only where a published extract is held; unavailable values are null, not zero.",
+  },
+  national: NATIONAL_FINANCE.map((row) => ({ ...row, sourceUrl: row.sourceUrl ?? null })),
+  countyGovernmentAggregate: { ...COUNTY_GOVERNMENT_AGGREGATE_FINANCE },
+  counties: ALL_COUNTY_FINANCE.map((row) => ({ ...row, sourceUrl: row.sourceUrl ?? null })),
+  devolution: DEVOLUTION_HISTORY.map((row) => ({ ...row, sourceUrl: row.sourceUrl ?? null })),
 });
 
 write("governance/governance.json", {
-  _meta: { generatedAt: NOW, source: "IEBC 2022; parliament.go.ke; county government gazettes", url: "https://www.parliament.go.ke/the-senate/senators", senateLeadership: SENATE_LEADERSHIP, nominatedSenators: SENATE_NOMINATED, note: "CECM names require a citable county gazette/portal page — unverified seats are listed with verified=false." },
+  _meta: { generatedAt: NOW, source: "Parliament of Kenya official Senate directory and current MP roster; IEBC 2022 declarations (historical); county government gazettes", url: SENATE_ROSTER_META.url, senateRosterCapturedAt: SENATE_ROSTER_META.capturedAt, senateRosterCount: SENATE_ROSTER_META.rosterCount, senateElectedSeatCount: SENATE_ROSTER_META.electedSeatCount, senateNominatedSeatCount: SENATE_ROSTER_META.nominatedSeatCount, senateDirectProfileCount: SENATE_ROSTER_META.directProfileCount, senateUnverifiedCount: SENATE_ROSTER_META.unverifiedCount, constituencyMpRows: PARLIAMENT_MPS_META.occupied, mpVacantSeats: PARLIAMENT_MPS_META.vacancies, cecmRosterRows: CECM_ROSTER_ROWS, cecmCoveredCounties: CECM_COVERED_COUNTIES, cecmTotalCounties: 47, cecmCoverageStatus: "partial", mcaRosterStatus: "not-ingested", mcaRosterNote: "No sourced MCA roster has been ingested; empty MCA results do not mean seats are vacant.", courtCaseTrackerStatus: "not-ingested", courtCaseTrackerNote: "No complete county-level court-case tracker is included.", electionArchiveStatus: "historical-only", electionArchiveRows: 1300, electionArchiveNote: "IEBC 2022 declarations are historical election records, not the current officeholder roster; source PDFs are not bundled as current-roster evidence.", sourceCategoryStatus: "partial", sourceCategoryNote: "Some source categories are registered for future ingestion but do not yet have complete source-backed records.", senateLeadership: SENATE_LEADERSHIP, nominatedSenators: SENATE_NOMINATED, note: "Current senators link to individual Parliament profiles; exact effective dates remain null unless separately supported. Current constituency MPs are from Parliament 12 August 2026 roster; Isiolo South is listed vacant. MCA and court-case rosters remain explicit coverage gaps." },
   counties: Object.fromEntries(COUNTIES.map((c) => [c.name, {
     countyCode: c.code,
     governor: brief(c.governor),
@@ -243,9 +259,40 @@ write("environment/environment.json", {
 });
 
 // representatives flat export (for the directory/API)
+// Keep the elected/public representative export separate from CECM records;
+// the sourced CECM roster has its own file and database table.
+const representativeRows = COUNTIES.flatMap((c) => [
+  c.governor, c.deputyGovernor, c.senator, c.womanRep, ...c.mps, c.countySecretary, c.countyAttorney,
+].filter((p): p is NonNullable<typeof p> => Boolean(p)));
+const mpRows = representativeRows.filter((p) => p.title.startsWith("MP,")).length;
+const identityReviewCount = representativeRows.filter((p) => p.identityReviewStatus === "unresolved").length;
+const senateRowsWithoutCurrentEvidence = representativeRows.filter((p) => p.title.startsWith("Senator,") && !p.verified).length;
 write("counties/representatives.json", {
-  _meta: { generatedAt: NOW, source: "IEBC 2022; parliament.go.ke; county gazettes", total: COUNTIES.reduce((s, c) => s + flattenCounty(c).length, 0) + 2 },
-  representatives: [...COUNTIES.flatMap(flattenCounty)].map((p) => ({ ...p })),
+  _meta: {
+    generatedAt: NOW,
+    source: "IEBC 2022 declarations (historical); Parliament of Kenya 13th Parliament roster as at 12 August 2026; county gazettes",
+    scope: "county representatives only; national executive officeholders are maintained separately",
+    total: representativeRows.length,
+    mpRows,
+    mpSeatsIn2022Archive: 290,
+    mpSeatsInCurrentRoster: PARLIAMENT_MPS_META.seats,
+    mpVacantSeats: PARLIAMENT_MPS_META.vacancies,
+    mpRosterAsOf: PARLIAMENT_MPS_META.asOf,
+    mpRosterSourceUrl: PARLIAMENT_MPS_META.sourceUrl,
+    mpCoverageStatus: mpRows === 289 ? "289 occupied constituency seats; one published vacancy (Isiolo South)" : "partial",
+    identityReviewCount,
+    senateRowsWithoutCurrentEvidence,
+    verifiedRows: representativeRows.filter((p) => p.verified === true && Boolean(p.sourceUrl)).length,
+    rowsWithoutDirectSourceUrl: representativeRows.filter((p) => !p.sourceUrl).length,
+    note: "verified is an explicit row-level evidence assertion; absence of a direct sourceUrl must never be interpreted as verified. Current constituency MPs come from the Parliament 13th Parliament roster as at 12 August 2026; the 2022 election archive is historical and used only for crosswalks. Senate rows without direct current-holder evidence have null term dates.",
+    notes: [
+      `The Parliament roster as at 2026-08-12 lists ${mpRows} occupied constituency MPs against 290 seats; Isiolo South is listed vacant.`,
+      `${senateRowsWithoutCurrentEvidence} Senate records remain 2022 declaration snapshots without direct current-holder evidence; exact term boundaries remain null.`,
+      "The Parliament roster resolves the previous Cynthia Muge collision: Cynthia Jepkosgei Muge is listed as Nandi CWR; Murwithania Rindikiri Mugambi is listed as Buuri MP.",
+      "Senate current-holder records remain separately sourced; unresolved current-holder evidence is not inferred from the historical 2022 declaration archive.",
+    ],
+  },
+  representatives: representativeRows.map((p) => ({ ...p, verified: p.verified === true && Boolean(p.sourceUrl), sourceUrl: p.sourceUrl ?? null })),
 });
 
 console.log("done. counties:", COUNTIES.length);

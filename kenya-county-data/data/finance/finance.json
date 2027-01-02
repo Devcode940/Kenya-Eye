@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "generatedAt": "2026-11-06T20:42:25.222Z",
+    "generatedAt": "2027-01-01T00:00:00.000Z",
     "source": "CoB County/National BIRRs; OAG Green Book; County Allocation of Revenue Act",
     "url": "https://cob.go.ke/reports",
     "countyRows": 21,
@@ -31,23 +31,35 @@
       "nairobiShare": 86900,
       "source": "CoB CG-BIRR — outstanding county trade payables Kshs 172.53B; Nairobi City Kshs 86.90B (~50%) (People Daily, 25 Sep 2026)"
     },
-    "note": "County rows exist only where a published CoB extract is held; other counties are absent (N/A), not zero."
+    "note": "National and county-government aggregates are separate scopes. FY2024/25 national-government outturn is sourced to CoB National Government BIRR Table 3.4 (PDF retrieved from AfricaCheck mirror; official CoB report index linked, direct PDF retrieval pending). FY2024/25 county-government aggregate is sourced to National Treasury 2026 BPS Table 4.1 (source data: CoB). County pending bills remain separately sourced. Unavailable values are null, not zero.",
+    "countyAggregateRows": 1,
+    "historicalCountyRows": 18,
+    "lastUpdated": "2026-12-31",
+    "lastUpdatedMeaning": "Dataset update timestamp only; sourceReportDate is the underlying report publication date and may be null."
   },
   "national": [
     {
       "fiscalYear": "2024/25",
-      "approvedBudget": 601690,
-      "actualExpenditure": 470740,
-      "recurrentExpenditure": 0,
-      "developmentExpenditure": 126640,
-      "overallAbsorption": 78,
-      "recurrentAbsorption": 0,
-      "developmentAbsorption": 54.21,
-      "pendingBills": 172530,
-      "totalDebt": 0,
+      "approvedBudget": 4371700,
+      "actualExpenditure": 4031110,
+      "recurrentExpenditure": 3485310,
+      "developmentExpenditure": 545800,
+      "overallAbsorption": 92.2,
+      "recurrentAbsorption": 93,
+      "developmentAbsorption": 89,
+      "pendingBills": null,
+      "totalDebt": null,
       "auditOpinion": "Not Audited",
-      "notes": "47 county governments spent Kshs 470.74B of Kshs 601.69B approved (78%). Development absorption 54.21% of Kshs 233.69B. County trade payables Kshs 172.53B, of which Nairobi City Kshs 86.90B (~50%).",
-      "source": "CoB Annual CG-BIRR FY 2024/25 (via Nation Africa / People Daily, Sep 2025–2026)"
+      "notes": "National-government scope only. Table 3.4 reports KSh 4,371.70B revised gross estimates and KSh 4,031.11B expenditure; the displayed 92% absorption is 92.2% when computed from the exact table values. PDF retrieved from an AfricaCheck mirror; the official CoB report index is linked and the original PDF has not been fetched directly.",
+      "source": "CoB National Government BIRR FY 2024/25, Table 3.4 (official report PDF retrieved via AfricaCheck mirror)",
+      "sourceUrl": "https://cob.go.ke/reports/national-government-budget-implementation-review-reports/",
+      "originalPublisher": "Office of the Controller of Budget (Kenya)",
+      "retrievalUrl": "https://africacheck.org/sites/default/files/media/documents/2025-11/Controller-of-Budget%20-Report-2024-25.pdf#page=56",
+      "retrievalMethod": "AfricaCheck-hosted PDF mirror; official CoB report index verified, direct CoB PDF not retrieved",
+      "sourceReportDate": "2025-08",
+      "documentVersion": "National Government BIRR FY 2024/25, August 2025, Table 3.4",
+      "evidenceStatus": "secondary-relay-awaiting-direct-report",
+      "lastUpdated": "2027-01-01"
     },
     {
       "fiscalYear": "2023/24",
@@ -62,7 +74,8 @@
       "totalDebt": 10580000,
       "auditOpinion": "Qualified",
       "notes": "Overall budget execution improved YoY. Pending bills remain a concern.",
-      "source": "OAG Audit Report FY 2023/24; National Treasury"
+      "source": "OAG Audit Report FY 2023/24; National Treasury",
+      "sourceUrl": null
     },
     {
       "fiscalYear": "2022/23",
@@ -76,7 +89,8 @@
       "pendingBills": 526000,
       "totalDebt": 9790000,
       "auditOpinion": "Qualified",
-      "source": "OAG Audit Report FY 2022/23; National Treasury"
+      "source": "OAG Audit Report FY 2022/23; National Treasury",
+      "sourceUrl": null
     },
     {
       "fiscalYear": "2021/22",
@@ -90,7 +104,8 @@
       "pendingBills": 568000,
       "totalDebt": 8950000,
       "auditOpinion": "Qualified",
-      "source": "OAG Audit Report FY 2021/22; National Treasury"
+      "source": "OAG Audit Report FY 2021/22; National Treasury",
+      "sourceUrl": null
     }
   ],
   "counties": [
@@ -110,7 +125,8 @@
       "auditOpinion": "Adverse",
       "pendingBills": 28100,
       "complianceScore": 58,
-      "source": "CoB Annual CG-BIRR FY 2022/23"
+      "source": "CoB Annual CG-BIRR FY 2022/23",
+      "sourceUrl": null
     },
     {
       "countyName": "Kiambu",
@@ -128,7 +144,8 @@
       "auditOpinion": "Qualified",
       "pendingBills": 3500,
       "complianceScore": 75,
-      "source": "CoB Annual CG-BIRR FY 2022/23"
+      "source": "CoB Annual CG-BIRR FY 2022/23",
+      "sourceUrl": null
     },
     {
       "countyName": "Nakuru",
@@ -146,7 +163,8 @@
       "auditOpinion": "Qualified",
       "pendingBills": 2300,
       "complianceScore": 79,
-      "source": "CoB Annual CG-BIRR FY 2022/23"
+      "source": "CoB Annual CG-BIRR FY 2022/23",
+      "sourceUrl": null
     },
     {
       "countyName": "Kisumu",
@@ -164,7 +182,8 @@
       "auditOpinion": "Unmodified",
       "pendingBills": 1500,
       "complianceScore": 82,
-      "source": "CoB Annual CG-BIRR FY 2022/23"
+      "source": "CoB Annual CG-BIRR FY 2022/23",
+      "sourceUrl": null
     },
     {
       "countyName": "Mombasa",
@@ -182,7 +201,8 @@
       "auditOpinion": "Qualified",
       "pendingBills": 5100,
       "complianceScore": 68,
-      "source": "CoB Annual CG-BIRR FY 2022/23"
+      "source": "CoB Annual CG-BIRR FY 2022/23",
+      "sourceUrl": null
     },
     {
       "countyName": "Meru",
@@ -200,7 +220,8 @@
       "auditOpinion": "Unmodified",
       "pendingBills": 1050,
       "complianceScore": 81,
-      "source": "CoB Annual CG-BIRR FY 2022/23"
+      "source": "CoB Annual CG-BIRR FY 2022/23",
+      "sourceUrl": null
     },
     {
       "countyName": "Nyeri",
@@ -218,7 +239,8 @@
       "auditOpinion": "Unmodified",
       "pendingBills": 800,
       "complianceScore": 83,
-      "source": "CoB Annual CG-BIRR FY 2022/23"
+      "source": "CoB Annual CG-BIRR FY 2022/23",
+      "sourceUrl": null
     },
     {
       "countyName": "Kilifi",
@@ -236,7 +258,8 @@
       "auditOpinion": "Adverse",
       "pendingBills": 7200,
       "complianceScore": 49,
-      "source": "CoB Annual CG-BIRR FY 2022/23"
+      "source": "CoB Annual CG-BIRR FY 2022/23",
+      "sourceUrl": null
     },
     {
       "countyName": "Garissa",
@@ -254,7 +277,8 @@
       "auditOpinion": "Disclaimer",
       "pendingBills": 2600,
       "complianceScore": 43,
-      "source": "CoB Annual CG-BIRR FY 2022/23"
+      "source": "CoB Annual CG-BIRR FY 2022/23",
+      "sourceUrl": null
     },
     {
       "countyName": "Nairobi City",
@@ -272,7 +296,8 @@
       "auditOpinion": "Adverse",
       "pendingBills": 31500,
       "complianceScore": 55,
-      "source": "CoB Annual CG-BIRR FY 2021/22"
+      "source": "CoB Annual CG-BIRR FY 2021/22",
+      "sourceUrl": null
     },
     {
       "countyName": "Kiambu",
@@ -290,7 +315,8 @@
       "auditOpinion": "Qualified",
       "pendingBills": 3800,
       "complianceScore": 73,
-      "source": "CoB Annual CG-BIRR FY 2021/22"
+      "source": "CoB Annual CG-BIRR FY 2021/22",
+      "sourceUrl": null
     },
     {
       "countyName": "Nakuru",
@@ -308,7 +334,8 @@
       "auditOpinion": "Qualified",
       "pendingBills": 2500,
       "complianceScore": 77,
-      "source": "CoB Annual CG-BIRR FY 2021/22"
+      "source": "CoB Annual CG-BIRR FY 2021/22",
+      "sourceUrl": null
     },
     {
       "countyName": "Kisumu",
@@ -326,7 +353,8 @@
       "auditOpinion": "Qualified",
       "pendingBills": 1700,
       "complianceScore": 80,
-      "source": "CoB Annual CG-BIRR FY 2021/22"
+      "source": "CoB Annual CG-BIRR FY 2021/22",
+      "sourceUrl": null
     },
     {
       "countyName": "Mombasa",
@@ -344,7 +372,8 @@
       "auditOpinion": "Adverse",
       "pendingBills": 5500,
       "complianceScore": 66,
-      "source": "CoB Annual CG-BIRR FY 2021/22"
+      "source": "CoB Annual CG-BIRR FY 2021/22",
+      "sourceUrl": null
     },
     {
       "countyName": "Meru",
@@ -362,7 +391,8 @@
       "auditOpinion": "Unmodified",
       "pendingBills": 1150,
       "complianceScore": 79,
-      "source": "CoB Annual CG-BIRR FY 2021/22"
+      "source": "CoB Annual CG-BIRR FY 2021/22",
+      "sourceUrl": null
     },
     {
       "countyName": "Nyeri",
@@ -380,7 +410,8 @@
       "auditOpinion": "Unmodified",
       "pendingBills": 900,
       "complianceScore": 81,
-      "source": "CoB Annual CG-BIRR FY 2021/22"
+      "source": "CoB Annual CG-BIRR FY 2021/22",
+      "sourceUrl": null
     },
     {
       "countyName": "Kilifi",
@@ -398,7 +429,8 @@
       "auditOpinion": "Disclaimer",
       "pendingBills": 7800,
       "complianceScore": 47,
-      "source": "CoB Annual CG-BIRR FY 2021/22"
+      "source": "CoB Annual CG-BIRR FY 2021/22",
+      "sourceUrl": null
     },
     {
       "countyName": "Garissa",
@@ -416,7 +448,8 @@
       "auditOpinion": "Disclaimer",
       "pendingBills": 2800,
       "complianceScore": 41,
-      "source": "CoB Annual CG-BIRR FY 2021/22"
+      "source": "CoB Annual CG-BIRR FY 2021/22",
+      "sourceUrl": null
     },
     {
       "countyName": "Nairobi City",
@@ -435,7 +468,8 @@
       "pendingBills": 24500,
       "complianceScore": 62,
       "notes": "Low development absorption + high pending bills flagged by CoG.",
-      "source": "CoB Annual CG-BIRR FY 2023/24"
+      "source": "CoB Annual CG-BIRR FY 2023/24",
+      "sourceUrl": null
     },
     {
       "countyName": "Kiambu",
@@ -453,7 +487,8 @@
       "auditOpinion": "Unmodified",
       "pendingBills": 3200,
       "complianceScore": 78,
-      "source": "CoB Annual CG-BIRR FY 2023/24"
+      "source": "CoB Annual CG-BIRR FY 2023/24",
+      "sourceUrl": null
     },
     {
       "countyName": "Nakuru",
@@ -471,7 +506,8 @@
       "auditOpinion": "Qualified",
       "pendingBills": 2100,
       "complianceScore": 81,
-      "source": "CoB Annual CG-BIRR FY 2023/24"
+      "source": "CoB Annual CG-BIRR FY 2023/24",
+      "sourceUrl": null
     },
     {
       "countyName": "Kisumu",
@@ -490,7 +526,8 @@
       "pendingBills": 1400,
       "complianceScore": 84,
       "notes": "Best-in-class audit opinion for second year.",
-      "source": "CoB Annual CG-BIRR FY 2023/24"
+      "source": "CoB Annual CG-BIRR FY 2023/24",
+      "sourceUrl": null
     },
     {
       "countyName": "Mombasa",
@@ -508,7 +545,8 @@
       "auditOpinion": "Qualified",
       "pendingBills": 4700,
       "complianceScore": 70,
-      "source": "CoB Annual CG-BIRR FY 2023/24"
+      "source": "CoB Annual CG-BIRR FY 2023/24",
+      "sourceUrl": null
     },
     {
       "countyName": "Machakos",
@@ -526,7 +564,8 @@
       "auditOpinion": "Qualified",
       "pendingBills": 3900,
       "complianceScore": 67,
-      "source": "CoB Annual CG-BIRR FY 2023/24"
+      "source": "CoB Annual CG-BIRR FY 2023/24",
+      "sourceUrl": null
     },
     {
       "countyName": "Kakamega",
@@ -544,7 +583,8 @@
       "auditOpinion": "Unmodified",
       "pendingBills": 1800,
       "complianceScore": 80,
-      "source": "CoB Annual CG-BIRR FY 2023/24"
+      "source": "CoB Annual CG-BIRR FY 2023/24",
+      "sourceUrl": null
     },
     {
       "countyName": "Meru",
@@ -562,7 +602,8 @@
       "auditOpinion": "Unmodified",
       "pendingBills": 950,
       "complianceScore": 83,
-      "source": "CoB Annual CG-BIRR FY 2023/24"
+      "source": "CoB Annual CG-BIRR FY 2023/24",
+      "sourceUrl": null
     },
     {
       "countyName": "Uasin Gishu",
@@ -580,7 +621,8 @@
       "auditOpinion": "Unmodified",
       "pendingBills": 1100,
       "complianceScore": 82,
-      "source": "CoB Annual CG-BIRR FY 2023/24"
+      "source": "CoB Annual CG-BIRR FY 2023/24",
+      "sourceUrl": null
     },
     {
       "countyName": "Nyeri",
@@ -598,7 +640,8 @@
       "auditOpinion": "Unmodified",
       "pendingBills": 700,
       "complianceScore": 85,
-      "source": "CoB Annual CG-BIRR FY 2023/24"
+      "source": "CoB Annual CG-BIRR FY 2023/24",
+      "sourceUrl": null
     },
     {
       "countyName": "Kilifi",
@@ -617,7 +660,8 @@
       "pendingBills": 6800,
       "complianceScore": 51,
       "notes": "CoG flagged severe compliance + procurement issues.",
-      "source": "CoB Annual CG-BIRR FY 2023/24"
+      "source": "CoB Annual CG-BIRR FY 2023/24",
+      "sourceUrl": null
     },
     {
       "countyName": "Garissa",
@@ -636,7 +680,8 @@
       "pendingBills": 2400,
       "complianceScore": 45,
       "notes": "Repeated adverse opinions — investigation pending.",
-      "source": "CoB Annual CG-BIRR FY 2023/24"
+      "source": "CoB Annual CG-BIRR FY 2023/24",
+      "sourceUrl": null
     },
     {
       "countyName": "Kajiado",
@@ -654,7 +699,8 @@
       "auditOpinion": "Qualified",
       "pendingBills": 1600,
       "complianceScore": 64,
-      "source": "CoB Annual CG-BIRR FY 2023/24"
+      "source": "CoB Annual CG-BIRR FY 2023/24",
+      "sourceUrl": null
     },
     {
       "countyName": "Turkana",
@@ -672,7 +718,8 @@
       "auditOpinion": "Qualified",
       "pendingBills": 1300,
       "complianceScore": 72,
-      "source": "CoB Annual CG-BIRR FY 2023/24"
+      "source": "CoB Annual CG-BIRR FY 2023/24",
+      "sourceUrl": null
     },
     {
       "countyName": "West Pokot",
@@ -690,7 +737,8 @@
       "auditOpinion": "Unmodified",
       "pendingBills": 850,
       "complianceScore": 79,
-      "source": "CoB Annual CG-BIRR FY 2023/24"
+      "source": "CoB Annual CG-BIRR FY 2023/24",
+      "sourceUrl": null
     },
     {
       "countyName": "Bungoma",
@@ -708,7 +756,8 @@
       "auditOpinion": "Qualified",
       "pendingBills": 1400,
       "complianceScore": 76,
-      "source": "CoB Annual CG-BIRR FY 2023/24"
+      "source": "CoB Annual CG-BIRR FY 2023/24",
+      "sourceUrl": null
     },
     {
       "countyName": "Busia",
@@ -726,7 +775,8 @@
       "auditOpinion": "Qualified",
       "pendingBills": 2200,
       "complianceScore": 68,
-      "source": "CoB Annual CG-BIRR FY 2023/24"
+      "source": "CoB Annual CG-BIRR FY 2023/24",
+      "sourceUrl": null
     },
     {
       "countyName": "Siaya",
@@ -744,7 +794,8 @@
       "auditOpinion": "Unmodified",
       "pendingBills": 900,
       "complianceScore": 78,
-      "source": "CoB Annual CG-BIRR FY 2023/24"
+      "source": "CoB Annual CG-BIRR FY 2023/24",
+      "sourceUrl": null
     },
     {
       "countyName": "Kisii",
@@ -762,7 +813,8 @@
       "auditOpinion": "Qualified",
       "pendingBills": 1900,
       "complianceScore": 71,
-      "source": "CoB Annual CG-BIRR FY 2023/24"
+      "source": "CoB Annual CG-BIRR FY 2023/24",
+      "sourceUrl": null
     },
     {
       "countyName": "Murang'a",
@@ -780,7 +832,8 @@
       "auditOpinion": "Unmodified",
       "pendingBills": 850,
       "complianceScore": 82,
-      "source": "CoB Annual CG-BIRR FY 2023/24"
+      "source": "CoB Annual CG-BIRR FY 2023/24",
+      "sourceUrl": null
     },
     {
       "countyName": "Kwale",
@@ -793,7 +846,8 @@
       "overallAbsorption": 71.4,
       "auditOpinion": "Qualified",
       "notes": "Budget/revenue/absorption figures as published by the Kwale County Treasury C-BROP (October 2024); OAG audited expenditure for the year was KSh9.39bn on the audited basis. Recurrent/development split, pending bills and CoG compliance score are not published in the cited sources — N/A, not estimated.",
-      "source": "Kwale County Treasury C-BROP FY 2023/24; OAG County Executive report FY 2023/24"
+      "source": "Kwale County Treasury C-BROP FY 2023/24; OAG County Executive report FY 2023/24",
+      "sourceUrl": null
     }
   ],
   "devolution": [
@@ -810,7 +864,8 @@
       "auditQualified": 3,
       "auditAdverse": 5,
       "auditDisclaimer": 39,
-      "source": "CoB Annual CG-BIRR FY 2013/14 (budget 277.4B, spent 169.4B, absorption 64.9%; recurrent 82.7%, development 36.4%); CRA equitable share; OAG County Audit Fiduciary Risks Report (Parliament, 14 Nov 2018)"
+      "source": "CoB Annual CG-BIRR FY 2013/14 (budget 277.4B, spent 169.4B, absorption 64.9%; recurrent 82.7%, development 36.4%); CRA equitable share; OAG County Audit Fiduciary Risks Report (Parliament, 14 Nov 2018)",
+      "sourceUrl": null
     },
     {
       "fiscalYear": "2014/15",
@@ -825,7 +880,8 @@
       "auditQualified": 5,
       "auditAdverse": 17,
       "auditDisclaimer": 25,
-      "source": "CoB CG-BIRR FY 2014/15 via CRA/USIU analyses (budget 326.29B, spent 258.0B); CRA equitable share; OAG fiduciary report"
+      "source": "CoB CG-BIRR FY 2014/15 via CRA/USIU analyses (budget 326.29B, spent 258.0B); CRA equitable share; OAG fiduciary report",
+      "sourceUrl": null
     },
     {
       "fiscalYear": "2015/16",
@@ -840,7 +896,8 @@
       "auditQualified": 13,
       "auditAdverse": 12,
       "auditDisclaimer": 22,
-      "source": "CoB CG-BIRR FY 2015/16 (budget 367.44B, spent 295.29B, absorption 80.4%); CRA; OAG fiduciary report"
+      "source": "CoB CG-BIRR FY 2015/16 (budget 367.44B, spent 295.29B, absorption 80.4%); CRA; OAG fiduciary report",
+      "sourceUrl": null
     },
     {
       "fiscalYear": "2016/17",
@@ -855,7 +912,8 @@
       "auditQualified": null,
       "auditAdverse": null,
       "auditDisclaimer": null,
-      "source": "CoB CG-BIRR FY 2016/17 (budget 399.24B, spent 319.06B = 79.9%); CRA equitable share"
+      "source": "CoB CG-BIRR FY 2016/17 (budget 399.24B, spent 319.06B = 79.9%); CRA equitable share",
+      "sourceUrl": null
     },
     {
       "fiscalYear": "2017/18",
@@ -870,7 +928,8 @@
       "auditQualified": null,
       "auditAdverse": null,
       "auditDisclaimer": null,
-      "source": "CRA equitable share (CoB/CRA table)"
+      "source": "CRA equitable share (CoB/CRA table)",
+      "sourceUrl": null
     },
     {
       "fiscalYear": "2018/19",
@@ -885,7 +944,8 @@
       "auditQualified": null,
       "auditAdverse": null,
       "auditDisclaimer": null,
-      "source": "CoB H1 CG-BIRR FY 2019/20 (FY 2018/19 aggregate budget 483.37B); CRA; KIPPRA"
+      "source": "CoB H1 CG-BIRR FY 2019/20 (FY 2018/19 aggregate budget 483.37B); CRA; KIPPRA",
+      "sourceUrl": null
     },
     {
       "fiscalYear": "2019/20",
@@ -900,7 +960,8 @@
       "auditQualified": null,
       "auditAdverse": null,
       "auditDisclaimer": null,
-      "source": "CoB H1 CG-BIRR FY 2019/20 (budget 485.64B); DoRA 2019 resolved at 316.5B after stalemate; CoB FY 2020/21 report (FY 2019/20 dev absorption 55.6%)"
+      "source": "CoB H1 CG-BIRR FY 2019/20 (budget 485.64B); DoRA 2019 resolved at 316.5B after stalemate; CoB FY 2020/21 report (FY 2019/20 dev absorption 55.6%)",
+      "sourceUrl": null
     },
     {
       "fiscalYear": "2020/21",
@@ -915,7 +976,8 @@
       "auditQualified": null,
       "auditAdverse": null,
       "auditDisclaimer": null,
-      "source": "CoB Annual CG-BIRR FY 2020/21 (budget 500.77B, spent 398.01B; recurrent 89.5%, development 62.1%)"
+      "source": "CoB Annual CG-BIRR FY 2020/21 (budget 500.77B, spent 398.01B; recurrent 89.5%, development 62.1%)",
+      "sourceUrl": null
     },
     {
       "fiscalYear": "2021/22",
@@ -930,7 +992,8 @@
       "auditQualified": null,
       "auditAdverse": null,
       "auditDisclaimer": null,
-      "source": "CoB Annual CG-BIRR FY 2022/23 (FY 2021/22 spent 400.96B = 74.8%; budget derived 400.96/0.748); CRA equitable share"
+      "source": "CoB Annual CG-BIRR FY 2022/23 (FY 2021/22 spent 400.96B = 74.8%; budget derived 400.96/0.748); CRA equitable share",
+      "sourceUrl": null
     },
     {
       "fiscalYear": "2022/23",
@@ -945,7 +1008,8 @@
       "auditQualified": null,
       "auditAdverse": null,
       "auditDisclaimer": null,
-      "source": "CoB Annual CG-BIRR FY 2022/23 (spent 428.90B = 83.3%; development 61.0%; OSR 37.81B per CoB via Kenyan Wall Street)"
+      "source": "CoB Annual CG-BIRR FY 2022/23 (spent 428.90B = 83.3%; development 61.0%; OSR 37.81B per CoB via Kenyan Wall Street)",
+      "sourceUrl": null
     },
     {
       "fiscalYear": "2023/24",
@@ -960,22 +1024,45 @@
       "auditQualified": null,
       "auditAdverse": null,
       "auditDisclaimer": null,
-      "source": "CARA 2023 / DoRA 2023 (385.4B); OAG Green Book FY 2023/24 Vol 1: 0 of 47 county executives clean (Vol 2: 8 assemblies clean)"
+      "source": "CARA 2023 / DoRA 2023 (385.4B); OAG Green Book FY 2023/24 Vol 1: 0 of 47 county executives clean (Vol 2: 8 assemblies clean)",
+      "sourceUrl": null
     },
     {
       "fiscalYear": "2024/25",
       "equitableShareB": 387,
       "countyBudgetB": 601.69,
       "expenditureB": 470.74,
-      "overallAbsorptionPct": 78,
-      "developmentAbsorptionPct": 54.21,
+      "overallAbsorptionPct": null,
+      "developmentAbsorptionPct": null,
       "osrCollectedB": 67.3,
       "osrTargetB": null,
       "auditUnmodified": 1,
       "auditQualified": 44,
       "auditAdverse": 2,
       "auditDisclaimer": 0,
-      "source": "CoB Annual CG-BIRR FY 2024/25 (spent 470.74B of 601.69B = 78%; dev 54.21% of 233.69B); DoRA (Amendment) Act 2024 (387.4B); CRA (OSR 67.3B); OAG Green Book FY 2024/25 Vol 1 (executives 1U/44Q/2A/0D; assemblies 9U/37Q)"
+      "source": "CoB Annual CG-BIRR FY 2024/25 (spent 470.74B of 601.69B = 78%; dev 54.21% of 233.69B); DoRA (Amendment) Act 2024 (387.4B); CRA (OSR 67.3B); OAG Green Book FY 2024/25 Vol 1 (executives 1U/44Q/2A/0D; assemblies 9U/37Q)",
+      "sourceUrl": null
     }
-  ]
+  ],
+  "countyGovernmentAggregate": {
+    "fiscalYear": "2024/25",
+    "scope": "county-government-aggregate",
+    "approvedBudget": 601689.11,
+    "actualExpenditure": 470735.36,
+    "recurrentExpenditure": 346978.14,
+    "developmentExpenditure": 123757.19,
+    "overallAbsorption": 78.2,
+    "recurrentAbsorption": 90.7,
+    "developmentAbsorption": 56.5,
+    "pendingBills": null,
+    "totalDebt": null,
+    "source": "National Treasury, 2026 Budget Policy Statement, Table 4.1 (FY 2024/25 County Governments Overall Expenditure; source of data: Controller of Budget)",
+    "sourceUrl": "https://parliament.go.ke/sites/default/files/2026-02/The%202026%20Budget%20Policy%20Statement_0.pdf#page=79",
+    "evidenceStatus": "official-publication-relay",
+    "lastUpdated": "2027-01-01",
+    "originalPublisher": "Controller of Budget (Kenya)",
+    "retrievalMethod": "official National Treasury 2026 Budget Policy Statement, Table 4.1, hosted by Parliament",
+    "sourceReportDate": "2026-02",
+    "documentVersion": "2026 Budget Policy Statement, Table 4.1, PDF page 79"
+  }
 }

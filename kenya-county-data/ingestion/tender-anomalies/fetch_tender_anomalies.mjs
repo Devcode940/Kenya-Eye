@@ -18,7 +18,7 @@ const OUT_TS = path.join(REPO, "src", "data", "tender-anomalies.ts");
 
 // Snapshot date of this build; deterministic so regenerating without source changes
 // yields byte-identical output.
-const LAST_UPDATED = "2026-11-06";
+const LAST_UPDATED = "2026-12-31";
 
 const ANOMALY_TYPES = [
   "conflict_of_interest",
@@ -317,6 +317,16 @@ const records = SPECS.map((spec) => {
     reportingDate: spec.reportingDate,
     source: headers.source,
     sourceUrl: headers.url,
+    originalPublisher: /EACC/i.test(headers.source) ? "Ethics and Anti-Corruption Commission" : /PPARB/i.test(headers.source) ? "Public Procurement Administrative Review Board" : /PPRA/i.test(headers.source) ? "Public Procurement Regulatory Authority" : "Office of the Auditor-General",
+    sourceTier: "secondary",
+    evidenceMode: "relayed",
+    retrievalMethod: "media-relay",
+    documentVersion: headers.source,
+    retrievedAt: null,
+    amountBasis: spec.id === "oag-fafi-ngcdf-2025" ? "multi-year aggregate across FY2013/14–FY2015/16" : spec.id.startsWith("eacc-kitui-") ? "reported tender/contract value; awarded-versus-received basis requires review" : spec.id === "oag-mombasa-covid-2021" ? "lower bound; source says more than KSh177 million" : amount == null ? "not published" : "reported amount; accounting basis not specified in extract",
+    amountQualifier: spec.id === "oag-mombasa-covid-2021" ? "greater-than" : spec.id === "oag-fafi-ngcdf-2025" ? "multi-year" : spec.id.startsWith("eacc-kitui-") ? "unverified-basis" : amount == null ? "not-published" : "unverified",
+    periodStart: spec.id === "oag-fafi-ngcdf-2025" ? "2013/14" : null,
+    periodEnd: spec.id === "oag-fafi-ngcdf-2025" ? "2015/16" : null,
     lastUpdated: LAST_UPDATED,
   };
 });
@@ -331,6 +341,7 @@ const meta = {
   sources: [...new Set(records.map((r) => r.source.split(" (")[0]))].sort(),
   anomalyTypes: ANOMALY_TYPES,
   statuses: STATUSES,
+  notes: ["All 28 current source URLs are media relays; original oversight publisher is stored separately and the evidence tier is secondary.", "Null amounts remain unpublished, not zero. Kitui amount basis is unresolved; Fafi is a multi-year aggregate; Mombasa is a lower bound (> KSh177m)."],
 };
 
 mkdirSync(path.dirname(OUT_JSON), { recursive: true });
@@ -372,6 +383,16 @@ export interface TenderAnomalyRecord {
   readonly reportingDate: string;
   readonly source: string;
   readonly sourceUrl: string;
+  readonly originalPublisher: string;
+  readonly sourceTier: "primary" | "secondary";
+  readonly evidenceMode: "direct" | "relayed";
+  readonly retrievalMethod: string;
+  readonly documentVersion: string;
+  readonly retrievedAt: string | null;
+  readonly amountBasis: string;
+  readonly amountQualifier: "greater-than" | "multi-year" | "unverified-basis" | "not-published" | "unverified";
+  readonly periodStart: string | null;
+  readonly periodEnd: string | null;
   readonly lastUpdated: string;
 }
 

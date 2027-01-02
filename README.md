@@ -5,13 +5,15 @@ representatives and pending bills — non-partisan, source-cited, and transparen
 (fields not in a published source are null, never estimated).
 
 **Stack:** React 19 + Vite + Tailwind v4 frontend (`src/`) · NestJS API (`server/`) · structured
-JSON dataset (`kenya-county-data/data/`) mirrored into the database on first run.
+JSON dataset (`kenya-county-data/data/`) mirrored into the database on first run and refreshed when the source-data revision changes.
 
 ## Historical election archive
 
 The app includes a declaration-based archive for 2013, 2017 and 2022 elections. Open `#/elections` or a declaration at `#/election/<declaration-id>`. Representatives and county pages do not currently embed the archive while its validation and exposure are being reviewed. Each record links back to its gazette notice and retains printed provenance, event type and review flags.
 
 See [docs/election-archive.md](docs/election-archive.md) for coverage, known gaps and validation. Validate the bundled dataset with `npm run data:validate:elections`.
+
+See [docs/data-provenance-and-coverage.md](docs/data-provenance-and-coverage.md) for current officeholder sources, finance scopes, evidence tiers, refresh commands and explicit data-coverage gaps.
 
 ## Native applications
 
@@ -62,7 +64,7 @@ SPA build means no extra asset pipeline.
 | `KYG_DB_DRIVER` | When | Notes |
 | --- | --- | --- |
 | `sqlite` (default) | local dev | sql.js WASM, persisted to `kenya-county-data/backend/dev.db` (override with `KYG_DB_FILE`) |
-| `pglite` | dev/test with real Postgres semantics | embedded PG (WASM); `KYG_DB_FILE` = data dir (omit for in-memory) |
+| `pglite` | dev/test with real Postgres semantics | embedded PG (WASM); `KYG_DB_FILE` = data dir (default `kenya-county-data/backend/dev.pglite`; set empty for in-memory, e.g. tests) |
 | `pg` | production | set `KYG_DATABASE_URL=postgres://user:pass@host:5432/db` |
 
 `schema.postgres.sql` is used for `pglite`/`pg`; SQLite uses `schema.sql`. The seeder is
@@ -117,11 +119,20 @@ The repo deploys as one Vercel project: the static SPA (`dist/`, hash router —
 no fallback rewrites needed) plus two serverless functions under `api/`
 (`api/index.js`, `api/[...slug].js`) that share a single Nest app per lambda
 instance (`server/src/vercel.ts` → `app-factory.ts`; migrations + seeder run
-once per cold start). Build command:
+once per cold start).
 
-```bash
-npm ci && npm run build && npm --prefix server ci && npm --prefix server run build
-```
+**Project settings.** The repo has no `vercel.json`, so these values live in the
+Vercel dashboard (Project → Settings → Build & Deployment) and must match:
+
+| Setting | Value | Why |
+|---|---|---|
+| Framework preset | Other (or Vite) | the SPA is built by Vite |
+| Build Command | `npm ci && npm run build && npm --prefix server ci && npm --prefix server run build` | `api/*.js` import `../server/dist/vercel`, so the server must be compiled before the functions are bundled |
+| Output Directory | `dist` | the single-file SPA build |
+| Install Command | default | the build command installs both the root and `server/` packages itself |
+
+If these drift from the table, the API functions can fail at import time. Check
+the build log and a `/api/health` request after changing any of them.
 
 Notes: Vercel caps request bodies at **4.5 MB**, so proof uploads in production
 must stay under that (the in-app limit of 25 MB per file applies to self-hosted
@@ -204,9 +215,7 @@ development+recurrent budget splits, and writes **both** storage layers in one r
   the `budget_absorption` table (schema.sql + forward migration `0002_budget_absorption`)
 - `src/data/absorption.ts` — typed module imported directly by the Finance page
 
-Every record carries `source`, `sourceUrl`, `sourceReportDate` (report cover month,
-official upload date, or parliamentary repository deposit date) and `lastUpdated`.
-Periods or rates the CoB has not published stay absent or `null` — never estimated.
+Every record carries `source`, `sourceUrl`, `sourceReportDate` (nullable when the underlying report publication date is not recorded) and `lastUpdated` (dataset update timestamp, never a substitute for the report date). Periods or rates the CoB has not published stay absent or `null` — never estimated.
 Structural checks live in `node kenya-county-data/ingestion/validation/validate.mjs`.
 
 ### Data ingest — Tender anomalies

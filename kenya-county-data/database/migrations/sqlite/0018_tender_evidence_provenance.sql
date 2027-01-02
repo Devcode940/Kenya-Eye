@@ -1,0 +1,10 @@
+ALTER TABLE tender_anomalies ADD COLUMN original_publisher TEXT;
+ALTER TABLE tender_anomalies ADD COLUMN source_tier TEXT;
+ALTER TABLE tender_anomalies ADD COLUMN evidence_mode TEXT;
+ALTER TABLE tender_anomalies ADD COLUMN retrieval_method TEXT;
+ALTER TABLE tender_anomalies ADD COLUMN document_version TEXT;
+ALTER TABLE tender_anomalies ADD COLUMN retrieved_at TEXT;
+ALTER TABLE tender_anomalies ADD COLUMN amount_basis TEXT;
+ALTER TABLE tender_anomalies ADD COLUMN amount_qualifier TEXT;
+ALTER TABLE tender_anomalies ADD COLUMN period_start TEXT;
+ALTER TABLE tender_anomalies ADD COLUMN period_end TEXT;

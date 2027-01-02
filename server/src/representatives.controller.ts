@@ -62,6 +62,10 @@ export class RepresentativesController {
       offset,
     );
     setPaginationHeaders(res, page.total, limit, offset);
-    return page.items;
+    return page.items.map((row) => ({
+      ...row,
+      term_start: row.term_start === "N/A" ? null : row.term_start,
+      term_end: row.term_end === "N/A" ? null : row.term_end,
+    }));
   }
 }

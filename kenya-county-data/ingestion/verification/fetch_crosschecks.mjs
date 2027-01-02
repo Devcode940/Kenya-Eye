@@ -13,7 +13,7 @@
 // - confirming    → gapPct computed and <= 1.0
 // - discrepancy   → gapPct computed and > 1.0
 // - different-basis → gapPct is null; basisNote must explain the non-comparability
-// No side is silently preferred: both sides keep value/unit/source/url/reportDate/tier.
+// No side is silently preferred: both sides keep value/unit/source/url/reportDate, original publisher, retrieval method, direct/relayed evidence, document version and retrieval date.
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -21,7 +21,7 @@ import { fileURLToPath } from "node:url";
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, "..", "..", "..");
 
-const LAST_UPDATED = "2026-11-06";
+const LAST_UPDATED = "2026-12-31";
 
 function fail(message) {
   console.error(`FAIL: ${message}`);
@@ -120,6 +120,28 @@ function pbRecord(id) {
 const dsTotal = pdRecord("pd-stock-2026-08-total");
 if (dsTotal.amountB !== trTotalBn) fail(`treasury extract total ${trTotalBn} != dataset ${dsTotal.amountB}`);
 
+function inferPublisher(source) {
+  if (/Central Bank of Kenya|\bCBK\b/i.test(source)) return "Central Bank of Kenya";
+  if (/Controller of Budget|\bCoB\b/i.test(source)) return "Office of the Controller of Budget";
+  if (/Auditor-General|Office of the Auditor-General|\bOAG\b/i.test(source)) return "Office of the Auditor-General";
+  if (/PDMO|Public Debt Management Office/i.test(source)) return "Public Debt Management Office, The National Treasury";
+  if (/National Treasury|Treasury/i.test(source)) return "The National Treasury";
+  if (/World Bank/i.test(source)) return "World Bank";
+  if (/IMF|International Monetary Fund/i.test(source)) return "International Monetary Fund";
+  return source.split(/[—,]/)[0].trim();
+}
+function provenance(source, sourceUrl, reportDate, defaultTier, retrievalMethod) {
+  const relayed = /as reported by|reported by/i.test(source) ||
+    /riotimesonline\.com|tuko\.co\.ke|capitalfm\.africa|the-star\.co\.ke/i.test(sourceUrl);
+  return {
+    originalPublisher: inferPublisher(source),
+    retrievalMethod: relayed ? "media-relay" : retrievalMethod,
+    evidenceMode: relayed ? "relayed" : "direct",
+    documentVersion: source,
+    retrievedAt: null,
+    tier: relayed ? "secondary" : defaultTier,
+  };
+}
 function pdSide(id, unit) {
   const r = pdRecord(id);
   return {
@@ -128,7 +150,7 @@ function pdSide(id, unit) {
     source: r.source,
     sourceUrl: r.sourceUrl,
     reportDate: r.sourceReportDate,
-    tier: "primary",
+    ...provenance(r.source, r.sourceUrl, r.sourceReportDate, "primary", "direct-fetch"),
   };
 }
 function pbSide(id) {
@@ -139,7 +161,7 @@ function pbSide(id) {
     source: r.source,
     sourceUrl: r.sourceUrl,
     reportDate: r.sourceReportDate,
-    tier: "primary",
+    ...provenance(r.source, r.sourceUrl, r.sourceReportDate, "primary", "via-published-report"),
   };
 }
 function extractSide(ex, value, unit, tier) {
@@ -149,7 +171,7 @@ function extractSide(ex, value, unit, tier) {
     source: ex.headers.source,
     sourceUrl: ex.headers.url,
     reportDate: ex.headers.reportDate,
-    tier,
+    ...provenance(ex.headers.source, ex.headers.url, ex.headers.reportDate, tier, "verbatim-source-extract"),
   };
 }
 
@@ -183,6 +205,9 @@ function add({ id, topic, figure, status, basisNote, sideA, sideB }) {
   for (const side of [sideA, sideB]) {
     if (!["primary", "secondary"].includes(side.tier)) fail(`${id}: bad tier`);
     if (!side.sourceUrl.startsWith("https://")) fail(`${id}: side sourceUrl must be https`);
+    if (!side.originalPublisher || !side.retrievalMethod || !["direct", "relayed"].includes(side.evidenceMode)) fail(`${id}: missing evidence provenance`);
+    if (side.evidenceMode === "relayed" && side.tier !== "secondary") fail(`${id}: relayed evidence must use secondary tier`);
+    if (side.retrievedAt !== null && !/^\d{4}-\d{2}-\d{2}$/.test(side.retrievedAt)) fail(`${id}: invalid retrieval date`);
     if (!/^\d{4}(-\d{2}){0,2}$/.test(side.reportDate)) fail(`${id}: bad side reportDate ${side.reportDate}`);
   }
   records.push({
@@ -456,6 +481,7 @@ const meta = {
   ],
   notes: [
     "Status rules: confirming → gapPct <= 1.0; discrepancy → gapPct > 1.0; different-basis → gapPct null with basisNote explaining non-comparability.",
+    "Evidence tier describes the evidence actually retrieved, not only the original institution: media relays are secondary; originalPublisher is stored separately. retrievedAt is null when no retrieval timestamp was recorded.",
     "Secondary sources (World Bank, IMF) are verification-only: never preferred over primary Kenyan sources, never used to adjust them.",
     "Figures are recorded exactly as published (units and dates kept per side); no conversion, interpolation or estimation is applied.",
   ],

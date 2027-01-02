@@ -21,8 +21,10 @@ export interface Person {
   jurisdiction: string;
   countyCode?: number;
   /** ISO dates for current records; historical year-only terms use YYYY. */
-  termStart: string;
-  termEnd: string;
+  termStart: string | null;
+  termEnd: string | null;
+  /** Actual date the current officeholder took office; distinct from the 2022 election declaration date. */
+  effectiveDate?: string | null;
   bio?: string | null;
   bioSource?: string | null;
   email?: string | null;
@@ -36,6 +38,9 @@ export interface Person {
   image?: string | null;
   /** Optional URL for the source supporting the biography and term dates. */
   sourceUrl?: string | null;
+  /** Identity collision requiring manual source review before asserting the person is the same individual. */
+  identityReviewStatus?: "unresolved" | "resolved";
+  identityReviewNote?: string | null;
 }
 
 export interface County {
@@ -45,6 +50,10 @@ export interface County {
   population: number;
   area: number;
   density: number;
+  /** KNBS 2019 Census Volume I Table 2.4 provenance for population/area/density. */
+  demographicsReferenceYear: 2019;
+  demographicsSource: string;
+  demographicsSourceUrl: string;
   governor: Person;
   deputyGovernor?: Person;
   senator?: Person;
@@ -73,22 +82,51 @@ export interface CountyFinance {
   complianceScore?: number;
   notes?: string;
   source: string;
+  sourceUrl?: string | null;
+}
+
+export interface CountyGovernmentAggregateFinance {
+  fiscalYear: string;
+  scope: "county-government-aggregate";
+  approvedBudget: number | null;
+  actualExpenditure: number | null;
+  recurrentExpenditure: number | null;
+  developmentExpenditure: number | null;
+  overallAbsorption: number | null;
+  recurrentAbsorption: number | null;
+  developmentAbsorption: number | null;
+  pendingBills: number | null;
+  totalDebt: number | null;
+  source: string;
+  sourceUrl: string | null;
+  evidenceStatus: "secondary-relay-awaiting-direct-report" | "official-publication-relay";
+  originalPublisher?: string;
+  retrievalMethod?: string;
+  sourceReportDate?: string | null;
+  documentVersion?: string;
 }
 
 export interface NationalFinance {
   fiscalYear: string;
-  approvedBudget: number;
-  actualExpenditure: number;
-  recurrentExpenditure: number;
-  developmentExpenditure: number;
-  overallAbsorption: number;
-  recurrentAbsorption: number;
-  developmentAbsorption: number;
-  pendingBills: number;
-  totalDebt: number;
+  approvedBudget: number | null;
+  actualExpenditure: number | null;
+  recurrentExpenditure: number | null;
+  developmentExpenditure: number | null;
+  overallAbsorption: number | null;
+  recurrentAbsorption: number | null;
+  developmentAbsorption: number | null;
+  pendingBills: number | null;
+  totalDebt: number | null;
   auditOpinion: AuditOpinion;
   notes?: string;
   source: string;
+  sourceUrl?: string | null;
+  originalPublisher?: string;
+  retrievalUrl?: string | null;
+  retrievalMethod?: string;
+  sourceReportDate?: string | null;
+  documentVersion?: string;
+  evidenceStatus?: "secondary-relay-awaiting-direct-report" | "official-publication-relay";
 }
 
 export type PageId =
@@ -142,6 +180,75 @@ export interface PublicDebtRecord {
   lastUpdated: string;
 }
 
+// Source-specific debt/fiscal observations. Unlike the legacy PublicDebtRecord,
+// amount and unit are kept exactly in the publication's unit (including KSh
+// millions in Treasury annexes). Cross-source conversion lives only on a
+// reconciliation row, so no source value is overwritten or averaged.
+export type DebtSourceKind =
+  | "stock"
+  | "creditor"
+  | "domestic-holder"
+  | "domestic-instrument"
+  | "fiscal-revenue"
+  | "fiscal-expenditure"
+  | "fiscal-financing"
+  | "share"
+  | "holder-share";
+export type DebtSourceUnit = "Ksh billions" | "Ksh millions" | "USD billions" | "USD millions" | "percent";
+
+export interface DebtSourceRecord {
+  id: string;
+  series: string;
+  kind: DebtSourceKind;
+  group: string | null;
+  label: string;
+  /** Exact observation date; null for financial-year rows without a daily date. */
+  asOf: string | null;
+  /** Fiscal year or month label when the publication uses a period, not a stock date. */
+  period: string | null;
+  amount: number | null;
+  unit: DebtSourceUnit;
+  sharePct: number | null;
+  basis: string;
+  provisional: boolean;
+  source: string;
+  sourceUrl: string;
+  sourceReportDate: string;
+  lastUpdated: string;
+  extract: string;
+}
+
+export type DebtReconciliationStatus = "match" | "material difference" | "one source only" | "not comparable";
+
+export interface DebtSourceSide {
+  observationId: string;
+  source: string;
+  sourceUrl: string;
+  sourceReportDate: string;
+  lastUpdated: string;
+  asOf: string | null;
+  amount: number | null;
+  unit: DebtSourceUnit;
+  provisional: boolean;
+  basis: string;
+}
+
+/** A pairwise comparison, not a canonical value. Difference is right minus
+ * left after explicit KSh-billion conversion; null means not comparable. */
+export interface DebtReconciliationRecord {
+  id: string;
+  topic: string;
+  asOf: string | null;
+  status: DebtReconciliationStatus;
+  basisNote: string;
+  materialityThresholdKshBillions: number;
+  differenceKshBillions: number | null;
+  absoluteDifferenceKshBillions: number | null;
+  left: DebtSourceSide | null;
+  right: DebtSourceSide | null;
+  lastUpdated: string;
+}
+
 // Audit opinions (kenya-county-data/ingestion/audit).
 export interface AuditOpinionRecord {
   id: string;
@@ -156,7 +263,8 @@ export interface AuditOpinionRecord {
   disclaimerN: number | null;
   source: string;
   sourceUrl: string;
-  sourceReportDate: string;
+  sourceReportDate: string | null;
+  sourceDateStatus: "verified" | "not-recorded";
   lastUpdated: string;
 }
 
@@ -175,7 +283,8 @@ export interface PendingBillRecord {
   donorFundedM: number | null;
   source: string;
   sourceUrl: string;
-  sourceReportDate: string;
+  sourceReportDate: string | null;
+  sourceDateStatus: "verified" | "not-recorded";
   lastUpdated: string;
 }
 
@@ -215,6 +324,11 @@ export interface CrossCheckSide {
   sourceUrl: string;
   reportDate: string;
   tier: SourceTier;
+  originalPublisher: string;
+  retrievalMethod: "direct-fetch" | "search-index" | "media-relay" | "via-published-report" | "verbatim-source-extract";
+  evidenceMode: "direct" | "relayed";
+  documentVersion: string;
+  retrievedAt: string | null;
 }
 
 /**

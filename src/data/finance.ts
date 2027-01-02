@@ -1,20 +1,27 @@
-import type { AuditOpinion, CountyFinance, NationalFinance } from "../lib/types";
+import type { AuditOpinion, CountyFinance, CountyGovernmentAggregateFinance, NationalFinance } from "../lib/types";
 
 export const NATIONAL_FINANCE: NationalFinance[] = [
   {
     fiscalYear: "2024/25",
-    approvedBudget: 601_690,
-    actualExpenditure: 470_740,
-    recurrentExpenditure: 0,
-    developmentExpenditure: 126_640,
-    overallAbsorption: 78.0,
-    recurrentAbsorption: 0,
-    developmentAbsorption: 54.21,
-    pendingBills: 172_530,
-    totalDebt: 0,
+    approvedBudget: 4_371_700,
+    actualExpenditure: 4_031_110,
+    recurrentExpenditure: 3_485_310,
+    developmentExpenditure: 545_800,
+    overallAbsorption: 92.2,
+    recurrentAbsorption: 93,
+    developmentAbsorption: 89,
+    pendingBills: null,
+    totalDebt: null,
     auditOpinion: "Not Audited",
-    notes: "47 county governments spent Kshs 470.74B of Kshs 601.69B approved (78%). Development absorption 54.21% of Kshs 233.69B. County trade payables Kshs 172.53B, of which Nairobi City Kshs 86.90B (~50%).",
-    source: "CoB Annual CG-BIRR FY 2024/25 (via Nation Africa / People Daily, Sep 2025–2026)",
+    notes: "National-government scope only. Table 3.4 reports KSh 4,371.70B revised gross estimates and KSh 4,031.11B expenditure; the displayed 92% absorption is 92.2% when computed from the exact table values. PDF retrieved from an AfricaCheck mirror; the official CoB report index is linked and the original PDF has not been fetched directly.",
+    source: "CoB National Government BIRR FY 2024/25, Table 3.4 (official report PDF retrieved via AfricaCheck mirror)",
+    sourceUrl: "https://cob.go.ke/reports/national-government-budget-implementation-review-reports/",
+    originalPublisher: "Office of the Controller of Budget (Kenya)",
+    retrievalUrl: "https://africacheck.org/sites/default/files/media/documents/2025-11/Controller-of-Budget%20-Report-2024-25.pdf#page=56",
+    retrievalMethod: "AfricaCheck-hosted PDF mirror; official CoB report index verified, direct CoB PDF not retrieved",
+    sourceReportDate: "2025-08",
+    documentVersion: "National Government BIRR FY 2024/25, August 2025, Table 3.4",
+    evidenceStatus: "secondary-relay-awaiting-direct-report",
   },
   {
     fiscalYear: "2023/24",
@@ -60,6 +67,32 @@ export const NATIONAL_FINANCE: NationalFinance[] = [
     source: "OAG Audit Report FY 2021/22; National Treasury",
   },
 ];
+
+// FY2024/25 county-government aggregate. This is NOT central/national-government finance.
+// Values are taken from Table 9 of the National Treasury's 2025 BROP, which explicitly
+// attributes the county performance figures to the Controller of Budget. The underlying
+// CoB report is not bundled; this is an official-government publication relay, not a direct
+// CoB PDF extraction. County pending bills remain separate because they use another source.
+export const COUNTY_GOVERNMENT_AGGREGATE_FINANCE: CountyGovernmentAggregateFinance = {
+  fiscalYear: "2024/25",
+  scope: "county-government-aggregate",
+  approvedBudget: 601689.11,
+  actualExpenditure: 470735.36,
+  recurrentExpenditure: 346978.14,
+  developmentExpenditure: 123757.19,
+  overallAbsorption: 78.2,
+  recurrentAbsorption: 90.7,
+  developmentAbsorption: 56.5,
+  pendingBills: null,
+  totalDebt: null,
+  source: "National Treasury, 2026 Budget Policy Statement, Table 4.1 (FY 2024/25 County Governments Overall Expenditure; source of data: Controller of Budget)",
+  sourceUrl: "https://parliament.go.ke/sites/default/files/2026-02/The%202026%20Budget%20Policy%20Statement_0.pdf#page=79",
+  originalPublisher: "Controller of Budget (Kenya)",
+  retrievalMethod: "official National Treasury 2026 Budget Policy Statement, Table 4.1, hosted by Parliament",
+  sourceReportDate: "2026-02",
+  documentVersion: "2026 Budget Policy Statement, Table 4.1, PDF page 79",
+  evidenceStatus: "official-publication-relay",
+};
 
 export const COUNTY_FINANCE: CountyFinance[] = [
   { countyName: "Nairobi City", fiscalYear: "2023/24", approvedBudget: 41200, equitableShare: 13945, osrTarget: 19500, ownSourceRevenue: 11300, actualExpenditure: 22400, recurrentExpenditure: 19500, developmentExpenditure: 2900, overallAbsorption: 54.4, recurrentAbsorption: 87.0, developmentAbsorption: 3.3, auditOpinion: "Adverse", pendingBills: 24500, complianceScore: 62, notes: "Low development absorption + high pending bills flagged by CoG.", source: "CoB Annual CG-BIRR FY 2023/24" },
@@ -264,9 +297,9 @@ export const DEVOLUTION_HISTORY: DevolutionYear[] = [
   },
   {
     fiscalYear: "2024/25", equitableShareB: 387, countyBudgetB: 601.69, expenditureB: 470.74,
-    overallAbsorptionPct: 78.0, developmentAbsorptionPct: 54.21, osrCollectedB: 67.3, osrTargetB: null,
+    overallAbsorptionPct: null, developmentAbsorptionPct: null, osrCollectedB: 67.3, osrTargetB: null,
     auditUnmodified: 1, auditQualified: 44, auditAdverse: 2, auditDisclaimer: 0,
-    source: "CoB Annual CG-BIRR FY 2024/25 (spent 470.74B of 601.69B = 78%; dev 54.21% of 233.69B); DoRA (Amendment) Act 2024 (387.4B); CRA (OSR 67.3B); OAG Green Book FY 2024/25 Vol 1 (executives 1U/44Q/2A/0D; assemblies 9U/37Q)",
+    source: "CoB Annual CG-BIRR FY 2024/25: county budget and expenditure figures relayed through secondary reporting; absorption rates withheld pending direct report-table verification. DoRA (Amendment) Act 2024 (387.4B); CRA (OSR 67.3B); OAG Green Book FY 2024/25 Vol 1 (executives 1U/44Q/2A/0D; assemblies 9U/37Q)",
   },
 ];
 
@@ -280,8 +313,17 @@ export function getCountyTimeSeries(name: string): CountyFinance[] {
   );
 }
 
+function sumPresent(values: Array<number | null | undefined>): number | null {
+  const present = values.filter((value): value is number => value != null && Number.isFinite(value));
+  return present.length ? present.reduce((sum, value) => sum + value, 0) : null;
+}
+
+function meanPresent(values: Array<number | null | undefined>): number | null {
+  const present = values.filter((value): value is number => value != null && Number.isFinite(value));
+  return present.length ? present.reduce((sum, value) => sum + value, 0) / present.length : null;
+}
+
 export function getAggregateFrom(records: CountyFinance[]) {
-  const n = records.length || 1;
   const auditOpinionCounts = records.reduce(
     (acc, r) => {
       acc[r.auditOpinion] = (acc[r.auditOpinion] || 0) + 1;
@@ -289,18 +331,19 @@ export function getAggregateFrom(records: CountyFinance[]) {
     },
     {} as Record<AuditOpinion, number>,
   );
-  const sorted = [...records].sort((a, b) => (b.complianceScore || 0) - (a.complianceScore || 0));
+  const sorted = [...records].filter((r) => r.complianceScore != null).sort((a, b) => (b.complianceScore as number) - (a.complianceScore as number));
   return {
     count: records.length,
     totalApprovedBudget: records.reduce((s, r) => s + r.approvedBudget, 0),
     totalEquitableShare: records.reduce((s, r) => s + r.equitableShare, 0),
-    totalOsrCollected: records.reduce((s, r) => s + (r.ownSourceRevenue || 0), 0),
+    totalOsrCollected: sumPresent(records.map((r) => r.ownSourceRevenue)),
     totalOsrTarget: records.reduce((s, r) => s + r.osrTarget, 0),
-    totalPendingBills: records.reduce((s, r) => s + (r.pendingBills || 0), 0),
-    totalActualExpenditure: records.reduce((s, r) => s + (r.actualExpenditure || 0), 0),
-    avgOverallAbsorption: records.reduce((s, r) => s + (r.overallAbsorption || 0), 0) / n,
-    avgDevelopmentAbsorption: records.reduce((s, r) => s + (r.developmentAbsorption || 0), 0) / n,
-    avgCompliance: records.reduce((s, r) => s + (r.complianceScore || 0), 0) / n,
+    totalPendingBills: sumPresent(records.map((r) => r.pendingBills)),
+    totalActualExpenditure: sumPresent(records.map((r) => r.actualExpenditure)),
+    avgOverallAbsorption: meanPresent(records.map((r) => r.overallAbsorption)),
+    avgDevelopmentAbsorption: meanPresent(records.map((r) => r.developmentAbsorption)),
+    avgCompliance: meanPresent(records.map((r) => r.complianceScore)),
+    coverage: { totalRows: records.length, overallAbsorptionRows: records.filter((r) => r.overallAbsorption != null).length, developmentAbsorptionRows: records.filter((r) => r.developmentAbsorption != null).length, complianceRows: records.filter((r) => r.complianceScore != null).length, pendingBillsRows: records.filter((r) => r.pendingBills != null).length, actualExpenditureRows: records.filter((r) => r.actualExpenditure != null).length, osrCollectedRows: records.filter((r) => r.ownSourceRevenue != null).length },
     auditOpinionCounts,
     topPerformers: sorted.slice(0, 5),
     bottomPerformers: sorted.slice(-5).reverse(),
@@ -310,7 +353,7 @@ export function getAggregateFrom(records: CountyFinance[]) {
 
 export function getAggregate(fy = "2023/24") {
   const records = COUNTY_FINANCE.filter((r) => r.fiscalYear === fy);
-  const n = records.length || 1;
+
   const auditOpinionCounts = records.reduce(
     (acc, r) => {
       acc[r.auditOpinion] = (acc[r.auditOpinion] || 0) + 1;
@@ -318,18 +361,19 @@ export function getAggregate(fy = "2023/24") {
     },
     {} as Record<AuditOpinion, number>,
   );
-  const sorted = [...records].sort((a, b) => (b.complianceScore || 0) - (a.complianceScore || 0));
+  const sorted = [...records].filter((r) => r.complianceScore != null).sort((a, b) => (b.complianceScore as number) - (a.complianceScore as number));
   return {
     count: records.length,
     totalApprovedBudget: records.reduce((s, r) => s + r.approvedBudget, 0),
     totalEquitableShare: records.reduce((s, r) => s + r.equitableShare, 0),
-    totalOsrCollected: records.reduce((s, r) => s + (r.ownSourceRevenue || 0), 0),
+    totalOsrCollected: sumPresent(records.map((r) => r.ownSourceRevenue)),
     totalOsrTarget: records.reduce((s, r) => s + r.osrTarget, 0),
-    totalPendingBills: records.reduce((s, r) => s + (r.pendingBills || 0), 0),
-    totalActualExpenditure: records.reduce((s, r) => s + (r.actualExpenditure || 0), 0),
-    avgOverallAbsorption: records.reduce((s, r) => s + (r.overallAbsorption || 0), 0) / n,
-    avgDevelopmentAbsorption: records.reduce((s, r) => s + (r.developmentAbsorption || 0), 0) / n,
-    avgCompliance: records.reduce((s, r) => s + (r.complianceScore || 0), 0) / n,
+    totalPendingBills: sumPresent(records.map((r) => r.pendingBills)),
+    totalActualExpenditure: sumPresent(records.map((r) => r.actualExpenditure)),
+    avgOverallAbsorption: meanPresent(records.map((r) => r.overallAbsorption)),
+    avgDevelopmentAbsorption: meanPresent(records.map((r) => r.developmentAbsorption)),
+    avgCompliance: meanPresent(records.map((r) => r.complianceScore)),
+    coverage: { totalRows: records.length, overallAbsorptionRows: records.filter((r) => r.overallAbsorption != null).length, developmentAbsorptionRows: records.filter((r) => r.developmentAbsorption != null).length, complianceRows: records.filter((r) => r.complianceScore != null).length, pendingBillsRows: records.filter((r) => r.pendingBills != null).length, actualExpenditureRows: records.filter((r) => r.actualExpenditure != null).length, osrCollectedRows: records.filter((r) => r.ownSourceRevenue != null).length },
     auditOpinionCounts,
     topPerformers: sorted.slice(0, 5),
     bottomPerformers: sorted.slice(-5).reverse(),

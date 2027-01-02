@@ -10,11 +10,14 @@
     "build:api": "npm --prefix server run build",
     "preview": "vite preview",
     "lint": "eslint .",
+    "test": "vitest run",
+    "check": "npm run lint && tsc --noEmit && npm test && npm run build && npm --prefix server run check",
     "data:senate": "node scripts/fetch-senate.mjs",
     "data:absorption": "node kenya-county-data/ingestion/treasury/fetch_cob_absorption.mjs",
     "data:tender-anomalies": "node kenya-county-data/ingestion/tender-anomalies/fetch_tender_anomalies.mjs",
     "data:cecm": "node kenya-county-data/ingestion/cecm/fetch_cecm.mjs",
     "data:public-debt": "node kenya-county-data/ingestion/debt/fetch_public_debt.mjs",
+    "data:debt-source-series": "node kenya-county-data/ingestion/debt/fetch_debt_source_series.mjs",
     "data:audit-opinions": "node kenya-county-data/ingestion/audit/fetch_audit_opinions.mjs",
     "data:audit-findings": "node kenya-county-data/ingestion/audit/fetch_audit_findings.mjs",
     "data:pending-bills": "node kenya-county-data/ingestion/pending-bills/fetch_pending_bills.mjs",
@@ -55,6 +58,7 @@
     "typescript": "5.9.3",
     "typescript-eslint": "^8.77.0",
     "vite": "7.3.8",
-    "vite-plugin-singlefile": "2.3.0"
+    "vite-plugin-singlefile": "2.3.0",
+    "vitest": "^5.1.2"
   }
 }

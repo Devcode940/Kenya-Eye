@@ -36,7 +36,7 @@ export interface PendingBillRow {
   donorFundedM: number | null;
   source: string;
   sourceUrl: string;
-  sourceReportDate: string;
+  sourceReportDate: string | null;
   lastUpdated: string;
 }
 

@@ -10,6 +10,11 @@ export interface VerifiedSourceRecord {
   tier: SourceTier;
   officialUrl: string;
   retrieval: string;
+  originalPublisher: string;
+  retrievalMethod: string;
+  evidenceMode: "direct" | "relayed" | "mixed" | "registered";
+  documentVersion: string | null;
+  retrievedAt: string | null;
   status: "figures-ingested" | "registered";
   usedIn: string[];
   notes: string;
@@ -18,8 +23,8 @@ export interface VerifiedSourceRecord {
 
 export const VERIFIED_SOURCES_META = {
   "dataset": "verified-sources",
-  "description": "Registry of the eleven official / high-trust source categories of the verified-data layer, with primary (Kenyan official) vs secondary (international) tiering, retrieval method, and ingestion status.",
-  "lastUpdated": "2026-11-06",
+  "description": "Registry separates original publisher, publisher tier, actual retrieval method, direct/relayed evidence mode, document version and retrieval timestamp.",
+  "lastUpdated": "2026-12-31",
   "categories": [
     "cbk",
     "pdmo",
@@ -34,10 +39,11 @@ export const VERIFIED_SOURCES_META = {
     "wb-imf"
   ],
   "notes": [
-    "Tier rule: primary = official Kenyan sources; secondary = World Bank / IMF — cross-check only, never preferred over primary Kenyan sources.",
-    "Status rule: figures-ingested requires verified verbatim figures; registered means no figure has been asserted yet (explicit gap — never estimated).",
-    "Retrieval: direct-fetch (fetched from the source domain), search-index (published page via its search index when direct fetch failed), via-published-report (asserted from verbatim published reports of the agency's statements), registered-only (onboarded, no figures asserted)."
-  ]
+    "Publisher tier identifies the institution; it does not prove direct retrieval.",
+    "Evidence mode is separate: direct, relayed, mixed or registered. Cross-check sides carry their own evidence mode and tier.",
+    "retrievedAt is null where the actual retrieval timestamp was not captured; lastUpdated is only the dataset update timestamp."
+  ],
+  "lastUpdatedMeaning": "Dataset metadata update timestamp only; not a report publication date or source retrieval date."
 } as const;
 
 export const VERIFIED_SOURCES: VerifiedSourceRecord[] = [
@@ -54,7 +60,12 @@ export const VERIFIED_SOURCES: VerifiedSourceRecord[] = [
       "crosschecks"
     ],
     "notes": "Government Finance Statistics and Weekly Bulletin figures are asserted from the published text of CBK releases (search index of centralbank.go.ke and reports of it); the /public-debt/ path was not directly retrievable from the ingest environment — no figure is taken from an unasserted page.",
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2026-12-31",
+    "originalPublisher": "Central Bank of Kenya",
+    "retrievalMethod": "search-index",
+    "evidenceMode": "mixed",
+    "documentVersion": null,
+    "retrievedAt": null
   },
   {
     "id": "pdmo",
@@ -68,7 +79,12 @@ export const VERIFIED_SOURCES: VerifiedSourceRecord[] = [
       "crosschecks"
     ],
     "notes": "Monthly external creditor table (Jul 2025 – Aug 2026, updated 30 Oct 2026) asserted verbatim for cross-checks; the direct fetch returned HTTP 500 at ingest, so figures come from the published page's search index.",
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2026-12-31",
+    "originalPublisher": "Public Debt Management Office, The National Treasury",
+    "retrievalMethod": "search-index",
+    "evidenceMode": "direct",
+    "documentVersion": "PDMO External Debt by Creditor Category, updated 30 October 2026",
+    "retrievedAt": null
   },
   {
     "id": "treasury",
@@ -83,7 +99,12 @@ export const VERIFIED_SOURCES: VerifiedSourceRecord[] = [
       "crosschecks"
     ],
     "notes": "Public Debt Monthly Bulletins fetched directly from treasury.go.ke and asserted figure-by-figure (domestic/external split, creditor Annex II).",
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2026-12-31",
+    "originalPublisher": "The National Treasury, Republic of Kenya",
+    "retrievalMethod": "direct-fetch",
+    "evidenceMode": "direct",
+    "documentVersion": "National Treasury Public Debt Monthly Bulletin, August 2026",
+    "retrievedAt": null
   },
   {
     "id": "cob",
@@ -99,7 +120,12 @@ export const VERIFIED_SOURCES: VerifiedSourceRecord[] = [
       "crosschecks"
     ],
     "notes": "BIRR figures are asserted from verbatim extracts of published reports and the repo finance dataset; the BIRR PDFs were not directly fetchable from the ingest environment, so per-report URLs are never invented (the reports index is cited).",
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2026-12-31",
+    "originalPublisher": "Office of the Controller of Budget",
+    "retrievalMethod": "via-published-report",
+    "evidenceMode": "relayed",
+    "documentVersion": null,
+    "retrievedAt": null
   },
   {
     "id": "oag",
@@ -116,7 +142,12 @@ export const VERIFIED_SOURCES: VerifiedSourceRecord[] = [
       "crosschecks"
     ],
     "notes": "Opinions and findings are asserted from verbatim extracts of published OAG reports via their search index / published reports; oagkenya.go.ke PDFs were fetch-blocked at ingest, so unasserted details stay absent (N/A).",
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2026-12-31",
+    "originalPublisher": "Office of the Auditor-General",
+    "retrievalMethod": "search-index",
+    "evidenceMode": "mixed",
+    "documentVersion": null,
+    "retrievedAt": null
   },
   {
     "id": "eacc-odpp",
@@ -130,7 +161,12 @@ export const VERIFIED_SOURCES: VerifiedSourceRecord[] = [
       "tender-anomalies"
     ],
     "notes": "ODPP publishes at https://odpp.go.ke/ (verified). Findings are ingested from verbatim published reports of EACC/ODPP statements, each record citing the reporting vehicle — house precedent for official statements not fetchable as primary pages.",
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2026-12-31",
+    "originalPublisher": "Ethics and Anti-Corruption Commission and Office of the Director of Public Prosecutions",
+    "retrievalMethod": "via-published-report",
+    "evidenceMode": "relayed",
+    "documentVersion": null,
+    "retrievedAt": null
   },
   {
     "id": "ppra-ppard",
@@ -144,7 +180,12 @@ export const VERIFIED_SOURCES: VerifiedSourceRecord[] = [
       "tender-anomalies"
     ],
     "notes": "PPARD decisions and PPRA findings are cited through published reports of the boards' determinations, with the reporting vehicle named in each record.",
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2026-12-31",
+    "originalPublisher": "Public Procurement Regulatory Authority and Public Procurement Administrative Review Board",
+    "retrievalMethod": "via-published-report",
+    "evidenceMode": "relayed",
+    "documentVersion": null,
+    "retrievedAt": null
   },
   {
     "id": "knbs",
@@ -159,7 +200,12 @@ export const VERIFIED_SOURCES: VerifiedSourceRecord[] = [
       "education"
     ],
     "notes": "Census 2019 and Economic Survey figures feed the county domain datasets (demographics, education and related) through the verified in-app data pipeline.",
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2026-12-31",
+    "originalPublisher": "Kenya National Bureau of Statistics",
+    "retrievalMethod": "via-published-report",
+    "evidenceMode": "direct",
+    "documentVersion": "2019 Kenya Population and Housing Census, Volume I, Table 2.4",
+    "retrievedAt": null
   },
   {
     "id": "gazette",
@@ -173,7 +219,12 @@ export const VERIFIED_SOURCES: VerifiedSourceRecord[] = [
       "gazette"
     ],
     "notes": "Kenya Gazette appointment notices are asserted verbatim from Kenya Law official gazette PDFs (search index at ingest); only notices whose full text was retrieved are ingested — the rest stay absent (N/A).",
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2026-12-31",
+    "originalPublisher": "Government Printer / Kenya Law (National Council for Law Reporting)",
+    "retrievalMethod": "search-index",
+    "evidenceMode": "direct",
+    "documentVersion": null,
+    "retrievedAt": null
   },
   {
     "id": "crb",
@@ -185,7 +236,12 @@ export const VERIFIED_SOURCES: VerifiedSourceRecord[] = [
     "status": "registered",
     "usedIn": [],
     "notes": "Non-personal CRB sector aggregates (e.g. Bank Supervision Annual Report credit-report request counts) are identified but not yet asserted verbatim from the official CBK publication — registered so future figures land under the same extraction rules; no figure is estimated or copied from a relay in the meantime.",
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2026-12-31",
+    "originalPublisher": "Central Bank of Kenya (credit reference bureau regulation)",
+    "retrievalMethod": "registered-only",
+    "evidenceMode": "registered",
+    "documentVersion": null,
+    "retrievedAt": null
   },
   {
     "id": "wb-imf",
@@ -199,6 +255,11 @@ export const VERIFIED_SOURCES: VerifiedSourceRecord[] = [
       "crosschecks"
     ],
     "notes": "SECONDARY verification only — IMF publishes at https://www.imf.org/en/Countries/KEN. Kenya figures from the World Bank (public debt note, end-2023) and the IMF (Data Quality Assessment TA report, Apr 2026) are compared against primary Kenyan sources with explicit basis notes and are never preferred over them.",
-    "lastUpdated": "2026-11-06"
+    "lastUpdated": "2026-12-31",
+    "originalPublisher": "World Bank and International Monetary Fund",
+    "retrievalMethod": "search-index",
+    "evidenceMode": "direct",
+    "documentVersion": "World Bank Kenya public debt note (end-2023) and IMF Kenya public debt statistics assessment (2026)",
+    "retrievedAt": null
   }
 ];
