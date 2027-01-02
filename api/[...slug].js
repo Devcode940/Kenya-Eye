@@ -2,7 +2,7 @@
 // Nest express listener (global prefix "api" matches the original URL — no
 // rewrites, so req.url is preserved). The app is created once per lambda
 // instance; migrations and the seeder run inside app.init().
-import { handleVercelRequest } from "../server/dist/vercel";
+import { handleVercelRequest } from "../server/dist/vercel.js";
 
 // First cold start runs the migration ledger + seeder, and assistant answers
 // may call Gemini — give the function headroom (hobby allows up to 300s).
