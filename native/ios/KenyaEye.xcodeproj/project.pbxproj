@@ -107,6 +107,11 @@
 			dependencies = (
 			);
 			name = KenyaEye;
+			packageProductDependencies = (
+				BB0000000000000000000001 /* FirebaseAuth */,
+				BB0000000000000000000002 /* GoogleSignIn */,
+				BB0000000000000000000003 /* FirebaseCore */,
+			);
 			productName = KenyaEye;
 			productReference = AA000000000000000000000C /* KenyaEye.app */;
 			productType = "com.apple.product-type.application";
