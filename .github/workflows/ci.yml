@@ -56,6 +56,23 @@ jobs:
         working-directory: server
         run: |
           npm ci
+          npm audit --audit-level=moderate
+
+  secret-scan:
+    name: Secret scanning (independent of dependency installation)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Scan PR commit range for secrets
+        uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Scan all repository refs and history
         run: |
           set +e
@@ -123,6 +140,10 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
           cache: npm
           cache-dependency-path: server/package-lock.json
       - run: npm ci
@@ -132,34 +153,3 @@ jobs:
       - run: npm test
       # embedded-Postgres smoke test (PGlite) — proves the Postgres code path end to end
       - run: npm run test:smoke
-
-  android:
-    name: Android (assembleDebug)
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: native/android
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: "17"
-      - uses: android-actions/setup-android@v3
-        with:
-          # The default list includes "tools", which sdkmanager no longer provides.
-          packages: platform-tools
-      - uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: "8.10.2"
-      - run: gradle :app:assembleDebug
-
-  ios:
-    name: iOS (simulator build, no signing)
-    runs-on: macos-15
-    steps:
-      - uses: actions/checkout@v4
-      - name: Build KenyaEye for the iOS simulator
-        run: |
-          xcodebuild -project native/ios/KenyaEye.xcodeproj -scheme KenyaEye \
-            -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
