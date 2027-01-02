@@ -1,0 +1,186 @@
+# source: The National Treasury Public Debt Bulletin, September 2026
+# publisher: National Treasury (Public Debt Management Office), Kenya
+# url: https://treasury.go.ke/sites/default/files/Debt%20Monthly%20Bulletins/September%202026%20Monthly%20Bulletin.pdf
+# reportDate: 2026-09-30
+# note: Selected verbatim text and tables extracted directly from the official September 2026 PDF. Amounts in the annexes are Ksh millions; narrative amounts are Ksh billions. Rows shown as '-' are retained as unpublished/null in the structured output. No values are estimated or interpolated. Annex IV is retained with its published 1 July–31 August 2026 heading; it is not treated as a September flow.
+
+## 2. Public Debt Stock
+
+As at the end of September 2026, total public debt stood
+at Ksh 13,532.78 billion up from Ksh 13,467.52 billion
+at end August 2026. This represented 72.7 percent of
+GDP<sup>1</sup> in nominal terms (equivalent to 66.9 per cent of
+GDP in Present Value terms). Domestic debt stock
+amounted to Ksh 7,784.63 billion (41.8 percent of GDP).
+External debt stock was Ksh 5,748.16 billion (30.9 percent
+of GDP). The composition of total debt was 57.5 percent
+domestic and 42.5 percent external debt (see Chart 1).
+
+**Chart 1: Composition of Public and Publicly Guaranteed**
+**Debt (September 2026)**
+
+| Category | Share of public and publicly guaranteed debt (September 2026) (%) |
+| --- | --- |
+| External Debt | 42.5 |
+| Domestic Debt | 57.5 |
+
+## 3. External Debt
+
+The total external debt stock decreased by Ksh 50.97 billion
+from Ksh 5,799.13 billion at the end of August 2026 to Ksh
+5,748.16 billion at the end of September 2026 due to
+repayments. Bilateral external debt decreased by Ksh 17.27
+billion from Ksh 985.69 billion to Ksh 968.42 billion,
+
+multilateral debt decreased by Ksh 25.65 billion from Ksh
+3,205.84 billion to Ksh 3,180.19 billion, Commercial debt
+reduced by Ksh 7.98 billion from Ksh 1,537.02 billion to
+Ksh 1,529.04 billion and guaranteed debt decreased by Ksh
+0.08 billion from Ksh 70.58 billion to Ksh 70.50 billion
+during the same period (see Annex II). **Chart 2** shows the
+composition of external debt at the end of September 2026.
+
+**Chart 2: External Debt Categories at end of September 2026
+(Percent of Total External Debt)**
+
+| Category | Share of total external debt (%) |
+| --- | --- |
+| Bilateral | 16.8 |
+| Multilateral | 55.3 |
+| Commercial Banks | 2.6 |
+| Eurobonds | 23.7 |
+| Suppliers Credit | 0.2 |
+| Guaranteed | 1.2 |
+
+### 3.3 External Debt Service
+
+The actual cumulative external debt service at the end of
+September 2026 was Ksh 150.99 billion against the financial
+year budget of Ksh 680.38 billion. Debt service to bilateral
+creditors accounted for 39 percent of the total cumulative
+debt service, while debt service to commercial and
+multilateral creditors accounted for 42 percent and 19
+percent, respectively, for the period ending September 2026.
+External debt service for September 2026 was Ksh 49.43
+billion, comprising principal repayments of Ksh 30.28
+billion and interest payments of Ksh 19.15 billion.
+
+## 4. Domestic Debt
+
+Domestic debt stock increased due to net borrowing of Ksh
+116.24 billion, from Ksh 7,668.39 billion as at the end of
+August 2026 to Ksh 7,784.63 billion as at the end of
+September 2026. The stock of Treasury Bills increased by
+Ksh 3.92 billion from Ksh 1,202.59 billion as at the end of
+August 2026 to Ksh 1,206.51 billion as at the end of
+September 2026, while the stock of Treasury Bonds
+increased by Ksh 102.98 billion from Ksh 6,365.63 billion
+to Ksh 6,468.61 billion over the same period. Other debts,
+(including pre-1997 government debt, government overdraft
+at the Central Bank of Kenya, advances from commercial
+banks and IMF SDR allocation) increased by Ksh 9.33
+billion from Ksh 100.17 billion to Ksh 109.50 billion during
+the same period (see Annex III).
+
+### 4.3 Net Domestic Financing
+
+The net cumulative domestic financing at the end of
+September 2026 was Ksh 529.33 billion against an annual
+target of Ksh 897.96 billion for FY 2026/27.
+
+### 4.5 Domestic Interest Payments
+
+At the end of September 2026, cumulative total domestic
+interest payments amounted to Ksh 243.85 billion against an
+annual budget of Ksh 986.73 billion for FY 2026/27. In
+September 2026, the actual domestic interest payments
+amounted to Ksh 64.75 billion. Interest payments for
+Treasury Bonds and Bills in September 2026 were Ksh 57.01
+billion and Ksh 7.70 billion respectively, while total interest
+payments on the overdraft and interest on the Pre-1997
+Government Overdraft amounted to Ksh 0.04 billion.
+
+**Annex I: Stock of Domestic Debt by Holders as at the End
+of September 2026 in Ksh (Millions)**
+
+| DOMESTIC DEBT BY HOLDER | Aug-26 | Sep-26 | Change |
+| --- | --- | --- | --- |
+| Banks | 2,616,799.34 | 2,604,839.34 | (11,960.00) |
+| Non-Financial Corporations | 113,710.14 | 116,978.19 | 3,268.05 |
+| Pensions | 1,056,836.04 | 1,063,559.89 | 6,723.85 |
+| Insurance Companies | 1,050,363.83 | 1,070,898.58 | 20,534.75 |
+| Households | 471,782.12 | 475,295.90 | 3,513.78 |
+| Non-Residents | 341,848.65 | 349,841.75 | 7,993.10 |
+| Other Financial Corporations | 1,328,259.24 | 1,385,902.51 | 57,643.27 |
+| Non-Profit Institutions | 68,745.19 | 70,030.64 | 1,285.45 |
+| General Government | 519,880.43 | 537,777.68 | 17,897.25 |
+| Others | 100,165.03 | 109,503.82 | 9,338.79 |
+| TOTALS | 7,668,390.01 | 7,784,628.30 | 116,238.29 |
+
+**Source:  Central Bank of Kenya**
+
+**Annex 11: Stock of Public and Publicly Guaranteed External Debt
+by Source as at the End of September 2026 in Ksh (Millions)**
+CREDITOR Stock at the End
+
+Stock at the End CHANGE
+
+| CREDITOR | Stock at the End August 2026 | Stock at the End September 2026 | CHANGE |
+| --- | --- | --- | --- |
+| BILATERAL |  |  |  |
+| BELGIUM | 24,475.78 | 25,026.58 | 550.80 |
+| Hungary | 596.69 | 647.21 | 50.52 |
+| AUSTRIA | 1,426.22 | 1,396.53 | (29.69) |
+| DENMARK | 30.65 | 30.01 | (0.64) |
+| FINLAND | - | - | - |
+| FRANCE | 103,136.25 | 100,084.61 | (3,051.65) |
+| GERMANY | 55,769.36 | 53,098.40 | (2,670.96) |
+| ITALY | 43,119.33 | 42,410.81 | (708.52) |
+| JAPAN | 92,230.82 | 92,662.94 | 432.12 |
+| USA | 8,048.89 | 170.16 | (7,878.73) |
+| SPAIN | 16,883.78 | 16,441.92 | (441.86) |
+| Other PARIS CLUB | 7,739.82 | 7,578.70 | (161.13) |
+| Other NON -PARIS CLUB | 27,446.40 | 27,507.64 | 61.25 |
+| CHINA | 604,785.44 | 601,367.47 | (3,417.97) |
+| Sub Total | 985,689.42 | 968,422.97 | (17,266.45) |
+| MULTILATERAL |  |  |  |
+| ADB/ADF | 567,889.48 | 563,329.71 | (4,559.77) |
+| EEC/EIB | 30,111.88 | 28,631.01 | (1,480.87) |
+| IDA | 1,793,656.73 | 1,777,401.18 | (16,255.54) |
+| IFAD | 42,616.34 | 42,182.47 | (433.87) |
+| IMF | 447,326.96 | 444,454.15 | (2,872.81) |
+| Others | 324,239.54 | 324,188.28 | (51.26) |
+| Sub Total | 3,205,840.91 | 3,180,186.80 | (25,654.11) |
+| COMMERCIAL |  |  |  |
+| Commercial Bank | 161,779.22 | 150,436.57 | (11,342.65) |
+| International Sovereign Bond | 1,360,904.87 | 1,364,479.28 | 3,574.41 |
+| Suppliers Credit | 14,334.96 | 14,126.93 | (208.03) |
+| Sub Total | 1,537,019.05 | 1,529,042.78 | (7,976.26) |
+| Total Central Government | 5,728,549.38 | 5,677,652.56 | (50,896.82) |
+| GUARANTEED |  |  |  |
+| JAPAN | 60,872.22 | 60,771.62 | (100.60) |
+| GERMANY | - | - | - |
+| Kenya Airways (Commercial Debt) | 9,705.79 | 9,731.28 | 25.49 |
+| Sub Total | 70,578.00 | 70,502.90 | (75.11) |
+| CENTRAL GOVERNMENT+ GUARANTEED TOTAL DEBT | 5,799,127.38 | 5,748,155.45 | (50,971.93) |
+
+**Source: National Treasury**
+
+**Annex III: Stock of Domestic Debt as at the End of**
+**September 2026 in Ksh (Millions)**
+
+|  | Aug-26 | Sep-26 | Difference |
+| --- | --- | --- | --- |
+| T-Bills | 1,202,590.90 | 1,206,511.55 | 3,920.65 |
+| T-Bonds | 6,365,634.08 | 6,468,612.93 | 102,978.85 |
+| Others | 25,627.58 | 35,445.43 | 9,817.85 |
+| IMF SDR Allocation | 74,537.45 | 74,058.39 | (479.06) |
+| TOTALS | 7,668,390.01 | 7,784,628.30 | 116,238.29 |
+
+**Source: National Treasury**
+
+ANNEX IV: NEW LOANS CONTRACTED BY THE GOVERNMENT OF KENYA FROM 1<sup>ST</sup> JULY 2026 TO 31<sup>ST</sup> AUGUST 2026
+During the period, the Government contracted new loans from the African Development Bank and the International Development Association as shown in
+the table below.
+
+[Annex IV loan rows are not used for the September stock or fiscal-flow series; the published heading ends on 31 August 2026.]

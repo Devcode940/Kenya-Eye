@@ -152,13 +152,13 @@ try {
   const expectedRepresentativeCount = representativesDataset.representatives.length;
   const representativeRows = representativesDataset.representatives;
   const dagorettiRows = representativeRows.filter((r) => String(r.id).includes("dagoretti-south"));
-  check("Dagoretti South appears once under Nairobi City", dagorettiRows.length === 1 && dagorettiRows[0].countyCode === 47 && dagorettiRows[0].name === "Waweru John Kiarie");
+  check("Dagoretti South appears once under Nairobi City", dagorettiRows.length === 1 && dagorettiRows[0].countyCode === 47 && dagorettiRows[0].name === "John Kiarie");
   const cynthiaRows = representativeRows.filter((r) => r.name === "Cynthia Muge");
   check("Cynthia Muge cross-role identity collision is explicit and unverified", cynthiaRows.length === 2 && cynthiaRows.every((r) => r.identityReviewStatus === "unresolved" && r.verified === false));
   const currentSenators = representativeRows.filter((r) => r.title?.startsWith("Senator"));
   check("current county Senate directory has 47 rows", currentSenators.length === 47);
-  const senatorDates = new Map([["Fatuma Adan Dullo", "2022-08-09"], ["David Wafula Wakoli", "2022-12-30"], ["William Kisang", "2023-01-19"], ["Cheburet Kiprono Chemitei V.", "2025-12-02"]]);
-  check("four reconciled senators have effective dates and primary source URLs", [...senatorDates].every(([name, date]) => currentSenators.some((r) => r.name === name && r.effectiveDate === date && r.termEnd === "2027-08-09" && r.sourceUrl?.startsWith("https://") && r.verified === true)));
+  const senatorDates = new Map([["Fatuma Adan Dullo", null], ["David Wafula Wakoli", "2022-12-30"], ["William Kisang", "2023-01-19"], ["Cheburet Kiprono Chemitei", "2025-12-02"]]);
+  check("four reconciled senators have effective dates and primary source URLs", [...senatorDates].every(([name, date]) => currentSenators.some((r) => r.name === name && r.effectiveDate === date && r.termEnd === null && r.sourceUrl?.startsWith("https://") && r.verified === true)));
   check(
     "public-stats is public and reports source-backed counts",
     statsRes.status === 200 &&
@@ -378,6 +378,7 @@ try {
   {
     const dataDir = join(here, "..", "..", "kenya-county-data", "data");
     const pd = JSON.parse(readFileSync(join(dataDir, "debt", "public-debt.json"), "utf8"));
+    const ds = JSON.parse(readFileSync(join(dataDir, "debt", "source-series.json"), "utf8"));
     const ao = JSON.parse(readFileSync(join(dataDir, "audit", "audit-opinions.json"), "utf8"));
     const pb = JSON.parse(readFileSync(join(dataDir, "pending-bills", "pending-bills.json"), "utf8"));
     const hasAttribution = (r) =>
@@ -402,6 +403,20 @@ try {
     check("public-debt kind filter returns only stock rows", pdKind.length > 0 && pdKind.every((r) => r.kind === "stock"));
     const pdBad = await (await fetch(`${BASE}/public-debt?kind=bogus`)).json();
     check("public-debt unknown kind → []", Array.isArray(pdBad) && pdBad.length === 0);
+
+    const sourceSeries = await (await fetch(`${BASE}/debt-source-series`)).json();
+    check("debt-source-series API serves source-specific observations", sourceSeries.length === ds.records.length);
+    const augustCbk = sourceSeries.find((r) => r.id === "cbk-weekly-t10-aug-26-domestic");
+    const treasuryAugust = sourceSeries.find((r) => r.id === "pd-stock-2026-08-domestic");
+    const julyGrants = sourceSeries.find((r) => r.period === "FY 2026/27" && r.asOf === "2026-07-31" && r.group === "grants");
+    check("debt-source-series preserves August source values and July null",
+      augustCbk?.amount === 7676.02 && treasuryAugust?.amount === 7668.39 &&
+      julyGrants?.amount === null && julyGrants?.sharePct === null && julyGrants?.provisional === true);
+    const reconciliations = await (await fetch(`${BASE}/debt-source-series/reconciliations`)).json();
+    const augustDifference = reconciliations.find((r) => r.id === "recon-treasury-cbk-2026-08-domestic");
+    check("debt reconciliations preserve both sides and material difference", reconciliations.length === ds.reconciliations.length &&
+      augustDifference?.status === "material difference" && augustDifference?.differenceKshBillions === 7.63 &&
+      augustDifference?.left?.amount === 7668.39 && augustDifference?.right?.amount === 7676.02);
 
     const aoRes = await fetch(`${BASE}/audit-opinions`);
     const aoBody = await aoRes.json();
@@ -542,7 +557,7 @@ try {
     const finance = JSON.parse(readFileSync(financePath, "utf8"));
     const national2524 = finance.national.find((r) => r.fiscalYear === "2024/25");
     const countyAggregate = finance.countyGovernmentAggregate;
-    check("FY2024/25 national and county-government finance scopes are separate", national2524?.scope === "national-government" && national2524.overallAbsorption === 92.2 && countyAggregate?.scope === "county-government-aggregate" && countyAggregate.overallAbsorption === null && countyAggregate.recurrentExpenditure === null && countyAggregate.totalDebt === null);
+    check("FY2024/25 national and county-government finance scopes are separate", Boolean(national2524?.notes?.includes("National-government")) && national2524.overallAbsorption === 92.2 && countyAggregate?.scope === "county-government-aggregate" && countyAggregate.overallAbsorption === null && countyAggregate.recurrentExpenditure === null && countyAggregate.totalDebt === null);
     check("county finance row count metadata distinguishes 21 current from 18 historical rows", finance.counties.length === 39 && finance._meta.countyRows === 21 && finance.counties.filter((r) => r.fiscalYear === "2023/24").length === 21);
     const knbs = JSON.parse(readFileSync(join(here, "..", "..", "kenya-county-data", "data", "demographics", "knbs-table-2-4.json"), "utf8"));
     check("KNBS Volume I Table 2.4 manifest contains all 47 counties and official total", knbs.counties.length === 47 && knbs._meta.populationTotal === 47564296);

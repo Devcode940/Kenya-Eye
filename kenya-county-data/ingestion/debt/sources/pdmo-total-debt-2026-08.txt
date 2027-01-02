@@ -1,0 +1,30 @@
+# source: Public Debt Management Office — Total Debt
+# publisher: Public Debt Management Office, The National Treasury, Kenya
+# url: https://pdmo.treasury.go.ke/total-debt
+# reportDate: 2026-08-31
+# updated: 2026-08-31
+# note: Selected verbatim tables and text extracted directly from the official PDMO page. The page's latest monthly bulletin link was August 2026 when checked; the September Treasury bulletin is ingested from its own official PDF. Values are KSh billions as published. Financial-year rows are not converted into daily stock dates.
+
+## Public debt stock trend
+
+| Category | Total public debt |
+| --- | --- |
+| FY 2020/21 | 7,696.64 |
+| FY 2021/22 | 8,634.91 |
+| FY 2022/23 | 10,278.88 |
+| FY 2023/24 | 10,581.99 |
+| FY 2024/25 | 11,814.47 |
+| FY 2025/26 | 13,120.87 |
+
+Public debt stock by financial year (KSh Bn)
+
+KSh Bn · FY 2020/21 – FY 2025/26
+
+## Domestic vs external
+
+Aug 2026
+
+- Domestic debt KES 7.67 Tn, 56.9% of total
+- External debt KES 5.80 Tn, 43.1% of total
+
+Domestic debt is borrowed in Kenya Shillings through Treasury Bonds and Bills; external debt is owed to foreign creditors, mostly in foreign currency.

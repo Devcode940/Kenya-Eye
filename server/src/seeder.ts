@@ -579,3 +579,97 @@ export async function seedHistoricalOfficeholders(driver: DbDriver, opts: SeedOp
     await driver.execute(sql, values);
   }
 }
+
+interface DebtSourceSeedRecord {
+  id: string;
+  series: string;
+  kind: string;
+  group: string | null;
+  label: string;
+  asOf: string | null;
+  period: string | null;
+  amount: number | null;
+  unit: string;
+  sharePct: number | null;
+  basis: string;
+  provisional: boolean;
+  source: string;
+  sourceUrl: string;
+  sourceReportDate: string;
+  lastUpdated: string;
+  extract: string;
+}
+
+interface DebtReconciliationSeedRecord {
+  id: string;
+  topic: string;
+  asOf: string | null;
+  status: string;
+  basisNote: string;
+  materialityThresholdKshBillions: number;
+  differenceKshBillions: number | null;
+  absoluteDifferenceKshBillions: number | null;
+  left: { observationId: string } | null;
+  right: { observationId: string } | null;
+  lastUpdated: string;
+}
+
+/** Seed/upgrade the source-specific debt register independently of the main
+ * county seed. Existing databases therefore receive migration 0019's rows even
+ * when counties are already present. */
+export async function seedDebtSourceSeries(driver: DbDriver, opts: SeedOptions): Promise<void> {
+  const file = join(opts.dataDir, "data", "debt", "source-series.json");
+  if (!existsSync(file)) return;
+  const parsed = JSON.parse(readFileSync(file, "utf8")) as {
+    records?: DebtSourceSeedRecord[];
+    reconciliations?: DebtReconciliationSeedRecord[];
+  };
+  if (!Array.isArray(parsed.records) || !Array.isArray(parsed.reconciliations)) {
+    throw new Error("source-series.json must contain records and reconciliations arrays");
+  }
+  const ids = new Set<string>();
+  for (const r of parsed.records) {
+    if (!r.id || ids.has(r.id) || !r.series || !r.unit || !r.sourceUrl?.startsWith("https://")) {
+      throw new Error(`invalid or duplicate debt source observation: ${String(r.id)}`);
+    }
+    ids.add(r.id);
+  }
+  const observationColumns = "id,series,kind,section,label,as_of,period,amount,unit,share_pct,basis,provisional,source,source_url,source_report_date,last_updated,extract_path";
+  const observationValues = (r: DebtSourceSeedRecord) => [
+    r.id, r.series, r.kind, r.group ?? null, r.label, r.asOf ?? null, r.period ?? null,
+    r.amount ?? null, r.unit, r.sharePct ?? null, r.basis, r.provisional ? 1 : 0,
+    r.source, r.sourceUrl, r.sourceReportDate, r.lastUpdated, r.extract,
+  ];
+  for (const r of parsed.records) {
+    const values = observationValues(r);
+    const sql = opts.dialect === "postgres"
+      ? `INSERT INTO debt_source_observations (${observationColumns}) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17)
+         ON CONFLICT (id) DO UPDATE SET series=EXCLUDED.series,kind=EXCLUDED.kind,section=EXCLUDED.section,
+         label=EXCLUDED.label,as_of=EXCLUDED.as_of,period=EXCLUDED.period,amount=EXCLUDED.amount,unit=EXCLUDED.unit,
+         share_pct=EXCLUDED.share_pct,basis=EXCLUDED.basis,provisional=EXCLUDED.provisional,source=EXCLUDED.source,
+         source_url=EXCLUDED.source_url,source_report_date=EXCLUDED.source_report_date,last_updated=EXCLUDED.last_updated,
+         extract_path=EXCLUDED.extract_path`
+      : `INSERT OR REPLACE INTO debt_source_observations (${observationColumns}) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`;
+    await driver.execute(sql, values);
+  }
+  const reconciliationColumns = "id,topic,as_of,status,basis_note,materiality_threshold_ksh_b,difference_ksh_b,absolute_difference_ksh_b,left_observation_id,right_observation_id,last_updated";
+  for (const r of parsed.reconciliations) {
+    if (!r.id || (r.left && !ids.has(r.left.observationId)) || (r.right && !ids.has(r.right.observationId))) {
+      throw new Error(`invalid debt reconciliation or missing observation: ${String(r.id)}`);
+    }
+    const values = [
+      r.id, r.topic, r.asOf ?? null, r.status, r.basisNote, r.materialityThresholdKshBillions,
+      r.differenceKshBillions ?? null, r.absoluteDifferenceKshBillions ?? null,
+      r.left?.observationId ?? null, r.right?.observationId ?? null, r.lastUpdated,
+    ];
+    const sql = opts.dialect === "postgres"
+      ? `INSERT INTO debt_reconciliations (${reconciliationColumns}) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)
+         ON CONFLICT (id) DO UPDATE SET topic=EXCLUDED.topic,as_of=EXCLUDED.as_of,status=EXCLUDED.status,
+         basis_note=EXCLUDED.basis_note,materiality_threshold_ksh_b=EXCLUDED.materiality_threshold_ksh_b,
+         difference_ksh_b=EXCLUDED.difference_ksh_b,absolute_difference_ksh_b=EXCLUDED.absolute_difference_ksh_b,
+         left_observation_id=EXCLUDED.left_observation_id,right_observation_id=EXCLUDED.right_observation_id,
+         last_updated=EXCLUDED.last_updated`
+      : `INSERT OR REPLACE INTO debt_reconciliations (${reconciliationColumns}) VALUES (?,?,?,?,?,?,?,?,?,?,?)`;
+    await driver.execute(sql, values);
+  }
+}

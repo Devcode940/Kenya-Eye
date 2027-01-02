@@ -1,6 +1,7 @@
 module.exports = {
   testEnvironment: "node",
   testMatch: ["<rootDir>/test/**/*.e2e-spec.ts"],
+  transformIgnorePatterns: [],
   transform: {
     "^.+\\.(t|j)sx?$": [
       "@swc/jest",

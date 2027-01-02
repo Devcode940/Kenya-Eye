@@ -1,0 +1,43 @@
+# source: Public Debt Management Office — Domestic Debt
+# publisher: Public Debt Management Office, The National Treasury, Kenya
+# url: https://pdmo.treasury.go.ke/domestic-debt
+# reportDate: 2026-08-31
+# updated: 2026-11-07
+# note: Selected verbatim tables extracted directly from the official PDMO page. The page states values in KES Bn and an update of 7 Nov 2026. The monthly rows are month-end observations; no missing month is interpolated.
+
+## Domestic debt trend
+
+| Category | Total domestic debt |
+| --- | --- |
+| Jul-25 | 6,386.23 |
+| Aug-25 | 6,564.52 |
+| Sep-25 | 6,660.42 |
+| Oct-25 | 6,737.57 |
+| Nov-25 | 6,785.34 |
+| Dec-25 | 6,837.51 |
+| Jan-26 | 6,891.46 |
+| Feb-26 | 7,064.11 |
+| Mar-26 | 7,149.16 |
+| Apr-26 | 7,185.21 |
+| May-26 | 7,238.50 |
+| Jun-26 | 7,327.19 |
+| Jul-26 | 7,463.16 |
+| Aug-26 | 7,668.39 |
+
+Domestic debt trend (KES Bn)
+
+## Instrument composition
+
+Aug-26
+
+| Category | KES Bn |
+| --- | --- |
+| Treasury Bonds | 6,365.63 |
+| Treasury Bills | 1,202.59 |
+| IMF SDR Allocation | 74.54 |
+| Pre-1997 Govt. Overdraft | 14.46 |
+| Other | 11.17 |
+
+Domestic debt by instrument (KES Bn)
+
+Values in KES Bn. Source: PDMO, The National Treasury · Jul 2025 – Aug 2026. Updated 7 Nov 2026.

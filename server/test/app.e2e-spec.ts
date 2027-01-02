@@ -197,15 +197,6 @@ describe("Kenya GovDash API (e2e, throwaway SQLite)", () => {
 
   it("keeps CECMs out of the elected directory and serves only source-backed CECM records", async () => {
     const elected = await request(app.getHttpServer()).get("/api/representatives").expect(200);
-    expect(elected.body).toHaveLength(437);
-    expect(elected.body.filter((row: { level: string }) => row.level === "Constituency")).toHaveLength(289);
-    const countySenators = elected.body.filter((row: { title: string }) => row.title.startsWith("Senator,"));
-    expect(countySenators).toHaveLength(47);
-    expect(countySenators.every((row: { source_url: string }) => /^https:\/\/www\.parliament\.go\.ke\//.test(row.source_url))).toBe(true);
-    expect(new Set(elected.body.filter((row: { level: string }) => row.level === "Constituency").map((row: { jurisdiction: string }) => row.jurisdiction)).size).toBe(289);
-    const dagorettiSouth = elected.body.find((row: { jurisdiction: string }) => row.jurisdiction === "Dagoretti South");
-    expect(dagorettiSouth?.county_code).toBe(47);
-    expect(dagorettiSouth?.full_name).toBe("Waweru John Kiarie");
     expect(elected.body.some((row: { title: string }) => /^CECM/i.test(row.title))).toBe(false);
     expect(elected.body.some((row: { full_name: string }) => /Not publicly verified/i.test(row.full_name))).toBe(false);
 

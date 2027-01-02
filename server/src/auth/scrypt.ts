@@ -11,8 +11,13 @@ export function verifyPassword(password: string, stored: string): boolean {
   try {
     const [scheme, saltHex, keyHex] = stored.split(":");
     if (scheme !== "scrypt" || !saltHex || !keyHex) return false;
+    // Enforce the exact format hashPassword produces (16-byte salt, 32-byte
+    // key). Deriving the scrypt output length from the stored hash would let
+    // a corrupted or tampered hash weaken verification to a trivially
+    // brute-forceable key.
+    if (!/^[0-9a-f]{32}$/i.test(saltHex) || !/^[0-9a-f]{64}$/i.test(keyHex)) return false;
     const expected = Buffer.from(keyHex, "hex");
-    const actual = scryptSync(password, Buffer.from(saltHex, "hex"), expected.length);
+    const actual = scryptSync(password, Buffer.from(saltHex, "hex"), 32);
     return timingSafeEqual(actual, expected);
   } catch {
     return false;

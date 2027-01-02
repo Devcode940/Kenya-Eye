@@ -8,6 +8,7 @@ import {
 } from "@nestjs/common";
 import { randomUUID } from "node:crypto";
 import { DatabaseService } from "../database.service";
+import { isUniqueViolation } from "./unique-violation";
 import { DarajaGateway, type DarajaQueryResult } from "./daraja.gateway";
 import { PaystackGateway, type PaystackVerification } from "./paystack.gateway";
 import {
@@ -474,8 +475,12 @@ export class SupporterService implements OnApplicationBootstrap, OnModuleDestroy
         verified: current?.confirmed_at != null,
       };
     } catch (error) {
-      this.logger.warn(`Paystack confirmation was not committed for ${reference}: ${error instanceof Error ? error.message : "unknown error"}`);
-      return { reference, status: row.status, activated: false, verified: false, reason: "confirmation conflict" };
+      // Only a lost receipt race is a terminal conflict. Any other failure
+      // (connection loss, SQL error) propagates: the webhook answers 5xx and
+      // Paystack retries the same idempotent confirmation.
+      if (!isUniqueViolation(error)) throw error;
+      this.logger.warn(`Paystack receipt race lost for ${reference}`);
+      return { reference, status: row.status, activated: false, verified: false, reason: "duplicate receipt" };
     }
   }
 
@@ -723,10 +728,12 @@ export class SupporterService implements OnApplicationBootstrap, OnModuleDestroy
         current.mpesa_receipt_number === metadata.receipt;
       return { accepted: true, activated, status: current?.status ?? row.status };
     } catch (error) {
-      // The unique receipt index is the final race-safe guard. Do not retry a
-      // second split or activate another row when a receipt was already used.
-      this.logger.warn(`M-Pesa confirmation was not committed for ${row.gateway_reference}: ${error instanceof Error ? error.message : "unknown error"}`);
-      return { accepted: false, activated: false, status: row.status, reason: "confirmation conflict" };
+      // The unique receipt index is the final race-safe guard. A lost race is
+      // a terminal duplicate (no second split, no second activation). Any other
+      // failure propagates so the callback is not acknowledged as received.
+      if (!isUniqueViolation(error)) throw error;
+      this.logger.warn(`M-Pesa receipt race lost for ${row.gateway_reference}`);
+      return { accepted: false, activated: false, status: row.status, reason: "duplicate receipt" };
     }
   }
 

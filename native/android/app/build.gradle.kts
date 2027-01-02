@@ -8,7 +8,7 @@ android {
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "ke.kenyaeye"
+        applicationId = "Com.devcode940.kenyanEye"
         minSdk = 26
         targetSdk = 35
         versionCode = 1
@@ -38,9 +38,12 @@ android {
 
 val apiBaseUrl = providers.gradleProperty("KENYA_EYE_API_BASE_URL")
     .orElse("https://kenya-eye.vercel.app/api")
-val firebaseApiKey = providers.gradleProperty("KENYA_EYE_FIREBASE_API_KEY").orElse("")
-val firebaseAppId = providers.gradleProperty("KENYA_EYE_FIREBASE_APP_ID").orElse("")
-val firebaseProjectId = providers.gradleProperty("KENYA_EYE_FIREBASE_PROJECT_ID").orElse("")
+val firebaseApiKey = providers.gradleProperty("KENYA_EYE_FIREBASE_API_KEY")
+    .orElse("AIzaSyBA12LOgz8Fj9BDHsVtL-dl1tZui7U0bW8")
+val firebaseAppId = providers.gradleProperty("KENYA_EYE_FIREBASE_APP_ID")
+    .orElse("1:684492045105:android:6d9f6d7646ca1f5e4d0e10")
+val firebaseProjectId = providers.gradleProperty("KENYA_EYE_FIREBASE_PROJECT_ID")
+    .orElse("kenya-eye-a3667")
 val firebaseClientId = providers.gradleProperty("KENYA_EYE_FIREBASE_CLIENT_ID").orElse("")
 
 android.defaultConfig.buildConfigField("String", "API_BASE_URL", "\"${apiBaseUrl.get()}\"")

@@ -2,7 +2,11 @@
 // RSA-OAEP-2048 admin keypair (public key acts as the "server" key; private key is
 // never persisted — downloadable once, held in memory only), per-report AES-256-GCM
 // data key wrapped with RSA-OAEP. Only ciphertext + wrapped key are stored.
-import { getWbPubJwk, setWbPubJwk } from "../data/store";
+import { clearWbPubJwk, getWbPubJwk, setWbPubJwk } from "../data/store";
+
+// Fingerprint of the public key whose private key the admin has downloaded. Stored
+// per fingerprint so a rotated key starts un-backed-up again.
+const BACKUP_KEY = "kyg.wb.backedUpFingerprint";
 
 function bytesToB64(bytes: Uint8Array): string {
   let s = "";
@@ -42,6 +46,40 @@ export async function ensureAdminKeypair(): Promise<{ publicJwk: JsonWebKey; fin
   const publicJwk = await crypto.subtle.exportKey("jwk", kp.publicKey);
   setWbPubJwk(JSON.stringify(publicJwk));
   return { publicJwk, fingerprint: await fingerprintOf(kp.publicKey) };
+}
+
+/** Record that the private key for this fingerprint was downloaded. */
+export function markAdminKeyBackedUp(fingerprint: string): void {
+  try {
+    localStorage.setItem(BACKUP_KEY, fingerprint);
+  } catch {
+    /* ignore */
+  }
+}
+
+/** True only when the private key for this exact public key was downloaded. */
+export function isAdminKeyBackedUp(fingerprint: string | null): boolean {
+  if (!fingerprint) return false;
+  try {
+    return localStorage.getItem(BACKUP_KEY) === fingerprint;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Discard the current public key and generate a new pair. Reports already encrypted
+ * to the old key stay unreadable unless its private key is still available.
+ */
+export async function rotateAdminKeypair(): Promise<{ publicJwk: JsonWebKey; fingerprint: string }> {
+  clearWbPubJwk();
+  memoryPrivateKey = null;
+  try {
+    localStorage.removeItem(BACKUP_KEY);
+  } catch {
+    /* ignore */
+  }
+  return ensureAdminKeypair();
 }
 
 export async function getPublicKey(): Promise<CryptoKey> {

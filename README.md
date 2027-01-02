@@ -64,7 +64,7 @@ SPA build means no extra asset pipeline.
 | `KYG_DB_DRIVER` | When | Notes |
 | --- | --- | --- |
 | `sqlite` (default) | local dev | sql.js WASM, persisted to `kenya-county-data/backend/dev.db` (override with `KYG_DB_FILE`) |
-| `pglite` | dev/test with real Postgres semantics | embedded PG (WASM); `KYG_DB_FILE` = data dir (omit for in-memory) |
+| `pglite` | dev/test with real Postgres semantics | embedded PG (WASM); `KYG_DB_FILE` = data dir (default `kenya-county-data/backend/dev.pglite`; set empty for in-memory, e.g. tests) |
 | `pg` | production | set `KYG_DATABASE_URL=postgres://user:pass@host:5432/db` |
 
 `schema.postgres.sql` is used for `pglite`/`pg`; SQLite uses `schema.sql`. The seeder is
@@ -118,11 +118,20 @@ The repo deploys as one Vercel project: the static SPA (`dist/`, hash router —
 no fallback rewrites needed) plus two serverless functions under `api/`
 (`api/index.js`, `api/[...slug].js`) that share a single Nest app per lambda
 instance (`server/src/vercel.ts` → `app-factory.ts`; migrations + seeder run
-once per cold start). Build command:
+once per cold start).
 
-```bash
-npm ci && npm run build && npm --prefix server ci && npm --prefix server run build
-```
+**Project settings.** The repo has no `vercel.json`, so these values live in the
+Vercel dashboard (Project → Settings → Build & Deployment) and must match:
+
+| Setting | Value | Why |
+|---|---|---|
+| Framework preset | Other (or Vite) | the SPA is built by Vite |
+| Build Command | `npm ci && npm run build && npm --prefix server ci && npm --prefix server run build` | `api/*.js` import `../server/dist/vercel`, so the server must be compiled before the functions are bundled |
+| Output Directory | `dist` | the single-file SPA build |
+| Install Command | default | the build command installs both the root and `server/` packages itself |
+
+If these drift from the table, the API functions can fail at import time. Check
+the build log and a `/api/health` request after changing any of them.
 
 Notes: Vercel caps request bodies at **4.5 MB**, so proof uploads in production
 must stay under that (the in-app limit of 25 MB per file applies to self-hosted

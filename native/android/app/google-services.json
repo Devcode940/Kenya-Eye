@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "684492045105",
+    "project_id": "kenya-eye-a3667",
+    "storage_bucket": "kenya-eye-a3667.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:684492045105:android:6d9f6d7646ca1f5e4d0e10",
+        "android_client_info": {
+          "package_name": "Com.devcode940.kenyanEye"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBA12LOgz8Fj9BDHsVtL-dl1tZui7U0bW8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
