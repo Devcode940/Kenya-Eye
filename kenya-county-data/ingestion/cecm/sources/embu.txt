@@ -1,0 +1,25 @@
+# source: County Executive Committee Members (official county website)
+# publisher: Embu County Government
+# url: https://embu.go.ke/team-grid-cec
+# reportDate: 2027-01-02
+# note: Retrieved 2027-01-02 through an automated page reader, not a raw copy; spot-check against the page. page undated.
+Amb Jamal Runyenje
+CEC - Health
+Monica Mwikali Munyasya
+CEC - Education
+Elijah Njeru Mugo
+CEC - Trade, Investment, Tousrism, Industrial Development and Marketing
+John Mugo Kigoro Njagi
+CEC - Water, Irrigation, Environment, Climate Change and Natural Resources
+Francis Ndwiga
+CEC - Roads, Public Works, Energy, transport and Logistics
+Hon. Emilio Kathuri
+CEC - Devolution, County Administration, Public Service, Public Participation and Special Programs
+Jane Waroga
+CEC - Youth, Gender, Sports, Culture and Social Services
+Prof. Joe Kamaria
+CEC - Finance, Economic Planning, Budgeting, Revenue And Resource Mobilization
+John Ndwiga Nyaga
+CEC - Agriculture, Livestock and Cooperative Development
+Raymond Njagi Kinyua
+CEC - Lands, Housing and Urban Planning

@@ -217,6 +217,106 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "lastUpdated": "2026-12-25"
   },
   {
+    "id": "cecm-embu-01",
+    "county": "Embu",
+    "name": "Amb Jamal Runyenje",
+    "portfolio": "CEC - Health",
+    "appointmentDate": null,
+    "source": "County Executive Committee Members (official county website)",
+    "sourceUrl": "https://embu.go.ke/team-grid-cec",
+    "lastUpdated": "2027-01-02"
+  },
+  {
+    "id": "cecm-embu-02",
+    "county": "Embu",
+    "name": "Monica Mwikali Munyasya",
+    "portfolio": "CEC - Education",
+    "appointmentDate": null,
+    "source": "County Executive Committee Members (official county website)",
+    "sourceUrl": "https://embu.go.ke/team-grid-cec",
+    "lastUpdated": "2027-01-02"
+  },
+  {
+    "id": "cecm-embu-03",
+    "county": "Embu",
+    "name": "Elijah Njeru Mugo",
+    "portfolio": "CEC - Trade, Investment, Tousrism, Industrial Development and Marketing",
+    "appointmentDate": null,
+    "source": "County Executive Committee Members (official county website)",
+    "sourceUrl": "https://embu.go.ke/team-grid-cec",
+    "lastUpdated": "2027-01-02"
+  },
+  {
+    "id": "cecm-embu-04",
+    "county": "Embu",
+    "name": "John Mugo Kigoro Njagi",
+    "portfolio": "CEC - Water, Irrigation, Environment, Climate Change and Natural Resources",
+    "appointmentDate": null,
+    "source": "County Executive Committee Members (official county website)",
+    "sourceUrl": "https://embu.go.ke/team-grid-cec",
+    "lastUpdated": "2027-01-02"
+  },
+  {
+    "id": "cecm-embu-05",
+    "county": "Embu",
+    "name": "Francis Ndwiga",
+    "portfolio": "CEC - Roads, Public Works, Energy, transport and Logistics",
+    "appointmentDate": null,
+    "source": "County Executive Committee Members (official county website)",
+    "sourceUrl": "https://embu.go.ke/team-grid-cec",
+    "lastUpdated": "2027-01-02"
+  },
+  {
+    "id": "cecm-embu-06",
+    "county": "Embu",
+    "name": "Hon. Emilio Kathuri",
+    "portfolio": "CEC - Devolution, County Administration, Public Service, Public Participation and Special Programs",
+    "appointmentDate": null,
+    "source": "County Executive Committee Members (official county website)",
+    "sourceUrl": "https://embu.go.ke/team-grid-cec",
+    "lastUpdated": "2027-01-02"
+  },
+  {
+    "id": "cecm-embu-07",
+    "county": "Embu",
+    "name": "Jane Waroga",
+    "portfolio": "CEC - Youth, Gender, Sports, Culture and Social Services",
+    "appointmentDate": null,
+    "source": "County Executive Committee Members (official county website)",
+    "sourceUrl": "https://embu.go.ke/team-grid-cec",
+    "lastUpdated": "2027-01-02"
+  },
+  {
+    "id": "cecm-embu-08",
+    "county": "Embu",
+    "name": "Prof. Joe Kamaria",
+    "portfolio": "CEC - Finance, Economic Planning, Budgeting, Revenue And Resource Mobilization",
+    "appointmentDate": null,
+    "source": "County Executive Committee Members (official county website)",
+    "sourceUrl": "https://embu.go.ke/team-grid-cec",
+    "lastUpdated": "2027-01-02"
+  },
+  {
+    "id": "cecm-embu-09",
+    "county": "Embu",
+    "name": "John Ndwiga Nyaga",
+    "portfolio": "CEC - Agriculture, Livestock and Cooperative Development",
+    "appointmentDate": null,
+    "source": "County Executive Committee Members (official county website)",
+    "sourceUrl": "https://embu.go.ke/team-grid-cec",
+    "lastUpdated": "2027-01-02"
+  },
+  {
+    "id": "cecm-embu-10",
+    "county": "Embu",
+    "name": "Raymond Njagi Kinyua",
+    "portfolio": "CEC - Lands, Housing and Urban Planning",
+    "appointmentDate": null,
+    "source": "County Executive Committee Members (official county website)",
+    "sourceUrl": "https://embu.go.ke/team-grid-cec",
+    "lastUpdated": "2027-01-02"
+  },
+  {
     "id": "cecm-garissa-01",
     "county": "Garissa",
     "name": "Hon. Ahmednadhir Omar",
@@ -807,6 +907,86 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "lastUpdated": "2026-11-06"
   },
   {
+    "id": "cecm-laikipia-01",
+    "county": "Laikipia",
+    "name": "Mr. Stephen Biwott Kisorio",
+    "portfolio": "County Executive Committee Member (CECM) - Trade, Tourism, Creative Economy and Co-operatives",
+    "appointmentDate": null,
+    "source": "County Executive Committee Members (official county website)",
+    "sourceUrl": "https://laikipia.go.ke/profiles.php?web=19",
+    "lastUpdated": "2027-01-02"
+  },
+  {
+    "id": "cecm-laikipia-02",
+    "county": "Laikipia",
+    "name": "Ms Jane Chiuri",
+    "portfolio": "County Executive Committee Member (CECM) - Education, Sports, Youth and Social Services",
+    "appointmentDate": null,
+    "source": "County Executive Committee Members (official county website)",
+    "sourceUrl": "https://laikipia.go.ke/profiles.php?web=19",
+    "lastUpdated": "2027-01-02"
+  },
+  {
+    "id": "cecm-laikipia-03",
+    "county": "Laikipia",
+    "name": "Ms Leah Njeri",
+    "portfolio": "County Executive Committee Member (CECM) - Water, Environment, Natural Resources and Climate Change",
+    "appointmentDate": null,
+    "source": "County Executive Committee Members (official county website)",
+    "sourceUrl": "https://laikipia.go.ke/profiles.php?web=19",
+    "lastUpdated": "2027-01-02"
+  },
+  {
+    "id": "cecm-laikipia-04",
+    "county": "Laikipia",
+    "name": "Dr. Albert Wagura Taiti",
+    "portfolio": "County Executive Committee Member (CECM) - Laikipia Health Service.",
+    "appointmentDate": null,
+    "source": "County Executive Committee Members (official county website)",
+    "sourceUrl": "https://laikipia.go.ke/profiles.php?web=19",
+    "lastUpdated": "2027-01-02"
+  },
+  {
+    "id": "cecm-laikipia-05",
+    "county": "Laikipia",
+    "name": "Mrs. Purity Kendi Gitonga",
+    "portfolio": "County Executive Committee Member (CECM) - County Administration, Coordination, ICT & Public Service.",
+    "appointmentDate": null,
+    "source": "County Executive Committee Members (official county website)",
+    "sourceUrl": "https://laikipia.go.ke/profiles.php?web=19",
+    "lastUpdated": "2027-01-02"
+  },
+  {
+    "id": "cecm-laikipia-06",
+    "county": "Laikipia",
+    "name": "Mr. Martin Ekwam Nabos",
+    "portfolio": "County Executive Committee Member (CECM) - Roads, Lands, Public Works, Energy and Urban Development",
+    "appointmentDate": null,
+    "source": "County Executive Committee Members (official county website)",
+    "sourceUrl": "https://laikipia.go.ke/profiles.php?web=19",
+    "lastUpdated": "2027-01-02"
+  },
+  {
+    "id": "cecm-laikipia-07",
+    "county": "Laikipia",
+    "name": "Mr. Samuel Wachira Gachigi",
+    "portfolio": "County Executive Committee Member (CECM) Finance and County planning and Development",
+    "appointmentDate": null,
+    "source": "County Executive Committee Members (official county website)",
+    "sourceUrl": "https://laikipia.go.ke/profiles.php?web=19",
+    "lastUpdated": "2027-01-02"
+  },
+  {
+    "id": "cecm-laikipia-08",
+    "county": "Laikipia",
+    "name": "Mr. Edwin Dennis Kasoo",
+    "portfolio": "County Executive Committee Member (CECM) - Agriculture, Livestock and Fisheries",
+    "appointmentDate": null,
+    "source": "County Executive Committee Members (official county website)",
+    "sourceUrl": "https://laikipia.go.ke/profiles.php?web=19",
+    "lastUpdated": "2027-01-02"
+  },
+  {
     "id": "cecm-lamu-01",
     "county": "Lamu",
     "name": "Hon. Mohamed Mbwana Ali",
@@ -1075,6 +1255,96 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "source": "County Executive Committee (official county website)",
     "sourceUrl": "https://makueni.go.ke/county-executive-committee/",
     "lastUpdated": "2026-11-06"
+  },
+  {
+    "id": "cecm-meru-01",
+    "county": "Meru",
+    "name": "DR. DENIS MURIUNGI MUGAMBI",
+    "portfolio": "County Executive Committee Member (CECM) for Health Services, Meru County",
+    "appointmentDate": null,
+    "source": "County Executive Committee Members (official county website)",
+    "sourceUrl": "https://meru.go.ke/county-executive-committee",
+    "lastUpdated": "2027-01-02"
+  },
+  {
+    "id": "cecm-meru-02",
+    "county": "Meru",
+    "name": "HON. JENARO GUANTAI GITHINJI",
+    "portfolio": "County Executive Committee Member (CECM) for Agriculture, Livestock and Fisheries.",
+    "appointmentDate": null,
+    "source": "County Executive Committee Members (official county website)",
+    "sourceUrl": "https://meru.go.ke/county-executive-committee",
+    "lastUpdated": "2027-01-02"
+  },
+  {
+    "id": "cecm-meru-03",
+    "county": "Meru",
+    "name": "HON.REV CAROLINE KABERIA",
+    "portfolio": "County Executive Committee Member (CECM) For Trade, Tourism and Cooperatives.",
+    "appointmentDate": null,
+    "source": "County Executive Committee Members (official county website)",
+    "sourceUrl": "https://meru.go.ke/county-executive-committee",
+    "lastUpdated": "2027-01-02"
+  },
+  {
+    "id": "cecm-meru-04",
+    "county": "Meru",
+    "name": "ADVOCATE BAPTISTA MURIKI KANYARU",
+    "portfolio": "County Executive Committee Member (CECM) For Water, Irrigation, Environment.",
+    "appointmentDate": null,
+    "source": "County Executive Committee Members (official county website)",
+    "sourceUrl": "https://meru.go.ke/county-executive-committee",
+    "lastUpdated": "2027-01-02"
+  },
+  {
+    "id": "cecm-meru-05",
+    "county": "Meru",
+    "name": "HON.ELIAS MUREGA JULIAS",
+    "portfolio": "County Executive Committee Member (CECM) For Youth Affairs, Sports, Gender and Social Development.",
+    "appointmentDate": null,
+    "source": "County Executive Committee Members (official county website)",
+    "sourceUrl": "https://meru.go.ke/county-executive-committee",
+    "lastUpdated": "2027-01-02"
+  },
+  {
+    "id": "cecm-meru-06",
+    "county": "Meru",
+    "name": "CPA MONICA KATHONO KAITHIORI",
+    "portfolio": "County Executive Committee Member (CECM) For Finance, Economic Planning and ICT.",
+    "appointmentDate": null,
+    "source": "County Executive Committee Members (official county website)",
+    "sourceUrl": "https://meru.go.ke/county-executive-committee",
+    "lastUpdated": "2027-01-02"
+  },
+  {
+    "id": "cecm-meru-07",
+    "county": "Meru",
+    "name": "DAVID BAARIU MWIRABUA",
+    "portfolio": "County Executive Committee Member (CECM) For Roads, Transport and Energy",
+    "appointmentDate": null,
+    "source": "County Executive Committee Members (official county website)",
+    "sourceUrl": "https://meru.go.ke/county-executive-committee",
+    "lastUpdated": "2027-01-02"
+  },
+  {
+    "id": "cecm-meru-08",
+    "county": "Meru",
+    "name": "DR. ESTHER KAARIO M’BIRITHO (RUKUNGA)",
+    "portfolio": "County Executive Committee Member (CECM) For Education, Science, Culture and Arts.",
+    "appointmentDate": null,
+    "source": "County Executive Committee Members (official county website)",
+    "sourceUrl": "https://meru.go.ke/county-executive-committee",
+    "lastUpdated": "2027-01-02"
+  },
+  {
+    "id": "cecm-meru-09",
+    "county": "Meru",
+    "name": "MARIUS MARANYA",
+    "portfolio": "County Executive Committee Member (CECM) for Legal services, Public service Management and administration",
+    "appointmentDate": null,
+    "source": "County Executive Committee Members (official county website)",
+    "sourceUrl": "https://meru.go.ke/county-executive-committee",
+    "lastUpdated": "2027-01-02"
   },
   {
     "id": "cecm-mombasa-01",
@@ -1384,7 +1654,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executive Committee Members (official county website)",
     "sourceUrl": "https://www.nyandarua.go.ke/?page_id=9971",
-    "lastUpdated": "2026-12-25"
+    "lastUpdated": "2027-01-02"
   },
   {
     "id": "cecm-nyandarua-02",
@@ -1394,7 +1664,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executive Committee Members (official county website)",
     "sourceUrl": "https://www.nyandarua.go.ke/?page_id=9971",
-    "lastUpdated": "2026-12-25"
+    "lastUpdated": "2027-01-02"
   },
   {
     "id": "cecm-nyandarua-03",
@@ -1404,17 +1674,17 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executive Committee Members (official county website)",
     "sourceUrl": "https://www.nyandarua.go.ke/?page_id=9971",
-    "lastUpdated": "2026-12-25"
+    "lastUpdated": "2027-01-02"
   },
   {
     "id": "cecm-nyandarua-04",
     "county": "Nyandarua",
     "name": "Hon. Cecilia Wangari Kirira",
-    "portfolio": "CECM – Roads and Public Works",
+    "portfolio": "CECM – Lands, physical planning Housing and Urban development",
     "appointmentDate": null,
     "source": "County Executive Committee Members (official county website)",
     "sourceUrl": "https://www.nyandarua.go.ke/?page_id=9971",
-    "lastUpdated": "2026-12-25"
+    "lastUpdated": "2027-01-02"
   },
   {
     "id": "cecm-nyandarua-05",
@@ -1424,17 +1694,17 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executive Committee Members (official county website)",
     "sourceUrl": "https://www.nyandarua.go.ke/?page_id=9971",
-    "lastUpdated": "2026-12-25"
+    "lastUpdated": "2027-01-02"
   },
   {
     "id": "cecm-nyandarua-06",
     "county": "Nyandarua",
     "name": "Hon. John Ndung'u Muiru",
-    "portfolio": "CECM – Cooperative Development, Trade and Industrialisation",
+    "portfolio": "CECM -Public Works Roads Transport, Housing and Energy",
     "appointmentDate": null,
     "source": "County Executive Committee Members (official county website)",
     "sourceUrl": "https://www.nyandarua.go.ke/?page_id=9971",
-    "lastUpdated": "2026-12-25"
+    "lastUpdated": "2027-01-02"
   },
   {
     "id": "cecm-nyandarua-07",
@@ -1444,7 +1714,7 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executive Committee Members (official county website)",
     "sourceUrl": "https://www.nyandarua.go.ke/?page_id=9971",
-    "lastUpdated": "2026-12-25"
+    "lastUpdated": "2027-01-02"
   },
   {
     "id": "cecm-nyandarua-08",
@@ -1454,27 +1724,27 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
     "appointmentDate": null,
     "source": "County Executive Committee Members (official county website)",
     "sourceUrl": "https://www.nyandarua.go.ke/?page_id=9971",
-    "lastUpdated": "2026-12-25"
+    "lastUpdated": "2027-01-02"
   },
   {
     "id": "cecm-nyandarua-09",
     "county": "Nyandarua",
     "name": "Hon. Hon. (Dr) Simon Kanying",
-    "portfolio": "CECM – Public Service, Administration, and Devolution.",
+    "portfolio": "CECM – Trade, industrialization and resource mobilization",
     "appointmentDate": null,
     "source": "County Executive Committee Members (official county website)",
     "sourceUrl": "https://www.nyandarua.go.ke/?page_id=9971",
-    "lastUpdated": "2026-12-25"
+    "lastUpdated": "2027-01-02"
   },
   {
     "id": "cecm-nyandarua-10",
     "county": "Nyandarua",
     "name": "Hon. Stephen Kinyanjui",
-    "portfolio": "CECM – Lands, Physical planning and Urban Development",
+    "portfolio": "CECM – Public Service, Administration, and Devolution.",
     "appointmentDate": null,
     "source": "County Executive Committee Members (official county website)",
     "sourceUrl": "https://www.nyandarua.go.ke/?page_id=9971",
-    "lastUpdated": "2026-12-25"
+    "lastUpdated": "2027-01-02"
   },
   {
     "id": "cecm-siaya-01",
@@ -1579,25 +1849,28 @@ export const CECM_RECORDS: readonly CecmRecord[] = [
 ];
 
 export const CECM_META = {
-  "lastUpdated": "2026-12-25",
-  "recordCount": 156,
-  "countiesCovered": 16,
+  "lastUpdated": "2027-01-02",
+  "recordCount": 183,
+  "countiesCovered": 19,
   "countiesTotal": 47,
   "coverage": {
-    "coveredCount": 16,
-    "gapCount": 31,
+    "coveredCount": 19,
+    "gapCount": 28,
     "covered": [
       "Baringo",
       "Bomet",
+      "Embu",
       "Garissa",
       "Kakamega",
       "Kiambu",
       "Kirinyaga",
       "Kisii",
       "Kisumu",
+      "Laikipia",
       "Lamu",
       "Machakos",
       "Makueni",
+      "Meru",
       "Mombasa",
       "Nairobi City",
       "Nakuru",
@@ -1608,7 +1881,6 @@ export const CECM_META = {
       "Bungoma",
       "Busia",
       "Elgeyo-Marakwet",
-      "Embu",
       "Homa Bay",
       "Isiolo",
       "Kajiado",
@@ -1616,10 +1888,8 @@ export const CECM_META = {
       "Kilifi",
       "Kitui",
       "Kwale",
-      "Laikipia",
       "Mandera",
       "Marsabit",
-      "Meru",
       "Migori",
       "Murang'a",
       "Nandi",
@@ -1654,15 +1924,18 @@ export const CECM_META = {
 export const CECM_COVERAGE_COVERED: readonly string[] = [
   "Baringo",
   "Bomet",
+  "Embu",
   "Garissa",
   "Kakamega",
   "Kiambu",
   "Kirinyaga",
   "Kisii",
   "Kisumu",
+  "Laikipia",
   "Lamu",
   "Machakos",
   "Makueni",
+  "Meru",
   "Mombasa",
   "Nairobi City",
   "Nakuru",
@@ -1675,7 +1948,6 @@ export const CECM_COVERAGE_GAPS: readonly string[] = [
   "Bungoma",
   "Busia",
   "Elgeyo-Marakwet",
-  "Embu",
   "Homa Bay",
   "Isiolo",
   "Kajiado",
@@ -1683,10 +1955,8 @@ export const CECM_COVERAGE_GAPS: readonly string[] = [
   "Kilifi",
   "Kitui",
   "Kwale",
-  "Laikipia",
   "Mandera",
   "Marsabit",
-  "Meru",
   "Migori",
   "Murang'a",
   "Nandi",

@@ -31,6 +31,7 @@ const SPECS = [
   {
     file: "kisumu.txt",
     county: "Kisumu",
+    retrieved: "2026-11-06",
     records: [
       { name: "Mr. Salmon Orimba", portfolio: "CEC Member for the Department of Public Service, County Administration and Participatory Development, Office of the Governor" },
       { name: "Dr. Charles Konyango", portfolio: "CEC Member for the Department of Lands, Physical Planning, Housing and Urban Development" },
@@ -47,6 +48,7 @@ const SPECS = [
   {
     file: "machakos.txt",
     county: "Machakos",
+    retrieved: "2026-11-06",
     records: [
       { name: "Catherine Mutanu", portfolio: "CECM- Finance, Economic Planning, Revenue Management & ICT" },
       { name: "Consolata Mutisya (PhD.)", portfolio: "CECM - Education, ECDE & Vocational Training" },
@@ -63,6 +65,7 @@ const SPECS = [
   {
     file: "lamu.txt",
     county: "Lamu",
+    retrieved: "2026-11-06",
     records: [
       { name: "Hon. Mohamed Mbwana Ali", portfolio: "Finance, Budget, Strategy and Economic Planning" },
       { name: "Hon. Aisha Abdalla Miraj", portfolio: "Tourism, Culture, Trade and Investment" },
@@ -76,6 +79,7 @@ const SPECS = [
   {
     file: "garissa.txt",
     county: "Garissa",
+    retrieved: "2026-11-06",
     records: [
       { name: "Hon. Ahmednadhir Omar", portfolio: "CECM Health" },
       { name: "Hon. Zahra Musa", portfolio: "CECM - COUNTY AFFAIRS PUBLIC SERVICE & INTERGOVERNMENTAL RELATIONS" },
@@ -92,6 +96,7 @@ const SPECS = [
   {
     file: "makueni.txt",
     county: "Makueni",
+    retrieved: "2026-11-06",
     records: [
       { name: "Mr. Peter Mumo Nyamai", portfolio: "CECM – Department of Trade, Marketing, Industry, Culture & Tourism" },
       { name: "Eng. Sebastian Kyoni", portfolio: "CECM – Department of Infrastructure, Transport, Public Works and Energy" },
@@ -108,6 +113,7 @@ const SPECS = [
   {
     file: "kirinyaga.txt",
     county: "Kirinyaga",
+    retrieved: "2026-11-06",
     records: [
       { name: "Jackline Njogu", portfolio: "CEC Member – Finance, Economic Planning & Devolution" },
       { name: "George Karoki", portfolio: "CEC Member – Medical Services, Public Health & Sanitation" },
@@ -123,6 +129,7 @@ const SPECS = [
   {
     file: "nairobi.txt",
     county: "Nairobi City",
+    retrieved: "2026-11-06",
     records: [
       { name: "Ms. Suzanne Silantoi", portfolio: "CECM – Health, wellness and Nutrition" },
       { name: "Maureen Njeri", portfolio: "CECM – Green Nairobi" },
@@ -139,6 +146,7 @@ const SPECS = [
   {
     file: "nakuru.txt",
     county: "Nakuru",
+    retrieved: "2026-11-06",
     records: [
       { name: "Stephen Iribe Njogu", portfolio: "CECM Finance and Economic Planning" },
       { name: "John Karanja Kihagi", portfolio: "CECM Lands Housing Physical Planning" },
@@ -155,6 +163,7 @@ const SPECS = [
   {
     file: "siaya.txt",
     county: "Siaya",
+    retrieved: "2026-11-06",
     records: [
       { name: "Hon. Joseph Rading Otieno", portfolio: "CECM Governance, Administration & ICT" },
       { name: "Eng. Erick Abungu Odawa", portfolio: "Ag. CECM, Health Services" },
@@ -171,6 +180,7 @@ const SPECS = [
   {
     file: "kakamega.txt",
     county: "Kakamega",
+    retrieved: "2026-11-06",
     records: [
       { name: "Ms. Peninah Mukabane", portfolio: "CEC Member - Water, Environment, Natural Resources & Climate Change" },
       { name: "Mr. Morphat Mandela", portfolio: "CEC Member - Agriculture, Livestock, Fisheries & Cooperatives" },
@@ -187,6 +197,7 @@ const SPECS = [
   {
     file: "kiambu.txt",
     county: "Kiambu",
+    retrieved: "2026-11-06",
     records: [
       { name: "Ms Susan Gatwiri Kirimi", portfolio: "CECM, Trade, Industrialization, Tourism and Investment" },
       { name: "Ms. Nancy Kirumba", portfolio: "CECM, Finance, ICT & Economic Planning" },
@@ -203,6 +214,7 @@ const SPECS = [
   {
     file: "mombasa.txt",
     county: "Mombasa",
+    retrieved: "2026-11-06",
     records: [
       { name: "Evans Oanda", portfolio: "CECM - Finance, Economic Planning & Digital transformation" },
       { name: "Dr. Sabah Ahmed Omar", portfolio: "CECM - Health Services" },
@@ -267,17 +279,66 @@ const SPECS = [
   {
     file: "nyandarua.txt",
     county: "Nyandarua",
+    retrieved: "2027-01-02",
     records: [
       { name: "Hon. Francis Miring'u", portfolio: "CECM – Agriculture, Livestock, and Fisheries" },
       { name: "Hon. Mary Wanjiku Kamande", portfolio: "CECM – Finance, Economic Planning, ICT & ICT" },
       { name: "Hon. (Dr.) Juliana Syoweu Tsinanga", portfolio: "CECM – Health Services" },
-      { name: "Hon. Cecilia Wangari Kirira", portfolio: "CECM – Roads and Public Works" },
+      { name: "Hon. Cecilia Wangari Kirira", portfolio: "CECM – Lands, physical planning Housing and Urban development" },
       { name: "Hon. Agnes Wamahiga Njunji", portfolio: "CECM – Education, Children, Gender Affairs, Culture and Social Services" },
-      { name: "Hon. John Ndung'u Muiru", portfolio: "CECM – Cooperative Development, Trade and Industrialisation" },
+      { name: "Hon. John Ndung'u Muiru", portfolio: "CECM -Public Works Roads Transport, Housing and Energy" },
       { name: "Hon. Mungai Kiongo", portfolio: "CECM – Youth Affairs, Sports, and Innovation" },
       { name: "Hon. Samuel Wachira Mugo", portfolio: "CECM – Water, Environment, Climate Change and Natural Resources" },
-      { name: "Hon. Hon. (Dr) Simon Kanying", portfolio: "CECM – Public Service, Administration, and Devolution." },
-      { name: "Hon. Stephen Kinyanjui", portfolio: "CECM – Lands, Physical planning and Urban Development" },
+      { name: "Hon. Hon. (Dr) Simon Kanying", portfolio: "CECM – Trade, industrialization and resource mobilization" },
+      { name: "Hon. Stephen Kinyanjui", portfolio: "CECM – Public Service, Administration, and Devolution." },
+    ],
+  },
+  {
+    file: "laikipia.txt",
+    county: "Laikipia",
+    retrieved: "2027-01-02",
+    records: [
+      { name: "Mr. Stephen Biwott Kisorio", portfolio: "County Executive Committee Member (CECM) - Trade, Tourism, Creative Economy and Co-operatives" },
+      { name: "Ms Jane Chiuri", portfolio: "County Executive Committee Member (CECM) - Education, Sports, Youth and Social Services" },
+      { name: "Ms Leah Njeri", portfolio: "County Executive Committee Member (CECM) - Water, Environment, Natural Resources and Climate Change" },
+      { name: "Dr. Albert Wagura Taiti", portfolio: "County Executive Committee Member (CECM) - Laikipia Health Service." },
+      { name: "Mrs. Purity Kendi Gitonga", portfolio: "County Executive Committee Member (CECM) - County Administration, Coordination, ICT & Public Service." },
+      { name: "Mr. Martin Ekwam Nabos", portfolio: "County Executive Committee Member (CECM) - Roads, Lands, Public Works, Energy and Urban Development" },
+      { name: "Mr. Samuel Wachira Gachigi", portfolio: "County Executive Committee Member (CECM) Finance and County planning and Development" },
+      { name: "Mr. Edwin Dennis Kasoo", portfolio: "County Executive Committee Member (CECM) - Agriculture, Livestock and Fisheries" },
+    ],
+  },
+  {
+    file: "meru.txt",
+    county: "Meru",
+    retrieved: "2027-01-02",
+    records: [
+      { name: "DR. DENIS MURIUNGI MUGAMBI", portfolio: "County Executive Committee Member (CECM) for Health Services, Meru County" },
+      { name: "HON. JENARO GUANTAI GITHINJI", portfolio: "County Executive Committee Member (CECM) for Agriculture, Livestock and Fisheries." },
+      { name: "HON.REV CAROLINE KABERIA", portfolio: "County Executive Committee Member (CECM) For Trade, Tourism and Cooperatives." },
+      { name: "ADVOCATE BAPTISTA MURIKI KANYARU", portfolio: "County Executive Committee Member (CECM) For Water, Irrigation, Environment." },
+      { name: "HON.ELIAS MUREGA JULIAS", portfolio: "County Executive Committee Member (CECM) For Youth Affairs, Sports, Gender and Social Development." },
+      { name: "CPA MONICA KATHONO KAITHIORI", portfolio: "County Executive Committee Member (CECM) For Finance, Economic Planning and ICT." },
+      { name: "DAVID BAARIU MWIRABUA", portfolio: "County Executive Committee Member (CECM) For Roads, Transport and Energy" },
+      { name: "DR. ESTHER KAARIO M’BIRITHO (RUKUNGA)", portfolio: "County Executive Committee Member (CECM) For Education, Science, Culture and Arts." },
+      { name: "MARIUS MARANYA", portfolio: "County Executive Committee Member (CECM) for Legal services, Public service Management and administration" },
+    ],
+  },
+  {
+    file: "embu.txt",
+    county: "Embu",
+    retrieved: "2027-01-02",
+    records: [
+      { name: "Amb Jamal Runyenje", portfolio: "CEC - Health" },
+      { name: "Monica Mwikali Munyasya", portfolio: "CEC - Education" },
+      { name: "Elijah Njeru Mugo", portfolio: "CEC - Trade, Investment, Tousrism, Industrial Development and Marketing" },
+      { name: "John Mugo Kigoro Njagi", portfolio: "CEC - Water, Irrigation, Environment, Climate Change and Natural Resources" },
+      { name: "Francis Ndwiga", portfolio: "CEC - Roads, Public Works, Energy, transport and Logistics" },
+      { name: "Hon. Emilio Kathuri", portfolio: "CEC - Devolution, County Administration, Public Service, Public Participation and Special Programs" },
+      { name: "Jane Waroga", portfolio: "CEC - Youth, Gender, Sports, Culture and Social Services" },
+      { name: "Prof. Joe Kamaria", portfolio: "CEC - Finance, Economic Planning, Budgeting, Revenue And Resource Mobilization" },
+      { name: "John Ndwiga Nyaga", portfolio: "CEC - Agriculture, Livestock and Cooperative Development" },
+      { name: "Raymond Njagi Kinyua", portfolio: "CEC - Lands, Housing and Urban Planning" },
     ],
   },
 ];
@@ -329,7 +390,7 @@ for (const spec of SPECS) {
       appointmentDate: rec.appointmentDate ?? null,
       source: headers.source,
       sourceUrl: headers.url,
-      lastUpdated: LAST_UPDATED,
+      lastUpdated: spec.retrieved ?? LAST_UPDATED,
     });
   });
 }
@@ -345,8 +406,11 @@ if (covered.length + gaps.length !== countyMaster.counties.length) {
   throw new Error(`coverage split ${covered.length}+${gaps.length} != ${countyMaster.counties.length}`);
 }
 
+// Date of the newest county extract.
+const newest = records.map((r) => r.lastUpdated).sort().at(-1);
+
 const meta = {
-  lastUpdated: LAST_UPDATED,
+  lastUpdated: newest,
   recordCount: records.length,
   countiesCovered: covered.length,
   countiesTotal: countyMaster.counties.length,
@@ -393,5 +457,5 @@ export const CECM_COVERAGE_GAPS: readonly string[] = ${JSON.stringify(gaps, null
 writeFileSync(OUT_TS, ts, "utf8");
 
 const withDate = records.filter((r) => r.appointmentDate != null).length;
-console.log(`cecm: ${records.length} records across ${meta.countiesCovered}/${meta.countiesTotal} counties, lastUpdated ${LAST_UPDATED}`);
+console.log(`cecm: ${records.length} records across ${meta.countiesCovered}/${meta.countiesTotal} counties, lastUpdated ${newest}`);
 console.log(`  with appointment date: ${withDate} | sources: ${meta.sources.length}`);

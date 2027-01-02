@@ -22,7 +22,7 @@
 
 ### Other county offices
 
-- The source-backed CECM directory contains **156 records across 16 of 47 counties**. It is partial coverage, not a complete county executive committee roster.
+- The source-backed CECM directory contains **183 records across 19 of 47 counties**. It is partial coverage, not a complete county executive committee roster.
 - There is no sourced MCA roster in the current dataset. An empty MCA result does not mean county assembly seats are vacant.
 - Other county-level officeholders without direct source URLs remain unverified. A displayed name without a source link must not be treated as a verified current officeholder.
 
@@ -48,7 +48,7 @@ These are deliberate, visible gaps rather than zero-valued claims:
 
 - MCA roster: not ingested.
 - Complete county-level court-case tracker: not ingested.
-- CECM directory: partial (156 records across 16 counties).
+- CECM directory: partial (183 records across 19 counties).
 - Current county finance: partial (21 of 47 counties for FY2024/25).
 - 101 county-level representative rows still lack a direct source URL; they remain unverified where applicable.
 - Some source categories are registered for future ingestion but do not yet have complete source-backed records.

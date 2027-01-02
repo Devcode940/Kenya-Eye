@@ -62,8 +62,9 @@ function makeCecms(countyName: string, code: number): Person[] {
         `${countyName} County`,
         code,
         {
-          termStart: record.appointmentDate ?? "N/A",
-          termEnd: "N/A",
+          // Empty, not "N/A": the profile page then says the dates are unverified.
+          termStart: record.appointmentDate ?? "",
+          termEnd: "",
           bio: null,
           bioSource: `${record.source}; roster last updated ${record.lastUpdated}`,
           website: record.sourceUrl,
@@ -446,7 +447,7 @@ export const REGIONS: Region[] = ["Coast", "North Eastern", "Eastern", "Central"
 export function getCountyCecms(countyName: string): Person[] {
   return COUNTIES.find((county) => county.name === countyName)?.cecms ?? [];
 }
-// Replace legacy placeholder lists with the 116 source-backed county CECM records.
+// Replace legacy placeholder lists with the source-backed county CECM records.
 for (const county of COUNTIES) county.cecms = getCountyCecms(county.name);
 
 export function flattenCounty(c: County): Person[] {
@@ -459,6 +460,10 @@ export function flattenCounty(c: County): Person[] {
     c.countySecretary,
     c.countyAttorney,
   ].filter((p): p is Person => Boolean(p));
+}
+
+export function allCecms(): Person[] {
+  return COUNTIES.flatMap((county) => county.cecms);
 }
 
 /** County officeholders only. National officeholders and CECMs have separate datasets. */
@@ -478,7 +483,7 @@ export function getCountyByName(name: string): County | undefined {
 export function getPerson(id: string): Person | undefined {
   // Direct profile links may open history from the home page. Keep the
   // representative directory and global search on allRepresentatives().
-  return [...allRepresentatives(), ...NATIONAL_HISTORY].find((p) => p.id === id);
+  return [...allRepresentatives(), ...allCecms(), ...NATIONAL_HISTORY].find((p) => p.id === id);
 }
 
 export function searchAll(q: string): { counties: County[]; people: Person[] } {
@@ -486,7 +491,7 @@ export function searchAll(q: string): { counties: County[]; people: Person[] } {
   if (!s) return { counties: [], people: [] };
   return {
     counties: COUNTIES.filter((c) => `${c.name} ${c.region} ${c.governor.name}`.toLowerCase().includes(s)),
-    people: [...NATIONAL, ...allRepresentatives(), ...COUNTIES.flatMap((county) => getCountyCecms(county.name))].filter((p) =>
+    people: [...NATIONAL, ...allRepresentatives(), ...allCecms()].filter((p) =>
       `${p.name} ${p.title} ${p.party} ${p.coalition} ${p.jurisdiction}`.toLowerCase().includes(s),
     ),
   };
