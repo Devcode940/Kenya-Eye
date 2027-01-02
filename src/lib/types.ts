@@ -99,7 +99,11 @@ export interface CountyGovernmentAggregateFinance {
   totalDebt: number | null;
   source: string;
   sourceUrl: string | null;
-  evidenceStatus: "secondary-relay-awaiting-direct-report";
+  evidenceStatus: "secondary-relay-awaiting-direct-report" | "official-publication-relay";
+  originalPublisher?: string;
+  retrievalMethod?: string;
+  sourceReportDate?: string | null;
+  documentVersion?: string;
 }
 
 export interface NationalFinance {
@@ -117,6 +121,12 @@ export interface NationalFinance {
   notes?: string;
   source: string;
   sourceUrl?: string | null;
+  originalPublisher?: string;
+  retrievalUrl?: string | null;
+  retrievalMethod?: string;
+  sourceReportDate?: string | null;
+  documentVersion?: string;
+  evidenceStatus?: "secondary-relay-awaiting-direct-report" | "official-publication-relay";
 }
 
 export type PageId =

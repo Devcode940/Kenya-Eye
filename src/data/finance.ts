@@ -3,19 +3,25 @@ import type { AuditOpinion, CountyFinance, CountyGovernmentAggregateFinance, Nat
 export const NATIONAL_FINANCE: NationalFinance[] = [
   {
     fiscalYear: "2024/25",
-    approvedBudget: 4_370_000,
-    actualExpenditure: 4_030_000,
-    recurrentExpenditure: null,
-    developmentExpenditure: null,
+    approvedBudget: 4_371_700,
+    actualExpenditure: 4_031_110,
+    recurrentExpenditure: 3_485_310,
+    developmentExpenditure: 545_800,
     overallAbsorption: 92.2,
-    recurrentAbsorption: null,
-    developmentAbsorption: null,
+    recurrentAbsorption: 93,
+    developmentAbsorption: 89,
     pendingBills: null,
     totalDebt: null,
     auditOpinion: "Not Audited",
-    notes: "National-government budget execution. This is a different reporting scope from the 47 county-government aggregate shown separately.",
-    source: "National Treasury FY 2024/25 national budget outturn figures (KSh millions); source document URL pending direct retrieval",
-    sourceUrl: null,
+    notes: "National-government scope only. Table 3.4 reports KSh 4,371.70B revised gross estimates and KSh 4,031.11B expenditure; the displayed 92% absorption is 92.2% when computed from the exact table values. PDF retrieved from an AfricaCheck mirror; the official CoB report index is linked and the original PDF has not been fetched directly.",
+    source: "CoB National Government BIRR FY 2024/25, Table 3.4 (official report PDF retrieved via AfricaCheck mirror)",
+    sourceUrl: "https://cob.go.ke/reports/national-government-budget-implementation-review-reports/",
+    originalPublisher: "Office of the Controller of Budget (Kenya)",
+    retrievalUrl: "https://africacheck.org/sites/default/files/media/documents/2025-11/Controller-of-Budget%20-Report-2024-25.pdf#page=56",
+    retrievalMethod: "AfricaCheck-hosted PDF mirror; official CoB report index verified, direct CoB PDF not retrieved",
+    sourceReportDate: "2025-08",
+    documentVersion: "National Government BIRR FY 2024/25, August 2025, Table 3.4",
+    evidenceStatus: "secondary-relay-awaiting-direct-report",
   },
   {
     fiscalYear: "2023/24",
@@ -63,23 +69,29 @@ export const NATIONAL_FINANCE: NationalFinance[] = [
 ];
 
 // FY2024/25 county-government aggregate. This is NOT central/national-government finance.
-// Values relayed by secondary reporting are retained with explicit evidence status; unverified
-// expenditure components/absorption/debt remain null rather than being represented as zero.
+// Values are taken from Table 9 of the National Treasury's 2025 BROP, which explicitly
+// attributes the county performance figures to the Controller of Budget. The underlying
+// CoB report is not bundled; this is an official-government publication relay, not a direct
+// CoB PDF extraction. County pending bills remain separate because they use another source.
 export const COUNTY_GOVERNMENT_AGGREGATE_FINANCE: CountyGovernmentAggregateFinance = {
   fiscalYear: "2024/25",
   scope: "county-government-aggregate",
-  approvedBudget: 601_690,
-  actualExpenditure: 470_740,
-  recurrentExpenditure: null,
-  developmentExpenditure: 126_640,
-  overallAbsorption: null,
-  recurrentAbsorption: null,
-  developmentAbsorption: null,
-  pendingBills: 172_530,
+  approvedBudget: 601689.11,
+  actualExpenditure: 470735.36,
+  recurrentExpenditure: 346978.14,
+  developmentExpenditure: 123757.19,
+  overallAbsorption: 78.2,
+  recurrentAbsorption: 90.7,
+  developmentAbsorption: 56.5,
+  pendingBills: null,
   totalDebt: null,
-  source: "CoB Annual CG-BIRR FY 2024/25 (figures relayed via Nation Africa / People Daily; direct report table not yet verified)",
-  sourceUrl: null,
-  evidenceStatus: "secondary-relay-awaiting-direct-report",
+  source: "National Treasury, 2026 Budget Policy Statement, Table 4.1 (FY 2024/25 County Governments Overall Expenditure; source of data: Controller of Budget)",
+  sourceUrl: "https://parliament.go.ke/sites/default/files/2026-02/The%202026%20Budget%20Policy%20Statement_0.pdf#page=79",
+  originalPublisher: "Controller of Budget (Kenya)",
+  retrievalMethod: "official National Treasury 2026 Budget Policy Statement, Table 4.1, hosted by Parliament",
+  sourceReportDate: "2026-02",
+  documentVersion: "2026 Budget Policy Statement, Table 4.1, PDF page 79",
+  evidenceStatus: "official-publication-relay",
 };
 
 export const COUNTY_FINANCE: CountyFinance[] = [

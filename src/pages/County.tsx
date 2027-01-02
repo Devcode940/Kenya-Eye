@@ -90,8 +90,8 @@ function AuditFindingBlock({ finding }: { finding: AuditFindingRecord }) {
 /**
  * Prominent Auditor-General summary for the selected county: opinion type
  * (joined from the audit-opinions dataset, labelled with its own FY) plus the
- * summarized official report findings (verbatim key issues, FY, source
- * attribution) and the national/report-level summaries as context. Missing
+ * summarized audit findings with linked source, reporting year and explicit evidence-tier
+ * attribution and the national/report-level summaries as context. Missing
  * pieces render explicit gaps — nothing is invented or generalised.
  */
 function CountyAuditSummary({ countyName }: { countyName: string }) {

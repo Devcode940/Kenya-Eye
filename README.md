@@ -5,13 +5,15 @@ representatives and pending bills — non-partisan, source-cited, and transparen
 (fields not in a published source are null, never estimated).
 
 **Stack:** React 19 + Vite + Tailwind v4 frontend (`src/`) · NestJS API (`server/`) · structured
-JSON dataset (`kenya-county-data/data/`) mirrored into the database on first run.
+JSON dataset (`kenya-county-data/data/`) mirrored into the database on first run and refreshed when the source-data revision changes.
 
 ## Historical election archive
 
 The app includes a declaration-based archive for 2013, 2017 and 2022 elections. Open `#/elections` or a declaration at `#/election/<declaration-id>`. Representatives and county pages do not currently embed the archive while its validation and exposure are being reviewed. Each record links back to its gazette notice and retains printed provenance, event type and review flags.
 
 See [docs/election-archive.md](docs/election-archive.md) for coverage, known gaps and validation. Validate the bundled dataset with `npm run data:validate:elections`.
+
+See [docs/data-provenance-and-coverage.md](docs/data-provenance-and-coverage.md) for current officeholder sources, finance scopes, evidence tiers, refresh commands and explicit data-coverage gaps.
 
 ## Native applications
 
