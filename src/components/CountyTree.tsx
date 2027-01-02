@@ -2,6 +2,7 @@ import { useState, type ReactNode } from "react";
 import { ChevronDown, GitBranch, MessageSquare } from "lucide-react";
 import { repImage } from "../data/rep-images";
 import { getCountyCecms } from "../data/counties";
+import { CECM_META } from "../data/cecm";
 import { formatPct, formatPopulation } from "../lib/format";
 import type { County, CountyFinance, Person } from "../lib/types";
 import { cn } from "../utils/cn";
@@ -250,7 +251,7 @@ export function CountyTree({
                   />
                 ))
               ) : (
-                <DataGap note={`No sourced CECM roster is currently available for ${county.name}. The 12-county sourced directory is shown without placeholder names; no roster is inferred.`} />
+                <DataGap note={`No sourced CECM roster is currently available for ${county.name}. ${CECM_META.countiesCovered} of ${CECM_META.countiesTotal} county rosters are sourced; no names are inferred.`} />
               )}
             </TreeBranchGroup>
           </div>

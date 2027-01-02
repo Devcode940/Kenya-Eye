@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { Bot, Download, KeyRound, Lock, Search, Send, ShieldCheck, Upload } from "lucide-react";
-import { COUNTIES, allRepresentatives, getCounty, searchAll } from "../data/counties";
+import { COUNTIES, allRepresentatives, allCecms, getCounty, searchAll } from "../data/counties";
 import { AUDIT_SUMMARY, COUNTY_PENDING_TOTALS, DEVOLUTION_HISTORY, HIGHLIGHTS_2425_9M, SOURCES, getAggregateFrom } from "../data/finance";
 import { TENDER_ANOMALIES, TENDER_ANOMALIES_META, TENDER_ANOMALY_STATUS_LABELS, TENDER_ANOMALY_TYPE_LABELS, type TenderAnomalyType, type TenderAnomalyStatus } from "../data/tender-anomalies";
 import { PUBLIC_DEBT_META, PUBLIC_DEBT_RECORDS } from "../data/public-debt";
@@ -91,7 +91,7 @@ export function StatsPage() {
             <li>Population: 47/47 (KNBS 2019 Census)</li>
             <li>Governors, senators, women reps: 47/47 (IEBC 2022)</li>
             <li>Finance FY 2023/24 county rows: {eff.length}/47 — the rest are N/A, not estimated</li>
-            <li>Verified CECM names: {reps.filter((r) => r.title.startsWith("CECM") && (getCecmVerified()[r.id] ?? r.verified)).length} of {reps.filter((r) => r.title.startsWith("CECM")).length}</li>
+            <li>Verified CECM names: {allCecms().filter((r) => getCecmVerified()[r.id] ?? r.verified).length} of {allCecms().length}</li>
             <li>Whistleblower reports on server: {stats ? stats.whistleblower : "—"}</li>
             <li>Feedback submissions: {stats ? stats.feedback : "—"} · Alerts: {stats ? stats.alerts : "—"}</li>
           </ul>
@@ -538,8 +538,7 @@ export function AdminPage() {
   }
 
   const eff = effectiveCountyFinance();
-  const reps = allRepresentatives();
-  const cecms = reps.filter((p) => p.title.startsWith("CECM"));
+  const cecms = allCecms();
   const verifiedMap = getCecmVerified();
   const verified = cecms.filter((c) => verifiedMap[c.id] ?? c.verified).length;
   void tick;
