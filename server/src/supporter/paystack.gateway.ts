@@ -1,3 +1,4 @@
+import { readJsonBounded } from "../http/bounded-json";
 import { BadGatewayException, Injectable, ServiceUnavailableException } from "@nestjs/common";
 import { createHmac, timingSafeEqual } from "node:crypto";
 
@@ -108,6 +109,27 @@ export function verifyLegacyPaystackSignature(rawBody: Buffer, header: string | 
   return safeEqualHex(expected, header.trim());
 }
 
+/** Validate the browser checkout destination returned by Paystack. */
+function validateCheckoutUrl(value: string): string | null {
+  try {
+    const url = new URL(value);
+    const allowedHosts = process.env.NODE_ENV === "test"
+      ? new Set(["checkout.paystack.com", "checkout.paystack.test"])
+      : new Set(["checkout.paystack.com"]);
+    if (
+      url.protocol !== "https:" ||
+      !allowedHosts.has(url.hostname.toLowerCase()) ||
+      url.username ||
+      url.password ||
+      url.port ||
+      url.hash
+    ) return null;
+    return url.toString();
+  } catch {
+    return null;
+  }
+}
+
 /** Server-only Paystack transport. Public keys are returned; secret keys never are. */
 @Injectable()
 export class PaystackGateway {
@@ -169,12 +191,13 @@ export class PaystackGateway {
     const data = asRecord(envelope?.data);
     const accessCode = typeof data?.access_code === "string" ? data.access_code : null;
     const reference = typeof data?.reference === "string" ? data.reference : null;
-    const authorizationUrl = typeof data?.authorization_url === "string" ? data.authorization_url : null;
+    const rawAuthorizationUrl = typeof data?.authorization_url === "string" ? data.authorization_url : null;
+    const authorizationUrl = rawAuthorizationUrl ? validateCheckoutUrl(rawAuthorizationUrl) : null;
     if (
       response.status < 200 || response.status >= 300 || envelope?.status !== true ||
       !accessCode || reference !== input.reference || !authorizationUrl
     ) {
-      throw new BadGatewayException("Paystack did not initialize the card checkout; no payment was confirmed.");
+      throw new BadGatewayException("Paystack did not initialize a trusted card checkout; no payment was confirmed.");
     }
     return { accessCode, reference, authorizationUrl, publicKey: cfg.publicKey };
   }
@@ -212,7 +235,7 @@ export class PaystackGateway {
     } catch {
       throw new BadGatewayException("Paystack is unavailable; no payment was confirmed.");
     }
-    const body: unknown = await response.json().catch(() => null);
+    const body: unknown = await readJsonBounded(response, 512 * 1024).catch(() => null);
     return { status: response.status, body };
   }
 }

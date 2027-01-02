@@ -87,9 +87,6 @@
 			isa = PBXGroup;
 			children = (
 				AA000000000000000000000C /* KenyaEye.app */,
-				BB0000000000000000000001 /* FirebaseAuth */,
-				BB0000000000000000000002 /* GoogleSignIn */,
-				BB0000000000000000000003 /* FirebaseCore */,
 			);
 			name = Products;
 			sourceTree = "<group>";

@@ -15,6 +15,9 @@ import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
 import java.net.URLEncoder
+import java.nio.file.AtomicMoveNotSupportedException
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
 
 /** A local media file ready to be streamed as a multipart form field. */
 data class MediaUpload(val file: File, val mimeType: String)
@@ -33,11 +36,14 @@ class ApiClient(context: Context, private val secureStore: SecureStore) {
     private val firebaseAuth = FirebaseCitizenAuth(appContext, secureStore)
 
     var baseUrl: String
-        get() = preferences.getString("api_base_url", BuildConfig.API_BASE_URL)
-            ?.trim()?.trimEnd('/')?.ifEmpty { BuildConfig.API_BASE_URL.trimEnd('/') }
-            ?: BuildConfig.API_BASE_URL.trimEnd('/')
+        get() {
+            val stored = preferences.getString("api_base_url", BuildConfig.API_BASE_URL)
+                ?: BuildConfig.API_BASE_URL
+            return runCatching { validateBaseUrl(stored) }
+                .getOrElse { validateBaseUrl(BuildConfig.API_BASE_URL) }
+        }
         set(value) {
-            preferences.edit().putString("api_base_url", value.trim().trimEnd('/')).apply()
+            preferences.edit().putString("api_base_url", validateBaseUrl(value)).apply()
         }
 
     var firebaseApiKey: String
@@ -149,12 +155,15 @@ class ApiClient(context: Context, private val secureStore: SecureStore) {
 
     /** Downloads public or admin-protected media using the appropriate bearer token. */
     fun download(url: String, auth: Auth = Auth.NONE): ByteArray {
-        val token = tokenFor(auth)
-        val connection = open(resolveMediaUrl(url), "GET")
+        val token = requiredToken(auth)
+        val connection = open(resolveMediaUrl(url, auth), "GET")
         try {
             if (token != null) connection.setRequestProperty("Authorization", "Bearer $token")
             val status = connection.responseCode
-            val bytes = readBytes(if (status >= 400) connection.errorStream else connection.inputStream)
+            val bytes = readBytes(
+                if (status >= 400) connection.errorStream else connection.inputStream,
+                if (status in 200..299) MAX_IN_MEMORY_MEDIA_BYTES else MAX_ERROR_BYTES,
+            )
             if (status !in 200..299) throw ApiException("Media request failed ($status)", status)
             return bytes
         } catch (error: ApiException) {
@@ -168,23 +177,56 @@ class ApiClient(context: Context, private val secureStore: SecureStore) {
 
     /** Stream a media response to a cache file instead of holding a video in memory. */
     fun downloadToFile(url: String, destination: File, auth: Auth = Auth.NONE) {
-        val token = tokenFor(auth)
-        val connection = open(resolveMediaUrl(url), "GET")
+        val token = requiredToken(auth)
+        val connection = open(resolveMediaUrl(url, auth), "GET")
+        var temporary: File? = null
         try {
             if (token != null) connection.setRequestProperty("Authorization", "Bearer $token")
             val status = connection.responseCode
             if (status !in 200..299) {
-                val bytes = readBytes(connection.errorStream)
+                val bytes = readBytes(connection.errorStream, MAX_ERROR_BYTES)
                 throw ApiException(errorMessage(bytes, status), status)
             }
-            connection.inputStream.use { input ->
-                destination.outputStream().use { output -> input.copyTo(output) }
+            if (connection.contentLengthLong > MAX_FILE_MEDIA_BYTES) {
+                throw ApiException("Media file exceeds the permitted download size")
             }
+            val parent = destination.absoluteFile.parentFile
+                ?: throw ApiException("Invalid media destination")
+            if (!parent.exists() && !parent.mkdirs()) {
+                throw ApiException("Could not create media cache directory")
+            }
+            val tempFile = File.createTempFile("kenya-eye-", ".part", parent)
+            temporary = tempFile
+            connection.inputStream.use { input ->
+                tempFile.outputStream().use { output ->
+                    val buffer = ByteArray(16 * 1024)
+                    var total = 0L
+                    while (true) {
+                        val count = input.read(buffer)
+                        if (count < 0) break
+                        total += count
+                        if (total > MAX_FILE_MEDIA_BYTES) {
+                            throw ApiException("Media file exceeds the permitted download size")
+                        }
+                        output.write(buffer, 0, count)
+                    }
+                }
+            }
+            try {
+                Files.move(
+                    tempFile.toPath(), destination.toPath(),
+                    StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE,
+                )
+            } catch (_: AtomicMoveNotSupportedException) {
+                Files.move(tempFile.toPath(), destination.toPath(), StandardCopyOption.REPLACE_EXISTING)
+            }
+            temporary = null
         } catch (error: ApiException) {
             throw error
         } catch (_: Exception) {
             throw ApiException("Could not download media. Check your connection.")
         } finally {
+            temporary?.delete()
             connection.disconnect()
         }
     }
@@ -266,7 +308,8 @@ class ApiClient(context: Context, private val secureStore: SecureStore) {
         connection.requestMethod = method
         connection.connectTimeout = 20_000
         connection.readTimeout = 45_000
-        connection.instanceFollowRedirects = true
+        // Never forward Authorization through an implicit redirect.
+        connection.instanceFollowRedirects = false
         return connection
     }
 
@@ -275,14 +318,24 @@ class ApiClient(context: Context, private val secureStore: SecureStore) {
         return baseUrl + path + if (suffix.isEmpty()) "" else "?$suffix"
     }
 
-    private fun resolveMediaUrl(url: String): String {
-        if (url.startsWith("http://") || url.startsWith("https://")) return url
-        val normalized = baseUrl
-        return when {
-            url.startsWith("/api/") && normalized.endsWith("/api") -> normalized.removeSuffix("/api") + url
-            url.startsWith("/") -> normalized + url
-            else -> "$normalized/$url"
+    private fun validateBaseUrl(value: String): String =
+        try {
+            MediaUrlPolicy.validateBaseUrl(value, BuildConfig.DEBUG)
+        } catch (error: IllegalArgumentException) {
+            throw ApiException(error.message ?: "Invalid API base URL")
         }
+
+    private fun resolveMediaUrl(raw: String, auth: Auth): String =
+        try {
+            MediaUrlPolicy.resolveMediaUrl(raw, baseUrl, auth != Auth.NONE, BuildConfig.DEBUG)
+        } catch (error: IllegalArgumentException) {
+            throw ApiException(error.message ?: "Invalid media URL")
+        }
+
+    private fun requiredToken(auth: Auth): String? {
+        if (auth == Auth.NONE) return null
+        return tokenFor(auth)?.takeIf { it.isNotBlank() }
+            ?: throw ApiException(if (auth == Auth.ADMIN) "Admin sign-in required" else "Citizen sign-in required", 401)
     }
 
     private fun parseResponse(connection: HttpURLConnection): Any {
@@ -309,8 +362,32 @@ class ApiClient(context: Context, private val secureStore: SecureStore) {
         }
     }
 
-    private fun readBytes(stream: java.io.InputStream?): ByteArray =
-        stream?.use { it.readBytes() } ?: ByteArray(0)
+    private fun readBytes(
+        stream: java.io.InputStream?,
+        maxBytes: Long = MAX_RESPONSE_BYTES,
+    ): ByteArray {
+        if (stream == null) return ByteArray(0)
+        return stream.use { input ->
+            val output = java.io.ByteArrayOutputStream()
+            val buffer = ByteArray(8 * 1024)
+            var total = 0L
+            while (true) {
+                val count = input.read(buffer)
+                if (count < 0) break
+                total += count
+                if (total > maxBytes) throw ApiException("Response exceeds the permitted size")
+                output.write(buffer, 0, count)
+            }
+            output.toByteArray()
+        }
+    }
+
+    private companion object {
+        const val MAX_RESPONSE_BYTES = 2L * 1024 * 1024
+        const val MAX_ERROR_BYTES = 64L * 1024
+        const val MAX_IN_MEMORY_MEDIA_BYTES = 50L * 1024 * 1024
+        const val MAX_FILE_MEDIA_BYTES = 512L * 1024 * 1024
+    }
 
     private fun encode(value: String): String = URLEncoder.encode(value, "UTF-8").replace("+", "%20")
 

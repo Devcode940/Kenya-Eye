@@ -6,7 +6,7 @@
 // scope chip shows that county, elsewhere it answers national / all-data
 // questions. The AnswerCard renders a short answer with a toggle into the
 // longer plain-language explanation, plus sources and gaps.
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
 import { Bot, Send, X } from "lucide-react";
 import { api, ApiError, type AssistantAnswer } from "../lib/api";
 import { getCounty } from "../data/counties";
@@ -118,6 +118,7 @@ interface Exchange {
   id: number;
   question: string;
   answer: AssistantAnswer;
+  scopeCounty: string | null;
 }
 
 function AssistantDock() {
@@ -128,11 +129,52 @@ function AssistantDock() {
   const [error, setError] = useState<string | null>(null);
   const listRef = useRef<HTMLDivElement | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     if (!open) return;
+    previousFocusRef.current = document.activeElement instanceof HTMLElement
+      ? document.activeElement
+      : null;
     inputRef.current?.focus();
+
+    return () => {
+      previousFocusRef.current?.focus();
+      previousFocusRef.current = null;
+    };
   }, [open]);
+
+  function handleDialogKeyDown(event: KeyboardEvent<HTMLElement>) {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      closePanel();
+      return;
+    }
+    if (event.key !== "Tab") return;
+
+    const dialog = event.currentTarget;
+    const focusable = Array.from(
+      dialog.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      ),
+    ).filter((element) => element.getAttribute("aria-hidden") !== "true");
+
+    if (focusable.length === 0) {
+      event.preventDefault();
+      dialog.focus();
+      return;
+    }
+
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
 
   useEffect(() => {
     if (open && listRef.current) listRef.current.scrollTop = listRef.current.scrollHeight;
@@ -147,7 +189,10 @@ function AssistantDock() {
     setDraft("");
     try {
       const answer = await api.askAssistant({ question, county: scopeCounty ?? undefined });
-      setExchanges((x) => [...x, { id: x.length + 1, question, answer }]);
+      setExchanges((x) => [
+        ...x,
+        { id: x.length + 1, question, answer, scopeCounty },
+      ]);
     } catch (err) {
       setError(err instanceof ApiError ? err.message : "The assistant could not be reached.");
       setDraft(question);
@@ -164,13 +209,16 @@ function AssistantDock() {
           <aside
             className="fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col border-l border-border bg-background shadow-2xl"
             role="dialog"
-            aria-label="Data assistant"
+            aria-modal="true"
+            aria-labelledby="assistant-title"
+            tabIndex={-1}
+            onKeyDown={handleDialogKeyDown}
           >
             <header className="flex items-center justify-between gap-2 border-b border-border px-4 py-3">
               <div className="flex items-center gap-2">
                 <Bot className="h-5 w-5 text-ke-green" />
                 <div>
-                  <p className="text-sm font-semibold">Data assistant</p>
+                  <p id="assistant-title" className="text-sm font-semibold">Data assistant</p>
                   <p className="text-[11px] text-muted-foreground">
                     {scopeCounty ? `${scopeCounty} County data` : "National & all data"}
                   </p>
@@ -191,11 +239,16 @@ function AssistantDock() {
               {exchanges.map((x) => (
                 <div key={x.id} className="space-y-2">
                   <p className="ml-auto max-w-[90%] rounded-2xl bg-ke-green px-3 py-2 text-sm text-white">{x.question}</p>
+                  <p className="text-[10px] text-muted-foreground">
+                    Answered in {x.scopeCounty ? `${x.scopeCounty} County` : "national"} context
+                  </p>
                   <AnswerCard answer={x.answer} />
                 </div>
               ))}
-              {busy && <p className="text-xs text-muted-foreground">Checking the dashboard records…</p>}
-              {error && <p className="text-xs text-destructive">{error}</p>}
+              <p role="status" aria-live="polite" aria-atomic="true" className="text-xs text-muted-foreground">
+                {busy ? "Checking the dashboard records…" : ""}
+              </p>
+              {error && <p role="alert" className="text-xs text-destructive">{error}</p>}
             </div>
 
             <form onSubmit={send} className="flex gap-2 border-t border-border px-4 py-3">

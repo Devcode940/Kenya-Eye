@@ -446,7 +446,7 @@ export class SupporterService implements OnApplicationBootstrap, OnModuleDestroy
       throw new Error("supporter plan does not have an exact cent split");
     }
     try {
-      await this.db.execute(
+      const changed = await this.db.executeReturning<{ id: string }>(
         `UPDATE supporter_subscriptions
             SET status = 'active', amount_paid_minor = $1, service_fund_minor = $2,
                 owner_profit_minor = $3, provider_transaction_id = $4,
@@ -455,7 +455,8 @@ export class SupporterService implements OnApplicationBootstrap, OnModuleDestroy
           WHERE id = $10 AND gateway_reference = $11 AND payment_method = 'paystack'
             AND confirmed_at IS NULL AND (
               status = 'pending' OR (status = 'failed' AND failure_reason = $12)
-            )`,
+            )
+          RETURNING id`,
         [
           payment.amountMinor, serviceFundMinor, ownerProfitMinor, payment.transactionId,
           payment.receipt, payment.gatewayTransactionAt, confirmedAt, expiresAt, confirmedAt,
@@ -466,8 +467,7 @@ export class SupporterService implements OnApplicationBootstrap, OnModuleDestroy
         "SELECT * FROM supporter_subscriptions WHERE id = $1",
         [row.id],
       );
-      const activated = current?.status === "active" && current.confirmed_at === confirmedAt &&
-        current.provider_receipt_number === payment.receipt;
+      const activated = changed.some((entry) => entry.id === row.id);
       return {
         reference,
         status: current?.status ?? row.status,
@@ -704,13 +704,14 @@ export class SupporterService implements OnApplicationBootstrap, OnModuleDestroy
       throw new Error("supporter plan does not have an exact cent split");
     }
     try {
-      await this.db.execute(
+      const changed = await this.db.executeReturning<{ id: string }>(
         `UPDATE supporter_subscriptions
             SET status = 'active', amount_paid_minor = $1, service_fund_minor = $2,
                 owner_profit_minor = $3, mpesa_receipt_number = $4,
                 gateway_transaction_at = $5, confirmed_at = $6, expires_at = $7,
                 failure_reason = NULL, updated_at = $8
-          WHERE gateway_reference = $9 AND payment_method = 'mpesa' AND status = 'pending' AND confirmed_at IS NULL`,
+          WHERE gateway_reference = $9 AND payment_method = 'mpesa' AND status = 'pending' AND confirmed_at IS NULL
+          RETURNING id`,
         [
           metadata.amountMinor,
           serviceFundMinor,
@@ -724,8 +725,7 @@ export class SupporterService implements OnApplicationBootstrap, OnModuleDestroy
         ],
       );
       const current = await this.findByGatewayReference(row.gateway_reference!);
-      const activated = current?.status === "active" && current.confirmed_at === confirmedAt &&
-        current.mpesa_receipt_number === metadata.receipt;
+      const activated = changed.some((entry) => entry.id === row.id);
       return { accepted: true, activated, status: current?.status ?? row.status };
     } catch (error) {
       // The unique receipt index is the final race-safe guard. A lost race is

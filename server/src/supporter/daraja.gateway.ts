@@ -1,3 +1,4 @@
+import { readJsonBounded } from "../http/bounded-json";
 import { BadGatewayException, Injectable, ServiceUnavailableException } from "@nestjs/common";
 import type { SupporterPlan } from "./supporter.types";
 
@@ -202,7 +203,7 @@ export class DarajaGateway {
     } catch {
       throw new BadGatewayException("M-Pesa gateway is unavailable.");
     }
-    const body: unknown = await response.json().catch(() => null);
+    const body: unknown = await readJsonBounded(response, 512 * 1024).catch(() => null);
     return { status: response.status, body };
   }
 }

@@ -3,7 +3,6 @@ import { IsNotEmpty, IsOptional, IsString, MaxLength, MinLength } from "class-va
 import { DatabaseService } from "./database.service";
 import { SupporterAuthGuard } from "./supporter/supporter-auth.guard";
 import { SupporterAiGuard } from "./supporter/supporter-ai.guard";
-import { enrichWithGemini, geminiConfig } from "./assistant/gemini";
 import {
   answer,
   EMPTY_DATA,
@@ -159,23 +158,10 @@ export class AssistantController {
     const result = answer(plan, data);
     result.engine = "deterministic";
 
-    // Optional Gemini layer: rewrite only short/detailed, only from the
-    // engine's own text, numeric-tripwire-checked (see assistant/gemini.ts).
-    // Fallback/capabilities answers carry no dataset facts — never rewrite.
-    const gemini = geminiConfig();
-    if (gemini && plan.intent !== "fallback" && plan.intent !== "capabilities") {
-      const rich = await enrichWithGemini(gemini, {
-        question: dto.question,
-        intent: plan.intent,
-        scope: scopeCounty ?? (plan.counties.length > 1 ? "mixed" : "national"),
-        engine: result,
-      });
-      if (rich) {
-        result.short = rich.short;
-        result.detailed = rich.detailed;
-        result.engine = "gemini";
-      }
-    }
+    // Keep factual answers deterministic. Free-form LLM rewriting cannot
+    // currently prove semantic entailment, even when its numeric tripwire
+    // passes. Gemini enrichment remains intentionally disconnected from this
+    // public-data endpoint until a claim-level validator is available.
 
     // Hard invariant: an answer that states money or percentage figures must
     // cite at least one source — enforced as a server-side tripwire on the

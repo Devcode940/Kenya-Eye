@@ -1,3 +1,4 @@
+import { readJsonBounded } from "./http/bounded-json";
 import {
   Controller,
   Get,
@@ -133,7 +134,7 @@ export class XPostsController {
     }
     if (!lookup.ok) throw new ServiceUnavailableException("Unable to retrieve this official X account");
 
-    const lookupBody: unknown = await lookup.json().catch(() => null);
+    const lookupBody: unknown = await readJsonBounded(lookup, 128 * 1024).catch(() => null);
     const user = (lookupBody as { data?: { id?: unknown; username?: unknown } } | null)?.data;
     if (
       typeof user?.id !== "string" ||
@@ -165,7 +166,7 @@ export class XPostsController {
     }
     if (!response.ok) throw new ServiceUnavailableException("Unable to retrieve posts from X");
 
-    const body: unknown = await response.json().catch(() => null);
+    const body: unknown = await readJsonBounded(response, 512 * 1024).catch(() => null);
     const rawPosts = (body as { data?: unknown } | null)?.data;
     const posts: XPost[] = Array.isArray(rawPosts)
       ? rawPosts.slice(0, 10).flatMap((raw): XPost[] => {

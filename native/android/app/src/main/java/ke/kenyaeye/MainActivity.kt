@@ -127,9 +127,9 @@ class MainActivity : Activity() {
         fetch(
             "Kenya-Eye",
             "Native citizen oversight for Kenya's 47 counties · source-cited · data gaps shown, never estimated",
-        ) {
+        block = {
             api.getObject("/public-stats")
-        } { stats ->
+        }) { stats ->
             ui.section("Public statistics")
             ui.json(stats)
             ui.button("Browse all counties") { navigate("counties") }
@@ -143,9 +143,9 @@ class MainActivity : Activity() {
     }
 
     private fun showCounties() {
-        fetch("Counties", "All county records come from the existing Kenya-Eye API") {
+        fetch("Counties", "All county records come from the existing Kenya-Eye API", block = {
             api.getArray("/counties")
-        } { rows ->
+        }) { rows ->
             countiesCache = rows
             ui.text("${rows.length()} counties · select a county for its published oversight records")
             for (index in 0 until rows.length()) {
@@ -161,7 +161,7 @@ class MainActivity : Activity() {
     }
 
     private fun showCounty(code: Int) {
-        fetch("County $code", "Published county and finance records") {
+        fetch("County $code", "Published county and finance records", block = {
             val county = api.getObject("/counties/$code")
             val name = county.optString("name")
             val finance = try {
@@ -170,7 +170,7 @@ class MainActivity : Activity() {
                 null
             }
             Pair(county, finance)
-        } { (county, finance) ->
+        }) { (county, finance) ->
             val name = county.optString("name")
             ui.text(name, size = 24, bold = true)
             ui.section("County record")
@@ -200,9 +200,9 @@ class MainActivity : Activity() {
         fetch(
             "Public debt",
             "National Treasury stock records · national context, not county exposure or borrowing flows",
-        ) {
+        block = {
             api.getArray("/public-debt", mapOf("kind" to "stock"))
-        } { rows ->
+        }) { rows ->
             ui.text("Only source-cited published stock snapshots are shown. Missing periods remain absent; no county allocation or stock-delta borrowing flow is inferred.")
             if (rows.length() == 0) ui.text("No published debt stock snapshot is available — N/A, not estimated.")
             for (index in 0 until rows.length()) {
@@ -227,11 +227,11 @@ class MainActivity : Activity() {
         fetch(
             "Ratings & Reviews",
             "Published citizen opinions only · pending and hidden reviews never enter public aggregates",
-        ) {
+        block = {
             val aggregate = api.getObject("/reviews/aggregate", query)
             val feed = api.getObject("/reviews", query)
             Pair(aggregate, feed)
-        } { (aggregate, feed) ->
+        }) { (aggregate, feed) ->
             val aggregateCard = ui.card()
             ui.section("Published aggregate", aggregateCard)
             ui.text("Reviews: ${aggregate.optInt("reviewCount")} · dimension scores: ${aggregate.optInt("ratingCount")}", aggregateCard)
@@ -282,10 +282,10 @@ class MainActivity : Activity() {
     private fun showReviewForm() {
         if (mediaPurpose != "review") selectedMedia.clear()
         mediaPurpose = "review"
-        fetch("Write a review", "Authenticated · starts pending moderation") {
+        fetch("Write a review", "Authenticated · starts pending moderation", block = {
             if (countiesCache.length() == 0) countiesCache = api.getArray("/counties")
             countiesCache
-        } { _ ->
+        }) { _ ->
             renderReviewForm()
         }
     }
@@ -360,9 +360,9 @@ class MainActivity : Activity() {
         val query = mutableMapOf("limit" to "30")
         if (filterScope == "national" || filterScope == "county") query["scope"] = filterScope
         if (filterScope == "county" && !filterCounty.isNullOrBlank()) query["county"] = filterCounty!!
-        fetch("Citizen Voice", "Citizen-submitted proofs and complaints · separate from structured reviews") {
+        fetch("Citizen Voice", "Citizen-submitted proofs and complaints · separate from structured reviews", block = {
             api.getObject("/voice/posts", query)
-        } { feed ->
+        }) { feed ->
             val items = feed.optJSONArray("items") ?: JSONArray()
             if (items.length() == 0) ui.text("No published Citizen Voice posts match this scope yet.")
             for (index in 0 until items.length()) {
@@ -389,9 +389,9 @@ class MainActivity : Activity() {
     }
 
     private fun showVoicePost(id: String) {
-        fetch("Citizen Voice post", "Published post and comments") {
+        fetch("Citizen Voice post", "Published post and comments", block = {
             api.getObject("/voice/posts/${path(id)}")
-        } { post ->
+        }) { post ->
             ui.text(post.optString("title"), size = 22, bold = true)
             ui.text("${post.optString("kind")} · ${post.optString("countyName").ifEmpty { "National" }} · ${post.optString("author")}")
             ui.text(post.optString("body"))
@@ -437,10 +437,10 @@ class MainActivity : Activity() {
     private fun showVoiceForm() {
         if (mediaPurpose != "voice") selectedMedia.clear()
         mediaPurpose = "voice"
-        fetch("New Citizen Voice post", "Authenticated · proofs require at least one media file") {
+        fetch("New Citizen Voice post", "Authenticated · proofs require at least one media file", block = {
             if (countiesCache.length() == 0) countiesCache = api.getArray("/counties")
             countiesCache
-        } {
+        }) { _ ->
             renderVoiceForm()
         }
     }
@@ -497,9 +497,9 @@ class MainActivity : Activity() {
     }
 
     private fun showChat(channel: String) {
-        fetch("Citizen chat · $channel", "Persisted citizen chat from the existing API") {
+        fetch("Citizen chat · $channel", "Persisted citizen chat from the existing API", block = {
             api.getArray("/voice/chat", mapOf("channel" to channel, "limit" to "50"))
-        } { messages ->
+        }) { messages ->
             if (messages.length() == 0) ui.text("No published messages in this channel yet.")
             for (index in 0 until messages.length()) {
                 val message = messages.optJSONObject(index) ?: continue
@@ -536,13 +536,13 @@ class MainActivity : Activity() {
             ui.button("Open Account") { navigate("account") }
             return
         }
-        fetch("Admin moderation", "Review, post, comment, and chat moderation") {
+        fetch("Admin moderation", "Review, post, comment, and chat moderation", block = {
             val reviews = runCatching { api.getArray("/reviews/admin/reviews", auth = Auth.ADMIN) }.getOrNull()
             val posts = runCatching { api.getArray("/voice/admin/posts", auth = Auth.ADMIN) }.getOrNull()
             val comments = runCatching { api.getArray("/voice/admin/comments", auth = Auth.ADMIN) }.getOrNull()
             val chat = runCatching { api.getArray("/voice/admin/chat", auth = Auth.ADMIN) }.getOrNull()
             mapOf("reviews" to reviews, "posts" to posts, "comments" to comments, "chat" to chat)
-        } { data ->
+        }) { data ->
             ui.button("Sign out of admin") {
                 api.clearAdminSession()
                 showAdmin()

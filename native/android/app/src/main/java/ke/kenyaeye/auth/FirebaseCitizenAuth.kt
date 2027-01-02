@@ -72,7 +72,7 @@ class FirebaseCitizenAuth(context: Context, private val secureStore: SecureStore
 
     private fun firebaseAuth(configuration: Configuration): FirebaseAuth {
         val name = appName(configuration)
-        val app = FirebaseApp.getApps(null).firstOrNull { it.name == name }
+        val app = FirebaseApp.getApps(appContext).firstOrNull { it.name == name }
             ?: run {
                 val options = FirebaseOptions.Builder()
                     .setApplicationId(configuration.appId)
@@ -101,8 +101,10 @@ class FirebaseCitizenAuth(context: Context, private val secureStore: SecureStore
     /** Called on the API executor after Google returns from its activity. */
     fun completeGoogleSignIn(data: Intent?): String {
         val configuration = requireConfiguration()
+        val resultIntent = data
+            ?: throw IllegalStateException("Google sign-in result was empty")
         val account = try {
-            GoogleSignIn.getSignedInAccountFromIntent(data).getResult(ApiException::class.java)
+            GoogleSignIn.getSignedInAccountFromIntent(resultIntent).getResult(ApiException::class.java)
         } catch (error: ApiException) {
             throw IllegalStateException("Google sign-in was cancelled or failed: ${error.message}", error)
         }

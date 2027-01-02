@@ -128,7 +128,8 @@ describe("assistant/gemini", () => {
         },
       );
       expect(lastBody).toContain("systemInstruction");
-      expect(lastBody).toContain("FACTS");
+      expect(lastBody).toContain("TRUSTED DASHBOARD EXPLANATION");
+      expect(lastBody).not.toContain("What does absorption mean for Nakuru?");
     });
 
     it("discards a reply that invents a number", async () => {
