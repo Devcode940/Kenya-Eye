@@ -153,6 +153,19 @@ export async function ensureMigrations(driver: DbDriver, opts: MigrationOptions)
 
   for (const version of files) {
     if (applied.has(version)) continue;
+    // SQLite has no ADD COLUMN IF NOT EXISTS, and 0015 already adds this column on
+    // databases created from its current text. Older databases still need 0017.
+    if (dialect === "sqlite" && version === "0017_representative_effective_date.sql") {
+      const columns = await driver.query<{ name: string }>("PRAGMA table_info(representatives)");
+      if (columns.some((column) => column.name === "effective_date")) {
+        await driver.execute("INSERT INTO schema_migrations (version, applied_at) VALUES ($1, $2)", [
+          version,
+          new Date().toISOString(),
+        ]);
+        applied.add(version);
+        continue;
+      }
+    }
     const body = readFileSync(join(migDir, version), "utf8");
     try {
       await applyAtomic(driver, dialect, combinedSql(version, body));

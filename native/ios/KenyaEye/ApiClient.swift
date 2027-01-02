@@ -15,6 +15,13 @@ private final class NoRedirectDelegate: NSObject, URLSessionTaskDelegate, URLSes
         completionHandler(nil)
     }
 
+    // Required by URLSessionDownloadDelegate; the async download call returns the file itself.
+    func urlSession(
+        _ session: URLSession,
+        downloadTask: URLSessionDownloadTask,
+        didFinishDownloadingTo location: URL
+    ) {}
+
     func urlSession(
         _ session: URLSession,
         downloadTask: URLSessionDownloadTask,

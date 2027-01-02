@@ -82,7 +82,7 @@ struct DocumentPicker: UIViewControllerRepresentable {
 
     func makeCoordinator() -> Coordinator { Coordinator(onPicked: onPicked) }
 
-    final class Coordinator: NSObject, UIDocumentPickerViewControllerDelegate {
+    final class Coordinator: NSObject, UIDocumentPickerDelegate {
         let onPicked: ([URL]) -> Void
         init(onPicked: @escaping ([URL]) -> Void) { self.onPicked = onPicked }
 

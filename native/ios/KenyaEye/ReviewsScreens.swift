@@ -121,7 +121,7 @@ struct ReviewFormView: View {
     @State private var scope = "national"
     @State private var county = "Nairobi City"
     @State private var title = ""
-    @State private var body = ""
+    @State private var draftText = ""
     @State private var serviceQuality = 0
     @State private var transparency = 0
     @State private var responsiveness = 0
@@ -162,7 +162,7 @@ struct ReviewFormView: View {
                 }
                 Section("Written review") {
                     TextField("Review title (required)", text: $title)
-                    TextEditor(text: $body)
+                    TextEditor(text: $draftText)
                         .frame(minHeight: 140)
                 }
                 Section("Optional media") {
@@ -223,7 +223,7 @@ struct ReviewFormView: View {
     private func submit() async {
         errorMessage = nil
         let titleValue = title.trimmingCharacters(in: .whitespacesAndNewlines)
-        let bodyValue = body.trimmingCharacters(in: .whitespacesAndNewlines)
+        let bodyValue = draftText.trimmingCharacters(in: .whitespacesAndNewlines)
         let values = [serviceQuality, transparency, responsiveness, valueForMoney]
         guard !titleValue.isEmpty, !bodyValue.isEmpty else {
             errorMessage = "Title and written review are required"

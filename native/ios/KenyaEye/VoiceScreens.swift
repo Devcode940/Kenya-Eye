@@ -102,7 +102,7 @@ struct PostDetailView: View {
     @EnvironmentObject private var api: ApiClient
     @State private var post: [String: JSON]?
     @State private var comments: [JSON] = []
-    @State private var body = ""
+    @State private var draftText = ""
     @State private var parentID: String?
     @State private var errorMessage: String?
 
@@ -133,7 +133,7 @@ struct PostDetailView: View {
                 }
                 Section("Write a comment") {
                     if let parentID { Text("Replying to \(parentID)").font(.caption).foregroundStyle(.secondary) }
-                    TextField("Comment (required)", text: $body, axis: .vertical)
+                    TextField("Comment (required)", text: $draftText, axis: .vertical)
                     Button("Post comment") { Task { await submitComment() } }
                 }
             } else if errorMessage == nil {
@@ -154,13 +154,13 @@ struct PostDetailView: View {
     }
 
     private func submitComment() async {
-        let value = body.trimmingCharacters(in: .whitespacesAndNewlines)
+        let value = draftText.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !value.isEmpty else { errorMessage = "Comment cannot be empty"; return }
         var fields = ["body": value]
         if let parentID { fields["parentId"] = parentID }
         do {
             _ = try await api.postJSON("/voice/posts/\(postID)/comments", fields: fields)
-            body = ""
+            draftText = ""
             self.parentID = nil
             await load()
         } catch {
@@ -200,7 +200,7 @@ struct VoiceFormView: View {
     @State private var scope = "national"
     @State private var county = "Nairobi City"
     @State private var title = ""
-    @State private var body = ""
+    @State private var draftText = ""
     @State private var media: [MediaUpload] = []
     @State private var showPicker = false
     @State private var isSubmitting = false
@@ -232,7 +232,7 @@ struct VoiceFormView: View {
                 }
                 Section("Description") {
                     TextField("Title (required)", text: $title)
-                    TextEditor(text: $body).frame(minHeight: 140)
+                    TextEditor(text: $draftText).frame(minHeight: 140)
                 }
                 Section("Media") {
                     Button("Add photos or videos (\(media.count)/3)") { showPicker = true }
@@ -277,7 +277,7 @@ struct VoiceFormView: View {
     private func submit() async {
         errorMessage = nil
         let titleValue = title.trimmingCharacters(in: .whitespacesAndNewlines)
-        let bodyValue = body.trimmingCharacters(in: .whitespacesAndNewlines)
+        let bodyValue = draftText.trimmingCharacters(in: .whitespacesAndNewlines)
         let postKind = kind == 0 ? "service_proof" : "complaint"
         guard !titleValue.isEmpty, !bodyValue.isEmpty else {
             errorMessage = "Title and description are required"
@@ -303,7 +303,7 @@ struct ChatView: View {
     @EnvironmentObject private var api: ApiClient
     @Environment(\.dismiss) private var dismiss
     @State private var messages: [JSON] = []
-    @State private var body = ""
+    @State private var draftText = ""
     @State private var errorMessage: String?
 
     var body: some View {
@@ -321,7 +321,7 @@ struct ChatView: View {
                     }
                 }
                 Section("New message") {
-                    TextField("Message (required)", text: $body, axis: .vertical)
+                    TextField("Message (required)", text: $draftText, axis: .vertical)
                     Button("Send message") { Task { await send() } }
                     Button("Done") { dismiss() }
                 }
@@ -337,11 +337,11 @@ struct ChatView: View {
     }
 
     private func send() async {
-        let value = body.trimmingCharacters(in: .whitespacesAndNewlines)
+        let value = draftText.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !value.isEmpty else { errorMessage = "Message cannot be empty"; return }
         do {
             _ = try await api.postJSON("/voice/chat", fields: ["channel": channel, "body": value])
-            body = ""
+            draftText = ""
             await load()
         } catch { errorMessage = error.localizedDescription }
     }
