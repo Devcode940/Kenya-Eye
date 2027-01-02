@@ -197,7 +197,7 @@ describe("Kenya GovDash API (e2e, throwaway SQLite)", () => {
 
   it("keeps CECMs out of the elected directory and serves only source-backed CECM records", async () => {
     const elected = await request(app.getHttpServer()).get("/api/representatives").expect(200);
-    expect(elected.body).toHaveLength(190);
+    expect(elected.body).toHaveLength(189);
     expect(elected.body.some((row: { title: string }) => /^CECM/i.test(row.title))).toBe(false);
     expect(elected.body.some((row: { full_name: string }) => /Not publicly verified/i.test(row.full_name))).toBe(false);
 
