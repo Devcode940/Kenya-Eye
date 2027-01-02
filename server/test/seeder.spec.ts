@@ -21,7 +21,7 @@ describe("seedIfEmpty CECM synchronization", () => {
       dialect: "sqlite",
     });
 
-    expect(statements).toHaveLength(156);
+    expect(statements).toHaveLength(183);
     expect(statements.every(({ sql }) => sql.includes("ON CONFLICT(id) DO UPDATE"))).toBe(true);
     expect(statements.every(({ params }) => params.length === 8)).toBe(true);
     expect(statements.some(({ params }) => params.includes("Baringo"))).toBe(true);
@@ -43,7 +43,7 @@ describe("seedIfEmpty CECM synchronization", () => {
     await seedIfEmpty(driver, opts);
     await seedIfEmpty(driver, opts);
 
-    expect(executeCount).toBe(312);
+    expect(executeCount).toBe(366);
   });
 });
 

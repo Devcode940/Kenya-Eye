@@ -1,0 +1,23 @@
+# source: County Executive Committee Members (official county website)
+# publisher: Meru County Government
+# url: https://meru.go.ke/county-executive-committee
+# reportDate: 2027-01-02
+# note: Retrieved 2027-01-02 through an automated page reader, not a raw copy; spot-check against the page. page undated. The page also lists JOY KARWITHA KUGU (Lands); omitted because The Standard reported the dismissal on 2026-06-23: https://www.standardmedia.co.ke/counties/article/2001551105/meru-governor-fires-land-cec-amid-cracks-in-cabinet
+DR. DENIS MURIUNGI MUGAMBI
+County Executive Committee Member (CECM) for Health Services, Meru County
+HON. JENARO GUANTAI GITHINJI
+County Executive Committee Member (CECM) for Agriculture, Livestock and Fisheries.
+HON.REV CAROLINE KABERIA
+County Executive Committee Member (CECM) For Trade, Tourism and Cooperatives.
+ADVOCATE BAPTISTA MURIKI KANYARU
+County Executive Committee Member (CECM) For Water, Irrigation, Environment.
+HON.ELIAS MUREGA JULIAS
+County Executive Committee Member (CECM) For Youth Affairs, Sports, Gender and Social Development.
+CPA MONICA KATHONO KAITHIORI
+County Executive Committee Member (CECM) For Finance, Economic Planning and ICT.
+DAVID BAARIU MWIRABUA
+County Executive Committee Member (CECM) For Roads, Transport and Energy
+DR. ESTHER KAARIO M’BIRITHO (RUKUNGA)
+County Executive Committee Member (CECM) For Education, Science, Culture and Arts.
+MARIUS MARANYA
+County Executive Committee Member (CECM) for Legal services, Public service Management and administration
